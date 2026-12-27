@@ -1,5 +1,5 @@
 // Barnacle, one description for the test and for the drawings. Upright strips stand in a ring, and a lid of light boxes lies on them. Millimeters, y up
-import { boxes, CELL, straight } from '../coral/form.js';
+import { boxes, CELL, shared, straight } from '../coral/form.js';
 export const WALL = 2400, STOREY = WALL + CELL, DEEP = 80; // how high a strip is; strip and lid; how thick a strip is
 const PLY = 8, HAND = 5; // the sheets of a box; how thick a whole sheet would be that is as stiff as the one with holes for the hands, which looks down
 const GLUE = { both: false, play: 0, pull: [300, 1e3], push: [300, 1e3], slide: [300, 1e3], out: [300, 1e3] };
@@ -13,9 +13,9 @@ export function build(name, { N = 11, storeys = 1, play = 0.3, ears = play, tall
     strips(N).forEach(({ side, at: [a, b] }, i) => { plates[`w${s}.${side}${i}`] = { kind: 'wall', at: [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y0 + WALL, b[1]], [a[0], y0 + WALL, a[1]]] }; });
     lid(N).forEach(({ at: c, size: d }, n) => { const own = []; for (let a = 0; a < 3; a++) for (const e of [0, 1]) { const [u, v] = [0, 1, 2].filter(k => k !== a), P = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => { const p = [...c]; p[a] += e * d[a]; p[u] += x * d[u]; p[v] += y * d[v]; return [p[0] * CELL, y0 + WALL + p[1] * CELL, p[2] * CELL]; }), k = `b${s}-${n}.${'xyz'[a]}${e}`, deep = a === 1 && !e ? HAND : PLY, up = a === 1 && e === 1, rim = a !== 1 && P.every(p => p[a] === (e ? size : 0));
       plates[k] = { at: P, kind: k }; own.push(k); kinds[k] = { solid: true, deep, skin: deep / 2, ...(up ? (s < storeys - 1 ? { floor: true } : {}) : rim ? {} : { bare: true }) }; }
-      for (const p of own) { locks[[p, 'wall'].sort().join('|')] = { pull: head, slide: head, out: head }; for (const q of own) if (p < q) locks[p + '|' + q] = GLUE; } }); }
+      for (const p of own) { locks[[p, 'wall'].sort().join('|')] = shared(2, { pull: head, push: [8, 33], slide: head, out: head }); for (const q of own) if (p < q) locks[p + '|' + q] = GLUE; } }); }
   locks['wall|wall'] = { pull: ear, push: ear, slide: ear, out: ear, play: ears };
-  return { name, most, fine: 300, plates, kinds, locks, inside: [size / 2, 1200, size / 2], apart: straight(plates), lock: { both: false, play, pull: pin, push: [8, 33], slide: pin, out: pin }, foot: { up: [30, 54], side: [20, 18], play } }; // foot: that of the cuttlebone
+  return { name, most, fine: 300, plates, kinds, locks, inside: [size / 2, 1200, size / 2], apart: straight(plates), lock: shared(4, { both: false, play, pull: pin, push: [8, 33], slide: pin, out: pin }), foot: { up: [30, 54], side: [20, 18], play } }; // foot: that of the cuttlebone
 }
 export const forms = {
   room: () => build('Barnacle, one room, 4.4 m wide'),
