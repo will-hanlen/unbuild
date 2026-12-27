@@ -4,6 +4,7 @@
 //   kinds  { kind: { skin: mm of plywood on each side, deep: mm over all, web: share of the stiffness across, along: direction of the webs } or { size: [wide, high] }, kg, floor: true for people on it and no wind }
 //   lock: what one meter of seam does, joint: what one stick joint does, foot: what a meter of foot or one stick foot does. Defaults below, each can be changed in part
 //   locks  { 'kind|kind', in the order of the alphabet: what differs in seams between these two }
+//   apart(a, b): [the ways from plate a to plate b in which nothing holds them when they are pulled straight apart], as with plain pins
 // It finds by itself where edges touch, where sticks meet, and what stands on the ground (y < 1).
 // COUNTED: bending of plates and sticks; joints with play that only then push back; storms from eight sides that press and that lift, snow all over and on one half, with safety on them; a lean of 1 in 200; sticks that buckle.
 // NOT COUNTED: plates and whole shells that buckle, holes and cuts in the wood, friction, creep, people who climb, pieces that collide, how anything is put together. Joint strengths are guesses until somebody has drawn the joint.
@@ -57,7 +58,7 @@ export class Look {
       const ids = c.map(e => this.node(plus(p, sub(q, p), e), i)); v.beams = []; for (let a = 0; a + 1 < ids.length; a++) { const b = beam(this.X[ids[a]], this.X[ids[a + 1]], v.k), n = [ids[a], ids[a + 1]]; this.parts.push({ n, K: b.K }); v.beams.push({ n, ...b }); } this.kg[i] = v.k.kg ?? v.k.size[0] * v.k.size[1] * v.L * 450e-9; }
   }
   // ends: [node, share, arm from the node], first those of a (+), then of b (-)
-  row(ends, way, lim, key, turn) { this.rows.push({ ends, way, lim, key, turn }); }
+  row(ends, way, lim, key, turn) { if (key[0] === 'seam') for (const d of this.form.apart?.(key[1], key[2]) ?? []) { const s = dot(way, d); if (abs(s) > 0.9) { lim = [...lim]; lim[s > 0 ? 3 : 0] = 1e4; } } this.rows.push({ ends, way, lim, key, turn }); }
   // a point near a plate's edge hangs between the two nodes it lies between; on a stick on the nearest node
   hang(i, x, sign) {
     const plate = i in this.P, n = plate ? this.P[i].rim : this.of[i], X = n.map(a => this.X[a]), d = X.map(p => len(sub(p, x))); let a = 0; d.forEach((v, k) => v < d[a] - 1e-6 && (a = k));

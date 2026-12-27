@@ -20,14 +20,14 @@ let whole; function edges(load) {
 }
 function steps() {
   if (what === 'edge') return LOADS.map(l => [l]);
-  if (what === 'gone') { const P = Object.keys(forms[one]().plates), of = new Map(); for (const i of P) { const g = set === 'coral' ? i.split('.')[0] : i; of.set(g, [...(of.get(g) ?? []), i]); } return [...of]; }
+  if (what === 'gone') { const P = Object.keys(forms[one]().plates), of = new Map(); for (const i of P) { const g = i.replace(/\.[xyz][01]$/, ''); of.set(g, [...(of.get(g) ?? []), i]); } return [...of]; }
   const both = build('', { A, B }, { open: [door] }), P = Object.entries(both.plates);
   if (what === 'open') { const left = new Set(Object.values(build('', { A, B }, { open: [door, ['A', 'B']] }).plates).map(place)), go = P.filter(([, v]) => !left.has(place(v))).sort((a, b) => mid(a[1])[2] - mid(b[1])[2]).map(([i]) => i); return [...go, 0].map((_, n) => [`${n} strips out`, go.slice(0, n)]); }
   const old = new Set(Object.values(build('', { A }, { open: [door] }).plates).map(place)), out = [], put = (t, has) => out.push([t, P.filter(([i, v]) => !old.has(place(v)) && !has(i, mid(v)[0] / 1e3)).map(([i]) => i)]);
   put('the old room', () => false); for (const x of [5.6, 7, 9]) put(`walls up to ${x} m`, (i, m) => i[0] === 'w' && m < x); for (const x of [5.2, 6.2, 7.2, 8, 9]) put(`and floor up to ${x} m`, (i, m) => i[0] === 'w' || m < x); return out;
 }
 function run([, gone]) {
-  const L = new Look(what === 'gone' ? forms[one]() : build('', { A, B }, { open: [door] }), { wasm: fast(), gone, fine: set === 'coral' ? 300 : 200 }), all = what === 'gone' ? ['presses 0', 'lifts 45', 'snow 0'].map(l => L.run(l, { factor: 1 / 1.5 })) : [[1, 0], [0, 1]].map(to => { const f = calm(L, to); L.loads = () => f; return L.run('calm 0'); }), top = all.reduce((a, b) => (b.share > a.share ? b : a));
+  const L = new Look(what === 'gone' ? forms[one]() : build('', { A, B }, { open: [door] }), { wasm: fast(), gone, fine: what === 'gone' ? forms[one]().fine ?? 200 : 200 }), all = what === 'gone' ? ['presses 0', 'lifts 45', 'snow 0'].map(l => L.run(l, { factor: 1 / 1.5 })) : [[1, 0], [0, 1]].map(to => { const f = calm(L, to); L.loads = () => f; return L.run('calm 0'); }), top = all.reduce((a, b) => (b.share > a.share ? b : a));
   return { rest: all.every(r => r.rest), share: top.share, mm: Math.max(...all.map(r => r.moves)), at: Object.entries(top.top).sort((a, b) => b[1].share - a[1].share)[0] };
 }
 if (!isMainThread) { const l = steps(); for (let k = workerData; k < l.length; k += HANDS.length) parentPort.postMessage([k, what === 'edge' ? edges(l[k][0]) : run(l[k])]); }
