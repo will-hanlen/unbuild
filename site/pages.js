@@ -20,7 +20,7 @@ async function overview() {
   const S = await sets(), musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{sets}', S.length));
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
-  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
+  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title.replace(/(\d) /g, '$1&nbsp;')}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
   ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
   <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
