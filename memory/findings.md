@@ -353,7 +353,7 @@ Rain and light reach the ground and the terraces, not the floors in between.
 
 ## F16 Rain can supply careful people, but roof gardens cannot feed them
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-25
 
 A wide hill of four storeys, 30 people, one meter of rain a year, most of it in winter. Rough sums that nobody has checked.
