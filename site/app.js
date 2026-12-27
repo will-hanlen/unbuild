@@ -24,7 +24,7 @@ async function go() {
   } else {
     let html; try { html = await PAGES[kind]?.(...rest); } catch (e) { console.error(e); html = `<h1>This page did not load</h1><p>${e.message}</p>`; } if (now !== turn) return; if (!html) { history.replaceState(null, '', address()); go(); return; } // no such page
     if (!here && page.firstElementChild) kept.set(at, scroller().scrollTop); el.innerHTML = html; el.insertAdjacentHTML('afterbegin', crumbs(at, el.querySelector('h1').innerHTML)); real(el); document.body.classList.remove('stage'); page.replaceChildren(el); wire(el); scroller().scrollTop = kept.get(at) ?? 0; title = el.querySelector('h1').textContent; here = at;
-    const t = el.querySelector('#test'); if (t) stop = await test(t); else if (el.querySelector('[data-run]')) stop = again(el);
+    const t = el.querySelector('#test'); if (t) test(t).then(end => { if (now === turn) stop = end; else end(); }); else if (el.querySelector('[data-run]')) stop = again(el);
     el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
   }
   document.title = titled(kind, title); const mark = kind === 'view' ? here ?? (rest[0] === 'others' ? 'prior-art' : `set/${rest[0]}`) : at; marked = mark; current(mark); window.ready = at;

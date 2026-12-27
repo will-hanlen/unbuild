@@ -12,12 +12,18 @@ const PLACE = { F: 'findings', Q: 'next', W: 'next', C: 'constraints', D: 'resea
 async function linker(...letters) { const by = new Map(); for (const f of new Set(letters.map(l => FILES[l]))) for (const e of (await memory(f)).entries) for (const id of [e.id, ...(e.meta.also?.split(', ') ?? [])]) by.set(id, e); return id => [`#${PLACE[id[0]]}`, by.get(id)?.title ?? id]; }
 const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
+// the building in the live simulation on the front page: the largest that stands in all weather
+const BEST = 'sets/cuttlebone/form.js#three';
+// the drawings at the end of the front page. The first and the last are large
+const SHOWN = ['hive/hill', 'sewn/court', 'fungus/evening', 'weave/hall', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street'];
 async function overview() {
-  const S = await sets(), runs = await RUNS(), n = tally(runs.hive), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n'), count = { sets: S.length, tried: S.filter(s => runs[s.id]).length, passed: n.ok, tests: n.all }, soft = t => `<span class="soft">${t}</span>`;
-  return `<h1>Unbuild</h1><p class="lead">Research on modular building systems</p>
+  const best = (await json('tests/runs.json')).forms.find(f => f.form === BEST);
+  const S = await sets(), runs = await RUNS(), n = tally(runs.hive), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n'), count = { sets: S.length, tried: S.filter(s => runs[s.id]).length, passed: n.ok, tests: n.all };
+  return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
+  <section class="best"><h2>Our best simulation so far</h2><p>Three rooms made of <a href="#set/cuttlebone">cuttlebone</a> pieces stand in a storm. With tight joints they stay within our limits in ${best.runs.filter(r => judge({ ...r, most: 20 }) !== 'fails' && judge({ ...r, most: 20 }) !== 'over' && r.rest).length} of ${best.runs.length} kinds of storm and snow. Change the weather and the direction it comes from, or take a piece out to see what happens.</p><div id="test" data-form="${BEST}"></div></section>
   <div class="abstract">${html(words.replace(/\{(\w+)\}/g, (_, k) => count[k]))}</div>
-  <div class="wall doors"><a class="tile" href="#organismic-architecture"><div class="picture"><img src="${picture('site/dream.jpg')}" alt="A small town of wooden rooms and gardens that grows along a spiral" width="2000" height="1250"></div><figcaption><b>Organismic architecture</b>${soft('The vision, in an essay and one imagined picture.')}</figcaption></a>${LAYERS.map(([id, name, , does]) => { const s = S.find(s => layer(s) === id); return s ? tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, name, soft(does)) : ''; }).join('')}<a class="tile" href="#prior-art"><div class="picture"><img src="${picture('site/prior-art/bridge.webp')}" alt="An old Chinese painting of a crowded wooden bridge" width="1000" height="476" loading="lazy"></div><figcaption><b>Prior art</b>${soft('The plants, animals, buildings and people that have influenced our designs.')}</figcaption></a></div>`;
+  <h2>Some of what we have drawn</h2><p>These are sketches of what the pieces could become. You can turn each one, and most of them come apart with the slider.</p><div class="pair">${(await Promise.all(SHOWN.map(async (at, i) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, v, { wide: !i || i === SHOWN.length - 1, more: ` <a href="#set/${id}">See the set</a>` }); }))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {
@@ -94,7 +100,7 @@ export const PAGES = { overview, constraints, 'organismic-architecture': essay, 
 // what stands on the tab, and in a list of search results
 // the name of a page in the browser, in search results and beside shared links
 const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Constraints: 'Constraints for a modular building system', 'What we try next': 'What we try next: the research plan', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', 'Organismic architecture': 'Organismic architecture: an essay' };
-export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name} | Unbuild`);
+export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on radically modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name} | Unbuild`);
 // the menu names only sets we have calculated and those for one part. All others stand on the page Piece sets
 // the way to a page, shown above it: Unbuild / Piece sets / The hive. The menu stays the same on every page
 const ABOVE = { set: ['sets', 'Piece sets'], engine: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'] };

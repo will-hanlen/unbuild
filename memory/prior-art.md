@@ -260,11 +260,11 @@ They all worked on the question of who gets to shape a home, or how to build one
 
 ## A10 Christopher Alexander
 size: large
-picture: site/prior-art/alexander.webp 972 × 1178
-shows: Christopher Alexander, an older person with a short white beard and a patterned shirt, smiling a little
+picture: site/prior-art/alexander.webp 754 × 660
+shows: Christopher Alexander sitting in a sunny garden in a blue shirt, looking to one side with a slight smile
 by: Michaelmehaffy
 license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
-from: https://commons.wikimedia.org/wiki/File:Christopher-Alexander-2013.jpg
+from: https://commons.wikimedia.org/wiki/File:ChristopherAlexander2012.jpg
 
 Christopher Alexander was an architect who wrote about what makes places feel alive, from whole towns down to doors and window seats. Alexander believed that the people who use a place should help to shape it, in small steps, and that every repair should improve the whole. These ideas also influenced software. The person who made the first wiki has said that it was directly inspired by Alexander's work.
 
