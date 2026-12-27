@@ -1,6 +1,6 @@
 # Unbuild
 
-Research on radically modular buildings. Designing a “lego” for off-grid structures.
+Research on radically modular buildings. Designing a “lego” for off-grid mega-structures.
 
 We search for sets of light wooden pieces that people can build with, live in, change, and take apart again. This folder is the whole project: the website, the drawings, the simulator and everything we have learned, including what did not work.
 
