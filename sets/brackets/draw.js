@@ -17,7 +17,7 @@ function tree(x, z, { posts = 1, part = 0 } = {}) {
   for (const a of [-0.12, 0.12]) band('Strap', [[x + a, 0.1, z + 0.12], [x + a, top + 1.1, z + 0.12]], 0.018);
 }
 export const views = [
-  sketch('one', 'One tree', 'Four posts, six layers of arms, sixteen trays. Everything lies on wood. Two straps hold it down.', () => { tree(0, 0, { part: 1 }); people([1.5, 1.2]); }, { kind: 'test', slide: 'Lift the layers', look: [32, 6] }),
+  sketch('one', 'One tree', 'Four posts, six layers of arms, sixteen trays. Every piece rests on the one below. Two straps hold it all down.', () => { tree(0, 0, { part: 1 }); people([1.5, 1.2]); }, { kind: 'test', slide: 'Lift the layers', look: [32, 6] }),
   sketch('market', 'Market under the trees', 'The crowns meet and make one roof. Some places stay open to the sky.', () => { for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) if ((i !== 2 || j !== 1) && (i || j !== 3)) tree(i * 3.62, j * 3.62); people([1.8, 1.8], [5.4, 9], [9, 5.4], [7.2, 3.6], [16.4, 9]); }, { look: [30, 20] }),
-  sketch('galleries', 'Forest of three heights', 'The same tree on one, two or three posts, so that one roof looks over the next.', () => { [[0, 0, 1], [3.62, 0, 2], [7.24, 0, 3], [0, 3.62, 1], [3.62, 3.62, 1], [7.24, 3.62, 2], [0, 7.24, 1], [7.24, 7.24, 1]].forEach(([x, z, posts]) => tree(x, z, { posts })); people([1.8, 1.8], [5.4, 7.4], [5.4, 1.7]); }, { look: [35, 14] }),
+  sketch('galleries', 'Forest of three heights', 'The same tree on one, two or three posts, so that one roof reaches over the next.', () => { [[0, 0, 1], [3.62, 0, 2], [7.24, 0, 3], [0, 3.62, 1], [3.62, 3.62, 1], [7.24, 3.62, 2], [0, 7.24, 1], [7.24, 7.24, 1]].forEach(([x, z, posts]) => tree(x, z, { posts })); people([1.8, 1.8], [5.4, 7.4], [5.4, 1.7]); }, { look: [35, 14] }),
 ];

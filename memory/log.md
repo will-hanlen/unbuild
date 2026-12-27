@@ -3,8 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
-- step: An essay on the long aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
-- step: The first set for one part only: [Shelf fungus](#set/fungus), a wall that is furniture. Shelves, seats, beds and desks from the same planks and boards, for homes, shops, workshops and schools. Drawn, with sums by hand.
+- step: An essay on our long-term aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
+- step: The first set for only one part of a building: [Shelf fungus](#set/fungus), a wall that is furniture. Shelves, seats, beds and desks from the same planks and boards, for homes, shops, workshops and schools. Drawn, with sums by hand.
 - dead end: Shelves pinned straight into the walls of the house. The sheets are too thin, and the holes would weaken them.
 - mistake: In the first drawing of the inside, pins stuck into the shelf of the neighbor. Now there are two lengths of pins, and a check found no other clash.
 - step: Every page of the site has its own address now, with its words already in it. Before, search engines saw one empty page.
@@ -18,7 +18,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - step: The site now works well on a phone. We looked at it in the browsers phones use, but not yet on a real phone.
 - step: The [cuttlebone](#set/cuttlebone) with one plate missing, with a room added and with a wall opened: calculated again with the new program, with the same results.
 - step: The strength test takes nine minutes for all buildings instead of twenty. All 210 results stayed the same.
-- step: A second set is in work: [Cuttlebone](#set/cuttlebone), with zigzag walls between deep floors. One room and two storeys pass a quick look. A wide room moves a little too much, and a high room pulls too hard on its feet.
+- step: We are working on a second set: [Cuttlebone](#set/cuttlebone), with zigzag walls between deep floors. One room and two storeys pass a quick look. A wide room moves a little too much, and a high room pulls too hard on its feet.
 - dead end: Three other ideas from nature. A net of sticks like a glass sponge is too soft. Cups like the bones of a bird's skull did not hold together. Rooms stacked like garnet crystals lose too much height.
 - step: The detailed test of the hive now runs in the browser. It gives the same numbers as before, to less than a millionth of a millimeter.
 - mistake: A list of hive tests said the lever pulls with 4.7 kN, but 4.0 was calculated. With 4.7 the numbers change little, and nothing that passed now fails, or the other way round.

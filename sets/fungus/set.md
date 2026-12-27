@@ -23,14 +23,14 @@ We chose the loads first: books of 40 kg on each meter of shelf, 100 kg stepping
 - **Full shelves** are easy. The pins use 8% of their strength.
 - **Stepping on a shelf** just works at the end of a row, with 97%. With a fourth pin in each arm it is 58%.
 - **Sitting** on the edge of a seat uses 84% of the front board.
-- **A desk without legs does not work.** Somebody who leans on its edge at the end of the row asks 164% of the pins. So whatever reaches 80 cm into the room stands on legs in front, or lies on the floor like the bed.
+- **A desk without legs does not work.** Somebody who leans on its edge at the end of the row asks for 164% of what the pins can hold. So whatever reaches 80 cm into the room stands on legs in front, or lies on the floor like the bed.
 
 **The walls of the house cannot carry this.** We first wanted the holes in the walls themselves. But in most of our sets their sheets are only about 4 mm thick. An arm pinned into such a wall, with somebody stepping on it, presses the wood around the holes two and a half times too hard. A row of holes would also take a third of the sheet, and the sheets keep the house standing in a storm. So the furniture has a frame of its own. It stands on the floor, and one pin at the top of each upright keeps it from tipping.
 
 This has a second advantage: the frame does not touch the wall, so there is room behind it for pipes. How it goes together with our sets for whole buildings:
 
-- **Barnacle**, a new set in work, with flat walls of strips 40 cm wide: fits best. Two strips are as wide as one step of the frame, and a strip can slide out to the outside while the shelves stay full.
-- **[Coral](#set/coral)**: fits. Its boxes are 40 cm wide too and can leave to the outside.
+- **Barnacle**, a new set we are working on, with flat walls of strips 40 cm wide: fits best. Two strips are as wide as one step of the frame, and a strip can slide outward while the shelves stay full.
+- **[Coral](#set/coral)**: fits. Its boxes are 40 cm wide too and can slide outward.
 - **[The hive](#set/hive)**: stands in front of it, but is in the way. Wall plates come out into the room, so the furniture before them has to go first. The levers in the walls must stay in reach.
 - **[Cuttlebone](#set/cuttlebone)**: fits badly. Its walls zigzag, so the frame touches only the folds, and its wall strips come out into the room.
 

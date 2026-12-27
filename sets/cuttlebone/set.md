@@ -23,7 +23,7 @@ We also asked which small parts are really needed. Most of the force goes throug
 
 We also took out each of the 151 plates of one room, one at a time, in weaker weather. The room always stood, used at most 52% of its strength and moved at most 13 mm. Adding a room and opening a wall worked at every step on a calm day, without a prop. While the new floor hangs out over the new room, it sinks 17 mm.
 
-But standing without a plate is not the same as getting it out. Of the 151 plates of one room, 61 can leave alone: all wall strips, all roof tiles, and the ceiling tiles in the middle. A ceiling tile that lies on a wall comes out only after the wall strips under it, up to four. A short strip comes out only after the tiles above it.
+But standing without a plate is not the same as getting it out. Of the 151 plates of one room, 61 can come out without moving others: all wall strips, all roof tiles, and the ceiling tiles in the middle. A ceiling tile that lies on a wall comes out only after the wall strips under it, up to four. A short strip comes out only after the tiles above it.
 
 ## Open questions
 - Keys and pegs that pull a joint tight, and can be driven in again when the wood has dried. Tongues with slanted sides may do it.

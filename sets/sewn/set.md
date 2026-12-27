@@ -12,7 +12,7 @@ Triangles and squares laced together at the edges, like a shoe.
 All edges are the same, so any plate can join any other at any angle. There are no posts or beams, because the folded shape is stiff. Unlace one plate and it comes straight into the room.
 
 ## Does it work?
-Nearly. One room stands in a storm and in even snow. It falls under drifted snow after a dry winter has loosened the cords, and it leans 29 mm where we allow 20.
+Nearly. One room stands in a storm and under even snow. It falls under drifted snow after a dry winter has loosened the cords, and it leans 29 mm where we allow 20.
 
 ## Open questions
 - A seam that cannot slide.

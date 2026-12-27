@@ -6,7 +6,7 @@ Six published experiments, calculated with our older program. The predictions we
 verdict: fair
 read: [Lourenço and others, 2005](https://repositorium.uminho.pt/handle/1822/4603)
 
-Between 24% too low and 43% too high, and it fails in the right way. Under heavy load the real stones cracked, which we did not see. The real walls were 13 to 27 times softer.
+Between 24% too low and 43% too high, and it fails in the right way. Under heavy load the real stones cracked, which our calculation did not show. The real walls were 13 to 27 times softer.
 
 ## T02 Four thick columns standing loose on stones
 verdict: fair
@@ -18,7 +18,7 @@ Strength 20 to 30% too high. The real columns leaned three to four times further
 verdict: good
 read: [Schmidt and Daniels, 1999](https://www.tfguild.org/timber-frame-engineering-council/research-reports/view/94/download)
 
-We assume 3 kN for each cut through a peg. The tests give 2.8 to 5.3. The peg gives way first, as expected. In 8 of 12 pine joints the beam split in the end, which we did not see.
+We assume 3 kN for each cut through a peg. The tests give 2.8 to 5.3. The peg gives way first, as expected. In 8 of 12 pine joints the beam split in the end, which our calculation did not show.
 
 ## T04 A beam pushed through a post
 verdict: fair

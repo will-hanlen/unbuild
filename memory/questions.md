@@ -48,10 +48,10 @@ So far we have drawn them for one set only.
 status: open
 day: 2026-12-27
 
-This is what we are looking for, but we have no fair way to measure it yet. One proposal is to ask three things of every set: can each piece leave alone, do the same few pieces make many kinds of building, and does it still stand firm when its joints are loose?
+This is what we are looking for, but we have no fair way to measure it yet. One proposal is to ask three things of every set: can each piece come out on its own, do the same few pieces make many kinds of building, and does it still stand firm when its joints are loose?
 
 ## Q09 Do our two programs agree with real experiments?
 status: open
 day: 2026-12-27
 
-Only the older program was compared with experiments. The next step is to calculate the six in `trust.md` again.
+Only the older program was compared with experiments. The next step is to calculate the six experiments again.

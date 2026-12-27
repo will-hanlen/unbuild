@@ -30,7 +30,7 @@ Two bricks, half brick, window brick, corner brick, lath, wedges, sill, top beam
 1. Wedge out, lath off, pull the brick.
 
 ## Not decided yet
-- With all four edges slanted, bricks of the same kind would lie in each other at every corner where four bricks meet.
+- With all four edges slanted, bricks of the same kind would overlap at every corner where four bricks meet.
 
 ## Where it comes from
 An earlier brick of ours, made of wood.

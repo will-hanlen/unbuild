@@ -1,6 +1,6 @@
 # Constraints
 
-What a set of pieces has to get right before people could live in what they build with it. `tested` says how far a program really checks it: change it only when one does.
+What a set of pieces must get right before people can use what they build with it. `tested` says how far a program really checks it: change it only when one does.
 
 # Building it and changing it
 
@@ -42,7 +42,7 @@ tested: not yet
 
 A loose wall can feel firm on a calm day, so an open lock must be obvious.
 
-How: Only people can try this out.
+How: Only real people can test this.
 
 # Staying up
 
@@ -84,7 +84,7 @@ tested: partly
 
 A light building must not lift off, slide or tip over in the wind.
 
-How: We know how hard the wind pulls, but no set has finished feet yet.
+How: We know how hard the wind pulls, but no set has a finished way to hold on to the ground.
 
 # The pieces
 
@@ -122,7 +122,7 @@ How: Checked when we define a set.
 
 # Living in it
 
-## C15 Looking after it takes one round a year
+## C15 It needs care only once a year
 status: holds
 tested: partly
 

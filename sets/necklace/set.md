@@ -26,7 +26,7 @@ Box, half box, two taper plates for the curve, floor box, band, wedges, sill, sk
 2. Lay the band around the ring. Put the wedge pair through both of its loops and drive it.
 
 ## To unlock
-1. Arch under the ring first. Then the mallet from the other end.
+1. Put the arch under the ring first. Then use the mallet from the other end.
 
 ## Where it comes from
 Arches of loose stone, and beads on a string. We have not found a house built this way.
