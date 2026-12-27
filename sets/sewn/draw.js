@@ -41,5 +41,5 @@ const REACH = R * cos(D / 2) + 0.0475; // from the middle of a room to the plane
 const RING = Array.from({ length: 10 }, (_, i) => { const a = i * D, r = REACH / sin(PI / 10); return { at: [r * cos(a), -r * sin(a)], turn: a + PI - 2.5 * D }; });
 export const views = [
   sketch('room', 'One room, one door', 'Ten square meters from 51 plates and a door frame. Any plate can be unlaced and taken out by itself.', () => { room([0, 0], -PI / 2, [0], 1); people([0.2, 0.3], [0, 3.2]); }, { kind: 'test', slide: 'Pull the plates apart', look: [24, 16] }),
-  sketch('court', 'Ten rooms around a court', 'A ten-sided room turns by 144 degrees from door to door, and ten of those close a ring. Five also open to the court.', () => { RING.forEach(({ at, turn }, i) => room(at, turn, i % 2 ? [0, 4] : [0, 2, 4])); people([0, 0], [0.9, 0.5], [-2, 1.4], [1.4, -2]); }, { look: [30, 38] }),
+  sketch('court', 'Ten rooms around a court', 'The two doors of a ten-sided room stand at an angle of 144 degrees, so ten rooms close a ring. Five also open to the court.', () => { RING.forEach(({ at, turn }, i) => room(at, turn, i % 2 ? [0, 4] : [0, 2, 4])); people([0, 0], [0.9, 0.5], [-2, 1.4], [1.4, -2]); }, { look: [30, 38] }),
 ];

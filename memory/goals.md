@@ -2,7 +2,7 @@
 
 What somebody should be able to do with the pieces. The front page shows these.
 
-- **Change your home.** Add a room or move a wall, almost without tools.
+- **Change the building.** Add a room or move a wall, almost without tools.
 - **Build big.** Tall rooms, balconies, windows from one floor to another.
 - **Carry every piece yourself.** A few light kinds fit together in many ways.
 - **Replace one layer at a time.** Cover, insulation and frame come apart.

@@ -7,5 +7,5 @@ export const views = locks(pieces, [
     const h = x => 36 + 24 + x * 0.1; // the wedge: 30 high at its thick end, 18 at the thin one
     return [part('Box', [...slot(-12, 0), ...block(-36, -12)], [], { piece: true }), part('Box', [...slot(0, 12), ...block(12, 36)], [[0.5, 0.8, [0, 130, 0]]], { piece: true }),
       part('Key', [box(-30, 30, -58, -36, -15, 15), box(-20, 20, -36, 35, -15, 15), box(-20, -10.5, 35, 66, -15, 15), box(10.5, 20, 35, 66, -15, 15), box(-20, 20, 66, 102, -15, 15), prism('x', -10.5, 10.5, [-15, h(-15)], [15, h(15)], [15, 66], [-15, 66])], [[0.8, 1, [0, -110, 0]]]),
-      part('Wedge', [prism('x', -10, 10, [-60, 36], [60, 36], [60, h(60)], [-60, h(-60)])], [[0, 0.45, [0, 0, 210]]])]; }, { look: [40, 24], own: 'Where the slot in the key sits is a guess. With both corner blocks between head and wedge only 36 mm of the key stay behind the wedge. The sum counted 60.' }),
+      part('Wedge', [prism('x', -10, 10, [-60, 36], [60, 36], [60, h(60)], [-60, h(-60)])], [[0, 0.45, [0, 0, 210]]])]; }, { look: [40, 24], own: 'Where the slot in the key sits is a guess. With both corner blocks between head and wedge only 36 mm of the key stay behind the wedge. Our calculation assumed 60.' }),
 ]);

@@ -22,7 +22,7 @@ Not as a house. It is too weak when one strip is missing. It could work for cano
 Lath, half lath, block, wedge, string, foot, quilt, skin. Heaviest 5 kg.
 
 ## Not decided yet
-- The block has two slots and the definition one wedge, and as sketched the block is no wider than the lath, so a slot would cut it apart.
+- The block has two slots but only one wedge. As sketched, it is also no wider than the lath, so a slot would cut it apart.
 
 ## Where it comes from
 - [[P-bent]]

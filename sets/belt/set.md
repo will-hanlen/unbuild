@@ -21,11 +21,11 @@ Not tested yet. Rough calculations look good for small rooms. Large rooms need p
 Slat, sill, pole, crown part, belt, neck frame, quilt, skin. Heaviest 8 kg.
 
 ## To lock
-1. Set the poles into their notches. They only sit.
+1. Set the poles into their notches. They just rest there.
 2. Lay two belts around the top. A wedge pair goes through both loops of each. One blow.
 
 ## To unlock
-1. A prop under the crown first. Then poles in opposite pairs.
+1. Put a prop under the crown first. Then lift out the poles in opposite pairs.
 
 ## Not decided yet
 - The crown ring has no size yet.

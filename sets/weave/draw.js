@@ -9,6 +9,6 @@ function weave(steps, rows, { lift = 0, tie = true } = {}) {
   if (tie) { const n = Math.floor((2 * (on(steps, r0, 0)[0] + 0.1)) / 2.44); for (let r = 0; r < rows; r++) for (let k = 0; k < n; k++) box('Tie board', DARK, [(k - (n - 1) / 2) * 2.44, 0.0225, 0.2 + r * 0.4], [2.44, 0.045, 0.19]); }
 }
 export const views = [
-  sketch('hall', 'Hall, ten meters wide', 'Straight planks of 2.8 meters, over one stick and under the next, become a vault. Plank and stick as they are give one curve only, so this hall is low: a higher one needs thicker sticks.', () => { weave(8, 15, { lift: 0.292 }); people([0, 2.4], [1.4, 4.6], [-1.2, 7.4]); }, { kind: 'test', look: [26, 14] }),
+  sketch('hall', 'Hall, ten meters wide', 'Straight planks of 2.8 meters, over one stick and under the next, become a vault. These planks and sticks make only one curve, so this hall is low. A higher one needs thicker sticks.', () => { weave(8, 15, { lift: 0.292 }); people([0, 2.4], [1.4, 4.6], [-1.2, 7.4]); }, { kind: 'test', look: [26, 14] }),
   sketch('bridge', 'Bridge over a street', 'Five and a half meters from pieces one person carries. Woven arches were bridges first. It pushes outwards against both sides, and nobody has calculated what they must hold.', () => { weave(4, 5, { lift: 0.23, tie: false }); people([0, 1, 0.88], [3.6, 2.6]); }, { look: [20, 12], near: 1.02 }),
 ];

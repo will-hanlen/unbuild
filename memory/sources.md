@@ -63,7 +63,7 @@ drawing: yurt
 
 The yurt. A lattice that folds, a ring at the top, and one band around the wall that holds everything together.
 
-Comes apart again? Yes, for centuries. It travels.
+Comes apart again? Yes. People have moved house with it for centuries.
 
 Read more: [Wikipedia](https://en.wikipedia.org/wiki/Yurt)
 
@@ -193,7 +193,7 @@ drawing: pods
 
 Nakagin, Tokyo, 1972. Each room is a pod on four bolts. All were to be changed every 25 years.
 
-Comes apart again? In theory. Not one pod was ever changed. A pod had to be lifted off its brackets, with only 30 cm of air above. So every pod above it had to come out first, and all 140 owners had to agree. Too dear, too. Taken down from 2022.
+Comes apart again? In theory. Not one pod was ever changed. A pod had to be lifted off its brackets, with only 30 cm of air above. So every pod above it had to come out first, and all 140 owners had to agree. It was also too expensive. Taken down from 2022.
 
 Read more: [Docomomo Journal](https://docomomojournal.com/index.php/journal/article/download/5/40/40), [Wikipedia](https://en.wikipedia.org/wiki/Nakagin_Capsule_Tower)
 
@@ -203,7 +203,7 @@ drawing: support
 
 John Habraken, Holland, and NEXT21 in Osaka. The frame lasts. Inside it everyone builds as they like.
 
-Comes apart again? The homes, yes. In Osaka they are rebuilt about every five years. In a Dutch one people changed little.
+Comes apart again? The homes, yes. In Osaka they are rebuilt about every five years. In a Dutch one, people changed little.
 
 Read more: [the first one](https://habraken.com/html/molenvliet.htm), [NEXT21](https://data.shinkenchiku.online/en/projects/articles/SK_2025_08_163-2)
 
@@ -231,8 +231,8 @@ Read more: [Wikipedia](https://en.wikipedia.org/wiki/Kowloon_Walled_City)
 group: Cities that grow
 drawing: pagoda
 
-The pagoda of Yingxian, China, 1056. 67 m of wood, bracket on bracket. It stands for almost a thousand years.
+The pagoda of Yingxian, China, 1056. 67 m of wood, bracket on bracket. It has stood for almost a thousand years.
 
-Comes apart again? Nobody dares. One post leans by 57 cm, and four plans to mend it were put away.
+Comes apart again? Nobody dares. One post leans by 57 cm, and four plans to mend it were given up.
 
 Read more: [Sixth Tone](https://www.sixthtone.com/news/1017643), [CGTN](https://news.cgtn.com/news/2021-05-03/World-s-tallest-wooden-pagoda-faces-repair-difficulty-ZXWygRFN72/index.html)

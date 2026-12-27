@@ -14,6 +14,6 @@ function bow(halves, z, turn, lift = 0) {
 const skew = halves => { const w = 4 * sin((halves * 0.915) / 4); return Math.asin((0.3 * Math.round(w)) / w); };
 const crossed = (halves, z, n, first = 0) => { for (let i = 0; i < n; i++) for (const s of [1, -1]) bow(halves, z + (first + i) * 0.6 + (s < 0 ? 0.3 : 0), s * skew(halves), s < 0 ? 0.0165 : 0); };
 export const views = [
-  sketch('canopy', 'Garden canopy', 'Ribs of thin laths with blocks between them, bent on the ground and set up. A lath of 8 mm bears no tighter curve than 4 m, so this one is seven meters wide.', () => { crossed(5, 0, 10); people([0.3, 2.4], [-0.6, 7.6]); }, { kind: 'test', look: [38, 16] }),
-  sketch('walk', 'Garden walk', 'A frame for beans, a low tunnel, then a vault over three meters high. All from one lath with one curve: a longer rib is a higher one.', () => { let z = 0; for (const h of [2, 3, 4, 5, 6, 6, 5, 4]) { crossed(h, z, 3); z += 2.4; } people([0, 11.2], [1.2, 13.8], [-0.8, 9.6], [0.6, 22]); }, { look: [62, 16] }),
+  sketch('canopy', 'Garden canopy', 'Ribs of thin laths with blocks between them, bent on the ground and set up. A lath 8 mm thick cannot bend into a tighter curve than 4 m, so this canopy is seven meters wide.', () => { crossed(5, 0, 10); people([0.3, 2.4], [-0.6, 7.6]); }, { kind: 'test', look: [38, 16] }),
+  sketch('walk', 'Garden walk', 'A frame for beans, a low tunnel, then a vault over three meters high. All from the same lath with the same curve: the longer the rib, the higher the vault.', () => { let z = 0; for (const h of [2, 3, 4, 5, 6, 6, 5, 4]) { crossed(h, z, 3); z += 2.4; } people([0, 11.2], [1.2, 13.8], [-0.8, 9.6], [0.6, 22]); }, { look: [62, 16] }),
 ];

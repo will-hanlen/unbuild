@@ -35,7 +35,7 @@ status: holds
 how: calculated
 day: 2026-12-27
 
-Without anchors, our first room had only about half of what it needs to not tip over. The feet are pulled harder than any other part.
+Without anchors, our first room had only about half of what it needs to stay upright. The feet are pulled harder than any other part.
 
 ## F06 Round shapes waste floor
 status: holds
@@ -80,21 +80,21 @@ see: sets/cuttlebone
 
 Zigzag walls two storeys high swayed about 20 cm in a storm. With a balcony all round, halfway up, a wider room of the same height moved about 3 cm.
 
-## F12 In a wall of strips, few joints do most of the work
+## F12 In a wall of strips, a few joints do most of the work
 status: holds
 how: calculated
 day: 2026-12-27
 see: sets/cuttlebone
 
-In the cuttlebone we weakened one kind of joint at a time. Half as many keys in the floors, or half as many pegs at the heads of the walls, changed almost nothing. With half as many ears between the tall wall strips, a house of two storeys was a third too weak. So upright seams and feet deserve the strongest joints, and the others can be quick to open.
+In the cuttlebone we weakened one kind of joint at a time. Half as many keys in the floors, or half as many pegs at the tops of the walls, changed almost nothing. With half as many ears between the tall wall strips, a house of two storeys was a third too weak. So upright seams and feet deserve the strongest joints, and the others can be quick to open.
 
 ## F13 It matters where the loose joints are
 status: holds
 how: calculated
 day: 2026-12-27
-see: sets/cuttlebone, sets/coral
+see: sets/cuttlebone, sets/coral, sets/barnacle
 
-With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, floors and wall heads, its upright seams may be loose. Then a wedge is only needed where a hand can reach it.
+With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, at its floors and at the tops of its walls, its upright seams may be loose. Then a wedge is only needed where a hand can reach it. In the barnacle, a set with straight walls, that is not quite enough: with loose upright seams its room moves 22 mm, and we allow 20.
 
 ## F14 A light box is stiff only while it is closed
 status: holds
@@ -108,6 +108,29 @@ A small room laid from closed boxes comes out close to our limit. With one side 
 status: holds
 how: calculated
 day: 2026-12-27
-see: sets/cuttlebone, sets/coral
+see: sets/cuttlebone, sets/coral, sets/barnacle
 
-One room of the cuttlebone still stands when any one of its 151 plates is missing, but only 61 of them can be taken out alone. The others are caught between their neighbors. In the coral every box can leave alone, because it touches its neighbors only with flat sides. So both questions have to be asked of every set.
+One room of the cuttlebone still stands when any one of its 151 plates is missing, but only 61 of them can be taken out without moving others first. The others are caught between their neighbors. In the coral and the barnacle every piece can come out on its own, because pieces touch only with flat sides. So we have to ask both questions of every set.
+
+## F16 Rain can supply careful people, but roof gardens cannot feed them
+status: holds
+how: calculated
+day: 2026-12-25
+
+Rough sums that nobody has checked, for a wide hill of four storeys with 30 people and one meter of rain a year, most of it in winter. With 98 liters a day for each person no tank is large enough. With 40 liters and dry toilets, a tank of about 300 cubic meters is. It has to stand on the ground, for it weighs 300 tons. 330 square meters of beds give about a quarter of the fruit and vegetables, but only one to three percent of all food energy. Wet soil for vegetables weighs about 340 kilos per square meter, more than a room full of people. No set has been tested with that yet.
+
+## F17 Furniture should not hang from a thin wall
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/fungus
+
+In most of our sets a wall is two sheets of about 4 mm with a hollow between. A shelf pinned straight into them, with somebody stepping on it, presses the wood around the holes about two and a half times too hard. A frame of its own, one upright every 80 cm, carries the same shelf easily. It also leaves the wall free, so a wall piece that slides outward can be changed while the shelves are full. Worked out by hand.
+
+## F18 A deep shelf needs a leg
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/fungus
+
+With oak pins in a square of 8 cm, an arm of 32 cm carries books and even a person. A desk 80 cm deep, held only at the wall, does not carry somebody who leans on its edge. With a leg in front the same desk is far from its limit. Worked out by hand.

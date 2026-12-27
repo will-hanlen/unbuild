@@ -22,7 +22,7 @@ For a small house, partly. It stands in a storm if three out of four sections of
 Post 1.2 m, plate, two beams, two slanted sticks, wedge, foot, pin, mats and panels. Heaviest about 10 kg.
 
 ## To lock
-1. Drop the hook of the beam into a slot. It hangs, hands free.
+1. Drop the hook of the beam into a slot. It hangs there by itself.
 2. Drop in a wedge. One blow.
 
 ## To unlock
@@ -30,7 +30,7 @@ Post 1.2 m, plate, two beams, two slanted sticks, wedge, foot, pin, mats and pan
 
 ## Not decided yet
 - A post stands on the plate and the next post on top. The pin that keeps them from lifting has no shape and no size yet.
-- Nobody has decided how a slanted stick meets the post, and the two sticks of a pair would lie in each other.
+- Nobody has decided how a slanted stick meets the post, and the two sticks of a pair would run into each other.
 
 ## Where it comes from
 - [[P-scaffold]]

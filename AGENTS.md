@@ -23,7 +23,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs` |
 
 ## Common jobs
-- **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more.
+- **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more. A set for one part of a building, not for the frame, gets a line `part: inside` or `part: outside`: the site shows it apart from the others.
 - **Is an idea any good?** Write a form like `forms/shed.json` and look at it: `new Look(form, { wasm }).run('presses 0')`. The head of `engine/look.js` lists what is counted and what is not. Add the form to `tools/mark.mjs` and `site/test.js` when it is worth keeping.
 - **A detailed test:** `sets/hive/strength.js` turns a building into plates, joints and loads, `engine/detail.js` calculates it. What is tested stands in `sets/hive/runs.json`. Try one: `node tools/hive.mjs into`. For another set, copy the pattern.
 - **Many buildings from one set?** Describe them in code, like `sets/cuttlebone/form.js`: the same description is tested and drawn. In `tools/mark.mjs` such a form is called `sets/cuttlebone/form.js#room`. Try a finer net too (`fine`): thin sheets can look too good.

@@ -63,14 +63,14 @@ Crossed sticks brace, warm panels hang outside, a tent keeps the rain off.
 
 Why: It became the Tree kit.
 
-Kept: Skin, warmth and bones are three things, each changed alone.
+Kept: Skin, warmth and bones are three things, and each can be changed on its own.
 
 ## D08 Ribs and sails
 status: dropped
 
 Short straight boards pinned to curved ribs, cloth between them.
 
-Why: Never became a warm house that holds a storm.
+Why: It never became a warm house that withstands a storm.
 
 Kept: The hole you pick sets the curve. One board, many shapes.
 

@@ -6,13 +6,13 @@ holds by: pin
 locks: none
 top: room, house, two
 ---
-Strips 60 cm wide, each one deep wave of thin pressed sheet. The corner is bent into the piece.
+Strips 60 cm wide, pressed from thin sheet into one deep wave. One bent piece makes every corner.
 
 ## The idea
 A palm leaf is thin and still stiff, because it is folded. Here a flat sheet gets one deep wave. The same bent piece, the knee, makes the corner between wall and roof and also the ridge. Where two leaves lap, cone-shaped buttons hold them.
 
 ## Does it work?
-Not yet. One room is strong enough by far, but it is too soft. We tried five changes to a finished house, and only opening a long wall passed. A second room at the end leans 21 mm, and we allow 20. Two storeys do not settle in snow, and three are too weak. These results come from an older program and cannot be repeated here.
+Not yet. One room is strong enough by far, but it is too soft. We tried five changes to a finished house, and only opening a long wall passed. A second room at the end leans 21 mm, and we allow 20. Two storeys never come to rest under snow, and three are too weak. These results come from an older program and cannot be repeated here.
 
 The shape does the work, not the material. Birch plywood in the same wave does just as well.
 
@@ -28,7 +28,7 @@ The shape does the work, not the material. Birch plywood in the same wave does j
 Wall leaf, knee, end leaf, floor knee, floor leaf, a ribbed strip that keeps the knee from going flat, and buttons.
 
 ## To lock
-1. Lay the narrow leaf 34 cm over the wide one, wave in wave.
+1. Lay the narrow leaf 34 cm over the wide one, so that the waves fit into each other.
 2. Push a cone button through both and turn it a quarter.
 
 ## To unlock

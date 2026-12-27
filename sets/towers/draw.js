@@ -11,5 +11,5 @@ function crown(x, z, n) {
   for (const s of [-0.095, 0.095]) { box('Bar', LOCK, [x, y0 + 0.286, z + s], [0.29, 0.1, 0.04]); for (const u of [-0.125, -0.045, 0.045, 0.125]) box('Lath', LOCK, [x + u, (y0 + 0.516) / 2 - 0.08, z + s], [0.025, y0 + 0.516, 0.09]); }
 }
 export const views = [
-  sketch('forest', 'Forest hall', 'Sixteen trees over a court of 13 by 13 meters. Low ones around, each stands alone. The four tall ones in the middle hold each other.', () => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) crown(i * 3.27, j * 3.27, i % 3 && j % 3 ? 13 : 9); people([1.6, 5], [4.9, 6.2], [5.6, 4.6], [8.4, 10.6], [11.5, 8]); }, { look: [28, 1.5] }),
+  sketch('forest', 'Forest hall', 'Sixteen trees over a court of 13 by 13 meters. The low ones around the edge each stand alone. The four tall ones in the middle hold each other.', () => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) crown(i * 3.27, j * 3.27, i % 3 && j % 3 ? 13 : 9); people([1.6, 5], [4.9, 6.2], [5.6, 4.6], [8.4, 10.6], [11.5, 8]); }, { look: [28, 1.5] }),
 ];

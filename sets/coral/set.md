@@ -11,9 +11,9 @@ One closed box, laid like bricks, is wall, floor and roof.
 Corals grow as many small cups, each complete, standing side by side. Here the cup is a light box of plywood, 80 × 40 × 40 cm. Two boxes touch with whole sides, so a joint can be a simple pin through both. No seam runs through two layers.
 
 ## Does it work?
-Partly. These are quick looks. One room uses {coral/room share} of its strength and moves {coral/room mm}, and we allow 20. Two storeys use {coral/up share}. A room 6 m wide sags too much under snow, {coral/wide mm}. With loose joints, one millimeter instead of a third, even the single room moves {coral/loose mm}.
+Not quite. These are quick looks. One room uses {coral/room share} of its strength but moves {coral/room mm}, and we allow 20. Two storeys pass, with {coral/up share}. A room 6 m wide sags too much under snow, {coral/wide mm}. With loose joints, one millimeter instead of a third, even the single room moves {coral/loose mm}.
 
-These numbers are slightly too good. They assume that a pin also holds when two boxes are pulled straight apart, and a plain pin does not. Without that, the single room moves just over 20 mm under snow. We will calculate all of them again.
+The first numbers were better, and wrong. They assumed that a pin also holds when two boxes are pulled straight apart, and a plain pin does not.
 
 Once its pins are pulled, every box can slide out without moving another one, in one room and in two storeys.
 
