@@ -16,7 +16,7 @@ function live(el) {
 // one drawing on the whole screen, #view/hive/hill. It lies over the page, which stays as it is. inside: it was opened from this page, so closing it is going back
 let stage, name = document.title;
 async function look(at, inside) {
-  const d = (stage = document.createElement('dialog')), set = at.split('/')[1], back = address(set === 'built' ? 'overview' : set === 'others' ? 'prior-art' : `set/${set}`), leave = e => { e.preventDefault(); inside ? history.back() : location.assign(back); };
+  const d = (stage = document.createElement('dialog')), set = at.split('/')[1], back = address(set === 'others' ? 'prior-art' : `set/${set}`), leave = e => { e.preventDefault(); inside ? history.back() : location.assign(back); };
   d.className = 'stage'; d.oncancel = leave; d.onclick = e => { if (e.target.closest('.close')) return leave(e); const a = e.target.closest('a[href^="#view/"]'); if (a) { e.preventDefault(); location.replace(a.hash); } }; /* from drawing to drawing, and Close leads back to the page */ page.append(d); d.showModal();
   const title = await (await module('site/embed.js')).whole(d, at.slice(5), back, address).catch(() => false); if (stage !== d) return; if (title === false) return location.replace(address('overview')); document.title = `${title} | Unbuild`; window.ready = at;
 }

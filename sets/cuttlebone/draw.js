@@ -1,5 +1,6 @@
 // Buildings from the cuttlebone set, drawn from the same description that is tested (form.js)
 import { people, sheet, sketch, stick } from '../../draw/sketch.js';
+import { assemble, storeys } from '../../draw/assembly.js';
 import { build, forms, STOREY } from './form.js';
 const COLOR = { wall: ['Wall strip', 0xe0a04c], edge: ['Short strip', 0x5b8fa8], web: ['Short strip', 0x5b8fa8] }, TILE = 0xefe0c0, m = p => p.map(v => v / 1000);
 // far: how high the slider lifts each storey, roof how far it lifts what lies over the walls, wide: how far walls go outward. show: which pieces
@@ -25,10 +26,11 @@ const house = () => {
   d('010', 1.5, 1); d('020', 2.5, 1); d('001', 1, 1.5); d('002', 1, 2.5); d('031', 3, 1.5); d('032', 3, 2.5); d('013', 1.5, 3); d('032', 3.5, 3); d('013', 2, 3.5); d('030', 4, 0.5); d('120', 2.5, 1); d('110', 1.5, 1); d('120', 3, 0.5); d('102', 0.5, 3); d('101', 1, 1.5); d('210', 2, 0.5); d('200', 0.5, 1);
   return build('house', rooms, { open });
 };
+const built = (v, middle) => assemble(v, storeys(STOREY, 2200, middle));
 export const views = [
-  view('house', 'A house around a court', 'Sixteen units, 4.2 m wide, on three storeys. Not calculated. Not drawn: railings, stairs.', house, { far: 1.6 }, [[6.5, 6.5], [7.6, 8.2], [15, 15.5], [10.5, 2, H + 0.03, [0, 1.6, 0]], [2, 13.8, H + 0.03, [0, 1.6, 0]], [10, 2.2, 2 * H + 0.03, [0, 3.2, 0]]], { slide: 'Lift the storeys apart', look: [38, 32] }),
-  view('balcony', 'A high room with a balcony all round', '6.2 m wide, two storeys high, front cut away. Without the balcony the walls would sway far too much.', forms.balcony, { roof: 0.35, show: ([, , z], kind) => z < (kind === 'wall' || kind === 'edge' ? 4300 : 4000) }, [[3, 2.6], [4.3, 3.2], [1, 0.8, H + 0.03, [0, 1.05, 0]], [5.4, 2.4, H + 0.03, [0, 1.05, 0]]], { slide: 'Lift the floors', look: [18, 16], kind: 'test' }),
+  built(view('house', 'A house around a court', 'Sixteen units, 4.2 m wide, on three storeys. Not calculated. Not drawn: railings, stairs.', house, { far: 1.6 }, [[6.5, 6.5], [7.6, 8.2], [15, 15.5], [10.5, 2, H + 0.03, [0, 1.6, 0]], [2, 13.8, H + 0.03, [0, 1.6, 0]], [10, 2.2, 2 * H + 0.03, [0, 3.2, 0]]], { slide: 'Lift the storeys apart', look: [38, 32] }), [8400, 8400]),
+  built(view('balcony', 'A high room with a balcony all round', '6.2 m wide, two storeys high, front cut away. Without the balcony the walls would sway far too much.', forms.balcony, { roof: 0.35, show: ([, , z], kind) => z < (kind === 'wall' || kind === 'edge' ? 4300 : 4000) }, [[3, 2.6], [4.3, 3.2], [1, 0.8, H + 0.03, [0, 1.05, 0]], [5.4, 2.4, H + 0.03, [0, 1.05, 0]]], { slide: 'Lift the floors', look: [18, 16], kind: 'test' }), [3100, 2100]),
   view('room', 'One room, pulled apart', 'From below: walls, ceiling tiles, short strips, and the same tiles again as the roof.', forms.room, { roof: 0.7, wide: 0.7 }, [[2.1, 2.3], [2.1, -1.6]], { slide: 'Pull the pieces apart', look: [205, 22], kind: 'test' }),
-  view('three', 'Three rooms open to each other', 'Each 4.2 m wide, without a post where they meet.', forms.three, { roof: 1.1 }, [[2.1, 2.2], [6.3, 2], [6.4, 6.4]], { slide: 'Lift the roof', look: [215, 38], kind: 'test' }),
-  view('upstairs', 'A storey on top', 'The upper walls stand on the seams of the lower ones. The stair is not drawn.', forms.up, { far: 1.8 }, [[2.1, -1.6], [2.1, 5.9]], { slide: 'Lift the upper storey', look: [212, 18], kind: 'test' }),
+  built(view('three', 'Three rooms open to each other', 'Each 4.2 m wide, without a post where they meet.', forms.three, { roof: 1.1 }, [[2.1, 2.2], [6.3, 2], [6.4, 6.4]], { slide: 'Lift the roof', look: [215, 38], kind: 'test' }), [4200, 4200]),
+  built(view('upstairs', 'A storey on top', 'The upper walls stand on the seams of the lower ones. The stair is not drawn.', forms.up, { far: 1.8 }, [[2.1, -1.6], [2.1, 5.9]], { slide: 'Lift the upper storey', look: [212, 18], kind: 'test' }), [2100, 2100]),
 ];
