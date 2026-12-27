@@ -20,7 +20,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built |
 | `tests/` | `python.json`: answers of the older Python program, the engine must match them. `runs.json`: results shown on the site |
-| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `pack.mjs` (one file to send), `mark.mjs` |
+| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
 
 ## Common jobs
 - **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more.
@@ -28,6 +28,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 - **You changed the engine or a form:** `node tools/run.mjs`, then the check. It fails while results are older than what made them.
 - **You changed `engine/numbers.c`:** `sh tools/numbers.sh`, needs zig. Without zig, the engine also runs on `numbers.js`, three times slower.
 - **You learned something:** one entry in `memory/findings.md`, one line in `memory/log.md`. Dead ends too. Nothing is quietly rewritten: mark the old entry `replaced by`.
+- **Publish:** `sh tools/publish.sh host:path/unbuild`. It checks first and copies only what is committed. Ask the owner where.
 - **End of a session:** rewrite `memory/now.md`.
 
 ## Rules
