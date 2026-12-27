@@ -3,7 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
-- step: The front page now tells the goal, the constraints, how the search goes, and what we think now, with one drawing for each part.
+- step: The front page now tells the goal, the constraints, how the search goes, and our current findings, with one drawing for each part.
 - step: The essay on organismic architecture is now the page [Vision](#vision).
 - step: The texts say more with tables and lists and less with sentences. A page of a set shows one table of results first, with the failures bold, and folds the details. Some parts that no page had shown, such as the comparison of cloth and scales, can be read now.
 - step: [Prior art](#prior-art) begins with Zero kelvin: the search for pieces so simple that they never need to change again.
