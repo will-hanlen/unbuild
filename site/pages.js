@@ -3,6 +3,7 @@ import { figure, tile } from './embed.js';
 import { drawings, json, sets, text } from './files.js';
 import { bullets, holds, html, notes, quicks, said } from './notes.js';
 export const STATES = { 'most promising': 0x2f7d4f, 'passes some tests': 0xeda64c, 'fails some tests': 0xc94f2e, 'only sketched': 0xfff2dc, 'not for houses': 0x6d777b }, css = c => '#' + c.toString(16).padStart(6, '0');
+const GROWS = { inside: ['Walls that become furniture', 'Shelves, seats, beds, tables and lamps grow along the walls and move as easily as the walls do. The same pieces suit a home, a shop, a workshop or a school.'], outside: ['A front that changes with the seasons', 'Balconies, planters, shade, beans and a greenhouse hang on one frame in front of the house. Its boards and holes match those of the furniture.'] };
 const state = s => `<span class="state"><i style="background:${css(STATES[s.state])}"></i>${s.state[0].toUpperCase() + s.state.slice(1)}</span>`, mark = (c, t) => `<span class="mark ${c}">${t}</span>`, top = s => s.top.split(', '), whole = S => S.filter(s => !s.part), parts = S => S.filter(s => s.part);
 const memory = async f => notes(await text(`memory/${f}.md`)), RUNS = async () => ({ hive: await json('sets/hive/runs.json'), ...quicks(await json('tests/runs.json')) });
 // where an entry of the memory stands on the site, and its words
@@ -11,11 +12,11 @@ async function linker(...letters) { const by = new Map(); for (const f of new Se
 const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
 async function overview() {
-  const all = await sets(), S = whole(all), inside = parts(all).find(s => s.part === 'inside'), show = inside && (await drawings(inside.id)).all.get(top(inside)[0]), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
+  const all = await sets(), S = whole(all), grown = await Promise.all(parts(all).map(async s => [s, (await drawings(s.id)).all.get(top(s)[0])])), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
   return `<h1>Unbuild</h1><p class="lead">Research on modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
-  ${show ? `<h2>Walls that become furniture</h2><p>Shelves, seats, beds, tables and lamps grow along the walls and move as easily as the walls do. The same pieces suit a home, a shop, a workshop or a school. <a href="#set/${inside.id}">See the pieces for the inside</a>.</p><div class="pair">${figure(`${inside.id}/${show.id}`, show, { wide: true })}</div>` : ''}
+  ${grown.map(([s, v]) => `<h2>${GROWS[s.part][0]}</h2><p>${GROWS[s.part][1]} <a href="#set/${s.id}">See the pieces for the ${s.part}</a>.</p><div class="pair">${figure(`${s.id}/${v.id}`, v, { wide: true })}</div>`).join('')}
   <h2>Explorations</h2><p>Nobody has built any of this yet. Below are ${S.length} ideas for a set of pieces that can make a whole building. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
   <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more ${t.edge === 1 ? 'is' : 'are'} exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>We are also working on <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
   <div class="wall">${S.map(s => tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, s.name)).join('')}</div>`;

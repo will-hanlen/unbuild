@@ -74,9 +74,13 @@ So think of a wall that takes things on both sides. Inside, a shelf grows out of
 
 drawing: fungus/evening | A wall that is furniture | A first sketch. Seat, desk, shelves and low table are the same planks and boards, held by wooden pins. A frame just in front of the wall carries them.
 
-The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. We have a first sketch for the inside, [the shelf fungus](#set/fungus). It taught us that our walls are too thin to hold a shelf themselves, so the furniture stands on a frame of its own, just in front of them. Its shelves and seats can be plain boards from a sawmill. The planks with the holes are still plywood. The outside is still to be worked out.
+The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. We have a first sketch for the inside, [the shelf fungus](#set/fungus). It taught us that our walls are too thin to hold a shelf themselves, so the furniture stands on a frame of its own, just in front of them. Its shelves and seats can be plain boards from a sawmill. The planks with the holes are still plywood.
+
+Outside it is the same. Our second sketch, [the mangrove](#set/mangrove), is a frame on its own posts in front of the house. It carries the balcony, the earth and the glass, and the house only keeps it from tipping. Between the posts a piece of the wall can still come out.
 
 drawing: fungus/weekend | A shop becomes a classroom | Move the slider. Six shelves turn into two benches and a wall to pin things on, and no board is left over.
+
+drawing: mangrove/seasons | A balcony in summer, a greenhouse in winter | Move the slider. The windows leave the garden beds and close the balcony, and the troughs of earth come inside. No window or board is left over.
 
 ## The way of the rain
 
@@ -86,13 +90,13 @@ The [Earthship](https://en.wikipedia.org/wiki/Earthship) does this now. Michael 
 
 It takes care to make a little rain last. We once worked it out roughly for thirty people in a building of four storeys, stepped like a hill, in a place with a wet winter and a dry summer. If everyone uses water as most careful people do now, no tank is large enough. If they use less than half of that, the rain can be enough all year, with a very large tank. So a building cannot do it alone. It can make the careful way the easy way.
 
-Water also makes neighbors. On Bali, the farmers of a valley share one stream through hundreds of [rice terraces](https://en.wikipedia.org/wiki/Subak_(irrigation)), and meet to agree who gets water, and when. Everyone's field is below someone and above someone else. Where one terrace waters the next it would be the same, and that is a good reason to know the people upstairs.
+Water also makes neighbors. On Bali, the farmers of a valley share one stream through hundreds of [rice terraces](https://en.wikipedia.org/wiki/Subak_%28irrigation%29), and meet to agree who gets water, and when. Everyone's field is below someone and above someone else. Where one terrace waters the next it would be the same, and that is a good reason to know the people upstairs.
 
 ## A garden you can live in
 
 Put the garden and the building together, and each does work for the other. Plants cool the terraces in summer. A greenhouse on the sunny side is a warm coat in winter. The rooms give off heat that keeps the greenhouse from freezing. Kitchen and garden waste turns to soil, and the soil turns to supper.
 
-People have tried it for fifty years. In 1976 the [New Alchemists](https://en.wikipedia.org/wiki/The_Ark_(Prince_Edward_Island)) opened the Ark on Prince Edward Island in Canada: a home, a greenhouse and tanks full of fish under one roof, warmed by the sun. In the same years the architect Bengt Warne put a whole wooden house inside a greenhouse near Stockholm, and called it a [Naturhus](https://projects.arch.chalmers.se/2021/02/05/naturhus/), a nature house. Others have followed him. In [some of them](https://webthesis.biblio.polito.it/6763/) the used water of the house feeds the plant beds, and one family grows about three quarters of its fruit and vegetables in summer.
+People have tried it for fifty years. In 1976 the [New Alchemists](https://en.wikipedia.org/wiki/The_Ark_%28Prince_Edward_Island%29) opened the Ark on Prince Edward Island in Canada: a home, a greenhouse and tanks full of fish under one roof, warmed by the sun. In the same years the architect Bengt Warne put a whole wooden house inside a greenhouse near Stockholm, and called it a [Naturhus](https://projects.arch.chalmers.se/2021/02/05/naturhus/), a nature house. Others have followed him. In [some of them](https://webthesis.biblio.polito.it/6763/) the used water of the house feeds the plant beds, and one family grows about three quarters of its fruit and vegetables in summer.
 
 Here, too, the numbers keep us honest. The terraces of that same building could give about a quarter of their fruit and vegetables, but only a few hundredths of all the food they need. Grain and potatoes want wide fields. So a building like this is not an island. It needs farms, a forest and a town around it, and it should be good for them.
 
@@ -144,6 +148,6 @@ drawing: cuttlebone/house
 
 ## What exists today
 
-Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Furniture that grows from the walls is a first sketch. Greenhouses and tanks are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
+Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Furniture that grows from the walls, and a balcony that becomes a greenhouse, are first sketches with sums by hand. Large tanks are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
 
 Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [How warm an Earthship stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872): best in dry air and strong sun, less so under gray skies.
