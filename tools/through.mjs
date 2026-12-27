@@ -140,9 +140,13 @@ const go = ([R, d], p) => (R ? [R[0] * p[0] + R[1] * p[1] + R[2] * p[2] + d[0], 
 // A linear program with four unknowns, solved exactly from the outside: four planes hold the ball, the plane that is hurt most takes the place of one of them
 const FAR = 1e5, R3 = 1 / sqrt(3), TENT = [[R3, R3, R3, FAR], [R3, -R3, -R3, FAR], [-R3, R3, -R3, FAR], [-R3, -R3, R3, FAR]];
 export const unsure = { n: 0, all: 0 }; // how often the answer could not be proved. Must stay 0
-function between4(all, o) {
-  // planes that look the same way: only the nearest counts
-  const planes = [], D = []; for (const p of all) { const d = p[3] - p[0] * o[0] - p[1] * o[1] - p[2] * o[2]; let k = 0; while (k < planes.length && planes[k][0] * p[0] + planes[k][1] * p[1] + planes[k][2] * p[2] < 1 - 1e-7) k++; if (k === planes.length) { planes.push(p); D.push(d); } else if (d < D[k]) { planes[k] = p; D[k] = d; } }
+// planes that look the same way: only the nearest counts. The first `clean` ones have been through this already
+function nearest(all, o, clean = 0) {
+  const planes = [], D = []; for (const p of all) { const d = p[3] - p[0] * o[0] - p[1] * o[1] - p[2] * o[2]; let k = 0; if (planes.length < clean) k = planes.length; else while (k < planes.length && planes[k][0] * p[0] + planes[k][1] * p[1] + planes[k][2] * p[2] < 1 - 1e-7) k++; if (k === planes.length) { planes.push(p); D.push(d); } else if (d < D[k]) { planes[k] = p; D[k] = d; } }
+  return [planes, D];
+}
+function between4(all, o, clean = 0) {
+  const [planes, D] = nearest(all, o, clean);
   let low = -Infinity, at = null; unsure.all++;
   for (let go = 0; go < 6; go++) { // again with planes moved by less than a thousandth of a millimeter, if four planes meet so badly that the steps get lost
     const E = go ? D.map((d, i) => d + 1e-4 * go * ((i * 0.618034 + go * 0.37) % 1)) : D, hold = [...TENT], h = TENT.map(p => p[3]);
@@ -167,17 +171,17 @@ const AROUND = [0, 1, 2].flatMap(k => { const a = 0.55 * k, b = 0.35 * k, c = Ma
 function ball(a, b, A, B, ca, cb, move, built, enough, limit = 0) {
   const x = ca.box, moved = move[0] ? boxOf(ca.P.map(p => go(move, p))) : shifted(x, [...move[1], ...move[1]]), lo = [0, 1, 2].map(i => max(moved[i], cb.box[i])), hi = [0, 1, 2].map(i => min(moved[i + 3], cb.box[i + 3])); if (hi.some((v, i) => v < lo[i])) return null; const mid = lo.map((v, i) => (v + hi[i]) / 2), here = [...lo, ...hi];
   // a plane that goes along with a move
-  const along = ([R, d], n) => { const v = R ? go([R, [0, 0, 0]], n) : n; return [v[0], v[1], v[2], n[3] + v[0] * d[0] + v[1] * d[1] + v[2] * d[2]]; }, planes = [...cb.N, ...ca.N.map(n => along(move, n))];
+  const along = ([R, d], n) => { const v = R ? go([R, [0, 0, 0]], n) : n; return [v[0], v[1], v[2], n[3] + v[0] * d[0] + v[1] * d[1] + v[2] * d[2]]; }, planes = nearest([...cb.N, ...ca.N.map(n => along(move, n))], mid)[0];
   // the wood that had to do with each other when it was built: cells, seen where they are now
   const old = []; for (const h of built) {
     for (const s of A) for (const c of s.cells) { if (!apart(h[0] ? boxOf(c.P.map(p => go(h, p))) : shifted(c.box, [...h[1], ...h[1]]), here)) old.push(c.N.map(n => along(h, n))); }
     const to = (p => go(move, back(h, p))), Z = to([0, 0, 0]), T3 = move[0] || h[0] ? [0, 1, 2].map(i => minus(to([0, 1, 2].map(k => +(k === i))), Z)) : null, m = [T3 && [0, 1, 2].flatMap(r => T3.map(c => c[r])), Z];
     for (const s of B) for (const c of s.cells) { if (!apart(m[0] ? boxOf(c.P.map(p => go(m, p))) : shifted(c.box, [...Z, ...Z]), here)) old.push(c.N.map(n => along(m, n))); } }
   // the ball must lie outside each old cell, so beyond one of its planes: all ways, the most roomy one first, and only those that can still be better than the best
-  let best = 0.05, at = null; const first = between4(planes, mid), todo = first[0] > best ? [[first, planes]] : [];
+  let best = 0.05, at = null; const first = between4(planes, mid, planes.length), todo = first[0] > best ? [[first, planes]] : [];
   for (let n = 0; todo.length && n < 600; n++) { let k = 0; for (let i = 1; i < todo.length; i++) if (todo[i][0][0] > todo[k][0][0]) k = i; const [[r, c], P] = todo.splice(k, 1)[0]; if (r <= best + 0.01) break;
     let deep = 0.01, hurt = null; for (const N of old) { let out = -Infinity; for (const q of N) out = max(out, q[0] * c[0] + q[1] * c[1] + q[2] * c[2] - q[3]); if (r - out > deep) { deep = r - out; hurt = N; } }
-    if (!hurt) { best = r; at = c; break; } for (const q of hurt) { const N = [...P, [-q[0], -q[1], -q[2], -q[3]]], f = between4(N, mid); if (f[0] > best + 0.01) todo.push([f, N]); } }
+    if (!hurt) { best = r; at = c; break; } for (const q of hurt) { const N = [...P, [-q[0], -q[1], -q[2], -q[3]]], f = between4(N, mid, planes.length); if (f[0] > best + 0.01) todo.push([f, N]); } }
   if (!at) return null; if (best * 2 > enough || (a.cells.length === 1 && b.cells.length === 1 && !old.length)) return [best * 2, at];
   // a ball can reach over the border of two cells of one solid, and past an old corner: from here on in small steps to all sides
   const worth = p => { const q = back(move, p); let f = min(within(b, p, best), within(a, q, best)); if (f <= best) return f; for (const h of built) { const u = go(h, q), v = back(h, p); for (const s of B) { f = min(f, -within(s, u)); if (f <= best) return f; } for (const s of A) { f = min(f, -within(s, v)); if (f <= best) return f; } } return f; };
