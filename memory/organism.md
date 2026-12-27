@@ -1,6 +1,6 @@
 # Organismic architecture
 
-A building can belong to the land around it the way a tree does: made from what grows there, fed by rain and sun, and given back in the end.
+A building that people take part in, and that takes part in the life around it: made from what grows nearby, fed by rain and sun, and given back in the end.
 
 drawing: hive/green | A building that is also a garden | One way it could look, drawn with one of our sets: greenhouses on the sunny side, beds on the terraces, rain led from the roofs to tanks. It is an aim. Nothing in it is calculated.
 
@@ -25,6 +25,18 @@ Life builds everything from small parts that repeat. A few kinds of cells make a
 Buildings can be made like this too, from a small set of pieces that fit together in many ways and come apart again. It sounds like a way to build faster. It is much more than that. When pieces come apart, a building can grow and shrink. It can be repaired by the people inside it. It can take in a tank, a greenhouse or a new idea years after it was begun. Nothing has to be right the first time, and nothing has to be thrown away.
 
 A building made in one piece can only be kept or lost. A building made of pieces can learn.
+
+## Participation
+
+To participate means to take part. A cell takes part in a body, a bee in a hive, a tree in a forest. None of them only stands there. Each one gives, takes, notices and answers, and this going back and forth is what we call life.
+
+In most buildings people do not take part. The building was decided by others, before they came. If the window is in the wrong place, it stays in the wrong place. So they learn to stop noticing. A place that cannot answer is a dead place, however fine it looks.
+
+Now think of one that answers. You move a wall, and the morning sun reaches the table. A neighbor sees it and moves theirs. Someone puts a bench where people always stop to talk, and more people stop. Someone else plants a vine, and by the second summer there is shade on the bench. Nobody planned that corner, and everybody knows it. It is alive because so many have had a hand in it.
+
+People who shape a place come to know it. They hear when something creaks, and they care, because part of it is theirs. The building changes them, too: they learn what they can do, and whom to ask. Christopher Alexander and his colleagues made participation a rule when they planned [a university in Oregon](https://en.wikipedia.org/wiki/The_Oregon_Experiment): those who use a place should decide what is built there. In London, Walter Segal worked out [a way to build with plain timber](https://www.dezeen.com/2020/09/27/walters-way-houses-can-be-easily-adapted-to-their-owners-needs/), and people who had never built anything made their own houses, and were still adding rooms decades later.
+
+Being allowed to change things is not enough. There are buildings with a lasting frame and homes inside that can be changed. In one of them, in Osaka, homes are rebuilt about every five years. In another, in Holland, people changed little. A change has to be small enough for one afternoon, light enough for two hands, and easy to undo. That is what the pieces are for. When a mistake costs an afternoon, people dare to try.
 
 ## From the forest
 
@@ -92,11 +104,11 @@ A small house that supplies itself has to do everything alone. It needs its own 
 
 So living off the grid need not mean living far away. It can mean that the most needed things, water, warmth, light and some of the food, come from close by, and that you can see where. When the power fails in the town, the lamps here stay on. When there is more than enough, some goes to the town.
 
-## Hands, and a kind of pain
+## A building you can feel
 
-The muscle of a building is the people in it. They swing a lever, drive in a wedge, carry a piece light enough for one person.
+Those who take part have to know where they are needed. Your body tells you with pain, with hunger, with a shiver. A building usually keeps quiet, and hides its pipes and beams as if they were a secret.
 
-Hands also have to know where to go. Your body tells you with pain. A building keeps quiet. A good one has to show what is wrong: a lock that stands open where everyone sees it, a pipe that drips in plain sight, a tank that shows how much is left.
+This one should speak. A lock that is open can be seen to be open. A pipe drips in plain sight. A tank shows how much water is left, and in a dry month everyone takes shorter showers without being told. The people are its muscles and its nerves: they feel it, and they move it.
 
 In the rain forests of Meghalaya in India, people lead the roots of living fig trees across rivers until they form a [bridge](https://www.nature.com/articles/s41598-019-48652-w). It takes many years, and then the bridge keeps growing stronger by itself, some of them for hundreds of years. Our wood is cut, so it cannot do that. But somebody can notice a tired place and add a piece.
 
@@ -108,17 +120,25 @@ People have long built this way. Around many great cities there are hillside tow
 
 drawing: belt/village
 
-The architect Christopher Alexander showed how small steps can add up to something whole, if each one mends the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He also distrusted ready-made parts, because in nature each part takes its shape from its place. That is a serious objection to ours. Our hope is that pieces can be few and equal, as letters are, and every place written with them still its own.
+Alexander showed how small steps can add up to something whole, if each one mends the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He also distrusted ready-made parts, because in nature each part takes its shape from its place. That is a serious objection to ours. Our hope is that pieces can be few and equal, as letters are, and every place written with them still its own.
 
 ## Moving on
 
 A hive that does well sends out a swarm, and a new one begins somewhere else. A building could do that too. The pieces of one room become part of another. When the whole building is no longer needed, it leaves as it came, piece by piece, and the ground is free again. A board that can no longer carry can be a shelf. After that it can warm a stove, and its ashes can go to the garden, where the next trees begin.
 
+## Everything holds on to everything
+
+Pull at one thread and see what moves. The rain fills the tank. The tank waters the beans. The beans shade the wall, and the room behind it stays cool. The bees come for the flowers, and then the apple trees bear fruit. The peelings feed the soil, and the soil holds the next rain. Someone who comes to pick beans meets someone who is mending the gutter, and before evening the two have planned a new stair.
+
+Take away one of these and the others grow poorer. Add one and they grow richer. This is why the parts cannot be bought one by one and set side by side: a tank here, a garden there, solar panels on top. What matters is what passes between them. And most of it passes through people's hands.
+
 ## Who is alive
 
-A building is not alive. Left alone, it only decays.
+Leave a building alone, and it only decays. Take part in it, and something begins to live there.
 
-What is alive is everything it joins: the forest, the rain, the soil, the bees, and the people who notice, decide, carry, plant and repair. The building is how they hold on to each other. So the real test is whether an ordinary person, on an ordinary day, can change the room they are in, drink the rain, and eat something they grew.
+That life is in no single piece. It is not in the wood, and not in the plan. It is between them: between the forest and the frame, the rain and the garden, the one who built a wall and the one who moves it. The building is how they hold on to each other. We can make the pieces. The life has to come from those who take part.
+
+So the real test is whether an ordinary person, on an ordinary day, can change the room they are in, drink the rain, eat something they grew, and find a neighbor at their side who wanted to help.
 
 drawing: cuttlebone/house
 
