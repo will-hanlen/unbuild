@@ -8,7 +8,10 @@ const ring = () => slab([rect(-100, -100, 200, 200), rect(-30, -30, 60, 60)], -2
 // a groove that is narrow at its mouth, and a tongue with a thick head in it
 const groove = () => slab([[[-100, 0], [-100, -100], [100, -100], [100, 0], [20, 0], [20, -20], [50, -20], [50, -60], [-50, -60], [-50, -20], [-20, -20], [-20, 0]]], 0, 300), tongue = () => slab([[[-17, 60], [-17, -23], [-47, -23], [-47, -57], [47, -57], [47, -23], [17, -23], [17, 60]]], 0, 300);
 const board = (at, o) => box('Board', RED, at, [1, 0.5, 0.02], o), cone = d => C([[join([wholeBlock(-1)])], [conePin(), e => lift(d * e, 0, 0)]]);
+// a cloth 4 mm thick that runs up at a slant, and beside it a wedge that is wider at its upper end. As in sets/batwing/locks.js, where the corner stands 3 mm in the cloth from the beginning
+const cloth = () => slab([[[26, 424], [70, 300], [74, 300], [30, 424]]], 0, 640).rotateX(-Math.PI / 2).scale(1, 1, -1), wedge = (z, x = 0) => slab([[[24 + x, 0], [44 + x, 0], [68 + x, 240], [24 + x, 240]]], z, z + 40);
 export const HIT = {
+  'the corner of a wedge moves 3 mm into a thin cloth': C([[cloth()], [wedge(276, -8), e => lift(8 * e, 0, 0)]]),
   'a thin board jumps over another in a fiftieth of a second': S(() => { board([0, 1, 0]); board([0, 1, 1], { go: [0, 0, -2], when: [0.5, 0.503] }); }),
   'two sheets of cloth, 2 mm thick, go through each other': S(() => { const q = z => [[[0, 1, z], [1, 1, z], [1, 2, z], [0, 2, z]]]; sheet('Cloth', RED, q(0), 0.002); sheet('Cloth', RED, q(0.5), 0.002, { go: [0, 0, -1] }); }),
   'a slanted stick meets another': S(() => { stick('Stick', RED, [0, 1, 0], [1, 2, 0], 0.05, 0.05); stick('Stick', RED, [0, 2, 0.5], [1, 1, 0.5], 0.05, 0.05, { go: [0, 0, -1] }); }),
@@ -23,6 +26,8 @@ export const HIT = {
   'a piece grows into another': view('', '', '', e => ({ geo: { a: slab([rect(0, 0, 100, 100)], 0, 50), b: slab([rect(120, 0, 100 - 60 * -e, 100).map(([x, y]) => [x - 60 * e, y])], 0, 50) }, list: ['a', 'b'].map(k => ({ shape: k, name: k, color: RED, base: still() })) }), { slide: 'x', fresh: true }),
 };
 export const FREE = {
+  'a wedge goes up, its corner 3 mm in a thin cloth from the beginning': C([[cloth()], [wedge(276), e => lift(0, 300 * e, 0)]]),
+  'the corner of a wedge moves 1 mm into a thin cloth': C([[cloth()], [wedge(276, -8), e => lift(5.4 * e, 0, 0)]]),
   'slanted sticks pass, although the boxes around them meet': S(() => { stick('Stick', RED, [0, 1, 0], [1, 2, 0], 0.05, 0.05); stick('Stick', RED, [0.2, 1, 0.5], [1.2, 2, 0.5], 0.05, 0.05, { go: [0, 0, -1] }); }),
   'a peg goes straight out of its hole': C([[ring()], [peg(), e => lift(0, 0, 400 * e)]]),
   'a peg goes straight through a ring that it was not in': C([[ring()], [peg().translate(0, 0, 300), e => lift(0, 0, -600 * e)]]),
@@ -37,7 +42,10 @@ export const FREE = {
   'two pieces change places, one after the other': S(() => { board([0, 1, 0], { go: [0, 1, 0], when: [0, 0.5] }); board([0, 1, 1], { go: [0, 0, -1], when: [0.5, 1] }); }),
   'a cone is pulled back': cone(-120),
 };
-export async function prove(through) {
-  const wrong = []; for (const [name, v] of Object.entries(HIT)) if (!through(v).length) wrong.push(`through: not seen: ${name}`);
-  for (const [name, v] of Object.entries(FREE)) { const h = through(v)[0]; if (h) wrong.push(`through: should be free: ${name}, ${h.a} and ${h.b}, ${h.deep.toFixed(1)} mm at ${h.at.toFixed(2)}`); } return { wrong, n: Object.keys(HIT).length + Object.keys(FREE).length };
+// each case in ten positions, the whole turned around an upright line: the answer must not change
+export async function prove(through, turnAll = () => {}) {
+  const wrong = [], turns = [0, 7, 30, 45, 61, 90, 118, 180, 233, 301]; for (const deg of turns) { turnAll(deg);
+    for (const [name, v] of Object.entries(HIT)) if (!through(v).length) wrong.push(`through: not seen, turned by ${deg}: ${name}`);
+    for (const [name, v] of Object.entries(FREE)) { const h = through(v)[0]; if (h) wrong.push(`through: should be free, turned by ${deg}: ${name}, ${h.a} and ${h.b}, ${h.deep.toFixed(1)} mm at ${h.at.toFixed(2)}`); } }
+  turnAll(0); return { wrong, n: Object.keys(HIT).length + Object.keys(FREE).length, turns: turns.length };
 }
