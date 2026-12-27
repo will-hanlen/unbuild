@@ -37,10 +37,12 @@ function stand(P, to, right, up, tan, a) {
 // the same for the way of the camera (draw/tour.js): far enough away for all of it. The point to look at lies on the line the camera goes around
 function along(tour, P, first, tan, a) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; P.forEach((v, i) => { const k = i % 3; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; });
-  const x = (lo[0] + hi[0]) / 2, z = (lo[2] + hi[2]) / 2, N = 48, step = (hi[1] - lo[1]) / N || 1, turns = tour.all ? 24 : 12; let Q = [];
+  const x = (lo[0] + hi[0]) / 2, z = (lo[2] + hi[2]) / 2, N = 48, step = (hi[1] - lo[1]) / N || 1, turns = tour.all ? 24 : 12; const Q = [];
   if (tour.all) { const far = new Float64Array(N); for (let i = 0; i < P.length; i += 3) { const n = Math.min(N - 1, Math.floor((P[i + 1] - lo[1]) / step)); far[n] = Math.max(far[n], Math.hypot(P[i] - x, P[i + 2] - z)); }
     far.forEach((r, i) => { if (r) for (let t = 0; t < turns; t++) for (const y of [i, i + 1]) Q.push(x + r * Math.cos((t * Math.PI) / 12), lo[1] + y * step, z + r * Math.sin((t * Math.PI) / 12)); }); }
-  else { Q = new Float64Array(P.length * turns); let o = 0; for (let i = 0; i < turns; i++) { const g = (-tour(i / turns)[0] * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g); for (let j = 0; j < P.length; j += 3) { const u = P[j] - x, w = P[j + 2] - z; Q[o++] = x + u * c + w * s; Q[o++] = P[j + 1]; Q[o++] = z - u * s + w * c; } } }
+  else { // of each layer only the points that lie furthest out, on 24 sides: enough for every turn, to within a hundredth
+    const best = new Set(); for (let d = 0; d < 24; d++) { const c = Math.cos((d * Math.PI) / 12), s = Math.sin((d * Math.PI) / 12), far = new Float64Array(N).fill(-Infinity), who = []; for (let i = 0; i < P.length; i += 3) { const n = Math.min(N - 1, Math.floor((P[i + 1] - lo[1]) / step)), r = P[i] * c + P[i + 2] * s; if (r > far[n]) { far[n] = r; who[n] = i; } } for (const i of who) if (i !== undefined) best.add(i); }
+    for (let i = 0; i < turns; i++) { const g = (-tour(i / turns)[0] * Math.PI) / 180, c = Math.cos(g), s = Math.sin(g); for (const j of best) { const u = P[j] - x, w = P[j + 2] - z; Q.push(x + u * c + w * s, P[j + 1], z - u * s + w * c); } } }
   // seen from the lowest and from the highest place of the way
   const [A, B] = [0, tour.up].map(d => { const h = Math.min(1.5, Math.asin(first.y) + (d * Math.PI) / 180), flat = Math.hypot(first.x, first.z), to = new T.Vector3((first.x / flat) * Math.cos(h), Math.sin(h), (first.z / flat) * Math.cos(h)), right = new T.Vector3(to.z, 0, -to.x).normalize(), s = stand(Q, to, right, new T.Vector3().crossVectors(to, right), tan, a), k = ((s.mid.x - x) * to.x + (s.mid.z - z) * to.z) / Math.cos(h) ** 2; s.mid.addScaledVector(to, -k); s.far += k; return s; });
   return { far: Math.max(A.far, B.far), size: Math.max(A.size, B.size), mid: A.mid.lerp(B.mid, 0.5) };
@@ -67,11 +69,11 @@ export class Picture {
     lines(q.G, h / (2 * far * tan)); return q;
   }
   build() { shapes(this.view); }
-  // settled: it stands still. Then it is sharp and the names are chosen again. While it moves, one point for each point of the page is enough
+  // settled: it stands still. Then it is sharp and the names are chosen again. While it moves, fewer points are enough
   // size: [width, height] in pixels, for a picture that is not on the page
   draw(settled = true, size) {
     if (!r) start(); const { canvas } = this, w = size?.[0] ?? canvas.clientWidth, h = size?.[1] ?? canvas.clientHeight; if (!w || !h) return; if (r.getContext().isContextLost()) { MISSED.add(this); return later(); }
-    const k = size || !settled ? 1 : Math.min(devicePixelRatio, w < 500 ? 2 : 1.5), // a small picture on a phone may be sharper
+    const k = size ? 1 : Math.min(devicePixelRatio, (w < 500 ? 2 : 1.5) - (settled ? 0 : 0.5)), // a small picture on a phone may be sharper
       W = Math.round(w * k), H = Math.round(h * k);
     const q = this.look(w, h), S = r.domElement; if (S.width < W || S.height < H) r.setSize(Math.max(S.width, W), Math.max(S.height, H), false);
     if (q.e !== this.e) { q.tick(this.e); q.e = this.e; }
