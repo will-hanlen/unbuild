@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The whole project is public on GitHub. A new page, [Collaborate](#collaborate), says where to find it and us.
 - step: In [Prior art](#prior-art) every idea now looks the same, one below the other.
 - step: [Zero kelvin](#prior-art) now explains the search: one space of all possible pieces, and three signs of a timeless answer.
 - step: Nine sets are [dropped](#research/dropped), because they answered what we asked of them. Every set now has a name of one word.

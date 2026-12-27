@@ -1,6 +1,6 @@
 # Sets we dropped
 
-What it was, why we dropped it, what we kept. Names of one word. The code of D01 to D10 is in the history of the old project, git tag `before-unbuild`, that of D11 to D19 in the history of this one, commit `013c118`. `picture` is a file in `site/dropped/`.
+What it was, why we dropped it, what we kept. Names of one word. The code of D01 to D10 is in the history of the old project, git tag `before-unbuild`, that of D11 to D19 in the history of this one, before the commit "Nine sets dropped". `picture` is a file in `site/dropped/`.
 
 ## D01 Gridbeam
 status: dropped

@@ -103,10 +103,17 @@ async function prior() {
   };
   return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${words && html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}${await kelvin()}`;
 }
-export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board };
+// where to find us and the whole project
+const REPO = 'https://github.com/will-hanlen/unbuild', X = 'https://x.com/migrev_dolseg', out = (u, t) => `<a href="${u}" target="_blank" rel="noreferrer">${t}</a>`;
+function collaborate() {
+  return `<h1>Collaborate</h1><p class="lead">Everything here is open. Look, try it, and tell us what you think.</p>
+  <h2>Talk to us</h2><p>On X: ${out(X, '@migrev_dolseg')}</p>
+  <h2>Run it yourself</h2><p>The whole project is on GitHub: ${out(REPO, 'will-hanlen/unbuild')}. The site, the drawings and the simulator run on your own computer, with nothing to install.</p><p>${out(REPO + '#run-it', 'How to run it')}</p>`;
+}
+export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board, collaborate };
 // what stands on the tab, and in a list of search results
 // the name of a page in the browser, in search results and beside shared links
-const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', Vision: 'Vision: organismic architecture' };
+const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', Vision: 'Vision: organismic architecture', Collaborate: 'Collaborate on modular wooden buildings' };
 export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on radically modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name}${kind === 'moodboard' && !LONG[name] ? ', a wall of the moodboard' : ''} | Unbuild`);
 // the way to a page, shown above it: Unbuild / Piece sets / Hive. The menu stays the same on every page
 const ABOVE = { set: ['sets', 'Piece sets'], simulator: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'], moodboard: ['moodboard', 'Moodboard'] };
@@ -114,5 +121,5 @@ export const way = at => [['overview', 'Unbuild'], ...[ABOVE[at.split('/')[0]]].
 export const crumbs = (at, name) => `<ol>${at === 'overview' ? '' : way(at).map(([u, t]) => `<li><a href="#${u}">${t}</a></li>`).join('')}<li aria-current="page">${at === 'overview' ? 'Unbuild' : name}</li></ol>`;
 // the pages, and those that belong to the one above them. at: the page that is open. A set counts as part of Piece sets, a wall as part of the moodboard
 // under Piece sets stands the first set of every layer, checked by tools/check.mjs
-export const MENU = [['overview', 'Overview'], ['vision', 'Vision'], ['sets', 'Piece sets'], ['set/hive', 'Hive', 'sub'], ['set/batwing', 'Batwing', 'sub'], ['set/fungus', 'Fungus', 'sub'], ['set/mangrove', 'Mangrove', 'sub'], ['findings', 'Findings'], ['simulator', 'How we test', 'sub'], ['research/ideas', 'Ideas we tried', 'sub'], ['research/dropped', 'Sets we dropped', 'sub'], ['log', 'Log', 'sub'], ['roadmap', 'Roadmap'], ['prior-art', 'Prior art'], ['moodboard', 'Moodboard']];
+export const MENU = [['overview', 'Overview'], ['vision', 'Vision'], ['sets', 'Piece sets'], ['set/hive', 'Hive', 'sub'], ['set/batwing', 'Batwing', 'sub'], ['set/fungus', 'Fungus', 'sub'], ['set/mangrove', 'Mangrove', 'sub'], ['findings', 'Findings'], ['simulator', 'How we test', 'sub'], ['research/ideas', 'Ideas we tried', 'sub'], ['research/dropped', 'Sets we dropped', 'sub'], ['log', 'Log', 'sub'], ['roadmap', 'Roadmap'], ['prior-art', 'Prior art'], ['moodboard', 'Moodboard'], ['collaborate', 'Collaborate']];
 export const menu = (at = '') => { const on = MENU.some(([u]) => u === at) ? at : { set: 'sets', moodboard: 'moodboard' }[at.split('/')[0]]; return MENU.map(([u, t, c]) => `<a href="#${u}"${c ? ` class="${c}"` : ''}${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join(''); };

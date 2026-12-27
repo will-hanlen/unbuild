@@ -33,6 +33,7 @@ This folder is everything: the site, the memory, the simulator and the tools. No
 - **Can a piece get out?** `node tools/leave.mjs coral#room` moves each piece straight away past the others and names what is in the way. It takes a second.
 - **You learned something:** one entry in `memory/findings.md`, one line in `memory/log.md`. Dead ends too. Nothing is quietly rewritten: mark the old entry `replaced by`.
 - **Publish:** where `git config unbuild.to` is set, every commit on `main` is checked and published by itself (`tools/hooks`). Look for "published". If the check fails, the old site stays. Work on a branch as long as something is half done.
+- **On GitHub:** where `git config unbuild.github` is set, publishing also runs `tools/github.sh`. It puts a public name on every commit, so never push `main` there by hand.
 - **Several at once:** each session works in its own worktree and branch, `git worktree add ../unbuild-name -b name`, and merges into `main` in small steps.
 - **End of a session:** rewrite `memory/now.md`.
 
