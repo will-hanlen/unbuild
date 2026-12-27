@@ -16,7 +16,7 @@ export class Skin extends Out {
   hang(b, y, rib = FACE) { for (const h of [280, 600]) for (const i of [b, b + 1]) this.pin(i, y + h, rib + 120); return this; }
   // ribs from line a to b, with their laths
   ribs(a, b, { rib = FACE, stones = true, from = 0 } = {}) { for (let i = a; i <= b; i++) { this.plank(i, 0, rib, from, RIB); for (const y of [0, 1360]) this.put('Lath', UPWARD, i * 800 + 37, from + y, rib + 162); if (stones) this.put('Foot stone', I, i * 800 - 160, -60, rib - 40); } return this; }
-  fat(b, y, kind = 'Fat') { for (const l of [0, 90]) this.put(kind, I, b * 800 + 13, y, l); return this; }
+  fat(b, y, kind = 'Mat') { for (const l of [0, 90]) this.put(kind, I, b * 800 + 13, y, l); return this; }
   // a corner board along y. x, z: its outer edge. roof: 1 at the right end of a roof, -1 at the left. The wide side then lies on the roof
   corner(x, y, z, { roof = 0, lean = 0 } = {}) { const M = new T.Matrix4().makeRotationX(-lean).multiply(new T.Matrix4().makeTranslation(-360 * roof, roof > 0 ? 1280 : 0, roof ? 0 : -360)).multiply(new T.Matrix4().makeBasis(...(roof > 0 ? [V(1, 0, 0), V(0, -1, 0), V(0, 0, -1)] : roof ? [V(-1, 0, 0), V(0, 1, 0), V(0, 0, -1)] : [V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)]))), p = V(0, 0, 0).setFromMatrixPosition(M); return this.put('Corner', M, x + p.x, y + p.y, z + p.z); }
   // the balcony of the mangrove stands 52 cm from the wall. Its ties are arms here, long enough to go through the skin
