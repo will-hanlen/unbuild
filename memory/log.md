@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A reader could not tell what kind of simulation this is. [How we test](#simulator) now says it, in plain words and for engineers.
+- step: The simulator solved six problems with exact answers. Four are within 5%.
+- mistake: Plates on their edge come out 17 to 18% too stiff, and the quick look forgets 70% of the weight of skin and insulation. Both were there from the start.
 - step: A new set, [Banyan](#set/banyan): hollow trunks and deep bands, one plate and one key, for very large hills. Three storeys stand in first looks.
 - mistake: The top storey of our hills was a lone trunk without a room. So four storeys were really three. Only the drawing showed it.
 - step: Pages with drawings load faster: files are fetched together, not one after another, and finding the place of the camera takes far fewer steps. A drawing is a little coarser while it moves and sharp when it rests. Lowering only the resolution did not make loading faster.

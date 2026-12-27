@@ -201,6 +201,25 @@ Larger hills with deep bands stand on the page of the [banyan](#set/banyan): thr
 
 A few storms and snows, not all. Plates that buckle and the order of building were not looked at.
 
+## F35 A finer net changes the strength used, but hardly the movement
+status: holds
+how: calculated
+day: 2026-12-27
+see: engine/textbook.js
+
+| Building, one storm or snow | Triangles | Movement | Strength used |
+|---|---|---|---|
+| Cuttlebone, one room | 200 mm | 17.7 mm | 49% |
+| | 67 mm | 17.8 mm | 47% |
+| Cuttlebone, two storeys | 200 mm | 28.4 mm | 90% |
+| | 67 mm | 28.2 mm | **105%** |
+| A box of plates | 200 mm | 15.8 mm | 83% |
+| | 67 mm | 16.4 mm | **105%** |
+| Small banyan, two storeys | 400 mm | 11.5 mm | 59% |
+| | 190 mm | 9.8 mm | 45% |
+
+Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not

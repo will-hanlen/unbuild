@@ -160,9 +160,22 @@ status: open
 day: 2026-12-27
 answers: Q09
 
-Our older program was compared with six published experiments. The programs we use today were not.
+Our older program was compared with six published experiments. The programs we use today were only compared with exact answers.
+
+Next to them, one newer experiment close to our sets: a wall of wooden plates on anchors, pushed sideways. Its joints are measured one by one, so nothing has to be guessed.
 
 Enough when: all six are calculated again, and the page on how we test says how far off each one is.
+
+## W21 Repair two faults of the simulator
+status: open
+day: 2026-12-27
+
+- plates on their edge come out 17 to 18% too stiff ([[F35]]): a better triangle, or a finer net
+- the quick look forgets 70% of the weight of skin and insulation
+
+Both change every result, so they are repaired together and everything is calculated again.
+
+Enough when: all problems in `engine/textbook.js` are within 5%, and no published result is older than the repair.
 
 # Later
 

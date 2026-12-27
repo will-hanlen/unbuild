@@ -1,6 +1,6 @@
 # Compared with real experiments
 
-Six published experiments, calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer and have not been compared with any experiment yet, see [[Q09]].
+Six published experiments, calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer. They have been compared with exact answers (`engine/textbook.js`), but not with any experiment yet, see [[Q09]].
 
 ## T01 Seven dry stone walls, pushed sideways
 verdict: fair
