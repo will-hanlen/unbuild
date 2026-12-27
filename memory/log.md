@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The captions under the drawings are shorter. The first set of every layer stands in the menu.
 - step: Zero kelvin is shorter and stands at the end of [Prior art](#prior-art).
 - mistake: We said that each scale of the [pine cone](#set/pinecone) can be replaced alone. It cannot: the one above covers it, so a bay opens only from the top down. A new program found this. It follows every slider of our drawings and looks for pieces that go through each other, and 42 of 97 did.
 - step: A picture of the [moodboard](#moodboard) that is opened large now shows its description and the name of its file.
