@@ -1,16 +1,19 @@
 // Puts drawings on the screen. One graphics chip draws them all, one after the other, and each picture is copied to the canvas of its place on the page
 import { T, begin } from './base.js';
 import { choose, write } from './labels.js';
-let r, scene, sun; const cam = new T.PerspectiveCamera(32, 1, 4, 9000), v = new T.Vector3(), READY = new Map(), KEEP = 14;
+let r, scene, sun, wait; const MISSED = new Set(); const cam = new T.PerspectiveCamera(32, 1, 4, 9000), v = new T.Vector3(), READY = new Map(), KEEP = 14;
 function start() {
   r = new T.WebGLRenderer({ antialias: true, powerPreference: 'low-power' }); r.debug.checkShaderErrors = false; r.setPixelRatio(1);
+  r.domElement.addEventListener('webglcontextrestored', later);
   scene = new T.Scene(); scene.background = new T.Color(0x143b4d); sun = new T.DirectionalLight(0xffffff, 2.4); scene.add(new T.HemisphereLight(0xffffff, 0x8f8a80, 2), sun, sun.target);
 }
+// a phone may take the graphics chip away. Pictures already on the page stay, the others are drawn when it is back, or with a new start
+function later() { clearTimeout(wait); wait = setTimeout(() => { if (!MISSED.size) return; if (r.getContext().isContextLost()) { r.domElement.removeEventListener('webglcontextrestored', later); r.dispose(); r = null; } const l = [...MISSED]; MISSED.clear(); for (const p of l) if (p.canvas.isConnected) p.draw(); }, r.getContext().isContextLost() ? 1500 : 0); }
 // the shapes of a view, built once and kept for a while
 function shapes(view) {
   let q = READY.get(view); if (q) { READY.delete(view); READY.set(view, q); return q; }
   const G = begin(), tick = view.build() ?? (() => {}); q = { G, tick, e: null }; READY.set(view, q);
-  if (READY.size > KEEP) { const [old, { G: gone }] = READY.entries().next().value; READY.delete(old); gone.traverse(m => m.geometry?.dispose()); }
+  if (READY.size > KEEP) { const [old, { G: gone }] = READY.entries().next().value; READY.delete(old); gone.traverse(m => { m.geometry?.dispose(); m.dispose?.(); }); }
   return q;
 }
 export const forget = view => READY.delete(view);
@@ -47,15 +50,18 @@ export class Picture {
   }
   // settled: names are chosen again, which takes a moment, so not while turning
   draw(settled = true) {
-    if (!r) start(); const { canvas } = this, w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; const k = Math.min(devicePixelRatio, 1.5), W = Math.round(w * k), H = Math.round(h * k);
+    if (!r) start(); const { canvas } = this, w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (r.getContext().isContextLost()) { MISSED.add(this); return later(); }
+    const k = Math.min(devicePixelRatio, w < 500 ? 2 : 1.5), // a small picture on a phone may be sharper
+      W = Math.round(w * k), H = Math.round(h * k);
     const q = this.look(w, h), S = r.domElement; if (S.width < W || S.height < H) r.setSize(Math.max(S.width, W), Math.max(S.height, H), false);
     if (q.e !== this.e) { q.tick(this.e); q.e = this.e; }
     r.setViewport(0, 0, W, H); r.setScissor(0, 0, W, H); r.setScissorTest(true); scene.add(q.G); r.render(scene, cam); scene.remove(q.G);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } const x = canvas.getContext('2d'); x.drawImage(S, 0, S.height - H, W, H, 0, 0, W, H);
     this.q = q; if (!this.labels) return; if (settled || !this.names) this.names = choose(q.G, cam);
-    const at = p => (v.set(...p).project(cam), [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]), X = corners(q.G).map(p => at(p)[0]).reduce(([a, b], x) => [Math.min(a, x), Math.max(b, x)], [Infinity, -Infinity]);
+    if (q.at !== this.e) { q.at = this.e; q.P = corners(q.G); } // the same while it is only turned
+    const at = p => (v.set(...p).project(cam), [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]), X = q.P.map(p => at(p)[0]).reduce(([a, b], x) => [Math.min(a, x), Math.max(b, x)], [Infinity, -Infinity]);
     x.save(); x.scale(k, k); write(x, this.names.map(n => { const [a, b] = at(n.at); return { x: a, y: b, text: n.name }; }), w - (this.inset ?? 0), h, X); x.restore();
   }
   // which mesh, and which copy of it, lies under a point of the canvas
-  pick(px, py) { const { clientWidth: w, clientHeight: h } = this.canvas; this.look(w, h); cam.updateMatrixWorld(); const ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((px / w) * 2 - 1, 1 - (py / h) * 2), cam); const all = []; this.q.G.traverse(m => m.isMesh && !m.userData.ground && all.push(m)); return ray.intersectObjects(all, false)[0]; }
+  pick(px, py) { const { clientWidth: w, clientHeight: h } = this.canvas; const { G } = this.look(w, h); cam.updateMatrixWorld(); const ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((px / w) * 2 - 1, 1 - (py / h) * 2), cam); const all = []; G.traverse(m => m.isMesh && !m.userData.ground && all.push(m)); return ray.intersectObjects(all, false)[0]; }
 }

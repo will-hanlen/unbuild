@@ -3,7 +3,7 @@ import { T, G, UNIT, from, ground, line } from '../draw/base.js';
 import { edges } from '../draw/edges.js';
 import { Picture } from '../draw/stage.js';
 import { turnable } from '../draw/turn.js';
-import { bytes, json, module, worker } from './files.js';
+import { bytes, json, module, touch, worker } from './files.js';
 export const FORMS = ['sets/hive/room.json', 'sets/cuttlebone/form.js#room', 'forms/box.json', 'forms/shed.json'], LEAN = 20;
 const load1 = async f => { const [u, n] = f.split('#'); return n ? (await module(u)).forms[n]() : json(u); };
 const KINDS = [['presses', 'Storm that presses'], ['lifts', 'Storm that lifts'], ['snow', 'Snow all over'], ['half', 'Snow on one half']];
@@ -25,7 +25,7 @@ function drawn(form) {
 }
 export async function test(el) {
   const forms = await Promise.all(FORMS.map(load1)), wasm = await bytes('engine/numbers.wasm'); let w = worker('engine/worker.js'), n = 0, busy = false, again = false, view, p, form, name, gone = [], kind = 'presses', deg = 30, first;
-  el.innerHTML = `<div class="test"><div><div class="picture"><canvas aria-label="The building, colored by load"></canvas></div><div class="ramp" style="background:linear-gradient(90deg,${STOPS.slice(0, 4).map(([s, c]) => `#${c.toString(16)} ${s * 100}%`)})"></div><div class="ends"><span>Hardly used</span><span>About to break</span></div></div><div><h3 style="margin-top:0">Building</h3><select aria-label="Building">${forms.map((f, i) => `<option value="${i}">${f.name}</option>`).join('')}</select><h3>Weather</h3><div class="choices">${KINDS.map(([k, t]) => `<button data-kind="${k}">${t}</button>`).join('')}</div><label class="slide"><span>Comes from</span><input type="range" min="0" max="350" step="10" value="${deg}"></label><div class="verdict" aria-live="polite"></div><div class="filter gone"></div><p class="soft">Click a piece to take it out.</p></div></div>`;
+  el.innerHTML = `<div class="test"><div><div class="picture"><canvas aria-label="The building, colored by load"></canvas></div><div class="ramp" style="background:linear-gradient(90deg,${STOPS.slice(0, 4).map(([s, c]) => `#${c.toString(16)} ${s * 100}%`)})"></div><div class="ends"><span>Hardly used</span><span>About to break</span></div></div><div><h3 style="margin-top:0">Building</h3><select aria-label="Building">${forms.map((f, i) => `<option value="${i}">${f.name}</option>`).join('')}</select><h3>Weather</h3><div class="choices">${KINDS.map(([k, t]) => `<button data-kind="${k}">${t}</button>`).join('')}</div><label class="slide"><span>Comes from</span><input type="range" min="0" max="350" step="10" value="${deg}"></label><div class="verdict" aria-live="polite"></div><div class="filter gone"></div><p class="soft">${touch() ? 'Tap' : 'Click'} a piece to take it out.</p></div></div>`;
   const $ = q => el.querySelector(q), say = $('.verdict'), canvas = $('canvas'), word = i => `${WORDS[(form.plates?.[i] ?? form.sticks?.[i] ?? { kind: 'cover' }).kind] ?? i}`;
   const paint = r => { for (const [i, m] of view.piece) { m.visible = !gone.includes(i); m.material.color.copy(shade(r?.pieces?.[i] ?? 0)); } view.point(deg, kind !== 'snow'); p.draw(); };
   const answer = r => {

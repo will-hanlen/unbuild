@@ -1,26 +1,29 @@
-// Live drawings in a page: each is drawn when it comes near the screen, one at a time
+// Live drawings in a page: each is drawn when it comes near the screen, one at a time, the nearest first
 import { Picture } from '../draw/stage.js';
 import { turnable } from '../draw/turn.js';
-import { drawings } from './files.js';
+import { drawings, touch } from './files.js';
 const icon = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, OPEN = icon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // a drawing with its name. at: set/view
 export const figure = (at, v, { wide, text = v.text, more = '' } = {}) => `<figure${wide ? ' class="wide"' : ''}><div class="picture" data-view="${at}"><canvas aria-label="Drawing: ${esc(v.name)}"></canvas><a class="full" href="#view/${at}" aria-label="Full screen: ${esc(v.name)}">${OPEN}</a></div>${v.slide ? `<label class="slide">${v.slide[0]}<input type="range" min="0" max="1" step="0.01" value="${v.slide[1] ?? 0}"></label>` : ''}<figcaption><b>${v.name}</b>${text ?? ''}${more}</figcaption></figure>`;
 // a drawing that leads to a page. It cannot be turned
 export const tile = (at, href, name, more = '') => `<a class="tile" href="${href}"><div class="picture" data-view="${at}"><canvas></canvas></div><figcaption><b>${name}</b>${more}</figcaption></a>`;
-let line = [], busy = false;
-async function next() { if (busy) return; busy = true; while (line.length) { const el = line.shift(); if (el.isConnected) { try { await fill(el); } catch (e) { console.error(el.dataset.view, e); } await new Promise(r => setTimeout(r)); } } busy = false; }
+let all = [], busy = false; const size = el => `${el.clientWidth} ${el.clientHeight}`, off = el => { const b = el.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };
+const next1 = () => all.filter(el => el.near && !el.failed && el.isConnected && (!el.picture || el.stale)).sort((a, b) => off(a) - off(b))[0];
+async function next() { if (busy) return; busy = true; for (let el; (el = next1()); ) { try { if (el.picture) { el.stale = false; el.size = size(el); el.picture.draw(); } else await fill(el); } catch (e) { el.failed = true; console.error(el.dataset.view, e); } await new Promise(r => setTimeout(r)); } busy = false; }
 async function fill(el) {
-  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.draw(); el.picture = p; if (el.closest('a')) return;
-  const again = turnable(p), slider = el.parentElement.querySelector('input[type=range]'); if (slider) slider.oninput = () => { p.e = +slider.value; again(); };
+  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.draw(); el.picture = p; el.size = size(el); if (el.closest('a')) return;
+  // a finger that only taps opens the drawing on the whole screen
+  const again = turnable(p, { tap: e => { if (e.pointerType === 'touch') location.hash = '#view/' + el.dataset.view; } }), slider = el.parentElement.querySelector('input[type=range]'); if (slider) slider.oninput = () => { p.e = +slider.value; again(); };
 }
-const near = new IntersectionObserver(l => { for (const { target, isIntersecting } of l) if (isIntersecting) { near.unobserve(target); line.push(target); } next(); }, { rootMargin: '300px' });
-const sized = new ResizeObserver(l => { for (const { target } of l) { const p = target.picture; if (p && (p.wide ??= target.clientWidth) !== target.clientWidth) { p.wide = target.clientWidth; p.draw(); } } });
-export function wire(root) { line = []; near.disconnect(); sized.disconnect(); for (const el of root.querySelectorAll('[data-view]')) { near.observe(el); sized.observe(el); } }
+const near = new IntersectionObserver(l => { for (const { target, isIntersecting } of l) target.near = isIntersecting; next(); }, { rootMargin: '300px' });
+const sized = new ResizeObserver(l => { for (const { target: t } of l) if (t.picture && t.clientWidth && t.size !== size(t)) t.stale = true; next(); });
+// the pictures of the page before give their memory back at once: a phone has little
+export function wire(root) { for (const el of all) el.firstElementChild.width = 0; all = [...root.querySelectorAll('[data-view]')]; near.disconnect(); sized.disconnect(); for (const el of all) { near.observe(el); sized.observe(el); } }
 // one drawing on the whole screen
 export async function whole(el, at, back) {
   const [set, id] = at.split('/'), v = (await drawings(set)).all.get(id); if (!v) return false; const NOT = set === 'others' ? '' : '<p class="soft">A sketch of an idea. Not calculated as a whole.</p>';
-  el.innerHTML = `<div class="stage-grid"><div class="picture"><canvas aria-label="Drawing: ${esc(v.name)}"></canvas><div class="tools"><button data-do="labels" aria-pressed="false">Names</button><button data-do="out" aria-label="Zoom out">−</button><button data-do="in" aria-label="Zoom in">+</button><button data-do="home">Reset</button></div></div><div class="side"><a class="close" href="${back}">Close</a><h1>${v.name}</h1><p>${v.text ?? ''}</p>${v.slide ? `<label class="slide">${v.slide[0]}<input type="range" min="0" max="1" step="0.01" value="${v.slide[1] ?? 0}"></label>` : ''}<div class="key"></div>${v.own ? `<p class="soft">${v.own}</p>` : NOT}<p class="soft">Drag to turn. Scroll or pinch to zoom. Hold shift, or use two fingers, to move.</p></div></div>`;
+  el.innerHTML = `<div class="stage-grid"><div class="picture"><canvas aria-label="Drawing: ${esc(v.name)}"></canvas><div class="tools"><button data-do="labels" aria-pressed="false">Names</button><button data-do="out" aria-label="Zoom out">−</button><button data-do="in" aria-label="Zoom in">+</button><button data-do="home">Reset</button></div></div><div class="side"><a class="close" href="${back}">Close</a><h1>${v.name}</h1><p>${v.text ?? ''}</p>${v.slide ? `<label class="slide">${v.slide[0]}<input type="range" min="0" max="1" step="0.01" value="${v.slide[1] ?? 0}"></label>` : ''}<div class="key"></div>${v.own ? `<p class="soft">${v.own}</p>` : NOT}<p class="soft">${touch() ? 'Drag to turn. Pinch to zoom. Use two fingers to move.' : 'Drag to turn. Scroll or pinch to zoom. Hold shift, or use two fingers, to move.'}</p></div></div>`;
   const box = el.querySelector('.picture'), p = new Picture(v, box.firstElementChild), slider = el.querySelector('input'); p.draw(); const again = turnable(p, { free: true });
   el.querySelector('.key').innerHTML = Object.entries(v.counts ?? {}).sort((a, b) => b[1].n - a[1].n).map(([n, c]) => `<span><i style="background:#${c.color.toString(16).padStart(6, '0')}"></i>${Math.round(c.n).toLocaleString('en-US')} × ${n}</span>`).join('');
   const names = el.querySelector('[data-do=labels]'), show = () => names.setAttribute('aria-pressed', p.labels); show(); names.hidden = !Object.keys(v.counts ?? {}).length;
