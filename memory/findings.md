@@ -1,0 +1,73 @@
+# Findings
+
+What we have learned so far. Newest knowledge wins: a finding that no longer holds gets `status: replaced by F..`, it is not deleted.
+
+## F01 Rooms can stand without screws or steel
+status: holds
+how: calculated
+day: 2026-12-27
+
+In the [hive](#set/hive), wooden plates hold each other by the shape of their edges. One room, and three rooms joined into one, stay within our limits in most of the storms and snow we tested. Wind blowing into an open side is still {hive/into over} too much.
+
+## F02 Small gaps matter more than strength
+status: holds
+how: calculated
+day: 2026-12-27
+
+Wood shrinks and swells, so no joint stays tight. In our first frame, a gap of one millimeter at each bolt made the roof move 13 to 18 mm. Many wooden joints we tried lost about three quarters of their grip with the same gap.
+
+## F03 Plates forgive mistakes, sticks do not
+status: holds
+how: calculated
+day: 2026-12-27
+
+We left out one joint in five. The plate buildings we tried still had strength to spare, though the joints next to the gaps were pushed hard. Every stick frame we tried was loaded to more than three times its limit.
+
+## F04 A dangerous building can feel firm
+status: holds
+how: calculated
+day: 2026-12-27
+
+Without its slanted braces, our first frame moved only 4 mm on a normal day. In a storm it would have carried six times too much. So an open lock has to be easy to see.
+
+## F05 A light house blows away before it breaks
+status: holds
+how: calculated
+day: 2026-12-27
+
+Without anchors, our first room had only about half of what it needs to not tip over. The feet are pulled harder than any other part.
+
+## F06 Round shapes waste floor
+status: holds
+how: calculated
+day: 2026-12-27
+
+In a dome you can stand up on 4 m² of floor, in a square room of similar size on 14 m². Domes also leave gaps when you put them side by side.
+
+## F07 One tight band holds many pieces
+status: holds
+how: calculated
+day: 2026-12-27
+
+That makes simple walls. But open the band for one piece, and all the others come loose too.
+
+## F08 Support first, then change
+status: holds
+how: calculated
+day: 2026-12-27
+
+Before a piece that carries weight comes out, something else has to hold the load. In the hive, some roof bars need a prop before you remove them.
+
+## F09 Homes only change if the neighbors are left alone
+status: holds
+how: seen
+day: 2026-12-27
+
+A [tower in Tokyo](https://docomomojournal.com/index.php/journal/article/download/5/40/40) was made of 140 homes that could be swapped. None ever was, because the ones above had to come out first and every owner had to agree.
+
+## F10 A village must grow wide as it grows tall
+status: holds
+how: judgment
+day: 2026-12-27
+
+Rain and light reach the ground and the terraces, not the floors in between.

@@ -1,0 +1,43 @@
+{
+ "about": "Results of the detailed Python model of the old project. They cannot be repeated here yet. share: of the strength we allow. mm: how far it moves, most: how far it may",
+ "by": "old project, git tag before-unbuild: models/jigsaw, docs/sets/jigsaw-room.md, hive-layer.md",
+ "groups": [
+  {
+   "name": "Rooms in storm and snow",
+   "note": "With the lever as drawn.",
+   "runs": [
+    { "what": "One room, one wall open", "share": 0.75, "mm": 17.5, "most": 20 },
+    { "what": "The same room, another wall open", "share": 0.8, "mm": 19.1, "most": 20 },
+    { "id": "into", "what": "One room, wind blowing into the open side", "share": 1.08, "mm": 16.1, "most": 20 },
+    { "what": "One room, one wall open, deep snow", "share": 0.72, "mm": 12.1, "most": 20 },
+    { "id": "bar", "what": "The same, a whole roof bar taken out without a prop", "share": 1.76, "mm": 51.1, "most": 20 },
+    { "id": "three", "what": "Three rooms joined into one", "share": 0.84, "mm": 18.9, "most": 20 },
+    { "what": "The same, lever not tightened for a year", "share": 0.82, "mm": 19.4, "most": 20 },
+    { "id": "removed", "what": "Two rooms, after a third next to them was removed", "share": 0.91, "mm": 20.6, "most": 20 }
+   ]
+  },
+  {
+   "name": "Other room tests",
+   "note": "Not yet repeated with the drawn lever. They assume a stiffer one.",
+   "runs": [
+    { "what": "One room, two walls open side by side, storm", "share": 0.65, "mm": 20, "most": 20 },
+    { "what": "Three rooms joined into one, deep snow", "share": 0.79, "mm": 12.9, "most": 20 },
+    { "what": "The beam above an open wall is missing, deep snow", "share": 0.75, "mm": 11.4, "most": 20 },
+    { "what": "A post is missing, deep snow", "share": 0.95, "mm": 12.3, "most": 20 }
+   ]
+  },
+  {
+   "name": "Floors between storeys",
+   "note": "Loaded with people and furniture.",
+   "runs": [
+    { "what": "One room", "share": 0.48, "mm": 12.9, "most": 14 },
+    { "what": "No floor in one room, for a high ceiling", "share": 0.54, "mm": 12.6, "most": 14 },
+    { "id": "below", "what": "No room below, one storey above", "share": 0.84, "mm": 16.8, "most": 14 },
+    { "id": "below-two", "what": "No room below, two storeys above", "share": 1.09, "mm": 18.3, "most": 14 },
+    { "what": "Three rooms joined into one, 8.3 m wide", "share": 1, "mm": 21.4, "most": 33 },
+    { "what": "An opening for a stair", "share": 0.73, "mm": 17.2, "most": 14 },
+    { "what": "A balcony", "share": 0.75, "mm": 20.9, "most": 14 }
+   ]
+  }
+ ]
+}

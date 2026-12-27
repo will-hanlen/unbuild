@@ -1,0 +1,29 @@
+// Reads the text files of the project: memory/*.md and sets/*/set.md. No screen needed, the check uses it too. The format stands in memory/README.md
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// `key: value` lines -> { key: value }
+const pairs = l => Object.fromEntries(l.map(t => [t.slice(0, t.indexOf(':')), t.slice(t.indexOf(':') + 1).trim()]));
+// -> { title, about, entries: [{ id, title, meta, body, part }] }. part: the last heading of the first order above it
+export function notes(text) {
+  const [head, ...rest] = text.split(/^(?=##? )/m).filter(Boolean), out = { title: head.match(/^# (.*)/)?.[1], about: head.replace(/^# .*\n/, '').trim(), entries: [] }; let part = '';
+  for (const t of rest) {
+    if (t.startsWith('# ')) { part = t.slice(2).split('\n')[0]; continue; }
+    const [first, ...l] = t.trimEnd().split('\n'), m = first.match(/^## (?:([A-Z]\d+|[A-Z]-[\w-]+) )?(.*)/); let n = 0; while (/^[\w ]+: /.test(l[n] ?? '')) n++;
+    out.entries.push({ id: m[1], title: m[2], meta: pairs(l.slice(0, n)), body: l.slice(n).join('\n').trim(), part });
+  }
+  return out;
+}
+export const holds = e => !/^(replaced|answered)/.test(e.meta.status ?? '');
+// a set: what stands between the two --- lines, its first sentence, and its sections by heading
+export function set(text) {
+  const [, top, body] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/), [line, ...parts] = body.split(/^## /m);
+  return { ...pairs(top.split('\n')), line: line.trim(), parts: Object.fromEntries(parts.map(p => [p.slice(0, p.indexOf('\n')), p.slice(p.indexOf('\n') + 1).trim()])) };
+}
+export const bullets = t => (t ?? '').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));
+// { hive/into over } -> the number of that run
+export const said = (t, runs) => t.replace(/\{([\w-]+)\/([\w-]+) (\w+)\}/g, (_, s, id, what) => {
+  const r = runs[s]?.groups.flatMap(g => g.runs).find(r => r.id === id), f = r && { share: () => `${Math.round(r.share * 100)}%`, over: () => `${Math.round(r.share * 100) - 100}%`, mm: () => `${r.mm.toFixed(1)} mm`, extra: () => `${Math.round(r.mm - r.most)} mm` }[what]; if (!f) throw new Error(`no run ${s}/${id} ${what}`); return f(); });
+// a little markdown -> html: paragraphs, both kinds of list, bold, code, links. to(id): [address, words] of an entry
+export function html(t, to = id => ['#', id]) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[\[([\w-]+)\]\]/g, (_, id) => { const [u, w] = to(id); return `<a href="${u}">${w}</a>`; }).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, w, u) => (u.startsWith('#') ? `<a href="${u}">${w}</a>` : `<a href="${u}" target="_blank" rel="noreferrer">${w}</a>`));
+  return t.split(/\n{2,}/).map(p => { const l = p.split('\n'), list = (re, tag) => l.every(x => re.test(x)) && `<${tag}>${l.map(x => `<li>${inline(x.replace(re, ''))}</li>`).join('')}</${tag}>`; return list(/^- /, 'ul') || list(/^\d+\. /, 'ol') || `<p>${inline(l.join(' '))}</p>`; }).join('');
+}

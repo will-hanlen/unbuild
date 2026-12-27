@@ -1,0 +1,36 @@
+# Log
+
+Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
+
+## 2026-12-27
+- step: We started looking for a second set of pieces, this time beginning with an idea from nature.
+- mistake: We checked every piece of the hive. The beam had the wrong size, some parts were drawn as plain boxes, and three small parts were missing. All are corrected.
+- step: Testing one room in one storm now takes 13 seconds instead of five minutes.
+- step: Three hive rooms joined into one passed the storm test, with the wooden lever as we drew it.
+
+## 2026-12-26
+- step: A wooden lever, like the clip on a preserving jar, now pulls the seams of the hive tight.
+- dead end: Walls outside the building to stiffen a wide opening. They did not help, because the post moves sideways.
+- dead end: Loose leaves: posts and beams made of plain boards, held together only by pressing them. The closed room stood, but it took 525 parts, and it fell when a long wall was opened.
+- dead end: Short bricks instead of plates two meters long. The room was 30% too weak.
+- step: The edges of the plates became the joint, like a jigsaw puzzle. This is how the hive began.
+
+## 2026-12-25
+- mistake: Plates joined by one long oak pin passed every test. Then a second, independent check found that the edge was weaker than we had assumed, and that the pins could not be pulled from inside.
+- mistake: We thought the corner of [Hang, then wedge](#set/hang) was strong enough. A second check found that its upper beams would crack at the notch.
+- dead end: Sticks that lock when you turn them. Up to 18 stick ends met in one place, and they did not fit.
+- dead end: Round towers of woven poles. Any pole could go, but when one board of the top ring was missing, the tower fell.
+- dead end: [Plates sewn together](#set/sewn) as a house. It falls under drifted snow after a dry winter has loosened the cords.
+- step: We tried [forty ideas](#research/ideas) on the same small room, with one quick calculation each.
+- step: We stopped improving one design and began to compare many sets, with the same loads for all.
+- dead end: Large sails that stay up all year. In a storm they carry three to six times too much, so we only use them for [shade](#set/shade).
+
+## 2026-12-24
+- dead end: One big tent over everything, held up by masts. The masts would bend more than ten times too far.
+- dead end: Bricks of wood that hook into each other. On a calm day, a wall that holds the house up feels as loose as any other.
+- step: No more steel in the frame. All joints are wood from here on.
+- mistake: We had priced the roof as whole sheets of cloth, but the drawings needed 359 different shapes. Since then, only whole pieces count.
+- step: We cut a kit from 78 different pieces to 27.
+- dead end: Domes, frames held by cables, and stacked blocks. Domes have little room to stand, a cable frame falls when one cable goes, and light blocks blow over.
+- step: We compared thirty shapes in the same storm. Plates did better than sticks.
+- dead end: Wooden sticks with a hole every 4 cm, joined by steel bolts. The joints bend and the house sways.

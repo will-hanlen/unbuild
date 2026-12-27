@@ -1,0 +1,12 @@
+[
+  {"name":"Brick from inside","without":"the slanted lips","size":"61 × 46 × 15","kg":"9","wood":"plywood","note":"all four edges slant, narrow outside","long":61,"color":14267004,"draw":[{"in":"y","p":[[-1.5,-1.5],[62.5,-1.5],[62.5,47.5],[-1.5,47.5]],"to":15,"slant":3}]},
+  {"name":"Brick from outside","without":"the slanted lips","size":"61 × 46 × 15","kg":"9","wood":"plywood","note":"the same, turned around","long":61,"color":12158281,"draw":[{"in":"y","p":[[-1.5,-1.5],[62.5,-1.5],[62.5,47.5],[-1.5,47.5]],"to":15,"slant":3}]},
+  {"name":"Half brick","long":46,"color":14267004,"draw":[{"in":"y","p":[[4,0],[27,0],[31,15],[0,15]],"to":46}]},
+  {"name":"Window brick","long":61,"color":6000552,"draw":[{"in":"y","p":[[-1.5,-1.5],[62.5,-1.5],[62.5,47.5],[-1.5,47.5]],"to":15,"slant":3},{"in":"y","p":[[13,10],[48,10],[48,36],[13,36]],"from":15,"to":15.1,"color":6000552}]},
+  {"name":"Corner brick","long":46,"color":12158281,"draw":[{"in":"y","p":[[0,0],[46,0],[46,15],[15,15],[15,46],[0,46]],"to":46}]},
+  {"name":"Lath","as":"Wall lath","size":"270 × 10 × 2","kg":"2.3","wood":"spruce","note":"presses a column shut","long":270,"color":13193006,"draw":[{"in":"z","p":[[0,0],[270,0],[270,10],[0,10]],"to":2}]},
+  {"name":"Wedge pair","note":"oak","long":16,"color":13193006,"draw":[{"in":"z","p":[[0,0],[16,0],[16,1.4],[0,4]],"to":4},{"in":"z","p":[[1.92,5],[17.92,2.4],[17.92,6.4],[1.92,6.4]],"to":4}]},
+  {"name":"Sill","size":"183 × 15 × 7","kg":"8.1","wood":"spruce","long":183,"color":12158281,"draw":[{"in":"z","p":[[0,0],[183,0],[183,7],[0,7]],"to":15}]},
+  {"name":"Top beam","size":"183 × 15 × 7","kg":"8.1","wood":"spruce","long":183,"color":15722194,"draw":[{"in":"z","p":[[0,0],[183,0],[183,7],[0,7]],"to":15}]},
+  {"name":"Floor box","long":120,"color":15722194,"draw":[{"in":"y","p":[[0,0],[120,0],[120,60],[0,60]],"to":18,"holes":[[[3,3],[117,3],[117,57],[3,57]]]},{"in":"y","p":[[3,3],[117,3],[117,57],[3,57]],"from":18,"to":18,"color":15722194}]}
+]

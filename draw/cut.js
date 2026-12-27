@@ -1,0 +1,30 @@
+// Draws a view from flat pieces cut to an outline: each shape once, all its copies together, so hundreds are light. Millimeters here
+import { T, G, UNIT, from, ground, line, mat } from './base.js';
+import { edges, outlines } from './edges.js';
+const K = 1 / UNIT;
+const shape = ([a, ...holes]) => { const s = new T.Shape(a.map(p => new T.Vector2(...p))); s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p)))); return s; };
+export const slab = (rings, z0, z1) => new T.ExtrudeGeometry(shape(rings), { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0);
+export const join = L => { const g = new T.BufferGeometry(); for (const n of ['position', 'normal']) { const A = L.map(x => (x.index ? x.toNonIndexed() : x).attributes[n].array), b = new Float32Array(A.reduce((t, a) => t + a.length, 0)); let o = 0; for (const a of A) { b.set(a, o); o += a.length; } g.setAttribute(n, new T.BufferAttribute(b, 3)); } return g; };
+// parts(): { geo: shapes by name, list: [{ shape, name, color, base: Matrix4, move(e): Vector3 }] }. fresh: the shapes themselves change with the slider
+export const view = (id, name, text, parts, { slide, look = [40, 24], near = 0.9, kind = 'flex', start = 0, floor = true, fresh } = {}) => {
+  const v = { id, name, text, kind, near, slide: slide && [slide, start], cam: from(look), counts: {}, build() {
+    if (floor) ground(0);
+    let made = [];
+    const make = e => {
+      const { geo, list } = parts(e), by = {}, C = (v.counts = {}), whole = new T.Box3(); for (const g of made) (G.remove(g), g.geometry.dispose()); made = [];
+      for (const q of list) { (by[q.shape + q.color] ??= []).push(q); if (q.name) (C[q.name] ??= { n: 0, color: q.color }).n++; }
+      const sets = Object.values(by).map(l => { const g = geo[l[0].shape].clone(), m = new T.InstancedMesh(g, mat(l[0].color), l.length), rim = edges(g, 25), L = outlines(m, rim, line); m.frustumCulled = false; G.add(m, L); made.push(m, L); g.computeBoundingBox();
+        // the points that may stick out furthest: all of a simple shape, else the corners of the box around it
+        const a = rim.attributes.position.array, b = g.boundingBox.clone(), far = a.length * l.length < 60000 ? a : [b.min.x, b.max.x].flatMap(x => [b.min.y, b.max.y].flatMap(y => [b.min.z, b.max.z].flatMap(z => [x, y, z]))); return { m, l, far, mid: b.getCenter(new T.Vector3()) }; });
+      const seen = {}, spots = []; for (const q of list) if (q.name && (seen[q.name] = (seen[q.name] ?? 0) + 1) % Math.ceil(C[q.name].n / 30) === 0) spots.push((q.spot = { name: q.name, at: [0, 0, 0], away: [0, 0, 0], r: 3 }));
+      const m4 = new T.Matrix4(), step = new T.Matrix4(), size = new T.Matrix4().makeScale(K, K, K), p = new T.Vector3(); let now = null;
+      const put = t => { if (t === now) return; now = t; whole.makeEmpty();
+        for (const { m, l, far, mid } of sets) { l.forEach((q, i) => { m4.copy(q.base); if (q.move) { const d = q.move(t); m4.premultiply(step.makeTranslation(d.x, d.y, d.z)); } m4.premultiply(size); m.setMatrixAt(i, m4); if (q.spot) q.spot.of = [m, i]; for (let j = 0; j < far.length; j += 3) whole.expandByPoint(p.set(far[j], far[j + 1], far[j + 2]).applyMatrix4(m4)); if (q.spot) q.spot.at = p.copy(mid).applyMatrix4(m4).toArray(); }); m.instanceMatrix.needsUpdate = true; m.boundingBox = whole; m.boundingSphere = null; } };                  // the stage frames the picture by this
+      if (sets.length) sets[0].m.userData.spots = spots; return put;
+    };
+    let put = make(start); put(start);
+    return e => { if (fresh) put = make(e); put(slide ? e : 0); };
+  } };
+  return v;
+};
+export const lift = (x, y, z) => new T.Vector3(x, y, z);

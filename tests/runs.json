@@ -1,0 +1,90 @@
+{
+ "by": "node tools/run.mjs",
+ "loads": 19,
+ "forms": [
+  {
+   "form": "sets/hive/room.json",
+   "name": "One hive room, one wall open",
+   "mark": "26a0b0d51980",
+   "worst": { "load": "presses 225", "rest": true, "share": 1.2688, "mm": 24.39 },
+   "moves": 26.76,
+   "runs": [
+    { "load": "presses 0", "rest": true, "share": 0.9149, "mm": 18.61 },
+    { "load": "lifts 0", "rest": true, "share": 0.8725, "mm": 18.42 },
+    { "load": "presses 45", "rest": true, "share": 0.9446, "mm": 22.49 },
+    { "load": "lifts 45", "rest": true, "share": 0.7897, "mm": 17.02 },
+    { "load": "presses 90", "rest": true, "share": 1.19, "mm": 26.76 },
+    { "load": "lifts 90", "rest": true, "share": 1.032, "mm": 20.47 },
+    { "load": "presses 135", "rest": true, "share": 0.956, "mm": 16.64 },
+    { "load": "lifts 135", "rest": true, "share": 1.074, "mm": 22.85 },
+    { "load": "presses 180", "rest": true, "share": 1.0167, "mm": 17.51 },
+    { "load": "lifts 180", "rest": true, "share": 0.8778, "mm": 21.03 },
+    { "load": "presses 225", "rest": true, "share": 1.2688, "mm": 24.39 },
+    { "load": "lifts 225", "rest": true, "share": 1.0129, "mm": 17.94 },
+    { "load": "presses 270", "rest": true, "share": 1.0388, "mm": 22.36 },
+    { "load": "lifts 270", "rest": true, "share": 0.7281, "mm": 16.01 },
+    { "load": "presses 315", "rest": true, "share": 0.7686, "mm": 16.08 },
+    { "load": "lifts 315", "rest": true, "share": 1.0948, "mm": 15.6 },
+    { "load": "snow 0", "rest": true, "share": 0.543, "mm": 10.81 },
+    { "load": "half 0", "rest": true, "share": 0.5043, "mm": 10.16 },
+    { "load": "half 90", "rest": true, "share": 0.4584, "mm": 9.96 }
+   ]
+  },
+  {
+   "form": "forms/box.json",
+   "name": "A box of plates",
+   "mark": "84bef4bcdf93",
+   "worst": { "load": "snow 0", "rest": true, "share": 0.8334, "mm": 15.81 },
+   "moves": 15.83,
+   "runs": [
+    { "load": "presses 0", "rest": true, "share": 0.5126, "mm": 11.46 },
+    { "load": "lifts 0", "rest": true, "share": 0.3766, "mm": 3.41 },
+    { "load": "presses 45", "rest": true, "share": 0.6194, "mm": 11.58 },
+    { "load": "lifts 45", "rest": true, "share": 0.2275, "mm": 2.76 },
+    { "load": "presses 90", "rest": true, "share": 0.7429, "mm": 11.59 },
+    { "load": "lifts 90", "rest": true, "share": 0.3706, "mm": 3.53 },
+    { "load": "presses 135", "rest": true, "share": 0.6724, "mm": 11.56 },
+    { "load": "lifts 135", "rest": true, "share": 0.2541, "mm": 2.75 },
+    { "load": "presses 180", "rest": true, "share": 0.6739, "mm": 11.48 },
+    { "load": "lifts 180", "rest": true, "share": 0.37, "mm": 3.53 },
+    { "load": "presses 225", "rest": true, "share": 0.6745, "mm": 11.56 },
+    { "load": "lifts 225", "rest": true, "share": 0.2565, "mm": 2.75 },
+    { "load": "presses 270", "rest": true, "share": 0.7467, "mm": 11.59 },
+    { "load": "lifts 270", "rest": true, "share": 0.3723, "mm": 3.53 },
+    { "load": "presses 315", "rest": true, "share": 0.6198, "mm": 11.58 },
+    { "load": "lifts 315", "rest": true, "share": 0.2269, "mm": 2.76 },
+    { "load": "snow 0", "rest": true, "share": 0.8334, "mm": 15.81 },
+    { "load": "half 0", "rest": true, "share": 0.8334, "mm": 15.81 },
+    { "load": "half 90", "rest": true, "share": 0.833, "mm": 15.83 }
+   ]
+  },
+  {
+   "form": "forms/shed.json",
+   "name": "A shed of crossed sticks",
+   "mark": "265f07bb5073",
+   "worst": { "load": "presses 90", "rest": true, "share": 3.1854, "mm": 202.19 },
+   "moves": 202.19,
+   "runs": [
+    { "load": "presses 0", "rest": true, "share": 1.4037, "mm": 86.11 },
+    { "load": "lifts 0", "rest": true, "share": 2.5947, "mm": 161.42 },
+    { "load": "presses 45", "rest": true, "share": 0.5635, "mm": 34.6 },
+    { "load": "lifts 45", "rest": true, "share": 1.7565, "mm": 109.38 },
+    { "load": "presses 90", "rest": true, "share": 3.1854, "mm": 202.19 },
+    { "load": "lifts 90", "rest": true, "share": 2.0187, "mm": 127.07 },
+    { "load": "presses 135", "rest": true, "share": 0.5529, "mm": 34.63 },
+    { "load": "lifts 135", "rest": true, "share": 1.7331, "mm": 109.23 },
+    { "load": "presses 180", "rest": true, "share": 1.8187, "mm": 86.16 },
+    { "load": "lifts 180", "rest": true, "share": 2.6353, "mm": 161.43 },
+    { "load": "presses 225", "rest": true, "share": 0.5529, "mm": 34.62 },
+    { "load": "lifts 225", "rest": true, "share": 1.7326, "mm": 109.23 },
+    { "load": "presses 270", "rest": true, "share": 3.184, "mm": 202.19 },
+    { "load": "lifts 270", "rest": true, "share": 2.0177, "mm": 127.06 },
+    { "load": "presses 315", "rest": true, "share": 0.5623, "mm": 34.6 },
+    { "load": "lifts 315", "rest": true, "share": 1.7564, "mm": 109.38 },
+    { "load": "snow 0", "rest": true, "share": 0.4414, "mm": 5.66 },
+    { "load": "half 0", "rest": true, "share": 0.3412, "mm": 4.68 },
+    { "load": "half 90", "rest": true, "share": 0.3453, "mm": 5.2 }
+   ]
+  }
+ ]
+}

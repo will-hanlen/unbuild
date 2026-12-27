@@ -1,0 +1,22 @@
+// necklace: boxes 60 long, 30 high, 40 thick, laid like bricks. Taper plates of 6 and 3 degrees turn the row, nothing else does
+import { box, band, people, sketch, WOOD, DARK, WOOL, range } from '../../draw/sketch.js';
+const { sin, cos, PI, hypot } = Math;
+// shape: turn(s), how far the arch has turned from upright at s of its way, 0 to 1, in half turns. boxes: rows from foot to foot. rings: 60 cm each, all bonded
+function vault(turn, boxes, rings, { at = [0, 0], ry = 0, open = 0 } = {}) {
+  const D = PI / 60, half = Math.ceil((boxes + 1) / 2), odd = boxes % 2 === 0, U = Array(boxes + 1).fill(0), len = rings * 0.6, y0 = 0.12;
+  let sum = 0; for (let i = 0; i < half; i++) { const want = i === half - 1 ? 30 : Math.round(60 * turn(i / boxes)); U[i] = want - sum; sum = want; } // counted in 3 degrees
+  if (odd) U[half - 1] *= 2; for (let i = 0; i < boxes + 1 - half; i++) U[boxes - i] = U[i];
+  let x = 0, y = y0, h = PI / 2; const rows = [], step = (l, f) => { const c = [x + (cos(h) * l) / 2, y + (sin(h) * l) / 2]; f(c, h); x += cos(h) * l; y += sin(h) * l; };
+  for (let i = 0; i <= boxes; i++) { for (let u = U[i]; u > 0; u -= 2) { const k = min2(u); h -= (k * D) / 2; step(k * 0.011, (c, a) => rows.push(['Taper plate', c, a, k * 0.011, i])); h -= (k * D) / 2; } if (i < boxes) step(0.3, (c, a) => rows.push(['Box', c, a, 0.3, i])); }
+  const X = x / 2, put = (px, py, z) => [at[0] + (px - X) * cos(ry) + z * sin(ry), py, at[1] - (px - X) * sin(ry) + z * cos(ry)], out = (a, l) => [-sin(a) * -l, cos(a) * l];
+  for (const [name, [px, py], a, t, i] of rows) { const go = open ? [((px - X) * open) * cos(ry), py * open * 0.8, -(px - X) * open * sin(ry)] : undefined, o = { ry, rz: a - PI / 2, go }, brick = name === 'Box' && i % 2; if (brick) for (const z of [0.15, len - 0.15]) box('Half box', DARK, put(px, py, z), [0.4, t, 0.3], o); for (let r = 0; r < rings - (brick ? 1 : 0); r++) box(name, WOOD, put(px, py, 0.3 + (brick ? 0.3 : 0) + r * 0.6), [0.4, t, 0.6], o); }
+  const line = rows.filter(r => r[0] === 'Box').map(([, [px, py], a]) => [px - sin(a) * 0.2125, py + cos(a) * 0.2125]), loop = [[-0.2125, 0.0125], ...line.map(p => p), [x + 0.2125, 0.0125]];
+  for (let k = 0; k < rings * 3; k++) band('Band', loop.map(([px, py]) => put(px, py, 0.1 + k * 0.2)), 0.0125, { closed: true });
+  for (const px of [0, x]) for (let r = 0; r < rings / 3; r++) box('Sill board', DARK, put(px, 0.0725, 0.9 + r * 1.8), [0.4, 0.095, 1.8], { ry }); return { X, put, len, height: Math.max(...rows.map(r => r[1][1])) };
+}
+const min2 = u => Math.min(2, u), circle = s => s, chain = (w, h, a = 1.9) => { const N = 400, P = range(N + 1, i => { const u = (2 * i) / N - 1; return [(w / 2) * u, h * (1 - (Math.cosh(a * u) - 1) / (Math.cosh(a) - 1))]; }), S = [0]; for (let i = 1; i <= N; i++) S.push(S[i - 1] + hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const t = s => { let i = 1; while (i < N && S[i] < s * S[N]) i++; return (PI / 2 - Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0])) / PI; }; return [t, Math.round((S[N] - 0.66) / 0.3)]; };
+export const views = [
+  sketch('house', 'Vaulted house', 'Six meters wide. Light boxes, laid like bricks in the shape of a hanging chain turned over. Three red bands over every box. Longer means more rows.', () => { const V = vault(...chain(6, 3.1), 12, { open: 0.3 }); for (let i = 0; i < 12; i++) for (let j = 0; j < 6; j++) box('Floor box', WOOL, [-2.125 + j * 0.85, 0.13, i * 0.6 + 0.3], [0.84, 0.2, 0.59]); people([0.6, 5.2, 0.23], [-1, 8.6]); }, { kind: 'test', slide: 'Pull the boxes apart', look: [28, 16] }),
+  sketch('shell', 'The shell', 'Three rings together, then three a little wider, along a curve. From a bench one can crawl under to a hall one can dance in. Where the steps turn, gaps open that no piece closes yet.', () => { let x = 0, z = 0, t = -0.5, last = 0; for (let i = 0; i < 9; i++) { const n = 9 + i * 4, R = (0.3 * n + 0.66) / PI + 0.2; const d = 0.05; if (i) { x += cos(t) * R; z -= sin(t) * R; t += d; x -= cos(t) * R; z += sin(t) * R; } vault(circle, n, 3, { at: [x, z], ry: t }); x += 1.81 * sin(t); z += 1.81 * cos(t); } people([x - 0.6, z - 1.8], [x + 1.5, z + 1.2]); }, { look: [52, 22] }),
+  sketch('gate', 'Gate, eight meters high', 'It has the shape of a hanging chain, turned over, so it wants to stand.', () => { [[7.6, 8], [6.4, 6.6], [5.2, 5.2]].forEach(([w, h], k) => vault(...chain(w, h), 3, { at: [0, k * 2.4] })); people([0.4, 1.6], [-1, 6.2]); }, { look: [22, 8] }),
+];

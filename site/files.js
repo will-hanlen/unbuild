@@ -1,0 +1,18 @@
+// Reads files of the project for the pages. In the single packed file they come from a table (see tools/pack.mjs), else from beside the page
+import { set } from './notes.js';
+const root = new URL('../', import.meta.url), once = new Map(), get = (f, how) => { if (!once.has(f)) once.set(f, how()); return once.get(f); };
+const ask = async f => { const r = await fetch(new URL(f, root)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
+export const text = f => get(f, async () => globalThis.PACKED?.text[f] ?? (await ask(f)).text());
+export const json = async f => JSON.parse(await text(f));
+export const bytes = f => get('bytes ' + f, async () => globalThis.PACKED?.bytes(f) ?? (await ask(f)).arrayBuffer());
+export const module = f => (globalThis.PACKED ? import(PACKED.module(f)) : import(new URL(f, root)));
+export const worker = f => new Worker(globalThis.PACKED ? PACKED.module(f) : new URL(f, root), { type: 'module' });
+// all sets: { id, name, state, line, parts .. }
+export const sets = () => get('sets', async () => Promise.all((await json('sets/order.json')).map(async id => ({ id, ...set(await text(`sets/${id}/set.md`)) }))));
+// the drawings of one set, by the word in their address
+export const drawings = id => get('views ' + id, async () => {
+  if (id === 'others') { const { views } = await module('research/prior.js'); return { draw: views, locks: [], pieces: [], all: new Map(views.map(v => [v.id, v])) }; }
+  const { pieceView } = await module('draw/piece.js'), own = (await sets()).find(s => s.id === id), { views } = await module(`sets/${id}/draw.js`), locks = own.locks === 'none' ? [] : (await module(`sets/${id}/locks.js`)).views;
+  const list = id === 'hive' ? (await module('sets/hive/pieces.js')).CARDS : await json(`sets/${id}/pieces.json`), pieces = list.map(p => ({ ...p, view: p.draw && Object.assign(pieceView(p), { id: 'piece-' + p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }), get size() { return p.size; } }));
+  return { draw: views, locks, pieces, all: new Map([...views, ...locks, ...pieces.map(p => p.view).filter(Boolean)].map(v => [v.id, v])) };
+});

@@ -1,0 +1,10 @@
+[
+  {"name":"Post","size":"270 × 9 × 9","kg":"9.2","wood":"spruce","note":"a groove on two sides, one deeper, and a tongue at each end","long":270,"color":14267004,"look":[48,30],"draw":[{"in":"x","p":[[0,0],[9,0],[9,3],[7,3],[7,6],[9,6],[9,9],[0,9],[0,6],[4.5,6],[4.5,3],[0,3]],"from":10,"to":260},{"in":"x","p":[[4.6,0],[6.9,0],[6.9,9],[4.6,9]],"from":0,"to":10},{"in":"x","p":[[4.6,0],[6.9,0],[6.9,9],[4.6,9]],"from":260,"to":270}]},
+  {"name":"Board","size":"85 × 15 × 3","kg":"1.6","wood":"spruce","note":"half a hole for each key","long":85,"color":14267004,"draw":[{"in":"z","p":[[0,0],[22,0],[22,1.5],[28,1.5],[28,0],[57,0],[57,1.5],[63,1.5],[63,0],[85,0],[85,15],[63,15],[63,13.5],[57,13.5],[57,15],[28,15],[28,13.5],[22,13.5],[22,15],[0,15]],"to":3}]},
+  {"name":"Top board","size":"85 × 8 × 3","kg":"0.9","wood":"spruce","note":"narrow","long":85,"color":14267004,"draw":[{"in":"z","p":[[0,0],[85,0],[85,8],[0,8]],"to":3}]},
+  {"name":"Key","size":"6 × 3 × 2","kg":"0.03","note":"oak, stops sliding","long":6,"color":13193006,"draw":[{"in":"z","p":[[0,0],[6,0],[6,3],[0,3]],"to":2}]},
+  {"name":"Filler strip","size":"90 × 4 × 2.5","kg":"0.38","wood":"spruce","note":"closes the deep groove","long":90,"color":13193006,"draw":[{"in":"z","p":[[0,0],[90,0],[90,4],[0,4]],"to":2.5}]},
+  {"name":"Wedge","note":"a pair, presses the wall","long":16,"color":13193006,"draw":[{"in":"z","p":[[0,0],[16,0],[16,1.4],[0,4]],"to":4},{"in":"z","p":[[1.92,5],[17.92,2.4],[17.92,6.4],[1.92,6.4]],"to":4}]},
+  {"name":"Sill","size":"180 × 12 × 9","kg":"8.2","wood":"spruce","long":180,"color":12158281,"draw":[{"in":"z","p":[[0,0],[180,0],[180,12],[0,12]],"to":9}]},
+  {"name":"Beam","size":"180 × 15 × 9","kg":"10.2","wood":"spruce","note":"a little over 10 kg, must become shorter","long":180,"color":15324067,"draw":[{"in":"z","p":[[0,0],[180,0],[180,15],[0,15]],"to":9}]}
+]

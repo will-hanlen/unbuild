@@ -1,0 +1,165 @@
+# Decisions
+
+Choices already made. To change one, add a new entry and set the old one to `status: replaced by N..`.
+
+## N01 Search for sets, not for one design
+status: holds
+day: 2026-12-27
+
+The project compares sets of pieces by what they can build. Any single design is only one candidate.
+
+## N02 A set is the shapes of its pieces and what they are made of
+status: holds
+day: 2026-12-27
+
+Everything else, such as weight, strength and price, is worked out from these two.
+
+## N03 Each kind of building may use the set that suits it
+status: holds
+day: 2026-12-27
+
+Sets may differ, but should be able to join through one shared lock.
+
+## N04 Structure first
+status: holds
+day: 2026-12-27
+
+First the frame that stands. Then insulation, water, power, and much later food.
+
+## N05 Always two sets in work
+status: holds
+day: 2026-12-27
+
+One goes deep, one is new and starts from an idea in nature. Quick looks first; trying an idea must take minutes.
+
+## N06 Wood only, joined without steel
+status: holds
+day: 2026-12-27
+
+Only the anchors in the ground may be steel. Parts cut by computer are fine if they are simple to make and can be used again.
+
+## N07 No piece above 10 kg
+status: holds
+day: 2026-12-27
+
+So that one person can carry any piece.
+
+## N08 At most 40 kinds of piece
+status: holds
+day: 2026-12-27
+
+Counted by outline and holes. Fewer is better, but do not drop a useful piece only to lower the count.
+
+## N09 Nothing is cut on site
+status: holds
+day: 2026-12-27
+
+Roofs and slopes come from whole pieces. Boards slide past each other, cloth folds.
+
+## N10 Walls, floors and furniture are changed by hand, from inside
+status: holds
+day: 2026-12-27
+
+The frame may take two to four people and one shared tool.
+
+## N11 Judge a frame by how it changes
+status: holds
+day: 2026-12-27
+
+The test is to add a room, open a wall or add a storey, not only to leave a piece out.
+
+## N12 Looking after it once a year is fine
+status: holds
+day: 2026-12-27
+
+Tightening wedges and straps once a year. A lean of 2 cm for each storey in the worst storm is fine too.
+
+## N13 Skin, insulation and frame are separate
+status: holds
+day: 2026-12-27
+
+The skin works like a good rain jacket, in parts that can be replaced one by one. It ties to the frame, not to the ground. Pipes and wires stay in sight.
+
+## N14 Any angle is welcome
+status: holds
+day: 2026-12-27
+
+Six-sided rooms, slopes and curves are fine if they are simpler or better. Large gaps between storeys are fine too.
+
+## N15 Large, high rooms
+status: holds
+day: 2026-12-27
+
+Indoor windows and balconies that look through several storeys.
+
+## N16 Grow like a hill
+status: holds
+day: 2026-12-27
+
+The long aim is a small town that grows wide as it grows tall. Start with single houses, a village, and buildings for fewer than 50 people.
+
+## N17 Large sails are only for shade
+status: holds
+day: 2026-12-27
+
+They stand between buildings and come down before a storm.
+
+## N18 Calculate loads where they really act
+status: holds
+day: 2026-12-27
+
+Before calling a frame promising: loads on the sticks themselves, the joint added up, the whole knot drawn, few ends in each knot.
+
+## N19 Joints must work when loose
+status: holds
+day: 2026-12-27
+
+Wood warps and shrinks. Prefer joints that are pushed in and wedged, or squeezed by a lever, over ones that need an exact fit.
+
+## N20 Drawings are plain
+status: holds
+day: 2026-12-27
+
+Pieces in fixed colors on a blue ground. The same piece has the same color everywhere. No trees, props or pretty light.
+
+## N21 The site uses few and simple words
+status: holds
+day: 2026-12-27
+
+An outsider must understand every sentence. No slogans, no jargon, no stories from our own work.
+
+## N22 Everything that can be shown is a live drawing
+status: holds
+day: 2026-12-27
+
+Drawn only when it is on the screen, so the first page loads fast.
+
+## N23 Order of a set page
+status: holds
+day: 2026-12-27
+
+Name, what it could build, how it locks, the pieces, closed sections, and at the end only the drawings that have not been shown above.
+
+## N24 No page that ranks the sets
+status: holds
+day: 2026-12-27
+
+Each set page says how far it is. There is no fair measure yet, see [[Q08]].
+
+## N25 No build step
+status: holds
+day: 2026-12-27
+
+The files in this folder are the site. `tools/pack.mjs` makes a single file for sending, nothing depends on it.
+
+## N26 Our own solver, in plain JavaScript with a small part in WebAssembly
+status: holds
+day: 2026-12-27
+
+It is as fast in the browser as the best library we tried, and 5.6 KB. The library would add 380 KB and a stricter license.
+
+## N27 The project is called unbuild
+status: holds
+day: 2026-12-27
+
+The folder, the site and the address use this name.
