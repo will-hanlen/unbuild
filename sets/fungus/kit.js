@@ -10,6 +10,8 @@ const solid = (w, h, d) => new T.BoxGeometry(w, h, d).translate(w / 2, h / 2, d 
 const cache = {}, geo = new Proxy(cache, { get: (c, n) => (c[n] ??= HOUSE[n] ? HOUSE[n][2]() : shape(by[n].draw)) });
 // which way the length, the width and the thickness of a piece point
 const turn = (x, y, z) => new T.Matrix4().makeBasis(V(...x), V(...y), V(...z)), FLAT = turn([1, 0, 0], [0, 1, 0], [0, 0, 1]), STANDS = turn([0, 1, 0], [0, 0, 1], [1, 0, 0]), REACHES = turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]), FACES = turn([1, 0, 0], [0, 0, 1], [0, -1, 0]), BACKS = turn([1, 0, 0], [0, 0, -1], [0, 1, 0]), TURNED = turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]);
+// a set that shares these holes brings its own pieces: more planks { length: name }, and more shapes { id: [name, color, () => shape] }
+export const more = (list, planks = {}, shapes = {}) => { for (const p of list) by[p.name] ??= p; Object.assign(PLANK, planks); Object.assign(HOUSE, shapes); };
 export const WALL = { back: (x, z) => FLAT.clone().setPosition(x, 0, z), left: (x, z) => turn([0, 0, -1], [0, 1, 0], [1, 0, 0]).setPosition(x, 0, z), right: (x, z) => turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]).setPosition(x, 0, z), front: (x, z) => turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]).setPosition(x, 0, z) };
 export class Kit {
   constructor() { this.list = []; this.go = undefined; this.wall(FLAT); }
@@ -26,6 +28,8 @@ export class Kit {
     const head = to > 0 ? end(a) - 8 : far(b) + 8, tail = to > 0 ? far(b) + 24 * least : end(a) - 24 * least; this.put(long ? 'Long pin' : 'Pin', to > 0 ? FLAT : TURNED, x + head, y - 20, z - to * 20).put('Key', FLAT, x + tail + (to > 0 ? 3 : -11), y - 30, z - 6);
   }
   #stand(i, z, L, go) { const last = this.go; this.go = go; this.put(PLANK[L], STANDS, i * BAY - 12, 0, z); for (let y = 40; y < L; y += 80) for (const d of [40, 120]) this.held.add([i, 0, y, z + d].join()); this.go = last; }
+  // a plank standing on line i in one of the three places side by side, from height y
+  plank(i, slot, z, y, L) { this.put(PLANK[L], STANDS, i * BAY - 12 + 24 * slot, y, z); for (let h = 40; h < L; h += 80) for (const d of [40, 120]) this.held.add([i, slot, y + h, z + d].join()); return this; }
   // an upright or a leg on line i. Where two are asked for, the longer one stands
   leg(i, z, L) { const k = i + ',' + z; if (!(this.mid.get(k)?.[2] >= L)) this.mid.set(k, [i, z, L, this.go]); return this; }
   uprights(a, b) { for (let i = a; i <= b; i++) { this.leg(i, 0, 2320).put('Head', turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]), i * BAY + 36, 2240, 0); for (const d of [40, 120]) { this.pin(i, 2280, d); this.held.add([i, 1, 2280, d].join()); } } return this; }
