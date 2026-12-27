@@ -108,7 +108,8 @@ const REPO = 'https://github.com/will-hanlen/unbuild', X = 'https://x.com/migrev
 function collaborate() {
   return `<h1>Collaborate</h1><p class="lead">Look around, try it, and tell us what you think.</p>
   <h2>Talk to us</h2><p>On X: ${out(X, '@migrev_dolseg')}</p>
-  <h2>Run it yourself</h2><p>The whole project is on GitHub: ${out(REPO, 'will-hanlen/unbuild')}. The site, the drawings and the simulator run on your own computer, with nothing to install.</p><p>${out(REPO + '#run-it', 'How to run it')}</p>`;
+  <h2>Run it yourself</h2><p>The whole project is on GitHub: ${out(REPO, 'will-hanlen/unbuild')}. The site, the drawings and the simulator run on your own computer, with nothing to install.</p><p>${out(REPO + '#run-it', 'How to run it')}</p>
+  <h2>License</h2><p>${out(REPO + '/blob/main/LICENSE', 'MIT')}: use it, change it and share it freely. Photographs by others keep their own licenses, named beside them.</p>`;
 }
 export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board, collaborate };
 // what stands on the tab, and in a list of search results
