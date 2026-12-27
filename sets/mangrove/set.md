@@ -80,6 +80,8 @@ Not solved: the last holes are 4 cm from the end of a plank. The building rule a
 - Stairs to the balcony
 - Many small parts: more than 400 pins for four bays, each with a key
 - Foot stones of about 20 kg, twice our limit. Perhaps two flat ones
+- Pins in rows 8 cm apart: a key needs 5 cm below its pin, so the lower pin has to be out first
+- The lower pins of a window sit behind the railing. They have to be let down between railing and window
 - Twenty windows of 9 kg, moved twice a year: a day of work for several people
 
 ## Pieces

@@ -10,7 +10,10 @@ const groove = () => slab([[[-100, 0], [-100, -100], [100, -100], [100, 0], [20,
 const board = (at, o) => box('Board', RED, at, [1, 0.5, 0.02], o), cone = d => C([[join([wholeBlock(-1)])], [conePin(), e => lift(d * e, 0, 0)]]);
 // a cloth 4 mm thick that runs up at a slant, and beside it a wedge that is wider at its upper end. As in sets/batwing/locks.js, where the corner stands 3 mm in the cloth from the beginning
 const cloth = () => slab([[[26, 424], [70, 300], [74, 300], [30, 424]]], 0, 640).rotateX(-Math.PI / 2).scale(1, 1, -1), wedge = (z, x = 0) => slab([[[24 + x, 0], [44 + x, 0], [68 + x, 240], [24 + x, 240]]], z, z + 40);
+// a block joined from two halves, and a blade 6 mm thick in front of the seam between them
+const halves = () => join([slab([rect(-100, 0, 200, 60)], 0, 100), slab([rect(-100, -60, 200, 60)], 0, 100)]), blade = () => slab([rect(-50, -3, 100, 6)], 101, 200);
 export const HIT = {
+  'a blade goes into a joined block, exactly along the seam': C([[halves()], [blade(), e => lift(0, 0, -50 * e)]]),
   'the corner of a wedge moves 3 mm into a thin cloth': C([[cloth()], [wedge(276, -8), e => lift(8 * e, 0, 0)]]),
   'a thin board jumps over another in a fiftieth of a second': S(() => { board([0, 1, 0]); board([0, 1, 1], { go: [0, 0, -2], when: [0.5, 0.503] }); }),
   'two sheets of cloth, 2 mm thick, go through each other': S(() => { const q = z => [[[0, 1, z], [1, 1, z], [1, 2, z], [0, 2, z]]]; sheet('Cloth', RED, q(0), 0.002); sheet('Cloth', RED, q(0.5), 0.002, { go: [0, 0, -1] }); }),

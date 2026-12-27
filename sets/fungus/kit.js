@@ -74,14 +74,3 @@ export const changing = (id, name, text, make, plan, { loose = () => false, ...o
   const [A, B] = make().map(k => k.done().list), still = l => new Set(l.filter(q => !loose(q, middle(q))).map(same)), inA = still(A), inB = still(B), out = A.filter(q => inB.has(same(q))), a = A.filter(q => !inB.has(same(q))), b = B.filter(q => !inA.has(same(q)));
   plan({ a, b, middle, move: (q, list, to) => { const turn = to && new T.Matrix4().extractRotation(to.base).multiply(new T.Matrix4().extractRotation(q.base).invert()); out.push({ ...q, move: steps(q, list, turn && Math.abs(turn.elements[0] + turn.elements[5] + turn.elements[10] - 3) > 1e-6 ? turn : null) }); } });
   return { geo: cache, list: out }; })(), { ...o, built: [0, 1] }); };
-export const rebuild = (A, B) => {
-  const a = A.done().list, b = B.done().list, at = m => V(0, 0, 0).setFromMatrixPosition(m), [p, q, u, v, S] = [V(), V(), new T.Quaternion(), new T.Quaternion(), V(1, 1, 1)], pairs = [], left = { a: [], b: [] };
-  for (const n of new Set([...a, ...b].map(x => x.shape))) { const X = a.filter(x => x.shape === n), Y = b.filter(x => x.shape === n), all = X.flatMap(x => Y.map(y => [at(x.base).distanceTo(at(y.base)) + (x.base.elements[1] === y.base.elements[1] ? 0 : 1), x, y])).sort((c, d) => c[0] - d[0]), used = new Set(); if (HOUSE[n] && HOUSE[n][0] === null) { left.a.push(...X); left.b.push(...Y); continue; }
-    for (const [d, x, y] of all) if (!used.has(x) && !used.has(y)) { used.add(x).add(y); pairs.push([x, y, d]); } left.a.push(...X.filter(x => !used.has(x))); left.b.push(...Y.filter(y => !used.has(y))); }
-  const go = pairs.filter(x => x[2] > 1).length, only = l => l.filter(x => x.name && !/in$|Key|Ring/.test(x.name)).map(x => x.name); let k = 0; const list = pairs.map(([x, y, d]) => ({ x, y, d, when: d > 1 ? (0.55 * k++) / go : 0 }));
-  return { left: { a: only(left.a), b: only(left.b) }, moved: pairs.filter(([x, , d]) => d > 1 && !/in$|Key|Ring/.test(x.name)).length, at(e) {
-    const some = (l, f) => (f <= 0 ? [] : l.map(x => ({ ...x, base: x.base.clone().multiply(new T.Matrix4().makeScale(f, f, f)) })));
-    return { geo: cache, list: [...list.map(({ x, y, d, when }) => { if (d <= 1 || e <= 0) return x; const t = Math.min(1, Math.max(0, (e - when) / 0.45)), s = t * t * (3 - 2 * t); x.base.decompose(p, u, S); y.base.decompose(q, v, S); p.lerp(q, s).y += Math.sin(Math.PI * s) * Math.min(700, d / 2); u.slerp(v, s); return { ...x, base: new T.Matrix4().compose(p, u, S.set(1, 1, 1)) }; }), ...some(left.a, 1 - 2 * e), ...some(left.b, 2 * e - 1)] };
-  } };
-};
-export const moving = (id, name, text, make, o) => { let r; return draw(id, name, text, e => (r ??= rebuild(...make())).at(e), { ...o, fresh: true }); };

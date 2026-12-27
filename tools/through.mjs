@@ -18,11 +18,14 @@ const { abs, max, min, hypot, ceil, round, sqrt } = Math, root = fileURLToPath(n
 
 // ---- shapes: each is a set of cells without inward corners, { P: corners, N: [x, y, z, d] planes that hold it, E: directions of edges }, and the triangles of its skin
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], unit = v => { const l = hypot(...v); return l < 1e-7 ? null : [v[0] / l, v[1] / l, v[2] / l]; };
-const same = (list, v, both) => list.some(w => { const d = w[0] * v[0] + w[1] * v[1] + w[2] * v[2]; return (both ? abs(d) : d) > 0.99999; });
+const same = (list, v, both) => list.some(w => { const d = w[0] * v[0] + w[1] * v[1] + w[2] * v[2]; return both ? abs(d) > 0.99999 : d > 0.9999995; });
 function cell(P, normals, edges) { const N = [], E = []; for (const n of normals) if (n && !same(N, n)) N.push(n); for (const e of edges) if (e && !same(E, e, true)) E.push(e); return { P, N: N.map(n => [...n, max(...P.map(p => p[0] * n[0] + p[1] * n[1] + p[2] * n[2]))]), E }; }
 // a cell from two outlines with equally many corners, one above the other
 function between(lo, hi) {
   const n = lo.length, P = [...lo, ...hi], mid = P.reduce((s, p) => [s[0] + p[0] / P.length, s[1] + p[1] / P.length, s[2] + p[2] / P.length], [0, 0, 0]), N = [], E = [];
+  // not pushed straight: the sides can be twisted, so the planes are those of the hull around all corners
+  const w = minus(hi[0], lo[0]); if (hi.some((p, i) => hypot(...minus(minus(p, lo[i]), w)) > 1e-3)) { for (let i = 0; i < 2 * n; i++) for (let j = i + 1; j < 2 * n; j++) { for (let k = j + 1; k < 2 * n; k++) { const v = unit(cross(minus(P[j], P[i]), minus(P[k], P[i]))); if (!v) continue; const d = v[0] * P[i][0] + v[1] * P[i][1] + v[2] * P[i][2]; let up = true, down = true; for (const p of P) { const h = v[0] * p[0] + v[1] * p[1] + v[2] * p[2] - d; if (h > 1e-3) up = false; if (h < -1e-3) down = false; if (!up && !down) break; } if (up) N.push(v); if (down) N.push(v.map(x => -x)); } } const c = cell(P, N, []), on = P.map(p => c.N.map((m, k) => (m[3] - m[0] * p[0] - m[1] * p[1] - m[2] * p[2] < 2e-3 ? k : -1)).filter(k => k >= 0)); // an edge lies in two planes
+    return cell(P, N, P.flatMap((p, i) => P.slice(i + 1).map((q, j) => (on[i].filter(k => on[i + 1 + j].includes(k)).length > 1 ? unit(minus(q, p)) : null)))); }
   const face = (a, b, c) => { const v = unit(cross(minus(b, a), minus(c, a))); if (!v) return; const m = minus(a, mid); N.push(v[0] * m[0] + v[1] * m[1] + v[2] * m[2] < 0 ? v.map(x => -x) : v); };
   for (let i = 0; i < n; i++) { const j = (i + 1) % n; face(lo[i], lo[j], hi[j]); face(lo[i], hi[j], hi[i]); if (i && j) { face(lo[0], lo[i], lo[j]); face(hi[0], hi[i], hi[j]); } E.push(unit(minus(lo[j], lo[i])), unit(minus(hi[j], hi[i])), unit(minus(hi[i], lo[i]))); }
   return cell(P, N, E);
@@ -54,7 +57,18 @@ export function shapeOf(g, k) {
     const parts = new Map(); for (let i = from; i < to; i += 3) if (!done[i / 3]) { const t = [id[i], id[i + 1], id[i + 2]]; if (new Set(t).size < 3) continue; const r = of(t[0]); (parts.get(r) ?? parts.set(r, []).get(r)).push(t); }
     for (const F of parts.values()) solid(F, V, cells, g); }
   }
-  const wide = c => min(...c.N.map(([x, y, z, d]) => d - min(...c.P.map(q => q[0] * x + q[1] * y + q[2] * z)))), S = { cells, skin, thin: max(...cells.map(wide)), box: boxOf(cells.flatMap(c => c.P)) }; if (!by) MADE.set(g, (by = {})); return (by[k] = S);
+  const wide = c => min(...c.N.map(([x, y, z, d]) => d - min(...c.P.map(q => q[0] * x + q[1] * y + q[2] * z)))), S = { cells, skin: cells.length > 1 ? outside(skin, cells) : skin, thin: max(...cells.map(wide)), box: boxOf(cells.flatMap(c => c.P)) }; if (!by) MADE.set(g, (by = {})); return (by[k] = S);
+}
+// where the parts of a joined shape meet, their faces lie inside the wood. What counts as skin is only what has air on one side: a tenth of a millimeter in front of it, or behind it
+function outside(skin, cells) {
+  const boxes = cells.map(c => boxOf(c.P)), D = 0.1, cut = (F, n, d, in_) => { const out = []; for (let i = 0; i < F.length; i++) { const p = F[i], q = F[(i + 1) % F.length], x = (n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - d) * in_, y = (n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - d) * in_; if (x <= 0) out.push(p); if ((x < 0 && y > 0) || (x > 0 && y < 0)) { const f = x / (x - y); out.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f]); } } return out; }, area = F => { let a = 0; for (let i = 2; i < F.length; i++) a += hypot(...cross(minus(F[i - 1], F[0]), minus(F[i], F[0]))) / 2; return a; };
+  return skin.flatMap(t => { const m = unit(cross(minus(t[1], t[0]), minus(t[2], t[0]))); if (!m) return []; const kept = [];
+    for (const s of [D, -D]) { const v = m.map(x => x * s), b = shifted(boxOf(t), [...v]); let left = [t], hurt = false;
+      for (let k = 0; k < cells.length && left.length; k++) { if (apart([b[0] - 1e-3, b[1] - 1e-3, b[2] - 1e-3, b[3] + 1e-3, b[4] + 1e-3, b[5] + 1e-3], boxes[k])) continue; const next = [];
+        for (let F of left) { if (cells[k].N.some(([x, y, z, d]) => { const e = d - (x * v[0] + y * v[1] + z * v[2]) - 0.01; return F.every(p => x * p[0] + y * p[1] + z * p[2] > e); })) { next.push(F); continue; } const parts = []; /* it only touches */ for (const [x, y, z, d] of cells[k].N) { const e = d - (x * v[0] + y * v[1] + z * v[2]), o = cut(F, [x, y, z], e, -1); if (o.length > 2 && area(o) > 1e-4) parts.push(o); F = cut(F, [x, y, z], e, 1); if (F.length < 3 || area(F) < 1e-4) { F = null; break; } } if (F) hurt = true; next.push(...parts); }
+        left = next; }
+      if (!hurt) return [t]; kept.push(...left); }
+    return kept.flatMap(F => F.slice(2).map((p, i) => [F[0], F[i + 1], p])); });
 }
 // one closed part made of triangles: without hollows, or an outline pushed straight along
 function solid(F, V, cells, g) {
@@ -147,9 +161,10 @@ function between4(all, o) {
   }
   unsure.n++; return [low, at.slice(0, 3).map((v, i) => v + o[i])];
 }
-const AROUND = [-1, 0, 1].flatMap(x => [-1, 0, 1].flatMap(y => [-1, 0, 1].map(z => [x, y, z]))).filter(v => v.some(Boolean)).map(v => v.map(x => x / hypot(...v)));
+const AROUND1 = [-1, 0, 1].flatMap(x => [-1, 0, 1].flatMap(y => [-1, 0, 1].map(z => [x, y, z]))).filter(v => v.some(Boolean)).map(v => v.map(x => x / hypot(...v)));
+const AROUND = [0, 1, 2].flatMap(k => { const a = 0.55 * k, b = 0.35 * k, c = Math.cos(a), s = Math.sin(a), e = Math.cos(b), f = Math.sin(b); return AROUND1.map(([x, y, z]) => { const X = x * c - y * s, Y = x * s + y * c; return [X * e + z * f, Y, z * e - X * f]; }); });
 // the largest new ball in two cells at one moment. a, b: solids, A, B: all solids of the two pieces, built: the moves at which the drawing is a finished building. No chance in it: the same question has one answer
-function ball(a, b, A, B, ca, cb, move, built, enough) {
+function ball(a, b, A, B, ca, cb, move, built, enough, limit = 0) {
   const x = ca.box, moved = move[0] ? boxOf(ca.P.map(p => go(move, p))) : shifted(x, [...move[1], ...move[1]]), lo = [0, 1, 2].map(i => max(moved[i], cb.box[i])), hi = [0, 1, 2].map(i => min(moved[i + 3], cb.box[i + 3])); if (hi.some((v, i) => v < lo[i])) return null; const mid = lo.map((v, i) => (v + hi[i]) / 2), here = [...lo, ...hi];
   // a plane that goes along with a move
   const along = ([R, d], n) => { const v = R ? go([R, [0, 0, 0]], n) : n; return [v[0], v[1], v[2], n[3] + v[0] * d[0] + v[1] * d[1] + v[2] * d[2]]; }, planes = [...cb.N, ...ca.N.map(n => along(move, n))];
@@ -166,7 +181,7 @@ function ball(a, b, A, B, ca, cb, move, built, enough) {
   if (!at) return null; if (best * 2 > enough || (a.cells.length === 1 && b.cells.length === 1 && !old.length)) return [best * 2, at];
   // a ball can reach over the border of two cells of one solid, and past an old corner: from here on in small steps to all sides
   const worth = p => { const q = back(move, p); let f = min(within(b, p, best), within(a, q, best)); if (f <= best) return f; for (const h of built) { const u = go(h, q), v = back(h, p); for (const s of B) { f = min(f, -within(s, u)); if (f <= best) return f; } for (const s of A) { f = min(f, -within(s, v)); if (f <= best) return f; } } return f; };
-  for (let r = max(1, best), n = 0; r > 0.1 && n < 40; n++) { let better = false; for (const d of AROUND) { const p = [at[0] + d[0] * r, at[1] + d[1] * r, at[2] + d[2] * r], f = worth(p); if (f > best + 0.01) { best = f; at = p; better = true; break; } } if (!better) r *= 0.5; if (best * 2 > enough) break; }
+  for (let r = max(1, best), n = 0; r > 0.1 && n < 40; n++) { let better = false; for (let i = 0; i < (best * 4 > limit ? 78 : 26); i++) { const d = AROUND[i]; /* more directions where it comes near the limit */ const p = [at[0] + d[0] * r, at[1] + d[1] * r, at[2] + d[2] * r], f = worth(p); if (f > best + 0.01) { best = f; at = p; better = true; break; } } if (!better) r *= 0.5; if (best * 2 > enough) break; }
   return [best * 2, at];
 }
 
@@ -198,16 +213,17 @@ function pairs(look_, all, S, soft, Tm, D, turns, built) {
   const limitOf = (a, b) => min(LIMIT, thin(a) / 2, thin(b) / 2);
   const test = (a, b, ways, made, key) => { // ways: [[move at the beginning, shift along the stretch, part of the stretch -> place of the slider]]
     const limit = limitOf(a, b); let worst = null, begins = 1; const list = [];
-    for (const [move, way, when] of ways) for (const ca of a.solid.cells) { const A = move[0] ? turned(ca, move[0]) : ca, w = shifted(A.box, [0, 1, 2].map(i => move[1][i] + min(0, way[i])).concat([0, 1, 2].map(i => move[1][i] + max(0, way[i])))); if (apart(w, b.solid.box)) continue; for (const cb of b.solid.cells) { if (apart(w, cb.box)) continue; const r = meet(A, cb, move[1], way); if (r && r[3] > limit * 0.5) list.push([ca, cb, move, way, r, when]); } }
+    const far = (c, move, way) => { const m = go(move, c.mid), r = c.far; return apart([0, 1, 2].map(i => m[i] - r + min(0, way[i])).concat([0, 1, 2].map(i => m[i] + r + max(0, way[i]))), b.solid.box); }, round_ = c => { if (c.far === undefined) { const x = c.box; c.mid = [0, 1, 2].map(i => (x[i] + x[i + 3]) / 2); c.far = hypot(x[3] - x[0], x[4] - x[1], x[5] - x[2]) / 2 + 1e-6; } return c; }; // however a piece turns, it stays in the ball around it
+    for (const [move, way, when] of ways) if (!move[0] || !far(round_(a.solid), move, way)) for (const ca of a.solid.cells) { if (move[0] && far(round_(ca), move, way)) continue; const A = move[0] ? turned(ca, move[0]) : ca, w = shifted(A.box, [0, 1, 2].map(i => move[1][i] + min(0, way[i])).concat([0, 1, 2].map(i => move[1][i] + max(0, way[i])))); if (apart(w, b.solid.box)) continue; for (const cb of b.solid.cells) { if (apart(w, cb.box)) continue; const r = meet(A, cb, move[1], way); if (r && r[3] > limit * 0.5) list.push([ca, cb, move, way, r, when]); } }
     list.sort((p, q) => q[4][3] - p[4][3]); const full = min(thin(a), thin(b)) * 0.9; let left = 400, was = null; // was: the largest ball in the overlap of the built state
     const first = () => { let d = 0; for (const m of made) for (const x of a.all) for (const y of b.all) for (const ca of x.solid.cells) for (const cb of y.solid.cells) { const r = meet(m[0] ? turned(ca, m[0]) : ca, cb, m[1], [0, 0, 0]); if (!r || r[3] <= d) continue; const w = ball(x.solid, y.solid, [], [], ca, cb, m, [], Infinity); if (w) d = max(d, w[0]); } return d; };
-    for (const [ca, cb, move, way, [lo, hi, mid, d], when] of list) { if (left-- < 0) break; const some = way[0] || way[1] || way[2] ? [mid, lo + (hi - lo) * 0.02, lo + (hi - lo) * 0.12, lo + (hi - lo) * 0.25, lo + (hi - lo) * 0.5, lo + (hi - lo) * 0.75, lo + (hi - lo) * 0.88, hi - (hi - lo) * 0.02] : [0]; for (const s of some) { const m = [move[0], move[1].map((v, i) => v + way[i] * s)], t = when(s); let r = ball(a.solid, b.solid, a.all.map(x => x.solid), b.all.map(x => x.solid), ca, cb, m, made, full);
+    for (const [ca, cb, move, way, [lo, hi, mid, d], when] of list) { if (left-- < 0) break; const some = way[0] || way[1] || way[2] ? [mid, lo + (hi - lo) * 0.02, lo + (hi - lo) * 0.12, lo + (hi - lo) * 0.25, lo + (hi - lo) * 0.5, lo + (hi - lo) * 0.75, lo + (hi - lo) * 0.88, hi - (hi - lo) * 0.02] : [0]; for (const s of some) { const m = [move[0], move[1].map((v, i) => v + way[i] * s)], t = when(s); let r = ball(a.solid, b.solid, a.all.map(x => x.solid), b.all.map(x => x.solid), ca, cb, m, made, full, limit);
       if (!(r?.[0] > limit) && d > limit) { was ??= first(); if (d > was * 1.05 + limit) { r = ball(a.solid, b.solid, [], [], ca, cb, m, [], Infinity); if (r) r = [r[0] - was * 1.05, r[1]]; } }
       if (r && r[0] > limit) { begins = min(begins, t); if (!worst || r[0] > worst[0]) worst = [r[0], t, r[1]]; } } if (worst && worst[0] > full) break; }
     return worst && { deep: worst[0], at: worst[1], from: begins, limit, p: worst[2] };
   };
   for (let p = 0; p < bodies.length; p++) for (let q = p + 1; q < bodies.length; q++) { const A = bodies[p].L.length > bodies[q].L.length ? bodies[q] : bodies[p], B = A === bodies[p] ? bodies[q] : bodies[p]; if (A.turns || B.turns) { turning(A, B); continue; }
-    const R = Tm.map((_, j) => minus(A.at(j), B.at(j))), W = stretches(R), made = built.map(t => [null, R[round(t * STEPS)]]); if (!W.length) continue; const range = [0, 1, 2].map(i => min(...R.map(r => r[i]))).concat([0, 1, 2].map(i => max(...R.map(r => r[i])))); const cand = []; both(A.tree, B.tree, range, (a, b) => cand.push([a, b]));
+    const R = Tm.map((_, j) => minus(A.at(j), B.at(j))), made = built.map(t => [null, R[round(t * STEPS)]]), range = [0, 1, 2].map(i => min(...R.map(r => r[i]))).concat([0, 1, 2].map(i => max(...R.map(r => r[i])))); const cand = []; both(A.tree, B.tree, range, (a, b) => cand.push([a, b])); if (!cand.length) continue; const W = stretches(R);
     for (const [a, b] of cand) { const near = W.filter(([i, j]) => !apart(shifted(a.box, [0, 1, 2].map(k => min(R[i][k], R[j][k])).concat([0, 1, 2].map(k => max(R[i][k], R[j][k])))), b.box)); if (!near.length) continue;
       const single = a.all.length + b.all.length === 2, key = single && alike(a, b, near.flatMap(([i, j]) => [R[i], minus(R[j], R[i]), [i, j, 0]]), built.length > 1 || built[0] ? made.map(m => m[1]) : []); let r = key ? seen.get(key) : undefined; if (r === undefined) { r = test(a, b, near.map(([i, j]) => [[null, R[i]], minus(R[j], R[i]), s => { const w = minus(R[j], R[i]), l = w[0] ** 2 + w[1] ** 2 + w[2] ** 2, on = m => { const v = minus(R[m], R[i]); return (v[0] * w[0] + v[1] * w[1] + v[2] * w[2]) / l; }; let m = i; while (m + 1 < j && on(m + 1) < s) m++; const a = on(m), b = on(m + 1); return Tm[m] + (Tm[1] - Tm[0]) * (b > a ? max(0, min(1, (s - a) / (b - a))) : 1); }]), made); if (key) seen.set(key, r); }
       if (r) note(a, b, r.at, r.deep, r.limit, r.from, r.p);  } }
@@ -250,12 +266,12 @@ export async function drawings(want = []) {
 }
 export const told = (at, h) => `${at}: ${h.a} runs through ${h.b}, ${h.deep.toFixed(0)} mm deep at ${h.at.toFixed(2)} of the slider, from ${h.from.toFixed(2)}${h.n > 1 ? ` (${h.n} such pairs)` : ''}${h.where ? `, near ${h.where.join(' ')}` : ''}`;
 // two workers take one drawing after the other. each(at, hits, seconds) is told as soon as one is done -> Map: at -> hits
-export async function every(want = [], each = () => {}, { workers = 2, skip = [] } = {}) {
-  const all = (await drawings(want)).map(d => d.at).filter(a => !skip.includes(a)), heavy = /^(hive|coral|cuttlebone|sewn|mangrove|batwing|pinecone|fungus)/, queue = [...all.filter(a => heavy.test(a)), ...all.filter(a => !heavy.test(a))], out = new Map(), odd = new Set();
-  await Promise.all(Array.from({ length: Math.min(workers, queue.length) }, () => new Promise((done, no) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: 'through' }), next = () => (queue.length ? w.postMessage(queue.shift()) : (w.terminate(), done())); w.on('error', no); w.on('message', m => { if (m.ready) return next(); out.set(m.at, m.hits); if (m.odd) odd.add(m.at); each(m.at, m.hits, m.s); next(); }); })));
-  return { hits: new Map(all.map(a => [a, out.get(a)])), odd };
+export async function every(want = [], each = () => {}, { workers = 2, proof = false } = {}) {
+  const all = (await drawings(want)).map(d => d.at), first = /^(mangrove\/seasons|necklace\/house|cuttlebone\/house)$/, heavy = /^(hive|coral|cuttlebone|sewn|mangrove|batwing|pinecone|fungus)/, rank = a => (first.test(a) ? 0 : heavy.test(a) ? 1 : 2), queue = [...(proof ? ['prove'] : []), ...[0, 1, 2].flatMap(n => all.filter(a => rank(a) === n))]; let proved = null; const out = new Map(), odd = new Set();
+  await Promise.all(Array.from({ length: Math.min(workers, queue.length) }, () => new Promise((done, no) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: 'through' }), next = () => (queue.length ? w.postMessage(queue.shift()) : (w.terminate(), done())); w.on('error', no); w.on('message', m => { if (m.ready) return next(); if (m.proved) { proved = m.proved; return next(); } out.set(m.at, m.hits); if (m.odd) odd.add(m.at); each(m.at, m.hits, m.s); next(); }); })));
+  return { hits: new Map(all.map(a => [a, out.get(a)])), odd, proved };
 }
-if (!isMainThread && workerData === 'through') { const all = new Map((await drawings()).map(d => [d.at, d.view])); parentPort.on('message', at => { const t0 = Date.now(), was = COULD_NOT.size, hits = through(all.get(at)); parentPort.postMessage({ at, hits, s: (Date.now() - t0) / 1000, odd: COULD_NOT.size > was }); }); parentPort.postMessage({ ready: true }); }
+if (!isMainThread && workerData === 'through') { const all = new Map((await drawings()).map(d => [d.at, d.view])); parentPort.on('message', async at => { if (at === 'prove') return parentPort.postMessage({ proved: await (await import('./through-cases.mjs')).prove(through, turnAll) }); const t0 = Date.now(), was = COULD_NOT.size, hits = through(all.get(at)); parentPort.postMessage({ at, hits, s: (Date.now() - t0) / 1000, odd: COULD_NOT.size > was }); }); parentPort.postMessage({ ready: true }); }
 if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
   const want = process.argv.slice(2); if (want[0] === 'prove') { const { prove } = await import('./through-cases.mjs'), r = await prove(through, turnAll); console.log(r.wrong.length ? r.wrong.join('\n') : `all ${r.n} made-up cases are right, each in ${r.turns} positions`); process.exit(r.wrong.length ? 1 : 0); }
   let bad = 0; const t0 = Date.now(), { odd } = await every(want, (at, h, s) => { bad += h.length > 0; console.log(`${at}  ${h.length ? h.length + ' kinds of hits' : 'free'}  ${s.toFixed(1)} s`); for (const x of h.slice(0, 12)) console.log('   ' + told(at, x)); });

@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: No slider of our drawings moves a piece through another any more. A program follows each one from end to end, and every check runs it. Some drawings now show the real order of work: in the [mangrove](#set/mangrove) the pins come first, then troughs, blocks and arms, windows, and the mats last.
 - step: Nine sets are [dropped](#research/dropped), because they answered what we asked of them. Every set now has a name of one word.
 - step: The captions under the drawings are shorter. The first set of every layer stands in the menu.
 - step: Zero kelvin is shorter and stands at the end of [Prior art](#prior-art).
