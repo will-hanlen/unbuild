@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A shorter [vision](#vision/draft) stands beside the long one, to be read and compared.
 - step: FarmBot, a robot that gardens, is in [Prior art](#prior-art).
 - step: Dynamicland is in [Prior art](#prior-art), and a building that can be read as a program is on the [roadmap](#roadmap).
 - step: The [vision](#vision) explains the connection to name and form in Buddhism, and in what sense a building with its people is a living thing.

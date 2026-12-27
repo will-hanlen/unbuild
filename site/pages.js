@@ -26,8 +26,9 @@ async function overview() {
   <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a small drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
-async function essay() {
-  const [head, ...parts] = (await text('memory/organism.md')).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
+async function essay(draft) {
+  if (draft && draft !== 'draft') return;
+  const [head, ...parts] = (await text(`memory/${draft ? 'vision-draft' : 'organism'}.md`)).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
   const show = async l => (await Promise.all(l.map(async p => { if (p.startsWith('picture:')) { const [f, shows, words, ...no] = p.slice(8).split('|').map(t => t.trim()); if (!words || no.length) throw new Error('a picture needs a file, what it shows, and a caption'); return `<div class="pair aside">${still(picture(f), shows, words)}</div>`; } const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))(?: \| (.+?) \| (.+))?$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair aside">${figure(at[1], at[4] ? { ...v, name: at[4], text: at[5] } : v, { wide: true })}</div>`; }))).join('');
   return `<h1>${title.slice(2).split(' | ')[0]}</h1><p class="sub">${title.split(' | ')[1]}</p>${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
 }
@@ -117,7 +118,7 @@ export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: 
 const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', Vision: 'Vision: organismic architecture', Collaborate: 'Collaborate on modular wooden buildings' };
 export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on radically modular buildings' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name}${kind === 'moodboard' && !LONG[name] ? ', a wall of the moodboard' : ''} | Unbuild`);
 // the way to a page, shown above it: Unbuild / Piece sets / Hive. The menu stays the same on every page
-const ABOVE = { set: ['sets', 'Piece sets'], simulator: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'], moodboard: ['moodboard', 'Moodboard'] };
+const ABOVE = { vision: ['vision', 'Vision'], set: ['sets', 'Piece sets'], simulator: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'], moodboard: ['moodboard', 'Moodboard'] };
 export const way = at => [['overview', 'Unbuild'], ...[ABOVE[at.split('/')[0]]].filter(u => u && u[0] !== at)];
 export const crumbs = (at, name) => `<ol>${at === 'overview' ? '' : way(at).map(([u, t]) => `<li><a href="#${u}">${t}</a></li>`).join('')}<li aria-current="page">${at === 'overview' ? 'Unbuild' : name}</li></ol>`;
 // the pages, and those that belong to the one above them. at: the page that is open. A set counts as part of Piece sets, a wall as part of the moodboard
