@@ -262,7 +262,7 @@ function seenFrom([A, a], [B, b]) { const R = []; for (let r = 0; r < 3; r++) fo
 export async function drawings(want = []) {
   const J = f => JSON.parse(readFileSync(root + f, 'utf8')), { pieceView } = await import('../draw/piece.js'), out = [], add = (at, v) => { if (v.slide && (!want.length || want.some(w => at === w || at.startsWith(w + '/')))) out.push({ at: `${at}`, view: v }); };
   for (const id of J('sets/order.json')) { for (const v of (await import(`../sets/${id}/draw.js`)).views) add(`${id}/${v.id}`, v); if (!/^locks: none/m.test(readFileSync(`${root}sets/${id}/set.md`, 'utf8'))) for (const v of (await import(`../sets/${id}/locks.js`)).views) add(`${id}/locks/${v.id}`, v); for (const p of id === 'hive' ? (await import('../sets/hive/pieces.js')).CARDS : J(`sets/${id}/pieces.json`)) if (p.draw && p.slide) { const v = pieceView(p); if (p.built) v.built = p.built; add(`${id}/pieces/${v.id}`, v); } }
-  for (const v of (await import('../research/prior.js')).views) add('prior/' + v.id, v); return out;
+  for (const v of (await import('../research/prior.js')).views) add('prior/' + v.id, v); for (const v of (await import('../site/built.js')).views) add('built/' + v.id, v); return out;
 }
 export const told = (at, h) => `${at}: ${h.a} runs through ${h.b}, ${h.deep.toFixed(0)} mm deep at ${h.at.toFixed(2)} of the slider, from ${h.from.toFixed(2)}${h.n > 1 ? ` (${h.n} such pairs)` : ''}${h.where ? `, near ${h.where.join(' ')}` : ''}`;
 // two workers take one drawing after the other. each(at, hits, seconds) is told as soon as one is done -> Map: at -> hits

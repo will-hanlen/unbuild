@@ -16,7 +16,7 @@ This folder is everything: the site, the memory, the simulator and the tools. No
 | `sets/<id>/` | one folder for each set. `set.md` its text: under "Does it work?" first one table, then each `### part` is folded, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order on the page Piece sets |
 | `forms/`, `sets/*/room.json` | buildings the simulator can calculate. The site draws the same file |
 | `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part, built twice: `numbers.wasm` for every browser, `numbers-fused.wasm` for the tools |
-| `draw/` | how drawings are made and put on the screen |
+| `draw/` | how drawings are made and put on the screen. `tour.js`: ways of the camera, only drawings with one can become a GIF. `assembly.js`: a building that puts itself together, used in `site/built.js` |
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built, for the page Prior art. Its photographs are in `site/prior-art/` |
 | `tests/` | `python.json`: answers of the older Python program, the simulator must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
