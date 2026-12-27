@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.
+- step: A new wooden joint for the [barnacle](#set/barnacle): a pin with two cones and a key. Freshly tightened, it brings one room back under the limits in the three storms and snows we tried. After a dry winter it does not.
+- step: We read what others measured about wooden pins, wedges and floors of small boxes, and put the best ideas into [the plan](#next).
 - step: One imagined [picture](#organismic-architecture) of the whole aim: a place for about a hundred people that grows at one end and is taken down at the other.
 - mistake: In the [barnacle](#set/barnacle) and the [coral](#set/coral) each joint between two boxes counted four times, because two sheets of each box end along the same line. Both rooms were called better than they are.
 - step: A program that puts up a building piece by piece. The walls of the [barnacle](#set/barnacle) stand while they are built. Its lid drops boxes and sags until it is complete.

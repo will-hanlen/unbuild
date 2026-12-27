@@ -5,14 +5,14 @@ The plan, W... The site shows it. An entry that is done gets `status: answered b
 # Now
 What we are working on at the moment.
 
-## W01 A joint for boxes that pulls itself tight
+## W01 A joint for boxes that stays tight
 status: open
 day: 2026-12-27
 answers: Q03
 
-The boxes in the lid of the [barnacle](#set/barnacle) are held by plain pins. When wood dries, the pins get loose and the whole room moves too much. We are drawing a joint that you drive tight by hand from inside the box, and drive again after a dry winter. In our calculation, tight joints in the lid nearly halve what a loose room moves under snow. The same joint could help the [coral](#set/coral).
+The lid of the [barnacle](#set/barnacle) is far too soft with plain pins. We have drawn a new joint: a pin with a cone at each end, tightened by one key. With it a room passes the three storms and snows we tried, but only while the joints are freshly tightened. A dry winter makes them loose again. We are looking for a joint that follows the wood when it shrinks, or for a room that passes with 0.3 mm of play.
 
-Enough when: one room stays under 20 mm in every storm and snow, with all its other joints loose.
+Enough when: one room stays under 20 mm in every storm and snow, with joints that nobody has touched for a year.
 
 ## W02 Put a building up piece by piece, on the computer
 status: open
@@ -31,6 +31,15 @@ answers: Q03, Q04
 Carpenters, furniture makers and engineers have long dealt with joints that get loose, with floors made of short pieces, and with houses that come apart. We are collecting what they measured, and turning it into changes we can test.
 
 Enough when: every number we guessed for a joint has a measured one beside it, or we know that nobody has measured it.
+
+## W14 Put thick wood around every pin
+status: open
+day: 2026-12-27
+answers: Q04
+
+An oak pin is stronger than we thought, and a thin sheet is weaker. In tests on [white oak pegs](https://www.tfguild.org/timber-frame-engineering-council/research-reports/view/94/download) the wood is crushed from the side long before it is cut. By our sum one sheet of 8 mm holds a pin with 2 to 3.6 kN, and 18 mm of wood holds it with 5 to 8. We count 3 kN everywhere. So a block glued around each hole may be worth more than a thicker pin.
+
+Enough when: every pin in the sets we work on sits in wood that holds the 3 kN we count, with safety, and no piece weighs more than 10 kg.
 
 # Next
 What we take up as soon as something above is done.
@@ -51,6 +60,31 @@ day: 2026-12-27
 Shops, workshops and halls need wide rooms. A barnacle room 6 m wide moves {barnacle/wide mm}, and we allow 20. We want to try deeper boxes, ribs under the lid, and a band that pulls the boxes together.
 
 Enough when: a room 6 m wide stays under 20 mm, and every box can still come out.
+
+## W15 Lift each row of the lid as one beam
+status: open
+day: 2026-12-27
+answers: Q01
+
+Single boxes hang in the air while a lid is laid. On the floor they do not. One row of six boxes, tied together along its lower edge, weighs about 51 kg. Four people could lift it onto two walls, and the next row is fastened to it. The tie would also carry the pull that opens the seams under snow.
+
+Enough when: a row on two walls sinks less than 10 mm under its own weight and one person, and the room stands after every row.
+
+## W16 Press the walls down between lid and foot
+status: open
+day: 2026-12-27
+
+A joint under pressure has no play. In a [test of walls](https://engrxiv.org/preprint/download/2266/4446/3381) made of loose plywood boxes, weight on top made a plain wall 45% stiffer and a wall with windows 110%. We could do the same without weight, with a wooden tie and wedges inside a few wall strips.
+
+Enough when: the worst storm moves the room less than 20 mm, with ties in no more than every third strip.
+
+## W17 Turn every second box
+status: open
+day: 2026-12-27
+
+In our lids all long boxes lie the same way, so across them only the pins carry. If they lie in turn like a woven mat, each seam ends against the side of another box. A [thesis from Eindhoven](https://pure.tue.nl/ws/files/350868549/EMBARGO_Pieloor_0904769_ABP_Moonen_MSc_thesis.pdf) calculated such a floor for 5.4 m.
+
+Enough when: the lid moves at least a tenth less than today. Otherwise we drop it.
 
 ## W06 Stronger hidden cards for the hive
 status: open

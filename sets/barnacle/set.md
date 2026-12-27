@@ -13,20 +13,18 @@ A barnacle lives in a ring of upright plates and closes it with a lid. We took t
 Pieces touch only with flat sides. So nothing hooks into its neighbors, and nothing is caught.
 
 ## Does it work?
-**These numbers are too good.** We found on 27 December 2026 that our program counted each joint between two boxes four times. Counted once, one room fails under snow. We are calculating everything on this page again.
+Not with plain pins. These are quick looks. One room uses {barnacle/room share} of its strength and moves {barnacle/room mm} under snow, and we allow 20. Two storeys use {barnacle/up share}. A room 6 m wide moves {barnacle/wide mm}. When every joint is one millimeter loose, the small room moves {barnacle/loose mm}.
 
-Partly. These are quick looks. One room uses {barnacle/room share} of its strength and moves {barnacle/room mm}, and we allow 20. Two storeys use {barnacle/up share}, with twice as many ears between the strips. A room 6 m wide sags too much under snow, {barnacle/wide mm}.
+We first published much better numbers. They were wrong, because our program counted each joint between two boxes four times.
 
-Loose joints are its weak spot. When every joint is one millimeter loose, the room moves {barnacle/loose mm}. Even if only the upright seams are loose, it moves {barnacle/ears mm}, just over the limit.
+The weak place is the lid. If every joint is loose and we tighten only those between the boxes, the room moves 28 mm in the worst of three storms and snows we tried, in place of 54. Tightening any other kind of joint changes little.
 
-We also took out each of the 107 pieces of one room, one at a time, in weaker weather. The room always stood, used at most 49% of its strength and moved at most 26 mm.
-
-Which joints need to be tight? Mostly those between the boxes of the lid. If only they are tight and all others are loose, the room moves 25 mm in the wind that is worst for it, instead of 39. The other joints matter much less.
+With the new joint below, along the lower and the upper edges of the boxes, one room passes the same three with 17.5 mm and 91% of its strength. That holds only while the joints are freshly tightened. After a dry winter, 0.3 mm loose, it moves 27 mm.
 
 Once its pins and ears are out, every strip and every box can come out on its own, in one room and in two storeys.
 
 ## A joint that pulls tight
-Plain pins cannot do this, so we drew three joints that can. The numbers are sums by hand (`sets/barnacle/sums.js`), many of them from guesses, and no room has been calculated with them yet.
+Plain pins cannot do this, so we drew three joints that can. The numbers are sums by hand (`sets/barnacle/sums.js`), many of them from guesses.
 
 - **Two cones and a key** is our choice. A pin with a head like a cone goes through both boxes. A loose ring on its other end, also a cone, is pushed in by a flat key. That centers the pin in both holes, so one key makes the joint tight in every direction. With five joints on each meter of seam it holds a pull of about 9 kN and gives 1 mm for every 11 kN, even when no tension is left in it.
 - **A bow tie** driven in from the room below holds about twice as much. But only friction keeps it from falling out, it does not hold up and down, and it cannot reach the upper edge of a box.

@@ -18,7 +18,7 @@ how: calculated
 day: 2026-12-27
 see: sets/barnacle, sets/cuttlebone
 
-We tightened one kind of joint at a time in a room where everything else was loose. In the barnacle, the joints between the boxes of the lid do most of the work: tight, they bring the room from 39 mm down to 25. All its other joints change little. In the cuttlebone it is the feet, the floors and the tops of the walls together. So wedges and other joints that take work belong only where they matter.
+We tightened one kind of joint at a time in a room where everything else was loose. In the barnacle, the joints between the boxes of the lid do most of the work: tight, they bring the room from 54 mm down to 28. All its other joints change little. In the cuttlebone it is the feet, the floors and the tops of the walls together. So wedges and other joints that take work belong only where they matter.
 
 ## F13 It matters where the loose joints are
 status: holds
@@ -26,7 +26,7 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone, sets/coral, sets/barnacle
 
-With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, at its floors and at the tops of its walls, its upright seams may be loose. Then a wedge is only needed where a hand can reach it. In the barnacle, a set with straight walls, that is not quite enough: with loose upright seams its room moves 22 mm, and we allow 20.
+With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, at its floors and at the tops of its walls, its upright seams may be loose. Then a wedge is only needed where a hand can reach it. In the barnacle, the upright seams hardly matter either, but there the lid is too soft.
 
 ## F12 In a wall of strips, a few joints do most of the work
 status: holds
@@ -42,6 +42,14 @@ how: calculated
 day: 2026-12-27
 
 That makes simple walls. But open the band for one piece, and all the others come loose too.
+
+## F24 Our program can flatter a set, so count what one joint carries
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/barnacle, sets/coral
+
+Two boxes touch along a line where two sheets of each box end. Our program tied every pair of sheets there, so one wooden pin counted four times, and two sets looked good that are not. Since then a check adds up what stands on each line. Before we believe a good result, we ask whether the joint in the drawing could carry that much.
 
 # Shape
 What a building made of light pieces can stand on: plates, edges and floors.
@@ -66,7 +74,7 @@ how: calculated
 day: 2026-12-27
 see: sets/coral
 
-A small room laid from closed boxes comes out close to our limit. With one side of every box open it moved 92 mm, and we allow 20. With only the walls open it moved 23 mm, but the narrow frame around each opening was loaded far too much. So a roof must be closed, and a shelf that also carries the house needs a strong frame.
+These numbers come from a calculation that made all joints between boxes too strong, so the real ones are worse. The difference between open and closed is what counts. With one side of every box open it moved 92 mm, and we allow 20. With only the walls open it moved 23 mm, but the narrow frame around each opening was loaded far too much. So a roof must be closed, and a shelf that also carries the house needs a strong frame.
 
 ## F11 A high wall needs a floor to hold it, or at least a balcony
 status: holds
@@ -92,7 +100,7 @@ how: calculated
 day: 2026-12-27
 see: sets/barnacle
 
-We put up one room of the barnacle on the computer, piece by piece, on a calm day. If you start at a corner, the walls stand by themselves nearly all the time. Only a strip that starts a new side may need a hand. The lid of boxes is different. Before it is complete, single boxes drop. Laid row by row from one wall, the rest sags by up to 4 cm, laid in rings from the walls inward only by 2. So it needs props, or a joint that carries a box from one side.
+We put up one room of the barnacle on the computer, piece by piece, on a calm day. If you start at a corner, the walls stand by themselves nearly all the time. Only a strip that starts a new side may need a hand. The lid of boxes is different. Before it is complete, single boxes drop and the rest sags too much. It sags less if you lay it in rings from the walls inward than row by row from one wall. So it needs props, or a joint that carries a box from one side.
 
 ## F15 A building can stand without a piece that you cannot get out
 status: holds

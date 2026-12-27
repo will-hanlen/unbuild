@@ -11,6 +11,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
 | `findings.md` | what we learned, F.. | Findings |
 | `plan.md` | what we try next and when it is done, W.. | What we try next |
+| `try.md` | ideas from reading, with sources and what to change in which file. The best ones go into `plan.md` | no |
 | `questions.md` | what we do not know, Q.. | What we try next |
 | `log.md` | steps, dead ends, mistakes, by day | Log |
 | `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Ideas we tried, Sets we dropped |
