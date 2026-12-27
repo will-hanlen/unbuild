@@ -8,15 +8,24 @@ top: tower
 Beams hook onto posts. One hammer blow on a wedge makes each joint tight.
 
 ## The idea
-This is scaffolding made of wood. A round plate with slots sits on every post. Hook a beam into a slot, drive in a wedge, done. To open it, knock the wedge out from below. Every joint is the same, so the pieces can become a house, a stair or a tower.
+Scaffolding made of wood. A round plate with slots sits on every post. Every joint is the same, so the pieces can become a house, a stair or a tower.
 
 ## Does it work?
-For a small house, partly. It stands in a storm if three out of four sections of a short wall have crossed sticks. It also needs a wooden sill under the walls and about 60 ground screws. For whole villages, not yet: the upper beams would crack where they are notched.
+| Building | Result |
+|---|---|
+| Small house | stands in a storm, under three conditions |
+| Whole village | **not yet. The upper beams would crack at their notches** |
+
+The small house needs:
+
+- crossed sticks in three out of four sections of a short wall
+- a wooden sill under the walls
+- about 60 ground screws
 
 ## Open questions
-- A roof.
-- A corner joint strong enough for several storeys.
-- Fire safety.
+- A roof
+- A corner joint strong enough for several storeys
+- Fire
 
 ## Pieces
 Post 1.2 m, plate, two beams, two slanted sticks, wedge, foot, pin, mats and panels. Heaviest about 10 kg.
@@ -26,11 +35,12 @@ Post 1.2 m, plate, two beams, two slanted sticks, wedge, foot, pin, mats and pan
 2. Drop in a wedge. One blow.
 
 ## To unlock
-1. One blow from below. Lift the beam out.
+1. Knock the wedge out from below. One blow.
+2. Lift the beam out.
 
 ## Not decided yet
-- A post stands on the plate and the next post on top. The pin that keeps them from lifting has no shape and no size yet.
-- Nobody has decided how a slanted stick meets the post, and the two sticks of a pair would run into each other.
+- The pin that keeps a post from lifting off the plate and the post below: no shape and no size yet
+- How a slanted stick meets the post. The two sticks of a pair would run into each other
 
 ## Where it comes from
 - [[P-scaffold]]

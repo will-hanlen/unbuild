@@ -13,12 +13,14 @@ Six-sided rooms that join side by side and stack.
 | Rooms | a frame each. Without walls between them, one large room |
 
 ## Does it work?
-| One open wall | passes, except when wind blows straight in: hidden cards {hive/into over} over |
-| Two open walls, side by side | moves slightly too much |
+| Rooms | Result |
+|---|---|
+| One open wall | passes, except when wind blows straight in: **hidden cards {hive/into over} too weak** |
+| Two open walls side by side | **moves slightly too much** |
 | Three rooms joined | pass, also with levers not tightened for a year |
-| Two open rooms, a third beside them removed | move slightly too much |
-| No ground-floor room, one storey above | floor sags {hive/below extra} too much |
-| No ground-floor room, two storeys above | fails |
+| Two open rooms, a third beside them removed | **move slightly too much** |
+| No ground-floor room, one storey above | **floor sags {hive/below extra} too much** |
+| No ground-floor room, two storeys above | **fails** |
 
 ## Open questions
 - Rooms, lever and floors, tested together

@@ -8,28 +8,37 @@ top: galleries
 Short arms stacked crosswise, each layer reaching further out, like the roofs of old temples.
 
 ## The idea
-The idea comes from China and Japan. Nothing is locked. The arms lie in notches, and the weight of the roof holds them. To take it down, lift off one layer after another.
+From China and Japan. Nothing is locked: the arms lie in notches, and the weight of the roof holds them.
 
 ## Does it work?
-As an open roof, by our first calculations. Straps must hold it down in the wind, and each column must be about 1.2 m wide so that uneven snow cannot tip it. It does not work as a closed hall, because walls would catch too much wind.
+| Building | Result |
+|---|---|
+| Open roof | works in our first calculations |
+| Closed hall | **does not work, the walls would catch too much wind** |
+
+The open roof needs two things:
+
+- straps that hold it down in the wind
+- columns about 1.2 m wide, so that uneven snow cannot tip them
 
 ## Open questions
-- How walls could meet the roof.
-- How people notice that a strap is loose.
+- How walls could meet the roof
+- How people notice a loose strap
 
 ## Pieces
 Arms in three lengths, block with a cross seat, post, key, strap, roof tray. Heaviest 9 kg.
 
 ## To lock
 1. Lay an arm into the seat of a block.
-2. The next layer lies across and holds it.
+2. Lay the next layer across. It holds the arm.
 3. At the end pull a strap tight down the middle.
 
 ## To unlock
-1. Loosen the strap. Lift off layer after layer, evenly on all sides.
+1. Loosen the strap.
+2. Lift off layer after layer, evenly on all sides.
 
 ## Not decided yet
-- Nobody has decided what the strap goes over at the top, and what holds it at the ground.
+- What the strap goes over at the top, and what holds it at the ground
 
 ## Where it comes from
 - [[P-brackets]]
