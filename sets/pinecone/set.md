@@ -6,7 +6,7 @@ shape: Panel
 holds by: hook
 top: house, leave
 ---
-Wooden scales on hooks, over a layer of insulation. Each can be changed alone.
+Wooden scales on hooks, over a layer of insulation. Each bay can be opened alone.
 
 ## The idea
 | Pine cone | stiff scales that overlap, each held only at its inner end. Rain runs from scale to scale and never meets a joint |
@@ -34,7 +34,7 @@ On paper, mostly. Sums by hand, not a test. The limits were set first.
 | Lift | 28% of one pin under each post | 100% |
 | Weight on the roof | 99% of what we counted for the rooms | 100% |
 | Warmth | 0.21 W/m²K, without the ribs | |
-| Changing a scale | lift the one above, nothing to loosen | |
+| Changing a scale | those above it in the bay come off first, nothing to loosen | |
 
 ### Rain
 The storm can hold water up 7 cm.
@@ -78,14 +78,15 @@ About 0.21 W/m²K through the insulation. The ribs let out more heat. We have no
 | Ridge | caps |
 
 ### Changing a scale
-1. Lift the scale above by 2 cm.
+1. Take off the scales above it in the same bay, the highest first.
 2. Push the worn one up by 4 cm and pull it out.
 
 The wind cannot do this, because the scale above leaves only 2 cm of room.
 
 ### Changing a wall strip behind it
 1. Open one bay: five scales and four mats.
-2. Pull the strip out by 9 cm, move it sideways, and pass it between two ribs.
+2. Squeeze the mats out between the pins of the scales.
+3. Lean the strip out at the top, lift it over the foot stones, move it sideways, and pass it between two ribs.
 
 Every second strip lies behind a rib. It needs two bays.
 
@@ -106,6 +107,9 @@ A small workshop can make all of it.
 
 ## Open questions
 - **Feet of the ribs.** A storm pushes them sideways with 43% of what one pin holds. No tie to the house yet
+- **One scale alone cannot leave.** The one above covers its upper third by 24 cm, and lifting that by 2 cm does not free it. A bay opens only from the top down
+- Insulation: 77 cm wide, but only about 62 cm between the pins of the scales. The mats must be soft enough to be squeezed. Stiff ones do not come out
+- Balcony: the pin that holds each tie in the edge of the floor sits in a narrow slit and cannot be reached. So the ties stay in the house
 - Two storeys: a tie at each floor
 - Joint of rafter and post: slanted, so the holes do not meet. Not drawn
 - Corner boards, ridge caps, hoods: only placed, not held
@@ -127,8 +131,8 @@ Scale, also with glass or notches, ribs, laths, two mats of insulation, corner, 
 4. Hang the scales, the lowest first.
 
 ## To unlock
-1. Lift the scale above by 2 cm with a wedge.
-2. Push the scale up by 4 cm and pull it toward you.
+1. Begin with the highest scale of the bay.
+2. Push each scale up by 4 cm and pull it toward you.
 
 ## Not decided yet
 - The three layers of boards in a scale: wooden nails or glue

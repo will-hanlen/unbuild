@@ -175,6 +175,7 @@ One room, against the [pine cone](#set/pinecone). Bold is better.
 - Low roof against a higher wall: the cloth turns up 16 cm behind the wall cloth, enough between ribs. The fold over a rib is not trusted yet, and at the outer corner the drawing leaves a hole the size of a hand
 - Lowest 40 cm of a roof sheet: no wedge, because the rafter ends there. Needs a cord
 - Edge of the gable: only tied to the ribs behind it
+- Wedges: the pins of the rib sit right above them. Half of them cannot be knocked up at all, the others only 8 cm. So a wedge has to be tipped out at its upper end. Better if the pins move
 - Noise in rain and wind
 - Thieves, mice, children with scissors
 - Rough guesses: stiffness of the cloth, pull of the wedges, flapping
@@ -191,7 +192,7 @@ Sheet, also clear or of cotton, half sheet, strip, gable, ribs of planks, spread
 
 ## To unlock
 1. Untie the flap of the left neighbor and fold it back.
-2. Knock the wedges out from below.
+2. Tip the wedges out at their upper end and draw them out of the loops.
 3. Pull the loops out and lift the sheet away.
 
 ## Not decided yet

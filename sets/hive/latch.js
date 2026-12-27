@@ -14,8 +14,8 @@ function parts(e) {
   put('bar', 1, [[-190, -H], ...line, [-190, H]], 0, 8); put('bar', 0, box(-54, -H, 18, 2 * H), 8, 80);
   put('panel', 1, [[X(33), -H], [X(33), -200 - f], [X(-27), -200 - f], [X(-27), -200 + f], [X(33), -200 + f], [X(33), 200 - f], [X(-27), 200 - f], [X(-27), 200 + f], [X(33), 200 + f], [X(33), H], [X(400), H], [X(400), -H]], 0, 8);
   put('panel', 0, box(X(96), -H, 24, H - 32), 8, 80); put('panel', 0, box(X(96), 32, 24, H - 32), 8, 80); put('panel', 0, box(X(280), -H, 12, 2 * H), 8, 80);
-  for (const u of [-1, 1]) put('wedge', u < 0, [[X(120), 306 * u], [X(145), 306 * u], [X(145), 256 * u], [X(125), 240 * u], [X(125), 16 * u], [X(120), 16 * u]], 10, 70);
-  put('wedge', 0, box(X(120), -16, 5, 32), 10, 50); // the link passes over this bridge, so both ends are one board
+  for (const u of [-1, 1]) put('wedge', u < 0, [[X(120), 306 * u], [X(145), 306 * u], [X(145), 256 * u], [X(125), 240 * u], [X(125), 34 * u], [X(120), 34 * u]], 10, 70);
+  put('wedge', 0, box(X(120), -34, 5, 68), 10, 50); // the link passes over this bridge, so both ends are one board
   const P = X(P0) - s.bow, h = [P + A * cos(rad(s.th)), A * sin(rad(s.th))], t = -27 - 0.4 * (6 - s.idle), u = [cos(rad(s.th)), sin(rad(s.th))], pt = (a, b) => [P + u[0] * a - u[1] * b, u[1] * a + u[0] * b];
   put('tongue', 1, [[t, -61], [t + 58, -34], [X(92), -34], [X(92), 34], [t + 58, 34], [t, 61]], 14, 40);
   put('bow', 1, bows(P, s.bow).map(([q, y]) => [X(q), y]), 14, 50);
@@ -27,4 +27,4 @@ function parts(e) {
 }
 // one part by itself, as it is in the drawing
 export const one = (kind, most = 9) => { const { geo, list } = parts(0); return join(list.filter(q => q.shape.replace(/\d+$/, '') === kind).slice(0, most).map(q => geo[q.shape])); };
-export const latch = [view('latch', 'The lever that presses the wall tight', 'It works like the clip on a preserving jar. Swing it down and two wooden bows bend, press the seams of the wall together and keep the lever shut. Shown from inside the room, without the inner board.', parts, { slide: 'Swing the lever', look: [18, 14], fresh: true, floor: false, near: 0.85 })];
+export const latch = [view('latch', 'The lever that presses the wall tight', 'It works like the clip on a preserving jar. Swing it down and two wooden bows bend, press the seams of the wall together and keep the lever shut. Shown from inside the room, without the inner board.', parts, { slide: 'Swing the lever', look: [18, 14], fresh: true, built: [1], floor: false, near: 0.85 })];

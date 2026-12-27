@@ -11,8 +11,9 @@ export const pocketed = (m, ring) => { const keys = Object.values(d.layout[m]).f
 let geo;
 const shapes = () => (geo ??= Object.fromEntries(Object.entries(d.layout).flatMap(([m, l]) => Object.entries(l).map(([n, [k, o]]) => { const t = d.thick + (k === 'key' ? 6 : 0); return [m + n, slab([k === 'bar' ? pocketed(m, o) : o], -t / 2, t / 2)]; }))));
 const V = c => lift(...c), step = j => { const [x, , z] = d.faces[j][2], v = lift(x, 0, z); return v.setLength(2 * v.length() + d.thick); }, AT = [lift(0, 0, 0), step(0), step(1)];
+const ease = (e, a, b) => { const x = Math.min(1, Math.max(0, (e - a) / (b - a))); return x * x * (3 - 2 * x); };
 const wall = j => d.faces[j][1] === 'wall';
-// how: 'apart' the rooms slide apart, 'roof' the roofs are lifted, 'pieces' every piece leaves its face
+// how: 'apart' the rooms slide apart, 'roof' the plates of the roofs are lifted, 'pieces' every piece but the frame leaves its face
 function parts(n, how) {
   const at = AT.slice(0, n), mid = at.reduce((s, v) => s.add(v), lift(0, 0, 0)).divideScalar(n), geo = shapes(), list = [];
   const shared = (r, j) => wall(j) && at.some((a, s) => s !== r && d.faces.some((f, h) => wall(h) && V(f[2]).add(a).distanceTo(V(d.faces[j][2]).add(at[r])) < d.thick + 1));
@@ -20,8 +21,9 @@ function parts(n, how) {
     const turn = new T.Matrix4().set(t[0], t[1], t[2], c[0] + a.x - mid.x, t[3], t[4], t[5], c[1], t[6], t[7], t[8], c[2] + a.z - mid.z, 0, 0, 0, 1), out = lift(t[2], t[5], t[8]), open = shared(r, j);
     for (const [name, [k]] of Object.entries(d.layout[m])) {
       if (open && name.startsWith('plate')) continue;
-      const far = { lid: 900, triangle: 900, frame: 450, key: 1250, bar: 0 }[k], way = how === 'apart' ? a.clone().sub(mid).multiplyScalar(0.7) : how === 'roof' ? lift(0, wall(j) ? 0 : 3200, 0) : out.clone().multiplyScalar(far + 500);
-      list.push({ shape: m + name, name: k === 'bar' ? null : KIND[k][0], color: KIND[k][1], base: turn, move: e => way.clone().multiplyScalar(e) });
+      // the frame stays: folded bars go around an edge, from one face to the next. A plate leaves straight out of its face, for its tongues hold it in every other direction. A roof plate then rises, the triangles last: between two rooms they face strips, and there is room for one at a time
+      const t = k === 'triangle' ? 0.4 : 0, far = { lid: 1400, triangle: 1400, frame: 950, key: 1750, bar: 0 }[k], still = k === 'bar' || (how === 'roof' && (wall(j) || k === 'key')), way = how === 'apart' ? a.clone().sub(mid).multiplyScalar(0.7) : out.clone().multiplyScalar(still ? 0 : how === 'roof' ? 140 : far), up = how === 'roof' && !still ? (k === 'triangle' ? 3200 : 3800) : 0;
+      list.push({ shape: m + name, name: k === 'bar' ? null : KIND[k][0], color: KIND[k][1], base: turn, move: how === 'roof' ? e => way.clone().multiplyScalar(ease(e, t, t + 0.14)).add(lift(0, up * ease(e, t + 0.14, 1), 0)) : e => way.clone().multiplyScalar(e) });
     }
   }));
   // a folded bar is drawn as its two sides, so it is counted by its edges: 27 in a room

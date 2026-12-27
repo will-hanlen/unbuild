@@ -29,6 +29,8 @@ Six-sided rooms that join side by side and stack.
 - Two open walls side by side: too soft
 - Largest plate: 10.07 kg, limit 10
 - Joint between floors and walls
+- Deep floor: nothing but the boards on top keeps a flat latch in its place, and those of the middle plate lie below it and would fall out
+- Deep floor: each beam drops into the plates of a post from above, but into the middle plate from below. So the middle plate and its six beams can only be lifted together
 - Feet, and the hold on the ground
 - Rain between the roofs
 

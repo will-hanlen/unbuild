@@ -23,11 +23,11 @@ export class Kit {
   // slot: -2 foot of the board on the left, -1 arm, 0 upright or leg, 1 arm, 2 foot on the right
   pin(i, y, z) { this.pins.set([i, y, z].join(), [i, y, z, this.go]); return this; }
   close() { if (!this.pins) return; for (const m of this.mid.values()) this.#stand(...m); const last = this.go; for (const [i, y, z, go] of this.pins.values()) this.#pin(i, y, z, go); this.go = last; this.pins = null; }
-  // a short pin holds three pieces side by side, a long one five. The flat head lies on the side where nothing is
+  // a short pin holds three pieces side by side, a long one five. The flat head lies on the side where nothing is. away: which way along the line each of them leaves, a pin toward its head, its key toward its tail
   #pin(i, y, z, go) {
     const has = [-2, -1, 0, 1, 2].filter(k => this.held.has([i, k, y, z].join())), lo = Math.min(0, ...has), hi = Math.max(0, ...has), long = hi - lo > 2, to = !long && lo < -1 ? -1 : hi < 1 ? -1 : 1, [a, b] = long ? [-2, 2] : lo < -1 ? [-2, 0] : hi > 1 ? [0, 2] : [-1, 1].map(k => (has.length === 2 && !has.includes(-1) && k < 0 ? 0 : has.length === 2 && !has.includes(1) && k > 0 ? 0 : k)), x = i * BAY, end = k => [-62, -36, -12, 12, 38][k + 2], far = k => [-38, -12, 12, 36, 62][k + 2];
-    this.go = go; for (let k = a; k <= b; k++) if (!has.includes(k)) this.put('Ring', FLAT, x + end(k), y - 25, z - 25); const least = b - a < 2 ? 1 : 0; if (least) this.put('Ring', FLAT, x + (to > 0 ? far(b) : end(a) - 24), y - 25, z - 25);
-    const head = to > 0 ? end(a) - 8 : far(b) + 8, tail = to > 0 ? far(b) + 24 * least : end(a) - 24 * least; this.put(long ? 'Long pin' : 'Pin', to > 0 ? FLAT : TURNED, x + head, y - 20, z - to * 20).put('Key', FLAT, x + tail + (to > 0 ? 3 : -11), y - 30, z - 6);
+    const as = n => { this.list.at(-1).away = n; }; this.go = go; for (let k = a; k <= b; k++) if (!has.includes(k)) { this.put('Ring', FLAT, x + end(k), y - 25, z - 25); as(k > 0 ? 1 : k < 0 ? -1 : -to); } const least = b - a < 2 ? 1 : 0; if (least) { this.put('Ring', FLAT, x + (to > 0 ? far(b) : end(a) - 24), y - 25, z - 25); as(to); }
+    const head = to > 0 ? end(a) - 8 : far(b) + 8, tail = to > 0 ? far(b) + 24 * least : end(a) - 24 * least; this.put(long ? 'Long pin' : 'Pin', to > 0 ? FLAT : TURNED, x + head, y - 20, z - to * 20); as(-to); this.put('Key', FLAT, x + tail + (to > 0 ? 3 : -11), y - 30, z - 6); as(to);
   }
   #stand(i, z, L, go) { const last = this.go; this.go = go; this.put(PLANK[L], STANDS, i * BAY - 12, 0, z); for (let y = 40; y < L; y += 80) for (const d of [40, 120]) this.held.add([i, 0, y, z + d].join()); this.go = last; }
   // a plank standing on line i in one of the three places side by side, from height y

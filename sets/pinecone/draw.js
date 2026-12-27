@@ -29,24 +29,29 @@ export const rooms = {
       [[1600, 480], [1600, 480], [1600], [1600], [1280], [800], [480]].forEach((l, r) => { let x = 0; for (const L of l) { for (const side of [2400 + x, 2400 - x - L]) k.put(NAME[L], r ? lie : I, side + OUTSIDE - 200, r ? 2764 + 120 * r : 2720, r ? 313 : 310.8); x += L; } }); }
     k.go = undefined; k.wall(I); return k.people([1000, 3400, -60], [2300, -900], [7600, -900, -60]);
   },
-  // one scale and one wall strip leave. The ribs stand between the strips here. On the house above every second strip lies across a rib and needs two bays open
+  // the scales of one bay and one wall strip leave. The ribs stand between the strips here. On the house above every second strip lies across a rib and needs two bays open
   leave(k) {
-    const way = (...l) => e => l.reduce((v, [a, b, d]) => v.addScaledVector(V(...d), ease(e, a, b)), V(0, 0, 0)), b = 1;
-    each(8, i => { k.go = i === 3 ? way([0.55, 0.66, [0, 0, 92]], [0.66, 0.74, [-40, 0, 0]], [0.74, 1, [0, 0, 1900]]) : undefined; k.put('strip', I, 400 * i + 2, 0, -80); }); k.go = undefined;
-    k.ribs(0, 4); each(4, x => each(2, r => { if (x !== b) k.fat(x, 60 + 1370 * r); else { k.go = way([0.35, 0.6, [-1900 + r * 200, 0, 700 + r * 300]]); k.fat(x, 60 + 1370 * r); k.go = undefined; } }));
-    each(4, x => each(5, c => { if (x === b) k.go = c === 2 ? way([0, 0.05, [0, 36, 0]], [0.05, 0.2, [0, -60, 700]], [0.2, 0.35, [2600, -900, 300]]) : way([0.2 + c * 0.03, 0.25 + c * 0.03, [0, 36, 0]], [0.25 + c * 0.03, 0.4 + c * 0.03, [0, -60, 500 + c * 60]], [0.4 + c * 0.03, 0.55 + c * 0.03, [2600, -FIRST - 400 * c + c * 60, 200 + c * 150]]); k.scale(x, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(x, FIRST + STEP * c); }));
-    return k.people([4000, 1900, -60]);
+    const b = 1;
+    // the strip leans out at the top until it is free of the lid, goes up over the stones, then to the middle of the bay and out between the ribs
+    const lean = e => { const t = ease(e, 0.6, 0.67) - ease(e, 0.72, 0.77), foot = 50 * ease(e, 0.6, 0.67) + 42 * ease(e, 0.72, 0.77) + 1900 * ease(e, 0.84, 1); return new T.Matrix4().makeTranslation(-200 * ease(e, 0.77, 0.84), 66 * ease(e, 0.67, 0.72), foot).multiply(new T.Matrix4().makeTranslation(0, 60, 0)).multiply(new T.Matrix4().makeRotationX(0.022 * t)).multiply(new T.Matrix4().makeTranslation(0, -60, 0)); };
+    each(8, i => { k.go = i === 3 ? lean : undefined; k.put('strip', I, 400 * i + 2, 0, -80); }); k.go = undefined;
+    k.ribs(0, 4); each(4, x => each(2, r => { if (x !== b) k.fat(x, 60 + 1370 * r); }));
+    // the pins of the scales stick into the bay on both sides, so a mat is squeezed until it fits between them
+    each(2, r => each(2, l => { const t = 0.32 + 0.05 * (1 - l) + 0.03 * (1 - r); const go = k.way([t + 0.03, t + 0.13, [0, 0, 700 + 160 * l]], [t + 0.11, t + 0.22, [-2100, 0, 0]]), mid = b * 800 + 401; k.go = e => { const w = 1 - 0.22 * (ease(e, t, t + 0.03) - ease(e, t + 0.13, t + 0.16)); return new T.Matrix4().makeTranslation(go(e)).multiply(new T.Matrix4().makeTranslation(mid, 0, 0)).multiply(new T.Matrix4().makeScale(w, 1, 1)).multiply(new T.Matrix4().makeTranslation(-mid, 0, 0)); }; k.put('Insulation', I, b * 800 + 13, 60 + 1370 * r, 90 * l); })); k.go = undefined;
+    // the scales leave from the top down: each covers the upper third of the one below it
+    each(4, x => each(5, c => { if (x === b) { const t = (4 - c) * 0.05; k.go = k.way([t, t + 0.03, [0, 36, 0]], [t + 0.03, t + 0.13, [0, 0, 500 + 110 * c]], [t + 0.12, t + 0.24, [2600, -36, 0]]); } k.scale(x, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(x, FIRST + STEP * c); }));
+    return k.people([4300, 2900, -60]);
   },
   // the balcony of the mangrove stands before the skin. Its ties go through between two scales
   balcony(k, e) {
     const n = 4; k.wall(new T.Matrix4().makeTranslation(0, 0, 180)).house(n, 2, ['1.4', '1.5']); k.wall(I).ribs(0, n); k.ribs(0, n, { stones: false, from: 2880 });
     each(n, b => { each(4, r => { if (r < 2 || b !== 2) k.fat(b, 60 + 1370 * r + (r > 1 ? 60 : 0)); }); each(11, c => { if (b === 2 && c > 5 && c < 10) return; k.scale(b, FIRST + STEP * c, FACE, false, c === 4 ? 'Notched scale' : c > 6 && c < 9 && b === 0 ? 'Glass scale' : 'Scale'); }); });
-    k.go = e => V(0, 0, 1500 * ease(e, 0, 1)); k.wall(new T.Matrix4().makeTranslation(0, 0, 520)).posts(0, n); each(n, b => k.deck(b).rail(b)); k.fill(0, n).ends(0, n); k.go = undefined;
-    return k.wall(I).people([2000, 1300, 2750], [600, 3400, -60]);
+    const go = e => V(0, 0, 1500 * ease(e, 0.35, 1)); k.go = go; k.loose = () => V(0, 0, 0); k.wall(new T.Matrix4().makeTranslation(0, 0, 520)).posts(0, n); each(n, b => k.deck(b).rail(b)); k.fill(0, n).ends(0, n); k.wall(I).pull(go, 0, 0.35); k.people([2000, 1300, 2750]); k.go = undefined;
+    return k.people([600, 4400, -60]);
   },
 };
 export const views = [
   view('house', 'One room in its skin', 'A room of the barnacle, covered on all sides. The slider takes the layers off: first the scales, then the ribs, then the insulation, until the bones stand bare. The door itself is not drawn, and the glass is left out.', rooms.house, { slide: 'Take the layers off', look: [38, 18] }),
-  view('balcony', 'With a balcony in front', 'The balcony of the mangrove stands on its own posts, 52 cm from the wall. Only its ties go through the skin, between notched scales. One bay is open as a door, and another has a window made of glass scales.', rooms.balcony, { slide: 'Pull the balcony away', look: [38, 12] }),
-  view('leave', 'One scale comes off, then a wall strip', 'First a single scale leaves, and its neighbors stay. To change a piece of the wall behind, one bay is opened: five scales and four mats of insulation. Then the wall strip comes out between two ribs, which stay where they are. A strip that lies across a rib needs two bays open.', rooms.leave, { slide: 'Take one off, then open the wall', look: [28, 14] }),
+  view('balcony', 'With a balcony in front', 'The balcony of the mangrove stands on its own posts, 52 cm from the wall. Only its ties go through the skin, between notched scales. When their pins are pulled, the balcony can leave and the ties stay in the house. One bay is open as a door, and another has a window made of glass scales.', rooms.balcony, { slide: 'Pull the balcony away', look: [38, 12] }),
+  view('leave', 'A bay is opened, then a wall strip leaves', 'The scales of one bay leave from the top down, because each covers the upper third of the one below. The neighboring bays stay. Then four mats of insulation are squeezed out between the pins. Then the wall strip comes out between two ribs, which stay where they are. A strip that lies across a rib needs two bays open.', rooms.leave, { slide: 'Open the bay, then the wall', look: [28, 14] }),
 ];
