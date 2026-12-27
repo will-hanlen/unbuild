@@ -1,40 +1,36 @@
-// The address after # says which page is on the screen: #set/hive, #view/hive/hill, #findings ..
-// The published site has a real address for each page, set/hive/, already filled with its words (tools/addresses.mjs). There only #view/.. stays behind a #
-import { wire, whole } from './embed.js';
-import { crumbs, menu, PAGES, titled } from './pages.js';
-import { phone, sets } from './files.js';
-import { test } from './test.js';
-import { again } from './again.js';
-import { hang } from './board.js';
-const fold = on => { document.body.classList.toggle('menu', on); $('fold').setAttribute('aria-expanded', on); $('fold').textContent = on ? 'Close menu' : 'Menu'; };
-// marks the page in the menu. A set counts as part of Piece sets
-const current = at => { const l = [...nav.children], is = u => l.find(a => a.getAttribute('href') === address(u)), on = is(at) ?? (at.startsWith('set/') ? is('sets') : at.startsWith('moodboard/') ? is('moodboard') : null); for (const a of l) a === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); on?.scrollIntoView({ block: 'nearest' }); };
-const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), kept = new Map(), scroller = () => (phone() ? document.scrollingElement : page); history.scrollRestoration = 'manual'; let here = null, stop = null, turn = 0, marked;
-const HOME = document.documentElement.dataset.home && new URL(document.documentElement.dataset.home, location.href), address = (at = 'overview') => (HOME && !at.startsWith('view/') ? new URL(at === 'overview' ? '' : at + '/', HOME).pathname : '#' + at);
-const MOVED = { research: 'prior-art', next: 'roadmap' }; // old addresses
-const where = () => (at => MOVED[at] ?? at)(decodeURIComponent(location.hash.slice(1)) || (HOME && location.pathname.slice(HOME.pathname.length).replace(/(index\.html)?\/*$/, '')) || 'overview'), real = el => { if (HOME) for (const a of el.querySelectorAll('a[href^="#"]')) a.setAttribute('href', address(a.getAttribute('href').slice(1) || 'overview')); };
-let seen; const moved = () => { if (seen !== location.href) go(); };
-async function go() {
-  if (HOME && location.hash && !location.hash.startsWith('#view/')) history.replaceState(null, '', address(where())); seen = location.href; // an old link
-  if (!HOME && MOVED[location.hash.slice(1)]) { history.replaceState(null, '', address(where())); seen = location.href; }
-  const now = ++turn, at = where(), [kind, ...rest] = at.split('/'), el = document.createElement('article'); let title;
-  if (here && !document.body.classList.contains('stage')) kept.set(here, scroller().scrollTop); stop?.(); stop = null; fold(false);
-  if (kind === 'view') {
-    page.replaceChildren(el); document.body.classList.add('stage'); title = await whole(el, rest.join('/'), address(here && !here.startsWith('view') ? here : rest[0] === 'others' ? 'prior-art' : `set/${rest[0]}`));
-    if (title === false) { history.replaceState(null, '', address()); go(); return; } if (phone()) scrollTo(0, 0);
-  } else {
-    let html; try { html = await PAGES[kind]?.(...rest); } catch (e) { console.error(e); html = `<h1>This page did not load</h1><p>${e.message}</p>`; } if (now !== turn) return; if (!html) { history.replaceState(null, '', address()); go(); return; } // no such page
-    if (!here && page.firstElementChild) kept.set(at, scroller().scrollTop); el.innerHTML = html; el.insertAdjacentHTML('afterbegin', crumbs(at, el.querySelector('h1').innerHTML)); real(el); document.body.classList.remove('stage'); page.replaceChildren(el); wire(el); if (kind === 'moodboard') stop = hang(el); scroller().scrollTop = kept.get(at) ?? 0; title = el.querySelector('h1').textContent; here = at;
-    const t = el.querySelector('#test'); if (t) test(t).then(end => { if (now === turn) stop = end; else end(); }); else if (el.querySelector('[data-run]')) stop = again(el);
-    el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
-  }
-  document.title = titled(kind, title); const mark = kind === 'view' ? here ?? (rest[0] === 'others' ? 'prior-art' : `set/${rest[0]}`) : at; marked = mark; current(mark); window.ready = at;
+// The published site has a page for each address, set/hive/, made by tools/addresses.mjs with all its words in it. Browsers load, scroll and go back by themselves, and what stands here only brings the page to life.
+// The project itself and the single packed file have one page. There the address after # says what is on the screen, #set/hive, and the page is made here
+import { module } from './files.js';
+const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), button = $('fold'), HOME = document.documentElement.dataset.home, MOVED = { research: 'prior-art', next: 'roadmap' }; // old addresses
+const hash = () => { const at = decodeURIComponent(location.hash.slice(1)); return MOVED[at] ?? at; }, address = at => (HOME ? new URL(at === 'overview' ? HOME : HOME + at + '/', location.href).href : '#' + at);
+// the menu on a phone. While it is open, the page behind it can be neither reached nor scrolled
+const open = () => document.body.classList.contains('menu'), fold = (on, back = true) => { if (on === open()) return; document.body.classList.toggle('menu', on); button.setAttribute('aria-expanded', on); button.setAttribute('aria-label', on ? 'Close menu' : 'Menu'); page.inert = on; if (on) { reveal(); nav.focus({ preventScroll: true }); } else if (back) button.focus({ preventScroll: true }); };
+const reveal = () => { const a = nav.querySelector('[aria-current]'); if (a && a.offsetTop + a.offsetHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.clientHeight / 2; };
+button.onclick = () => fold(!open()); nav.onclick = e => fold(false, !e.target.closest('a')); addEventListener('keydown', e => e.key === 'Escape' && fold(false)); addEventListener('resize', () => button.offsetWidth || fold(false, false));
+// what moves on a page: where it is, which file knows how, and how to begin. Some give back how to end
+let ends = []; const PARTS = [['[data-view]', 'embed', (m, el) => m.wire(el)], ['.board', 'board', (m, el) => m.hang(el)], ['#test', 'test', (m, el) => m.test(el.querySelector('#test'))], ['[data-run]', 'again', (m, el) => m.again(el)]];
+function live(el) {
+  for (const [q, f, begin] of PARTS) if (el.querySelector(q)) module(`site/${f}.js`).then(async m => { const end = el.isConnected && (await begin(m, el)); if (end) el.isConnected ? ends.push(end) : end(); });
+  el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
 }
-$('fold').onclick = () => fold(!document.body.classList.contains('menu')); nav.onclick = e => e.target.closest('a') && fold(false);
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.body.classList.contains('menu')) fold(false); else page.querySelector('.close')?.click(); });
-addEventListener('hashchange', moved); addEventListener('popstate', moved);
-// a link to another page of the published site changes only what is on the screen
-if (HOME) addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== HOME.origin || !a.pathname.startsWith(HOME.pathname) || a.hash) return; e.preventDefault(); if (a.href !== location.href) history.pushState(null, '', a.href); go(); });
-// the picture at the end of a wall leads to the top of the next one, also when that has been seen before
-page.addEventListener('click', e => { const a = e.target.closest('a[data-top]'); if (a) kept.delete(a.dataset.top); });
-sets(); go(); nav.innerHTML = await menu(); real(nav); current(marked ?? where());
+// one drawing on the whole screen, #view/hive/hill. It lies over the page, which stays as it is. inside: it was opened from this page, so closing it is going back
+let stage, name = document.title;
+async function look(at, inside) {
+  const d = (stage = document.createElement('dialog')), set = at.split('/')[1], back = address(set === 'others' ? 'prior-art' : `set/${set}`), leave = e => { e.preventDefault(); inside ? history.back() : location.assign(back); };
+  d.className = 'stage'; d.oncancel = leave; d.onclick = e => e.target.closest('.close') && leave(e); page.append(d); d.showModal();
+  const title = await (await module('site/embed.js')).whole(d, at.slice(5), back).catch(() => false); if (stage !== d) return; if (title === false) return location.replace(address('overview')); document.title = `${title} | Unbuild`; window.ready = at;
+}
+let here; async function go(e) {
+  const at = hash(); stage?.close(); stage?.remove(); stage = null; document.title = name; if (at.startsWith('view/')) return look(at, !!e);
+  if (!HOME) return show(at || 'overview'); window.ready = 'page';
+  if (at) { const to = address(at); if ((await fetch(to, { method: 'HEAD' })).ok) location.replace(to); } // an old link
+}
+// only where there is one page for all: a new page starts at the top, and back leads to where one was
+let later; async function show(at) {
+  if (at === here) return (window.ready = at); clearTimeout(later); const y = history.state?.y ?? 0, { crumbs, menu, PAGES, titled } = await module('site/pages.js'), [kind, ...rest] = at.split('/'), el = document.createElement('article');
+  let html; try { html = await PAGES[kind]?.(...rest); } catch (e) { console.error(e); html = `<h1>This page did not load</h1><p>${e.message}</p>`; } if ((hash() || 'overview') !== at) return; if (!html) return location.replace('#overview');
+  for (const end of ends.splice(0)) end(); here = at; el.innerHTML = html; const h1 = el.querySelector('h1'); nav.innerHTML = menu(at); $('way').innerHTML = crumbs(at, h1.innerHTML); page.replaceChildren(el); document.title = name = titled(kind, h1.textContent); live(el); reveal(); scrollTo(0, y); window.ready = at;
+}
+// a drawing that was still loading when the page was left stays empty when the browser brings the page back as it was
+if (HOME) { live(page); reveal(); addEventListener('pageshow', e => e.persisted && [...page.querySelectorAll('[data-view]')].some(d => d.failed) && location.reload()); } else { history.scrollRestoration = 'manual'; addEventListener('scroll', () => { clearTimeout(later); later = setTimeout(() => history.replaceState({ y: scrollY }, ''), 100); }); }
+addEventListener('hashchange', go); go();
