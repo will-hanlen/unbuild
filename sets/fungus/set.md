@@ -77,6 +77,7 @@ Plain wood does not work for the planks yet, because it splits along the grain. 
 - Neighboring shelves cannot have every height. 4 cm below a pin of the next one, the board is in its way
 - Stairs. Rows of deep seats make steps, but not a good stair to the next floor
 - A gap of 3 cm between boards at every upright: good for wires, bad for crumbs
+- The lowest keys of a bench: on the floor there is no room to push them out. The bench has to be lifted, or put together on a table
 - Children who pull out keys
 - The basin, its tap and drain
 

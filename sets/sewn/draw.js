@@ -7,18 +7,19 @@ const mean = P => P.reduce((a, p) => add(a, p), [0, 0, 0]).map(v => v / P.length
 // faces: { P: corners, name }. in_: a point inside. part: how far the plates are pulled apart. open: edges without cord (a door)
 function laced(faces, in_, part = 0) {
   laced.last = faces;
-  const edges = new Map(), out = [];
+  // all plates move away from the middle of the floor by the same share of their distance, so none gets in the way of another
+  const edges = new Map(), out = [], far = (p, k) => [(p[0] - in_[0]) * k, p[1] * k, (p[2] - in_[2]) * k];
   for (const { P, name } of faces) {
     const c = mean(P); let n = un(cr(sub(P[1], P[0]), sub(P[2], P[0]))); if (dot(n, sub(c, in_)) < 0) n = n.map(v => -v);
-    const go = part ? { go: n.map(v => v * part) } : {}, N = P.length, side = P.map((p, i) => { const u = un(sub(P[(i + 1) % N], p)), w = cr(n, u); return { p, u, w: dot(w, sub(c, p)) > 0 ? w : w.map(v => -v) }; });
+    const go = part ? { go: far(c, part), when: [0.34, 1] } : {}, N = P.length, side = P.map((p, i) => { const u = un(sub(P[(i + 1) % N], p)), w = cr(n, u); return { p, u, w: dot(w, sub(c, p)) > 0 ? w : w.map(v => -v) }; });
     const inner = P.map((p, i) => { const a = side[(i + N - 1) % N], b = side[i], s = 1 + dot(a.w, b.w); return add(add(p, a.w, BACK / s), b.w, BACK / s); }); // each edge moved in by 4 mm: the bevel of 5.5 degrees, drawn straight
     plate(name, name === 'Square' ? WOOL : WOOD, inner.map(p => add(p, n, THICK / 2)), THICK, { ...go, out: n });
     P.forEach((p, i) => { const q = P[(i + 1) % N], k = [key(p), key(q)].sort().join('|'); (edges.get(k) ?? edges.set(k, { p, q, at: [] }).get(k)).at.push({ n, w: side[i].w }); });
   }
   for (const { p, q, at } of edges.values()) {
     if (at.length < 2) { out.push([p, q]); continue; }
-    const u = un(sub(q, p)), L = len(sub(q, p)), go = part ? { go: un(add(at[0].n, at[1].n)).map(v => v * part * 0.5) } : {}, N = Math.round((L / A) * 12);
-    for (let k = 0; k < N; k++) { const m = add(p, u, (L * (k + 0.5)) / N), on = (f, h) => add(add(m, f.w, 0.03), f.n, h), [a, b] = at; stick(null, LOCK, on(a, THICK + 0.004), on(b, -0.004), 0.008, 0.008, go); stick(null, LOCK, on(b, THICK + 0.004), on(a, -0.004), 0.008, 0.008, go); }
+    const u = un(sub(q, p)), L = len(sub(q, p)), N = Math.round((L / A) * 12);
+    for (let k = 0; k < N; k++) { const m = add(p, u, 0.16 + ((L - 0.32) * (k + 0.5)) / N), on = (f, h) => add(add(m, f.w, 0.03), f.n, h), [a, b] = at; for (const [f, g, t] of [[a, b, 0], [b, a, 0.13]]) { const top = on(f, THICK + 0.004), low = on(g, -0.004); stick(null, LOCK, top, low, 0.008, 0.008, part ? { go: [[t, t + 0.14, un(sub(top, low)).map(v => v * 0.1)], [0.27, 1, far(add(p, u, L / 2), part * 1.3)]] } : {}); } } // a cord is drawn out along itself
   }
   return out; // edges with one plate only
 }
@@ -40,6 +41,6 @@ const REACH = R * cos(D / 2) + 0.0475; // from the middle of a room to the plane
 // a ring of ten rooms: each has a door to the next at 144 degrees, so the ring closes around a court almost 8 m wide
 const RING = Array.from({ length: 10 }, (_, i) => { const a = i * D, r = REACH / sin(PI / 10); return { at: [r * cos(a), -r * sin(a)], turn: a + PI - 2.5 * D }; });
 export const views = [
-  sketch('room', 'One room, one door', 'Ten square meters from 51 plates and a door frame. Any plate can be unlaced and taken out by itself.', () => { room([0, 0], -PI / 2, [0], 1); people([0.2, 0.3], [0, 3.2]); }, { kind: 'test', slide: 'Pull the plates apart', look: [24, 16] }),
+  sketch('room', 'One room, one door', 'Ten square meters from 51 plates and a door frame. Any plate can be unlaced and taken out by itself.', () => { room([0, 0], -PI / 2, [0], 0.4); people([0.2, 0.3], [0, 3.2]); }, { kind: 'test', slide: 'Pull the plates apart', look: [24, 16] }),
   sketch('court', 'Ten rooms around a court', 'The two doors of a ten-sided room stand at an angle of 144 degrees, so ten rooms close a ring. Five also open to the court.', () => { RING.forEach(({ at, turn }, i) => room(at, turn, i % 2 ? [0, 4] : [0, 2, 4])); people([0, 0], [0.9, 0.5], [-2, 1.4], [1.4, -2]); }, { look: [30, 38] }),
 ];
