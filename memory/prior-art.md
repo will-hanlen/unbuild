@@ -127,7 +127,7 @@ from: https://commons.wikimedia.org/wiki/File:Dewy_monowebs_-_Flickr_-_conall...
 
 A spider hangs a large, light surface between a few fixed points. When something tears it, usually only the threads at that place break, and the rest of the web still holds.
 
-We took: One broken piece must not bring down the rest. People build webs too: [tree nets](#prior-art/P-treenet).
+We took: One broken piece must not bring down the rest. People build webs too: [tree nets](#view/others/treenet).
 
 We do not copy: A web needs something strong to hang from. Our buildings have to stand by themselves.
 
@@ -478,7 +478,7 @@ Read more: [the museum in Kasugai](https://interiordesign.net/projects/something
 drawing: treenet
 no picture: We found no photograph of a tree net that is free to use
 
-Climbers and weavers knot nets between trees, large enough to walk, sit and sleep on. Thick rope runs from trunk to trunk, and thin cord fills the space between, like a [spider web](#prior-art/A22). Nobody seems to have written down how it began.
+Climbers and weavers knot nets between trees, large enough to walk, sit and sleep on. Thick rope runs from trunk to trunk, and thin cord fills the space between, like the web of a spider. Nobody seems to have written down how it began.
 
 We took: Nothing yet. We want to try nets between our own posts, as light floors, railings and supports for plants.
 

@@ -4,6 +4,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: [Prior art](#prior-art) has spider webs and tree nets, two ways to hang a large light surface between a few strong points.
+- step: The check of the sliders also sees corners between two of its steps, and pieces that move at different speeds. 29 of 83 drawings had such places. No new collision was found.
 - step: The street of the [mangrove](#set/mangrove) builds itself up too. That showed mistakes in its pieces: the feet of a board missed their holes, some pins sat in each other or held nothing, and at the back a key had no room above the ties. All corrected.
 - step: The lever of the [hive](#set/hive) and the joints of [Barnacle](#set/barnacle) that change their shape move again on the pages of their sets. The check now moves every drawing while another one is open.
 - step: The room of [Fungus](#set/fungus) builds itself up, with every pin and key in an order that works.
