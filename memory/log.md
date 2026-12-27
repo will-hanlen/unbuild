@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Three new [constraints](#overview) for the whole system: furniture that fits, water, power and food designed in, and one way of thinking from a room to a city.
 - step: Drawings can turn by themselves, and the hill of the [hive](#set/hive) builds itself up on the [front page](#overview). On the whole screen each leads to related pages and can be taken along as a picture or a GIF.
 - step: No slider of our drawings moves a piece through another any more. A program follows each one from end to end, and every check runs it. Some drawings now show the real order of work: in the [mangrove](#set/mangrove) the pins come first, then troughs, blocks and arms, windows, and the mats last.
 - step: The [Vision](#vision) says why it is called Unbuild.

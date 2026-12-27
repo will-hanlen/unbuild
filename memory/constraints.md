@@ -101,3 +101,29 @@ status: holds
 tested: partly
 
 How: Tested for the pieces that seemed most important.
+
+# Whole system
+
+## C17 Modular furniture fits the modular structure
+status: holds
+tested: not yet
+
+Shelves, beds and tables share one spacing of holes with the building, so they can be hung, moved and swapped anywhere.
+
+How: [Fungus](#set/fungus) is a first sketch. It still needs a frame of its own, because our walls are too thin to hold a shelf.
+
+## C18 Water, power, food and waste are designed in from the start
+status: holds
+tested: not yet
+
+Pipes, wires, solar panels, tanks and gardens are part of the set, and what one gives off the next can use.
+
+How: Rough sums by hand, for thirty people. [Mangrove](#set/mangrove) is a first sketch.
+
+## C19 The same thinking works from one room to a whole city
+status: holds
+tested: not yet
+
+No part is made better at the cost of the whole.
+
+How: We have drawn single buildings and small towns, but no city, and calculated only single rooms and small groups of rooms.
