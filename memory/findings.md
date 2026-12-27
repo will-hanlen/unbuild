@@ -157,6 +157,14 @@ see: sets/mangrove
 
 In our storm the wind lifts a glass roof over a balcony with 123% of what the frame weighs, after we take a tenth off its weight to be careful. With dry earth in the troughs it is 97%, just enough. So the earth is part of what holds the frame down, and empty troughs need stones. Worked out by hand.
 
+## F26 A flat lid needs a real roof above it
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/pinecone
+
+Wooden scales keep rain out only on a slope. A storm can hold water up about 7 cm. On a roof that rises 5 cm on every 12, our overlap is 8 cm high, just enough. On 4 cm it already fails. So a flat lid of boxes needs posts, rafters and a ridge above it. This roof and its insulation weigh about 35 kg on each square meter, all that we counted for the rooms. A garden on the roof does not fit in as well. Worked out by hand.
+
 # Furniture and balconies
 What people hang on a building needs a frame of its own.
 

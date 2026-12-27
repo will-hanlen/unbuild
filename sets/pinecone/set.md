@@ -56,7 +56,7 @@ With our other sets:
 - How long it lasts. Sources disagree: sellers promise a lifetime, but in one test larch outdoors rotted within 12 years. We count on 20 to 30, less on the roof.
 - We found no measurement of how far wind drives water up between wooden scales. Our 7 cm is the pressure of the storm, no more.
 - Fire. Dry wood with air behind it burns upward quickly. We have not looked at this.
-- The skin of one room weighs about 2.7 tons and has 440 pins. That is a lot of work.
+- The skin of one room weighs about 2.7 tons with its insulation and has 440 pins. That is a lot of work.
 - In the corners of the house, and along the edge of the lid, a gap between the mats has to be stuffed with loose wool.
 
 ## Pieces
