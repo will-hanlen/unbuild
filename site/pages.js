@@ -1,4 +1,5 @@
 // What stands on each page. The words come from memory/ and sets/, only headings are written here
+import { board } from './board.js';
 import { figure, photo, still, tile } from './embed.js';
 import { drawings, json, picture, sets, text } from './files.js';
 import { bullets, holds, html, notes, quicks, said } from './notes.js';
@@ -90,8 +91,8 @@ async function prior() {
   };
   return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
 }
-export const PAGES = { overview, constraints, 'organismic-architecture': essay, sets: all, set: one, engine, findings, next, log, research, 'prior-art': prior };
+export const PAGES = { overview, constraints, 'organismic-architecture': essay, sets: all, set: one, engine, findings, next, log, research, 'prior-art': prior, moodboard: board };
 // what stands on the tab, and in a list of search results
-export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces, Unbuild` : `${name}, Unbuild`);
+export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces, Unbuild` : `${name}${kind === 'moodboard' && name !== 'Moodboard' ? ', a wall of the moodboard' : ''}, Unbuild`);
 // the menu names only sets we have calculated and those for one part. All others stand on the page Piece sets
-export async function menu() { const S = await sets(), runs = await RUNS(), own = s => a(`set/${s.id}`, s.name, 'sub'), a = (u, t, c = '') => `<a href="#${u}"${c && ` class="${c}"`}>${t}</a>`; return [a('overview', 'Overview'), a('organismic-architecture', 'Organismic architecture', 'sub'), a('constraints', 'Constraints', 'sub'), a('sets', 'Piece sets', 'first'), ...LAYERS.flatMap(([id, name]) => { const l = S.filter(s => layer(s) === id && (s.part || runs[s.id])); return l.length ? [`<span>${name}</span>`, ...l.map(own)] : []; }), a('findings', 'Findings', 'first'), a('engine', 'How we test', 'sub'), a('research/ideas', 'Ideas we tried', 'sub'), a('research/dropped', 'Sets we dropped', 'sub'), a('log', 'Log', 'sub'), a('next', 'What we try next', 'first'), a('prior-art', 'Prior art', 'first')].join(''); }
+export async function menu() { const S = await sets(), runs = await RUNS(), own = s => a(`set/${s.id}`, s.name, 'sub'), a = (u, t, c = '') => `<a href="#${u}"${c && ` class="${c}"`}>${t}</a>`; return [a('overview', 'Overview'), a('organismic-architecture', 'Organismic architecture', 'sub'), a('constraints', 'Constraints', 'sub'), a('sets', 'Piece sets', 'first'), ...LAYERS.flatMap(([id, name]) => { const l = S.filter(s => layer(s) === id && (s.part || runs[s.id])); return l.length ? [`<span>${name}</span>`, ...l.map(own)] : []; }), a('findings', 'Findings', 'first'), a('engine', 'How we test', 'sub'), a('research/ideas', 'Ideas we tried', 'sub'), a('research/dropped', 'Sets we dropped', 'sub'), a('log', 'Log', 'sub'), a('next', 'What we try next', 'first'), a('prior-art', 'Prior art', 'first'), a('moodboard', 'Moodboard', 'sub')].join(''); }

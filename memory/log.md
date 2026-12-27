@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.
 - step: The page about what others built is called [Prior art](#prior-art) now. It also tells which animals, crafts, people and toys shaped our pieces, and says what we do not copy.
 - step: The first set for the skin, [Pine cone](#set/pinecone): wooden scales on hooks, with insulation and air behind them. One worn scale can be changed alone. Sums by hand. The feet of its ribs are not solved yet.
 - mistake: In the first drawing of the [pine cone](#set/pinecone) the scales ran into the rafters and a lath stood on edge. Our check for overlaps had left out slanted pieces.
