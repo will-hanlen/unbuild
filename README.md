@@ -1,6 +1,6 @@
 # Unbuild
 
-A search for sets of light wooden pieces that people can build with, live in, change, and take apart again. Like life-sized Lego.
+A search for sets of light wooden pieces that people can build with, live in, change, and take apart again.
 
 Nothing has been built yet. This folder holds drawings, calculations and what we have learned, including what did not work.
 
