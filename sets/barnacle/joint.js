@@ -3,11 +3,13 @@ import { T } from '../../draw/base.js';
 import { join } from '../../draw/cut.js';
 // a solid through outlines with equally many corners. l: [[where along the axis, outline], ...]. axis x: outline (z, y), axis y: (x, z), axis z: (x, y)
 export function loft(axis, l) {
-  const at = (t, [a, b]) => (axis === 'x' ? [t, b, a] : axis === 'y' ? [a, t, b] : [a, b, t]), R = l.map(([t, o]) => o.map(p => at(t, p))), n = R[0].length, P = [], tri = (...q) => q.forEach(p => P.push(...p));
+  const at = (t, [a, b]) => (axis === 'x' ? [t, b, a] : axis === 'y' ? [a, t, b] : [a, b, t]), R = l.map(([t, o]) => o.map(p => at(t, p))), n = R[0].length, P = [], cells = T.ShapeUtils.triangulateShape(l[0][1].map(p => new T.Vector2(...p)), []), tri = (...q) => q.forEach(p => P.push(...p));
   for (let k = 0; k + 1 < R.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri(R[k][i], R[k][j], R[k + 1][j]); tri(R[k][i], R[k + 1][j], R[k + 1][i]); }
   for (const [k, flip] of [[0, 1], [R.length - 1, 0]]) { const o = l[k][1].map(p => new T.Vector2(...p)), up = T.ShapeUtils.area(o) > 0; for (const f of T.ShapeUtils.triangulateShape(o, [])) { const [a, b, c] = f.map(i => R[k][i]); (flip !== up ? tri(a, b, c) : tri(a, c, b)); } }
   let v = 0; for (let i = 0; i < P.length; i += 9) { const [a, b, c, d, e, f, g, h, m] = P.slice(i, i + 9); v += a * (e * m - f * h) - b * (d * m - f * g) + c * (d * h - e * g); } if (v < 0) for (let i = 0; i < P.length; i += 9) for (let k = 0; k < 3; k++) [P[i + 3 + k], P[i + 6 + k]] = [P[i + 6 + k], P[i + 3 + k]];
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.computeVertexNormals(); return g;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.computeVertexNormals();
+  // which corners lie over which, for tools/through.mjs. The last corner of every second triangle lies above the first
+  const hi = v < 0 ? 4 : 5; g.userData.cells = R.slice(1).map((_, k) => ({ from: 0, count: P.length / 3, lo: cells.map(f => f.map(i => 6 * (k * n + i))), hi: cells.map(f => f.map(i => 6 * (k * n + i) + hi)) })); return g;
 }
 export const box = (x0, x1, y0, y1, z0, z1) => new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2).toNonIndexed();
 const N = 24, arc = (r, y, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [r * Math.cos(t), y + r * Math.sin(t)]; }), circle = (r, y) => arc(r, y, 0, 2 * Math.PI, N).slice(0, N);

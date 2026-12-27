@@ -78,18 +78,18 @@ Kept: The hole you pick sets the curve. One board, many shapes.
 status: dropped
 day: 2026-12-27
 
-Posts made of four sticks, with boards pinned between them on one grid of holes. This is the design with the most detail: floors, roofs, water, greenhouses and furniture. It was our first large attempt.
+Posts of four sticks, boards pinned between them on one grid of holes. Our first large attempt and the most detailed one: floors, roofs, water, greenhouses, furniture.
 
-Why: Not yet. The house does not pass the storm test, and it needs more than 40 kinds of piece, which is our limit. Its panels, floor mats and outer cover are useful in other designs.
+Why: It does not pass the storm test, and needs more than 40 kinds of piece, our limit.
 
-Kept: Its panels, floor mats and outer cover, for use in other sets.
+Kept: Panels, floor mats and outer cover, for other sets.
 
 ## D10 Shade
 status: dropped
 day: 2026-12-27
 
-Large sails for courts, porches and gardens. The idea comes from the architect Frei Otto. Six equal cloths hang around each mast, and the fields join like a honeycomb.
+Large sails for courts, porches and gardens, after the architect Frei Otto. Six equal cloths around each mast, joined like a honeycomb.
 
-Why: As shade in good weather. The sails must come down before a storm.
+Why: The sails do not survive a storm. They must come down before it.
 
-Kept: Sails for shade between buildings, taken down before a storm.
+Kept: Shade between buildings in good weather.

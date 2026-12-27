@@ -11,11 +11,16 @@ A light wooden frame every 90 cm, with shelves, doors and windows between.
 The frames stand in a row like the ribs of a whale. All are made from one kind of plank, and each can be a little wider or taller than the last.
 
 ## Does it work?
-Not yet. The first design failed the storm test. With stronger corners it nearly passes, but it leans about 5 cm in strong wind.
+Not yet.
+
+| Design | Result |
+|---|---|
+| First | **failed the storm test** |
+| With stronger corners | nearly passes, **but leans about 5 cm in strong wind** |
 
 ## Open questions
-- Fewer wedges. A small house would need about 1,300 pairs.
-- Whether thin planks split along the wedges.
+- Fewer wedges. A small house needs about 1,300 pairs
+- Whether thin planks split along the wedges
 
 ## Pieces
 Two planks, rung plate, knee plate, wedges, foot block, board, wool bag. Heaviest 4 kg as first drawn.
@@ -28,7 +33,7 @@ Two planks, rung plate, knee plate, wedges, foot block, board, wool bag. Heavies
 1. One blow on a thin end.
 
 ## Not decided yet
-- The plate at the knee is too heavy in one piece and must become two.
+- The knee plate: too heavy in one piece, must become two
 
 ## Where it comes from
 - [[P-segal]]

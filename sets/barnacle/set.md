@@ -5,62 +5,99 @@ shape: Board on edge
 holds by: pin
 top: up, room, inside
 ---
-Thin upright strips stand in a ring, and a lid of light boxes lies on them.
+Thin upright strips in a ring, a lid of light boxes on top.
 
 ## The idea
-A barnacle lives in a ring of upright plates and closes it with a lid. We took the best half of two other sets: thin walls like those of the [cuttlebone](#set/cuttlebone), and floors laid from boxes like the [coral](#set/coral).
-
-Pieces touch only with flat sides. So nothing hooks into its neighbors, and nothing is caught.
+| Barnacle | a ring of upright plates, closed with a lid |
+| Walls | thin, like those of the [cuttlebone](#set/cuttlebone) |
+| Floors | boxes, like the [coral](#set/coral) |
+| Contact | flat sides only. Nothing hooks into its neighbors, nothing is caught |
 
 ## Does it work?
-Not with plain pins. These are quick looks. One room uses {barnacle/room share} of its strength and moves {barnacle/room mm} under snow, and we allow 20. Two storeys use {barnacle/up share}. A room 6 m wide moves {barnacle/wide mm}. When every joint is one millimeter loose, the small room moves {barnacle/loose mm}.
+Not with plain pins. Quick looks.
 
-We first published much better numbers. They were wrong, because our program counted each joint between two boxes four times.
+| Building | Strength used | Movement, limit 20 mm |
+|---|---|---|
+| One room, in snow | **{barnacle/room share}** | **{barnacle/room mm}** |
+| Two storeys | **{barnacle/up share}** | |
+| Room 6 m wide | | **{barnacle/wide mm}** |
+| One room, every joint 1 mm loose | | **{barnacle/loose mm}** |
+| One room with the new joint, freshly tightened | 91% | 17.5 mm |
+| One room with the new joint, after a dry winter | | **27 mm** |
 
-The weak place is the lid. If every joint is loose and we tighten only those between the boxes, the room moves 28 mm in the worst of three storms and snows we tried, in place of 54. Tightening any other kind of joint changes little.
+The new joint was tried in three storms and snows only.
 
-With the new joint below, along the lower and the upper edges of the boxes, one room passes the same three with 17.5 mm and 91% of its strength. That holds only while the joints are freshly tightened. After a dry winter, 0.3 mm loose, it moves 27 mm.
+### The weak place: the lid
+One room with every joint loose, in the worst of three storms and snows.
 
-We also took out each of the 107 pieces of the room with plain pins, one at a time, in weaker weather. The room always stood. In 10 of these cases a joint carried more than it can, by up to 10%.
+| Joints tightened | Movement |
+|---|---|
+| None | 54 mm |
+| Those between the boxes of the lid | 28 mm |
+| Any other kind | little change |
 
-Once its pins and ears are out, every strip and every box can come out on its own, in one room and in two storeys.
+### Our first numbers were wrong
+They were much better, because the program counted each joint between two boxes four times.
 
-## A joint that pulls tight
-Plain pins cannot do this, so we drew three joints that can. The numbers are sums by hand (`sets/barnacle/sums.js`), many of them from guesses.
+### One piece missing
+Each of the 107 pieces taken out in turn, with plain pins, in weaker weather. The room always stood. In 10 cases a joint carried up to 10% too much.
 
-- **Two cones and a key** is our choice. A pin with a head like a cone goes through both boxes. A loose ring on its other end, also a cone, is pushed in by a flat key. That centers the pin in both holes, so one key makes the joint tight in every direction. With five joints on each meter of seam it holds a pull of about 9 kN and gives 1 mm for every 11 kN, even when no tension is left in it.
-- **A bow tie** driven in from the room below holds about twice as much. But only friction keeps it from falling out, it does not hold up and down, and it cannot reach the upper edge of a box.
-- **A turning cam** needs only one hand in one box. But it presses on oak across the fibers, where wood is soft. It has to sit higher in the box, so the seam opens more easily. It holds about 7 kN and is half as stiff as the cones.
+### Taking pieces out
+Once its pins and ears are out, every strip and every box comes out alone, in one room and in two storeys.
 
-No joint stays tight by itself. In a dry winter the wood shrinks by more than the joint can spring back, and the cones become 0.2 to 0.3 mm loose until somebody taps the keys again. The blocks around the pin have their fibers along the pin, because wood hardly shrinks that way. They go through the sides of the boxes and touch each other. With the two sides squeezed between them the joint would become twice as loose, for plywood shrinks most through its thickness.
+### A joint that pulls tight
+Three are drawn. The numbers are sums by hand (`sets/barnacle/sums.js`), many of them from guesses.
 
-The same pin, ring and key also hold a box down on a wall strip, two for each strip. The head of the pin is in the box, and the key is driven from the room, through a small window near the top of the strip. One joint holds about 2.9 kN upward. When the key is out, the pin goes up into the box and the strip can leave. For this the strips have to stand 4 cm further in than we calculated, and the windows take away half of the inner sheet at that height. We have not calculated what that does.
+| Joint | How | Holds | Against it |
+|---|---|---|---|
+| **Two cones and a key**, our choice | a pin with a cone as its head goes through both boxes. A flat key pushes a loose cone ring onto its other end | about 9 kN on each meter of seam with five joints, 1 mm for every 11 kN, even with no tension left. Tight in every direction | loose after a dry winter |
+| Bow tie | driven in from the room below | about twice as much | only friction keeps it in, does not hold up and down, cannot reach the upper edge |
+| Turning cam | one hand in one box | about 7 kN, half as stiff | presses oak across the fibers, where it is soft. Sits higher, so the seam opens more easily |
 
-What it costs: 330 joints for the lid of one room, only along the lower edges, and about half a kilo more for each long box, 9.6 kg in all. The wall tops need 82 more, and make each strip 8.7 kg.
+The new joint sits along the lower and the upper edges of the boxes.
+
+### Why no joint stays tight by itself
+In a dry winter wood shrinks by more than the joint can spring back. The cones get 0.2 to 0.3 mm loose until somebody taps the keys again.
+
+The blocks around the pin have their fibers along it, because wood hardly shrinks that way. They go through the sides of the boxes and touch each other. With the sides squeezed between them the joint would get twice as loose.
+
+### The new joint on a wall strip
+| Joints on each strip | two |
+| Hold of one, upward | about 2.9 kN |
+| Key | driven from the room, through a small window near the top of the strip |
+| Without the key | the pin goes up into the box, and the strip can leave |
+
+Not calculated: the strips stand 4 cm further in than in our tests, and the windows take half of the inner sheet at that height.
+
+### What the new joint costs
+| Place, one room | Joints | Weight of a piece |
+|---|---|---|
+| Lid, lower edges only | 330 | long box 9.6 kg, half a kilo more |
+| Wall tops | 82 | strip 8.7 kg |
 
 ## Open questions
-- Will a key stay tight for a year? Our sum assumes that it keeps 40% of its tension. We found no test that lasted a year. In one test, tight wooden joints lost a third to a half in [three hours](https://bioresources.cnr.ncsu.edu/wp-content/uploads/2018/06/BioRes_13_3_5608_Hu_Guan_Study_Contact_Force_Relax_Behav_Mortise_Tenon_Joints_13349.pdf).
-- Hitting a key inside a box. There are about 20 cm of room to swing. A clamp that squeezes may be better.
-- What keeps the upright pins from dropping back down while a strip is changed.
-- The upper edges of the boxes. A storm that lifts the lid pulls there, and joints there too would bring a long box to 9.8 kg.
-- Joints that stay tight everywhere else. When every joint is one millimeter loose, the room moves too much.
-- A lid for wide rooms.
-- A box is 40 cm high. That is a lot of height for a floor, but there is room inside for wool, pipes and things you store.
-- Two rooms side by side, and walls that turn a corner inward.
-- Rain, windows and insulation.
+- A key that stays tight for a year. We assume it keeps 40% of its tension and found no test that long. In one, tight wooden joints lost a third to a half in [three hours](https://bioresources.cnr.ncsu.edu/wp-content/uploads/2018/06/BioRes_13_3_5608_Hu_Guan_Study_Contact_Force_Relax_Behav_Mortise_Tenon_Joints_13349.pdf)
+- Hitting a key inside a box, with about 20 cm to swing. A clamp may be better
+- What keeps the upright pins from dropping while a strip is changed
+- Upper edges of the boxes. A storm that lifts the lid pulls there. With joints there too a long box weighs 9.8 kg
+- Joints that stay tight everywhere else. With every joint 1 mm loose the room moves too much
+- A lid for wide rooms
+- Boxes 40 cm high: a lot for a floor, but with room for wool, pipes and storage
+- Two rooms side by side, and walls that turn a corner inward
+- Rain, windows, insulation
 
 ## Pieces
-Wall strip, long box, short box, pin, ear. Heaviest 9.1 kg. For the new joint also a cone pin, a cone ring and a key.
+Wall strip, long box, short box, pin, ear. Heaviest 9.1 kg. For the new joint: cone pin, cone ring, key.
 
 ## To lock
 1. Stand the strips in a ring and join them with ears.
 2. Lay the boxes on top, so that no two seams meet.
-3. Reach through the holes and push the pins down into the strips and sideways into the next boxes.
+3. Reach through the holes. Push the pins down into the strips and sideways into the next boxes.
 
 ## To unlock
-1. A strip: pull its pins up into the boxes and take out its ears. Then slide it into the room or out of it.
-2. A box: pull its pins, and those of its neighbors that reach into it. Then lift it off.
+1. A strip: pull its pins up into the boxes, take out its ears, slide it in or out.
+2. A box: pull its pins, and those of its neighbors that reach into it. Lift it off.
 
 ## Not decided yet
-- The ears. They could be those of the cuttlebone.
-- The feet. We calculated with those of the cuttlebone.
+- Ears: perhaps those of the cuttlebone
+- Feet: calculated with those of the cuttlebone

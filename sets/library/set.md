@@ -8,14 +8,19 @@ top: cave
 Thick walls stacked from open boxes. Shelf, bed, seat, stair and house in one.
 
 ## The idea
-The furniture is the building. A box can be a shelf in the wall, a step in a stair or a seat in a window. Fill it with books, insulation or plants.
+The furniture is the building. A box is a shelf in the wall, a step in a stair or a seat in a window. It holds books, insulation or plants.
 
 ## Does it work?
-Just barely. With reinforced corners it stands in a storm, but if the wedges at the end of a wall are loose, it may not. It also needs a wall under the ridge and about 52 ground screws.
+| Small house | Result |
+|---|---|
+| Corners reinforced | stands in a storm, just barely |
+| Wedges at the end of a wall loose | **may not stand** |
+
+It also needs a wall under the ridge and about 52 ground screws.
 
 ## Open questions
-- The outer locks cannot be reached from inside.
-- A small house needs about 290 boxes. That may be too many.
+- Outer locks that can be reached from inside
+- About 290 boxes for a small house. That may be too many
 
 ## Pieces
 Box, half box, foot frame, floor board, key, wedge, wool bag. Heaviest 9 kg.

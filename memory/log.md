@@ -3,11 +3,14 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The front page now tells the goal, the constraints, how the search goes, and what we think now, with one drawing for each part.
+- step: The essay on organismic architecture is now the page [Vision](#vision).
+- step: The texts say more with tables and lists and less with sentences. A page of a set shows one table of results first, with the failures bold, and folds the details. Some parts that no page had shown, such as the comparison of cloth and scales, can be read now.
 - step: [Prior art](#prior-art) begins with Zero kelvin: the search for pieces so simple that they never need to change again.
 - step: Every page of the published site is now loaded as a page of its own, so a new page starts at the top and back returns to where one was. On a phone there is one bar in place of two: the way to the page, and a button for the menu.
-- step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#engine).
+- step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#simulator).
 - step: An eighth wall of the [moodboard](#moodboard/pulled-tight), Pulled tight: tents, webs, sails, soap films and other shapes that pulling makes, in the spirit of Frei Otto. We calculated six of its pictures ourselves.
-- step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#engine).
+- step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#simulator).
 - mistake: We said that three rooms of [cuttlebone](#set/cuttlebone) pieces pass every test. That was with wind from eight directions. With 36 directions they move too much in 16 of 109 kinds of weather, by up to 22.6 mm in place of 20.
 - step: The front page shows a live simulation of these three rooms, and drawings that can be turned.
 - step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.
@@ -23,7 +26,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.
 - step: A new wooden joint for the [barnacle](#set/barnacle): a pin with two cones and a key. Freshly tightened, it brings one room back under the limits in the three storms and snows we tried. After a dry winter it does not.
 - step: We read what others measured about wooden pins, wedges and floors of small boxes, and put the best ideas into [the plan](#roadmap).
-- step: One imagined [picture](#organismic-architecture) of the whole aim: a place for about a hundred people that grows at one end and is taken down at the other.
+- step: One imagined [picture](#vision) of the whole aim: a place for about a hundred people that grows at one end and is taken down at the other.
 - mistake: In the [barnacle](#set/barnacle) and the [coral](#set/coral) each joint between two boxes counted four times, because two sheets of each box end along the same line. Both rooms were called better than they are.
 - step: A program that puts up a building piece by piece. The walls of the [barnacle](#set/barnacle) stand while they are built. Its lid drops boxes and sags until it is complete.
 - step: We looked for the joints that matter in the [barnacle](#set/barnacle). They are the ones between the boxes of the lid.
@@ -32,7 +35,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - step: The [coral](#set/coral) calculated again with pins that do not hold when boxes are pulled apart. Its single room now moves slightly too much. Two storeys still pass.
 - step: A set for the outside, [Mangrove](#set/mangrove): one frame that is a balcony in summer and a greenhouse in winter, with no board or window left over. Plain sawn wood, sums by hand.
 - mistake: In the first winter drawing the railing had become a shelf, and only old window glass kept people from falling. Now the railing stays all year.
-- step: An essay on our long-term aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
+- step: An essay on our long-term aim, [Organismic architecture](#vision): a building as part of the forest, the rain and the garden around it.
 - step: The first set for only one part of a building: [Shelf fungus](#set/fungus), a wall that is furniture. Shelves, seats, beds and desks from the same planks and boards, for homes, shops, workshops and schools. Drawn, with sums by hand.
 - dead end: Shelves pinned straight into the walls of the house. The sheets are too thin, and the holes would weaken them.
 - mistake: In the first drawing of the inside, pins stuck into the shelf of the neighbor. Now there are two lengths of pins, and a check found no other clash.

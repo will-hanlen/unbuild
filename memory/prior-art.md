@@ -230,7 +230,7 @@ cropped: yes
 
 The main shrine is rebuilt every twenty years on the empty plot beside it, with some breaks for more than a thousand years. The photograph from 1953 shows the new one above and the old one below.
 
-We took: A building lasts if its parts are renewed: [organismic architecture](#organismic-architecture).
+We took: A building lasts if its parts are renewed: [organismic architecture](#vision).
 
 We do not copy: Ise replaces the whole building at once. We want to replace one worn piece at a time.
 
@@ -263,7 +263,7 @@ from: https://commons.wikimedia.org/wiki/File:ChristopherAlexander2012.jpg
 
 Christopher Alexander was an architect who wrote that the people who use a place should shape it, in small steps, and that every repair should improve the whole. This also influenced software and the first wiki.
 
-We took: Buildings should change in small steps, decided by the people in them: [organismic architecture](#organismic-architecture).
+We took: Buildings should change in small steps, decided by the people in them: [organismic architecture](#vision).
 
 We do not copy: Alexander was critical of ready-made parts. We design them, and have only part of an answer.
 
