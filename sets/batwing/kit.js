@@ -1,4 +1,4 @@
-// A skin of cloth, put together from the same holes as the pine cone, the shelf fungus and the mangrove. Millimeters.
+// A skin of cloth, put together from the same holes as Pinecone, Fungus and Mangrove. Millimeters.
 // On a wall x runs along it, y up, z outward from the wall. Wool from 0 to 180, ribs from 180 to 420, one every 1600, the cloth held at 300. On the roof the same lies on its back, on posts
 import { T } from '../../draw/base.js';
 import { join, slab, view as draw } from '../../draw/cut.js';

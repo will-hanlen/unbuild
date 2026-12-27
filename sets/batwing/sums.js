@@ -1,6 +1,6 @@
 // Hand sums for the cloth skin: node sets/batwing/sums.js. Limits were written down first:
-// rain: every lap rises higher than the storm can hold water up, as for the pine cone; no hole in the cloth where water runs
-// storm: the pressures of the pine cone, 0.7 kN/m², sucks 1.1 times that on a wall and 1.8 at a roof edge, times 1.5. Strength under 100%. The cloth bulges less than the air gap behind it, so it does not beat on the wool
+// rain: every lap rises higher than the storm can hold water up, as for Pinecone; no hole in the cloth where water runs
+// storm: the pressures of Pinecone, 0.7 kN/m², sucks 1.1 times that on a wall and 1.8 at a roof edge, times 1.5. Strength under 100%. The cloth bulges less than the air gap behind it, so it does not beat on the wool
 // cloth: at most 1.4 times the outside it covers, at most four shapes of sheet. A piece under 10 kg. No puddle, also under snow
 // N, mm
 import { BAY, HOLD, LAP, LONG as SHEET, STEP, STOREY, STRIP, WIDE } from './shape.js';
@@ -52,4 +52,4 @@ if (process.argv[1]?.endsWith('sums.js')) { const w = Math.max(...out.map(o => o
   console.log(`Pull while there is no wind: ${FIRST} kN on each meter, ${(FIRST * STEP / 1000 * 1000).toFixed(0)} N a loop. It hums at about ${(Math.sqrt(FIRST * 1000 / m) / 2 / (span / 1000)).toFixed(0)} beats a second. A rough rule lets it flap from ${flutter(FIRST).toFixed(0)} m/s, and from ${flutter(0.1).toFixed(0)} when it has gone slack. The storm here is ${Math.sqrt(2 * Q * 1e6 / 1.25).toFixed(0)} m/s.`);
   console.log(`Wedges: 24 mm of pull at each side. The cloth can grow ${(48 / span * 100).toFixed(1)}% before they are at their end.`);
   const vapor = 680 * 2e-10 / 0.8 * 86400 * 1000, room = 0.1 * GAP / 1000 * 86400 * 1; console.log(`Water vapor through a wall in winter: about ${vapor.toFixed(0)} g a day on each m². Slow air in the gap, 10 cm a second, can carry off ${room.toFixed(0)} g a day on each meter of wall, for ${(3 * vapor).toFixed(0)} that come.`);
-  console.log(`The storm lifts one room with ${(SAFE * Q * 1.1 * 5.4 * 5.9 * 1000).toFixed(0)} kN. Skin and wool of the roof weigh ${((light + fat) * 5.4 * 6 * G / 1000).toFixed(0)} kN, those of the pine cone about ${(35 * 5.4 * 6 * G / 1000).toFixed(0)}.`); }
+  console.log(`The storm lifts one room with ${(SAFE * Q * 1.1 * 5.4 * 5.9 * 1000).toFixed(0)} kN. Skin and wool of the roof weigh ${((light + fat) * 5.4 * 6 * G / 1000).toFixed(0)} kN, those of Pinecone about ${(35 * 5.4 * 6 * G / 1000).toFixed(0)}.`); }
