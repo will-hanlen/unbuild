@@ -1,0 +1,14 @@
+// Makes the pictures that other sites show beside a link: node tools/share.mjs [hive ..] -> site/share/<id>.jpg, 1200 × 630, one for each set from its first drawing, and for the essay and Prior art.
+// Run it when the first drawing of a set has changed. About half a minute for all. Needs playwright and its webkit; if they are not found, put NODE_PATH=their folder in front
+import { createServer } from 'node:http'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url)), R = f => readFileSync(root + f, 'utf8'), only = process.argv.slice(2), { webkit } = createRequire(import.meta.url)('playwright'), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', wasm: 'application/wasm', md: 'text/plain', jpg: 'image/jpeg', webp: 'image/webp' };
+const server = createServer((q, a) => { try { const f = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1) || 'index.html'; if (f.includes('..')) throw 0; const b = readFileSync(root + f); a.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] ?? 'application/octet-stream' }); a.end(b); } catch { a.writeHead(404); a.end(); } });
+await new Promise(r => server.listen(0, '127.0.0.1', r)); const U = `http://127.0.0.1:${server.address().port}/`, browser = await webkit.launch(); mkdirSync(root + 'site/share', { recursive: true });
+try {
+  const p = await browser.newPage({ viewport: { width: 1200, height: 630 } }), shot = async id => writeFileSync(`${root}site/share/${id}.jpg`, await p.screenshot({ type: 'jpeg', quality: 80 })), want = id => !only.length || only.includes(id);
+  for (const id of JSON.parse(R('sets/order.json')).filter(want)) {
+    const view = R(`sets/${id}/set.md`).match(/^top: ([\w-]+)/m)[1]; await p.goto('about:blank'); await p.goto(`${U}#view/${id}/${view}`); await p.waitForFunction(at => window.ready === at, `view/${id}/${view}`);
+    await p.addStyleTag({ content: 'nav, .side, .tools, #fold { display: none !important } body, .stage-grid { display: block !important } main, article, .stage-grid, .picture { height: 630px !important; width: 1200px !important }' }); await p.waitForTimeout(500); await shot(id);
+  }
+  for (const [id, f, at] of [['organismic-architecture', 'site/dream.jpg', '50% 45%'], ['prior-art', 'site/prior-art/bridge.webp', '50% 50%']].filter(([id]) => want(id))) { await p.goto('about:blank'); await p.goto(U + 'site/style.css'); await p.setContent(`<body style="margin:0"><img src="${U}${f}" style="display:block;width:1200px;height:630px;object-fit:cover;object-position:${at}">`); await p.waitForFunction(() => document.images[0].complete && document.images[0].naturalWidth); await shot(id); }
+} finally { await browser.close(); server.close(); }
