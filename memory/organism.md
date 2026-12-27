@@ -88,7 +88,7 @@ If many people change a building over many years, what keeps it from becoming a 
 
 People have built like this too. Around many great cities there are hillside towns that the residents made themselves, room by room, with one family's terrace on another's roof. Many of them, however, grew out of need, on ground that slides, without clean water or the right to stay, and that hardship should not be mistaken for a virtue. What we can learn from them is how a town grows in small steps, by the decisions of the people who live in it. With safe ground, secure rights, water, gardens, and rooms that can also be taken down again, such a town could be a very good place to live.
 
-drawing: belt/village
+drawing: hive/mountain
 
 Alexander asked how small steps can add up to something whole, and his answer was that each step should mend the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He is also the source of the most serious objection to our work. He distrusted ready-made parts, because in nature each part takes its shape from its place. Our answer is only partial. If the pieces are small enough, the place can still shape how they are put together, much as ordinary bricks allow very different houses. But a brick can be cut to fit and our pieces cannot, so he may turn out to be right about some of what gets lost.
 
