@@ -4,6 +4,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: Every page of the published site is now loaded as a page of its own, so a new page starts at the top and back returns to where one was. On a phone there is one bar in place of two: the way to the page, and a button for the menu.
+- step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#engine).
 - step: An eighth wall of the [moodboard](#moodboard/pulled-tight), Pulled tight: tents, webs, sails, soap films and other shapes that pulling makes, in the spirit of Frei Otto. We calculated six of its pictures ourselves.
 - step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#engine).
 - mistake: We said that three rooms of [cuttlebone](#set/cuttlebone) pieces pass every test. That was with wind from eight directions. With 36 directions they move too much in 16 of 109 kinds of weather, by up to 22.6 mm in place of 20.

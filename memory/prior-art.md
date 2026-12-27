@@ -365,7 +365,7 @@ from: https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg
 
 Six Lego bricks of the same size can be combined in 915,103,765 ways. Bricks made in 1958 still fit the ones made today, because the size of the studs has not changed.
 
-We took: A small number of parts can make a very large number of things, as long as they all fit together and keep fitting over time. We limit ourselves to [40 kinds of pieces](#constraints) for a set.
+We took: A small number of parts can make a very large number of things, as long as they all fit together and keep fitting over time. We limit ourselves to [40 kinds of pieces](#overview) for a set.
 
 We do not copy: Lego bricks are held together only by a tight fit, so they come apart when you pull. A house has to resist the pull of the wind, so our joints are locked with pins, wedges or levers.
 
