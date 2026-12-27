@@ -31,11 +31,15 @@ export const rooms = {
   },
   // one scale and one wall strip leave. The ribs stand between the strips here. On the house above every second strip lies across a rib and needs two bays open
   leave(k) {
-    const way = (...l) => e => l.reduce((v, [a, b, d]) => v.addScaledVector(V(...d), ease(e, a, b)), V(0, 0, 0)), b = 1;
-    each(8, i => { k.go = i === 3 ? way([0.55, 0.66, [0, 0, 92]], [0.66, 0.74, [-40, 0, 0]], [0.74, 1, [0, 0, 1900]]) : undefined; k.put('strip', I, 400 * i + 2, 0, -80); }); k.go = undefined;
-    k.ribs(0, 4); each(4, x => each(2, r => { if (x !== b) k.fat(x, 60 + 1370 * r); else { k.go = way([0.35, 0.6, [-1900 + r * 200, 0, 700 + r * 300]]); k.fat(x, 60 + 1370 * r); k.go = undefined; } }));
-    each(4, x => each(5, c => { if (x === b) k.go = c === 2 ? way([0, 0.05, [0, 36, 0]], [0.05, 0.2, [0, -60, 700]], [0.2, 0.35, [2600, -900, 300]]) : way([0.2 + c * 0.03, 0.25 + c * 0.03, [0, 36, 0]], [0.25 + c * 0.03, 0.4 + c * 0.03, [0, -60, 500 + c * 60]], [0.4 + c * 0.03, 0.55 + c * 0.03, [2600, -FIRST - 400 * c + c * 60, 200 + c * 150]]); k.scale(x, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(x, FIRST + STEP * c); }));
-    return k.people([4000, 1900, -60]);
+    const b = 1;
+    // the strip leans out at the top until it is free of the lid, goes up over the stones, then to the middle of the bay and out between the ribs
+    const lean = e => { const t = ease(e, 0.6, 0.67) - ease(e, 0.72, 0.77), foot = 50 * ease(e, 0.6, 0.67) + 42 * ease(e, 0.72, 0.77) + 1900 * ease(e, 0.84, 1); return new T.Matrix4().makeTranslation(-200 * ease(e, 0.77, 0.84), 66 * ease(e, 0.67, 0.72), foot).multiply(new T.Matrix4().makeTranslation(0, 60, 0)).multiply(new T.Matrix4().makeRotationX(0.022 * t)).multiply(new T.Matrix4().makeTranslation(0, -60, 0)); };
+    each(8, i => { k.go = i === 3 ? lean : undefined; k.put('strip', I, 400 * i + 2, 0, -80); }); k.go = undefined;
+    k.ribs(0, 4); each(4, x => each(2, r => { if (x !== b) k.fat(x, 60 + 1370 * r); }));
+    each(2, r => each(2, l => { const t = 0.32 + 0.05 * (1 - l) + 0.03 * (1 - r); k.go = k.way([t, t + 0.12, [0, 0, 700 + 160 * l]], [t + 0.1, t + 0.22, [-2100, 0, 0]]); k.put('Insulation', I, b * 800 + 13, 60 + 1370 * r, 90 * l); })); k.go = undefined;
+    // the scales leave from the top down: each covers the upper third of the one below it
+    each(4, x => each(5, c => { if (x === b) { const t = (4 - c) * 0.05; k.go = k.way([t, t + 0.03, [0, 36, 0]], [t + 0.03, t + 0.13, [0, 0, 500 + 110 * c]], [t + 0.12, t + 0.24, [2600, -36, 0]]); } k.scale(x, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(x, FIRST + STEP * c); }));
+    return k.people([4300, 2900, -60]);
   },
   // the balcony of the mangrove stands before the skin. Its ties go through between two scales
   balcony(k, e) {

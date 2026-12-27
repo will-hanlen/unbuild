@@ -31,7 +31,7 @@ export const rooms = {
   },
   // a wall strip comes out below, and another one onto the balcony
   leave(k) {
-    const step = (e, a, b) => { const t = Math.min(1, Math.max(0, (e - a) / (b - a))); return t * t * (3 - 2 * t); }, way = far => e => new T.Vector3(50 * step(e, 0.15, 0.3), 0, 110 * step(e, 0, 0.15) + (far - 110) * step(e, 0.3, 1));
+    const step = (e, a, b) => { const t = Math.min(1, Math.max(0, (e - a) / (b - a))); return t * t * (3 - 2 * t); }, way = far => e => new T.Vector3(200 * step(e, 0.15, 0.3), 0, 110 * step(e, 0, 0.15) + (far - 110) * step(e, 0.3, 1));
     k.house(4, 2, ['0.2', '1.4']).posts(0, 4).ends(0, 4); each(4, b => k.deck(b).rail(b).arms(b, FRONT).troughs(b, RAIL, FRONT + 240)); k.fill(0, 4); k.roof(0, 4, TOP, b => k.glass(b, 0).glass(b, 800)); rain(k, 4, TOP);
     k.go = way(2700); k.put('strip', new T.Matrix4(), 802, 0, -260); k.go = way(900); k.put('strip', new T.Matrix4(), 1602, 2800, -260); k.go = undefined; return k.people([1900, 2300, -60]);
   },
