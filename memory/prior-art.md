@@ -590,13 +590,13 @@ license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 from: https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_-_1989_Aerial.jpg
 cropped: yes
 
-About 33,000 people lived here on 2.6 hectares, in buildings up to 14 floors high that grew without an overall plan. Most lived peacefully, but there were only eight city water pipes and very little daylight.
+About 33,000 people lived here on 2.6 hectares, in buildings up to 14 floors high that grew without an overall plan. Most lived peacefully, but there were only eight city water pipes and very little daylight. In 1987 the British and Chinese governments decided to tear it down, because living conditions, above all hygiene, were so poor. The people were moved out, some by force, and today it is a park.
 
 We took: A neighborhood can grow room by room without a master plan.
 
 We do not copy: Growth needs rules for light, air and water. Our taller buildings should also get wider, with gardens on each level.
 
-Comes apart again? No. The state began to clear it in 1993.
+Comes apart again? No. It was torn down in 1993 and 1994.
 
 Read more: [Kowloon Walled City](https://en.wikipedia.org/wiki/Kowloon_Walled_City)
 
