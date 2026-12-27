@@ -118,6 +118,21 @@ We do not copy: Our scales must stay flat when wet, to keep rain out.
 
 Read more: [how a pine cone opens and closes](https://pmc.ncbi.nlm.nih.gov/articles/PMC2838359/)
 
+## A22 Spider webs
+picture: site/prior-art/spider-web.webp 900 × 601
+shows: Two spider webs full of dew, hung between a wooden fence post and its wires
+by: Conall
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+from: https://commons.wikimedia.org/wiki/File:Dewy_monowebs_-_Flickr_-_conall...jpg
+
+A spider hangs a large, light surface between a few fixed points. When something tears it, usually only the threads at that place break, and the rest of the web still holds.
+
+We took: One broken piece must not bring down the rest. People build webs too: [tree nets](#prior-art/P-treenet).
+
+We do not copy: A web needs something strong to hang from. Our buildings have to stand by themselves.
+
+Read more: [why a torn web still holds](https://news.mit.edu/2012/spider-web-strength-0202)
+
 # Traditional building
 
 ## A08 Tatami mats
@@ -337,7 +352,7 @@ We do not copy: One tire packed with earth can weigh 140 kg. Our limit for a pie
 
 Read more: [Earthships](https://en.wikipedia.org/wiki/Earthship), [how warm they stay](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872)
 
-# Toys, boats and scaffolding
+# Toys, boats, nets and scaffolding
 
 ## A12 Lego
 picture: site/prior-art/lego.webp 1000 × 669
@@ -458,6 +473,20 @@ We took: A simple turn can lock a joint: [chidori](#research/dropped).
 Comes apart again? The toy can. We found nothing about the building.
 
 Read more: [the museum in Kasugai](https://interiordesign.net/projects/something-to-sink-your-teeth-into-gc-prostho-research-center-and-gallery-in-kasugai-japan/)
+
+## P-treenet Tree nets
+drawing: treenet
+no picture: We found no photograph of a tree net that is free to use
+
+Climbers and weavers knot nets between trees, large enough to walk, sit and sleep on. Thick rope runs from trunk to trunk, and thin cord fills the space between, like a [spider web](#prior-art/A22). Nobody seems to have written down how it began.
+
+We took: Nothing yet. We want to try nets between our own posts, as light floors, railings and supports for plants.
+
+We do not copy: The cord is nylon, and sunlight wears it out. One maker says that a private net lasts 6 to 8 years on average.
+
+Comes apart again? Yes. Wooden blocks between rope and bark protect the tree, and the net can be taken down.
+
+Read more: [questions to a maker of tree nets](https://chipmunk-algae-ygr7.squarespace.com/faqs), [where they may come from](https://treeweaves.squarespace.com/projects/2019/6/14/whats-the-difference-between-a-tree-net-and-a-tree-weave)
 
 ## P-scaffold Scaffolding
 drawing: scaffold
