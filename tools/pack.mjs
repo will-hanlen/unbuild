@@ -1,0 +1,16 @@
+// The whole site as one file that opens with a double click: node tools/pack.mjs -> out/unbuild.html. Browsers do not let a page from the disk load modules beside it, so every module becomes an address in memory, those it needs first
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { posix } from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url)), list = d => readdirSync(root + d, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => (f.parentPath + '/' + f.name).slice(root.length).replace(/\/+/g, '/'));
+const files = ['draw', 'engine', 'forms', 'lib', 'memory', 'research', 'sets', 'site', 'tests/runs.json'].flatMap(d => (d.includes('.') ? [d] : list(d))), text = {}, code = {}, order = [], doing = new Set();
+for (const f of files) if (/\.(md|json)$/.test(f)) text[f] = readFileSync(root + f, 'utf8');
+const FROM = /(from\s*|import\s*)'(\.[^']+)'( with \{ type: 'json' \})?/g, MIN = /(from\s*|import\s*)"(\.[^"]+)"/g;
+function take(f) { if (f in code || doing.has(f)) return; doing.add(f); let t = readFileSync(root + f, 'utf8'); if (f.endsWith('.json')) t = 'export default ' + t; else t = t.replace(f.startsWith('lib/') ? MIN : FROM, (_, a, u) => { const g = posix.join(posix.dirname(f), u); take(g); return `${a}'@@${g}@@'`; }); code[f] = t; order.push(f); }
+for (const f of files) if (/\.js$/.test(f)) take(f);
+// a worker may not load addresses in memory, so its modules are joined into one script, each in a function of its own that hands out what it exports
+const joined = f => { const seen = new Set(), out = [], go = f => { if (seen.has(f)) return; seen.add(f); const names = []; let t = readFileSync(root + f, 'utf8').replace(/^import (?:\{([^}]*)\}|\* as (\w+)) from '(\.[^']+)';/gm, (_, n, all, u) => { const g = posix.join(posix.dirname(f), u); go(g); return `const ${all ?? `{${n.replace(/ as /g, ': ')}}`} = M['${g}'];`; });
+  t = t.replace(/^export (const|let|function|class) ([\w$]+)/gm, (_, k, n) => (names.push(n), `${k} ${n}`)); if (/^(import|export) /m.test(t)) throw new Error(f + ': cannot be joined'); out.push(`M['${f}'] = (() => {\n${t}\nreturn { ${names.join(', ')} }; })();`); }; go(f); return 'const M = {};\n' + out.join('\n'); };
+const safe = v => JSON.stringify(v).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--'), start = `const T=${safe(text)},C=${safe(order.map(f => [f, code[f]]))},K=${safe(joined('engine/worker.js'))},W=${safe(readFileSync(root + 'engine/numbers.wasm').toString('base64'))},U={};
+for(const[f,t]of C)U[f]=URL.createObjectURL(new Blob([t.replace(/@@(.+?)@@/g,(_,g)=>U[g])],{type:'text/javascript'}));
+globalThis.PACKED={text:T,module:f=>f==='engine/worker.js'?URL.createObjectURL(new Blob([K],{type:'text/javascript'})):U[f],bytes:()=>Uint8Array.from(atob(W),c=>c.charCodeAt(0)).buffer};import(U['site/app.js']);`;
+const page = readFileSync(root + 'index.html', 'utf8').replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${readFileSync(root + 'site/style.css', 'utf8')}</style>`).replace(/<script type="module"[^>]*><\/script>/, () => `<script>${start}</script>`);
+mkdirSync(root + 'out', { recursive: true }); writeFileSync(root + 'out/unbuild.html', page); console.log('out/unbuild.html', (page.length / 1e6).toFixed(2), 'MB,', order.length, 'modules');

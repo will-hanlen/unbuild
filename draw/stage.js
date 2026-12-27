@@ -38,7 +38,7 @@ export class Picture {
     const { view } = this, q = shapes(view);
     const s = new T.Spherical().setFromVector3(v.set(...view.cam).normalize()), first = v.clone(), tan = Math.tan((cam.fov * Math.PI) / 360), right = new T.Vector3(first.z, 0, -first.x).normalize(), up = new T.Vector3().crossVectors(first, right);
     if (q.shape !== w / h) { q.shape = w / h; q.fit = (view.slide ? [0, 1] : [0]).map(e => { q.tick(e); q.e = e; return stand(corners(q.G), first, right, up, tan, w / h); }); }
-    const [A, B = A] = q.fit, t = this.e, mid = A.mid.clone().lerp(B.mid, t), size = A.size + (B.size - A.size) * t, far = ((A.far + (B.far - A.far) * t) * 1.12) / this.zoom; s.theta += this.round; s.phi = Math.max(0.05, Math.min(1.55, s.phi + this.over));
+    const [A, B = A] = q.fit, t = this.e, mid = A.mid.clone().lerp(B.mid, t), size = A.size + (B.size - A.size) * t, far = ((A.far + (B.far - A.far) * t) * (this.labels ? 1.35 : 1.12)) / this.zoom; s.theta += this.round; s.phi = Math.max(0.05, Math.min(1.55, s.phi + this.over));
     const to = v.setFromSpherical(s).clone(); right.set(to.z, 0, -to.x).normalize(); up.crossVectors(to, right);
     mid.addScaledVector(right, this.move[0] * far * tan * 2).addScaledVector(up, this.move[1] * far * tan * 2);
     cam.aspect = w / h; cam.near = Math.max(0.2, Math.min(4, size / 10)); cam.updateProjectionMatrix(); cam.position.copy(mid).addScaledVector(to, far); cam.lookAt(mid);

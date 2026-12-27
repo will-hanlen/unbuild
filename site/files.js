@@ -1,6 +1,6 @@
 // Reads files of the project for the pages. In the single packed file they come from a table (see tools/pack.mjs), else from beside the page
 import { set } from './notes.js';
-const root = new URL('../', import.meta.url), once = new Map(), get = (f, how) => { if (!once.has(f)) once.set(f, how()); return once.get(f); };
+const root = globalThis.PACKED ? null : new URL('../', import.meta.url), once = new Map(), get = (f, how) => { if (!once.has(f)) once.set(f, how()); return once.get(f); };
 const ask = async f => { const r = await fetch(new URL(f, root)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
 export const text = f => get(f, async () => globalThis.PACKED?.text[f] ?? (await ask(f)).text());
 export const json = async f => JSON.parse(await text(f));

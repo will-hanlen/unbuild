@@ -6,7 +6,7 @@ import { test } from './test.js';
 const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), kept = new Map(), scroller = () => (innerWidth > 860 ? page : document.scrollingElement); let here = null, stop = null, turn = 0;
 async function go() {
   const now = ++turn, at = decodeURIComponent(location.hash.slice(1)) || 'overview', [kind, ...rest] = at.split('/'), el = document.createElement('article'); let title;
-  if (here) kept.set(here, scroller().scrollTop); stop?.(); stop = null; document.body.classList.remove('menu'); $('fold').setAttribute('aria-expanded', false);
+  if (here && !document.body.classList.contains('stage')) kept.set(here, scroller().scrollTop); stop?.(); stop = null; document.body.classList.remove('menu'); $('fold').setAttribute('aria-expanded', false);
   if (kind === 'view') {
     page.replaceChildren(el); document.body.classList.add('stage'); title = await whole(el, rest.join('/'), '#' + (here && !here.startsWith('view') ? here : rest[0] === 'others' ? 'research' : `set/${rest[0]}`));
     if (title === false) { location.replace('#overview'); return; } if (innerWidth <= 860) scrollTo(0, 0);
