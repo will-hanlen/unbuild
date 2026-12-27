@@ -12,7 +12,7 @@ const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real build
 
 async function overview() {
   const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
-  return `<h1>Unbuild</h1><p class="lead">A new way to build: by hand, in pieces, totally modular.</p>
+  return `<h1>Unbuild</h1><p class="lead">A modular building system for humans.</p>
   <p>We are designing a small set of wooden pieces that can become almost any building, and then become another one.</p><p>Over the years such a building could be renewed piece by piece, as a body is. We call this <a href="#organismic-architecture">organismic architecture</a>.</p>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
   <h2>How far we are</h2><p>Nobody has built any of this yet. Below are ${S.length} different ideas for a set of pieces. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
@@ -73,5 +73,5 @@ async function research(part) {
 }
 export const PAGES = { overview, constraints, 'organismic-architecture': essay, sets: all, set: one, engine, findings, research };
 // what stands on the tab, and in a list of search results
-export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: wooden pieces for buildings you can take apart' : kind === 'set' ? `${name}: a set of wooden building pieces, Unbuild` : `${name}, Unbuild`);
+export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: a modular building system for humans' : kind === 'set' ? `${name}: a set of wooden building pieces, Unbuild` : `${name}, Unbuild`);
 export async function menu() { const a = (u, t, c = '') => `<a href="#${u}"${c && ` class="${c}"`}>${t}</a>`; return [a('overview', 'Overview'), a('constraints', 'Constraints', 'sub'), a('organismic-architecture', 'Organismic architecture', 'sub'), a('sets', 'Piece sets', 'first'), ...(await sets()).map(s => a(`set/${s.id}`, s.name, 'sub')), a('engine', 'The engine', 'first'), a('findings', 'Findings', 'first'), a('research', 'Research', 'first'), a('research/ideas', 'Forty ideas', 'sub'), a('research/dropped', 'Sets we dropped', 'sub')].join(''); }
