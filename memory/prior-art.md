@@ -354,17 +354,6 @@ We do not copy: A tight fit comes apart when pulled. Our joints are locked again
 
 Read more: [Lego](https://en.wikipedia.org/wiki/Lego)
 
-## A22 Bionicle
-no picture: the figures are protected as sculptures, so a photograph of them is not free either
-
-Lego figures from 2001 with arms and legs on ball joints. The idea was a box of spare parts from which a living thing is built.
-
-We took: One kind of joint lets a limb be moved, exchanged or passed on to another body: [organismic architecture](#vision).
-
-We do not copy: A ball joint turns freely. In a house, joints must hold still, or it sways.
-
-Read more: [Bionicle](https://en.wikipedia.org/wiki/Bionicle)
-
 ## A16 Froebel’s gifts and unit blocks
 picture: site/prior-art/unit-blocks.webp 1000 × 750
 shows: Plain wooden blocks of a few sizes, some spread on a carpet, others packed in a wooden box
