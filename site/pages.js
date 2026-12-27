@@ -1,6 +1,6 @@
 // What stands on each page. The words come from memory/ and sets/, only headings are written here
-import { figure, tile } from './embed.js';
-import { drawings, json, sets, text } from './files.js';
+import { figure, still, tile } from './embed.js';
+import { drawings, json, picture, sets, text } from './files.js';
 import { bullets, holds, html, notes, quicks, said } from './notes.js';
 export const STATES = { 'most promising': 0x2f7d4f, 'passes some tests': 0xeda64c, 'fails some tests': 0xc94f2e, 'only sketched': 0xfff2dc, 'not for houses': 0x6d777b }, css = c => '#' + c.toString(16).padStart(6, '0');
 const GROWS = { inside: ['Walls that become furniture', 'Shelves, seats, beds, tables and lamps grow along the walls and move as easily as the walls do. The same pieces suit a home, a shop, a workshop or a school.'], outside: ['A front that changes with the seasons', 'Balconies, planters, shade, beans and a greenhouse hang on one frame in front of the house. Its boards and holes match those of the furniture.'] };
@@ -21,10 +21,10 @@ async function overview() {
   <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more ${t.edge === 1 ? 'is' : 'are'} exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>We are also working on <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
   <div class="wall">${S.map(s => tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, s.name)).join('')}</div>`;
 }
-// an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`
+// an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {
   const [head, ...parts] = (await text('memory/organism.md')).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
-  const show = async l => (await Promise.all(l.map(async p => { const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))(?: \| (.+?) \| (.+))?$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair">${figure(at[1], at[4] ? { ...v, name: at[4], text: at[5] } : v, { wide: true })}</div>`; }))).join('');
+  const show = async l => (await Promise.all(l.map(async p => { if (p.startsWith('picture:')) { const [f, shows, words, ...no] = p.slice(8).split('|').map(t => t.trim()); if (!words || no.length) throw new Error('a picture needs a file, what it shows, and a caption'); return `<div class="pair">${still(picture(f), shows, words)}</div>`; } const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))(?: \| (.+?) \| (.+))?$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair">${figure(at[1], at[4] ? { ...v, name: at[4], text: at[5] } : v, { wide: true })}</div>`; }))).join('');
   return `<h1>${title.slice(2)}</h1>${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
 }
 async function constraints() {

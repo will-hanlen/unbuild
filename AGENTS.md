@@ -20,7 +20,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built |
 | `tests/` | `python.json`: answers of the older Python program, the engine must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
-| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs` |
+| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs`, `dream.mjs` (makes the imagined picture `site/dream.jpg` from `tools/dream/`) |
 
 ## Common jobs
 - **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more. A set for one part of a building, not for the frame, gets a line `part: inside` or `part: outside`: the site shows it apart from the others.
@@ -39,7 +39,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 ## Rules
 - Each fact stands in one place. Numbers from a run are never typed into a text: `{hive/into over}`.
 - Words on the site: short, everyday, understood by somebody who has never heard of this. No slogans, no jargon.
-- Drawings: only pieces, each kind in one color. No scenery.
+- Drawings: only pieces, each kind in one color. No scenery. The one exception is `site/dream.jpg`, a picture of the whole aim, imagined and not calculated.
 - No names, email addresses, private notes or paths of your computer in any file. The folder is made to be public.
 - Say what is calculated, read or guessed. A quick look never shows that a building is safe.
 - Set limits before a test, not after it.
