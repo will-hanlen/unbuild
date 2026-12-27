@@ -32,6 +32,15 @@ Carpenters, furniture makers and engineers have long dealt with joints that get 
 
 Enough when: every number we guessed for a joint has a measured one beside it, or we know that nobody has measured it.
 
+## W10 A skin that keeps the rain out
+status: open
+day: 2026-12-27
+answers: Q05
+
+We have sets for the bones, the organs and the leaves of a building, and none for its skin. Every seam is a place where water can get in, and the skin wears out first. We are drawing a first set for it: a cover of overlapping pieces, where each one can be replaced alone and the frame behind stays dry.
+
+Enough when: a roof and a wall are drawn with a way for the water at every seam.
+
 ## W14 Put thick wood around every pin
 status: open
 day: 2026-12-27
@@ -122,15 +131,6 @@ Enough when: all six are calculated again, and the page on how we test says how 
 
 # Later
 What has to wait until a set is good enough.
-
-## W10 Keep the rain out where pieces meet
-status: open
-day: 2026-12-27
-answers: Q05
-
-Every seam is a place where water can get in. We want a cover of large sheets that overlap, with few seams, where each sheet can be replaced alone.
-
-Enough when: a roof and a wall are drawn with a way for the water at every seam.
 
 ## W11 Pipes and wires that move with the walls
 status: open

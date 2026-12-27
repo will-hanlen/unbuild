@@ -1,6 +1,6 @@
 ---
 name: Mangrove
-part: outside
+part: gardening
 state: only sketched
 shape: Board on edge
 holds by: pin

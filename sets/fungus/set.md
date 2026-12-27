@@ -1,6 +1,6 @@
 ---
 name: Shelf fungus
-part: inside
+part: interior
 state: only sketched
 shape: Board on edge
 holds by: pin

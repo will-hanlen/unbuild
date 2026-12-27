@@ -171,7 +171,7 @@ day: 2026-12-27
 The older project stays as it is, as an archive with its full history. Nothing in it is deleted, nothing new is made there.
 
 ## N29 Some sets are only for one part
-status: holds
+status: replaced by N31
 day: 2026-12-27
 
 Beside the sets that carry a building there are sets for the inside and the outside. They are worked on at the same time and joined to the best frame later.
@@ -181,3 +181,9 @@ status: holds
 day: 2026-12-27
 
 Inside and outside share this spacing. It goes five times into 40 cm and thirty times into the 2.4 m of a wall. With 4 cm, only 14 mm of wood would stay between two holes for a pin of 24 mm. With 8 cm, the common heights still come out right.
+
+## N31 Sets are sorted by the layers of a body
+status: holds
+day: 2026-12-27
+
+Weathering is the skin, structure the bones, interior the organs, gardening the leaves. `part:` in a set.md names the layer, a set without it is structure. The layers are worked on at the same time and joined later.
