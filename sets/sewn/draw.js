@@ -1,4 +1,4 @@
-// Sewn plates: triangles and squares with one length of edge, laced with crossed cord. They touch along the inner edge of their rims. The room is the one the engine judged (models/sewn/room.py); the others are ideas from the same pieces
+// Lace: triangles and squares with one length of edge, laced with crossed cord. They touch along the inner edge of their rims. The room is the one the engine judged (models/sewn/room.py); the others are ideas from the same pieces
 import { plate, people, sketch, stick, WOOD, DARK, LOCK, WOOL, STONE } from '../../draw/sketch.js';
 const { sin, cos, tan, PI, hypot, sqrt, abs } = Math, A = 1.14, BACK = 0.0042, THICK = 0.0522, SILL = 0.06, D = PI / 5, R = A / 2 / sin(PI / 10);
 const HB = A * sqrt(1 - 1 / (4 * cos(PI / 20) ** 2)), HC = A * sqrt(1 - 1 / (4 * sin(PI / 5) ** 2)), RP = A / 2 / sin(PI / 5); // height of a band of triangles, of each step of the roof; ring in the roof
@@ -41,6 +41,6 @@ const REACH = R * cos(D / 2) + 0.0475; // from the middle of a room to the plane
 // a ring of ten rooms: each has a door to the next at 144 degrees, so the ring closes around a court almost 8 m wide
 const RING = Array.from({ length: 10 }, (_, i) => { const a = i * D, r = REACH / sin(PI / 10); return { at: [r * cos(a), -r * sin(a)], turn: a + PI - 2.5 * D }; });
 export const views = [
-  sketch('room', 'One room, one door', 'Ten square meters from 51 plates and a door frame. Any plate can be unlaced and taken out by itself.', () => { room([0, 0], -PI / 2, [0], 0.4); people([0.2, 0.3], [0, 3.2]); }, { kind: 'test', slide: 'Pull the plates apart', look: [24, 16] }),
-  sketch('court', 'Ten rooms around a court', 'The two doors of a ten-sided room stand at an angle of 144 degrees, so ten rooms close a ring. Five also open to the court.', () => { RING.forEach(({ at, turn }, i) => room(at, turn, i % 2 ? [0, 4] : [0, 2, 4])); people([0, 0], [0.9, 0.5], [-2, 1.4], [1.4, -2]); }, { look: [30, 38] }),
+  sketch('room', 'One room, one door', '10 m² of floor, from 51 plates and a door frame. Any plate can be unlaced and taken out alone.', () => { room([0, 0], -PI / 2, [0], 0.4); people([0.2, 0.3], [0, 3.2]); }, { kind: 'test', slide: 'Pull the plates apart', look: [24, 16] }),
+  sketch('court', 'Ten rooms around a court', 'The two doors of each room stand at an angle of 144 degrees, so ten rooms close a ring. Five also open to the court.', () => { RING.forEach(({ at, turn }, i) => room(at, turn, i % 2 ? [0, 4] : [0, 2, 4])); people([0, 0], [0.9, 0.5], [-2, 1.4], [1.4, -2]); }, { look: [30, 38] }),
 ];

@@ -1,4 +1,4 @@
-// Palm leaf: one deep wave of thin pressed sheet, 60 cm wide. Leaf and knee, floor knee and floor leaf. Meters
+// Leaf: one deep wave of thin pressed sheet, 60 cm wide. Leaf and knee, floor knee and floor leaf. Meters
 import { people, sheet, sketch, stick, WOOD, DARK, LOCK, WOOL, STONE } from '../../draw/sketch.js';
 const { cos, sin, tan, PI, hypot, min } = Math;
 export const WIDE = 0.6, AMP = 0.12, THIN = 0.0035, LIP = 0.035, SPAN = 3.6, LEAF = 1.3108, ARM = 1.0392, LAP = 0.34, OVER = 0.01, NARROW = 0.005, SIDE = 0.003, EAVE = LEAF + ARM, FIRST = 2.9, END = 0.34, PITCH = SPAN + 0.28; // each tunnel has its own two walls: knees from both sides cannot share one
@@ -38,7 +38,7 @@ export function house({ storeys = 1, tunnels = 1, strips = 6, cross = 6, at = [0
 const COLOR = { 'Wall leaf': WOOD, Knee: DARK, 'End leaf': 0xe9d3a3, 'Floor knee': LOCK, 'Floor leaf': WOOL };
 export const show = o => { for (const q of house(o)) sheet(q.name, COLOR[q.name], q.parts, THIN, { go: q.go, when: q.when }); };
 export const views = [
-  sketch('room', 'One room, one door', 'Thirteen square meters. Six arches of five pieces, and two end walls. The corner is inside the knee, and the same knee makes eave and ridge.', () => { show({ part: 1 }); people([0, 0.6], [0.2, -3.2]); }, { kind: 'test', slide: 'Pull the leaves apart', look: [148, 16] }),
-  sketch('two', 'Two storeys', 'The same leaves once more, and two pieces for a floor.', () => { show({ storeys: 2, part: 1 }); people([0, -3.2]); }, { slide: 'Pull the leaves apart', look: [148, 12] }),
-  sketch('house', 'Thirty-six rooms', 'Three rows of three storeys, four rooms long: 467 square meters. Each row has its own walls. Stairs and the cover over the valleys between the roofs are not designed yet.', () => { show({ storeys: 3, tunnels: 3, strips: 24, cross: 6, doors: (e, m, f) => (e ? e < 24 : !f) }); people([0, -9], [3.9, -9.4]); }, { look: [148, 18] }),
+  sketch('room', 'One room, one door', '13 m² of floor. Six arches of five pieces, and two end walls. The same knee makes eave and ridge.', () => { show({ part: 1 }); people([0, 0.6], [0.2, -3.2]); }, { kind: 'test', slide: 'Pull the leaves apart', look: [148, 16] }),
+  sketch('two', 'Two storeys', 'The same leaves once more, and two more kinds of piece for the floor.', () => { show({ storeys: 2, part: 1 }); people([0, -3.2]); }, { slide: 'Pull the leaves apart', look: [148, 12] }),
+  sketch('house', 'Thirty-six rooms', 'Three rows of three storeys, 467 m² of floor. Not designed: stairs, and the cover over the valleys between the roofs.', () => { show({ storeys: 3, tunnels: 3, strips: 24, cross: 6, doors: (e, m, f) => (e ? e < 24 : !f) }); people([0, -9], [3.9, -9.4]); }, { look: [148, 18] }),
 ];
