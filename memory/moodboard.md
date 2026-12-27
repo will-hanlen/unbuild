@@ -219,6 +219,15 @@ cropped: edges of the photograph or scan
 
 A wool carpet that is also the plan of a garden. Broad blue channels with fish cross in the middle at a pool, and between them lie square beds with trees and flowers.
 
+## The town of Erzincan
+file: site/moodboard/erzincan.webp 620 × 900 #b59345
+who: Matrakçı Nasuh
+when: 1500s
+from: https://commons.wikimedia.org/wiki/File:Matrak%C3%A7%C4%B1_Nasuh_Erzincan.jpg
+license: Public domain
+
+A walled town in a bright yellow meadow, seen from above. The houses inside stand among green gardens, a stream runs in under one wall and out under another, and red cliffs rise beside it.
+
 ## The Unicorn Rests in a Garden
 file: site/moodboard/unicorn.webp 550 × 818 #574f3c
 who: weavers in the Southern Netherlands
@@ -648,6 +657,16 @@ license: Our own
 
 A small town of wooden arches that stands in a spiral around a pond, with gardens on all its terraces. A blue channel carries rain from the highest roof down to the pond, and people build at one end and take down at the other.
 
+## Babur Seeks His Grandmother's Advice
+file: site/moodboard/babur-terraces.webp 639 × 1018 #80625a
+who: a painter in Mughal India
+when: around 1590
+from: https://commons.wikimedia.org/wiki/File:Babur_Seeks_His_Grandmothers_Advice.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+A tall red house on a rock, painted from outside and inside at once. Someone sits with an old woman on the top terrace, others stand with a gray horse one floor below, and a rider sets off from the gate at the bottom.
+
 ## Evening Snow at Kanbara
 file: site/moodboard/kanbara.webp 1200 × 798 #c8bda5
 who: Utagawa Hiroshige
@@ -825,6 +844,15 @@ cropped: edges of the photograph or scan
 
 A drawing of a building cut in half. It is a hollow ball as high as a hill, dark inside, with holes in its shell that let in daylight as stars, and rows of trees stand around it in rings.
 
+## Utopian buildings, airplane towers and homes for artists
+file: site/moodboard/hablik.webp 900 × 436 #a4947f
+who: Wenzel Hablik
+when: 1921
+from: https://commons.wikimedia.org/wiki/File:Wenzel_Hablik.jpg
+license: Public domain
+
+A city of crystals under a yellow and violet sky. Its towers are stacks of blue, white and orange blocks that seem to have grown out of the ground, with a few small balls floating around them.
+
 ## The power station
 file: site/moodboard/power-station.webp 714 × 1056 #6f7670
 who: Antonio Sant'Elia
@@ -843,6 +871,15 @@ license: Public domain
 
 A soft green painting of a sky with broad beams that meet in the middle, where a gate or a throne seems to stand. Far below is a row of tiny hills, each with a windmill.
 
+## The dome of the Glass Pavilion in Cologne
+file: site/moodboard/glass-pavilion.webp 960 × 758 #787577
+who: Bruno Taut
+when: 1914
+from: https://commons.wikimedia.org/wiki/File:Decke_Luxfer_Prismen.tif
+license: CC0
+
+A look straight up into a dome of glass. Its ribs cross like the veins of a leaf or the scales of a pine cone, and a lamp hangs from the middle like a bunch of grapes. It stood for one summer.
+
 ## Thalamophora, from Art Forms in Nature, plate 2
 file: site/moodboard/foraminifera-black.webp 577 × 818 #63615a
 who: Ernst Haeckel
@@ -860,6 +897,15 @@ from: https://commons.wikimedia.org/wiki/File:Mikalojus_Konstantinas_Ciurlionis_
 license: Public domain
 
 Red stems rise from the ground of a world that is only beginning. One of them carries flat, white clouds like the cap of a mushroom, and it could be a tree, a coral or a building.
+
+## The crystal mountain, from Alpine Architecture
+file: site/moodboard/alpine-architecture.webp 723 × 1016 #d9d8d0
+who: Bruno Taut
+when: 1919
+from: https://commons.wikimedia.org/wiki/File:Bruno_Taut_Alpine_Architektur_1919.jpg
+license: Public domain
+
+A pen drawing of a mountain that people have turned into a temple. Above a dark ring of firs its peaks are cut into crystals, and a stream runs down through terraces below. Taut proposed it as a common work in place of war.
 
 ## The Ideal City
 file: site/moodboard/ideal-city.webp 1600 × 580 #989086
@@ -887,6 +933,24 @@ from: https://commons.wikimedia.org/wiki/File:Mikalojus_Konstantinas_Ciurlionis_
 license: Public domain
 
 White pillars rise from dark blue water like ice, like organ pipes or like a flooded city. A pale shape with hanging roots floats between them.
+
+## A cure of mountain air
+file: site/moodboard/balloon-hotel.webp 686 × 901 #a89b79
+who: Albert Robida
+when: 1883
+from: https://commons.wikimedia.org/wiki/File:Albert_Robida_-_Cures_d%27air_dans_la_montagne.jpg
+license: Public domain
+
+A guest house hangs from a balloon over a lake in the mountains. It has rows of balconies full of people on holiday, and a sign with its name, Pension Bellevue.
+
+## Madonna Protectoris
+file: site/moodboard/madonna-protectoris.webp 900 × 575 #999ea7
+who: Nicholas Roerich
+when: 1933
+from: https://commons.wikimedia.org/wiki/File:Madonna_Protectoris.jpg
+license: Public domain
+
+A woman in blue and white, as large as the sky, holds her cloak around a whole city. Domes, towers and a cathedral stand close together under its hem, which is sprinkled with stars.
 
 ## A bridge in the sky
 file: site/moodboard/andante-bridge.webp 1200 × 1022 #d1d3aa
@@ -1103,6 +1167,16 @@ license: Public domain
 cropped: edges of the photograph or scan
 
 A round map of the world in blue and ochre, with the south on top. The sea runs all around the land, and a ring of mountains, drawn like the petals of a sunflower, goes around the sea.
+
+## A universe of many worlds, plate 31
+file: site/moodboard/many-universes.webp 754 × 1200 #3d3c37
+who: Thomas Wright
+when: 1750
+from: https://commons.wikimedia.org/wiki/File:Thomas_Wright_Original_Theory_PlateXXXI.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+Balls of stars, large and small, packed together like bubbles in dark foam. Wright, an astronomer, guessed that our sky full of stars could be only one of very many.
 
 ## The Rose of Heaven, from Dante's Paradise
 file: site/moodboard/rose-of-heaven.webp 663 × 818 #676767
