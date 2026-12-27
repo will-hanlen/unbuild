@@ -16,7 +16,7 @@ const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], 
 // the drawings at the end of the front page
 const SHOWN = ['sewn/court', 'fungus/evening', 'weave/hall', 'pinecone/house', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street'];
 async function overview() {
-  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, v, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); };
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); };
   const S = await sets(), musts = (await memory('constraints')).entries.filter(holds), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n').replace('{sets}', S.length);
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
