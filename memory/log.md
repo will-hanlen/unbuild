@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: An essay on the long aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
 - step: Every page of the site has its own address now, with its words already in it. Before, search engines saw one empty page.
 - step: A check whether each piece can really slide out past its neighbors. In the [coral](#set/coral) every box can, in the [cuttlebone](#set/cuttlebone) only 61 of 151 plates.
 - step: A new set, [Coral](#set/coral): one closed box, laid like bricks, for walls, floors and roofs. One small room and two storeys pass a quick look. It is heavy, and a wide room sags too much.

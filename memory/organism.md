@@ -1,30 +1,48 @@
 # Organismic architecture
 
-A new kind of building: one that lasts the way a body lasts, by being renewed all the time.
+A building can belong to the land around it the way a tree does: made from what grows there, fed by rain and sun, and given back in the end.
 
-drawing: hive/green
+drawing: hive/green | A building that is also a garden | One way it could look, drawn with one of our sets: greenhouses on the sunny side, beds on the terraces, rain led from the roofs to tanks. It is an aim. Nothing in it is calculated.
 
-Picture a hill of rooms. Nearly every roof is somebody's garden. Rain that falls at the top waters one terrace, then the next. A school halfway up needed one more classroom in spring, and by autumn it had one. Around the corner a bakery has closed, and its room is now part of a workshop. A family has moved a wall to make space for a child. Some boards here are as old as the hill. Some came last week. It was never finished.
+Picture a building beside a wood. Its boards came from the trees you can see from the window, and young trees stand where the old ones were cut. Rain falls on the roof, fills a tank, passes through a kitchen, and then waters a bed of beans. The peelings from that kitchen are next year's soil. In spring the school on the ground floor needed one more classroom, and by autumn it had one. A bakery has closed, and its room is now part of a workshop. Nobody called a demolition crew. A few people came with a cart, and moved some pieces.
 
-This hill does not exist. Here is what it would take.
+This building does not exist. Here is what it would take.
 
-## A shape that stays
+## A knot in many streams
 
-Most of your skeleton is replaced in about ten years. Your outer skin takes about a month. All that time you are still you. Food, water and air pass through you as well. A living body is a shape that stays while the material moves on.
+Most of your skeleton is replaced in about ten years. Your outer skin takes about a month. Food, water and air pass through you every day, and all that time you are still you. A living body is a shape that stays while the world moves through it.
 
-Most buildings work the other way. A pipe leaks inside a wall, so the wall is broken open. A shop grows, so it has to leave. In the end the whole building comes down, with good wood still in it. It was planned up to the day it was finished, and for no day after.
+Nothing alive stands on its own. A tree is made mostly of air and water, put together by sunlight. Its leaves become the soil that feeds it. A fungus on its roots brings it water, and takes sugar in return. What one throws away, another is waiting for.
 
-An organismic building turns this around. Everything in it can go, and so the building can stay. Each piece has to be planned twice: how it comes, and how it leaves.
+Most buildings are the end of the line. Materials come from everywhere and nowhere. Clean water comes in through one pipe and leaves dirty through another. Warmth goes out through the walls, food comes in from far away, and one day the whole thing goes to the dump, with good wood still in it.
+
+An organismic building is a place where streams meet and are passed on: wood, water, food, warmth, and the work of people. Each piece and each drop is planned twice: how it comes, and where it goes next.
+
+## What small pieces make possible
+
+Life builds everything from small parts that repeat. A few kinds of cells make a leaf, a root and a flower. When a part is worn out, it is replaced where it stands, and the rest goes on working.
+
+Buildings can be made like this too, from a small set of pieces that fit together in many ways and come apart again. It sounds like a way to build faster. It is much more than that. When pieces come apart, a building can grow and shrink. It can be repaired by the people inside it. It can take in a tank, a greenhouse or a new idea years after it was begun. Nothing has to be right the first time, and nothing has to be thrown away.
+
+A building made in one piece can only be kept or lost. A building made of pieces can learn.
+
+## From the forest
+
+It begins with what the pieces are made of. They should be things that people know, and can find not far away: boards and sticks from ordinary trees, pegs of hard wood, wool or straw for warmth, clay, rope. A small workshop should be able to make them, and anyone should be able to mend them.
+
+So the drawing can travel while the wood stays at home. [WikiHouse](https://en.wikipedia.org/wiki/WikiHouse) works like this today: its plans are free to use, and a small workshop nearby cuts the parts. Our pieces should go as far as they can in that direction. We are not there yet. The sets we calculate use plywood, which is glued in a mill.
+
+The oldest teacher here is in Japan. The [great shrine at Ise](https://www.mlit.go.jp/tagengo-db/en/R2-00749.html) is built anew every twenty years, and has been for more than a thousand. In 1923 its keepers began to plant cypress for the rebuildings to come, in a plan that runs for two hundred years. In 2013 a quarter of the wood came from their own forest. Seen this way, the shrine is only the part of the forest that is standing up as a building just now.
 
 ## Each part has its own time
 
-A body can do this because it divides the work. Bone is pressed. Tendon is pulled, and ties bone to muscle. Fat keeps warmth in. Skin meets the weather and wears away first.
+A body can renew itself because it divides the work. Bone is pressed. Tendon is pulled, and ties bone to muscle. Fat keeps warmth in. Skin meets the weather and wears away first.
 
 In a building the frame is the bone. Whatever pulls the frame tight is the tendon: a tongue, a strap, a wedge. Insulation is the fat, and the cover is the skin. Water pipes are the vessels. Wires are the nerves.
 
 These parts have to stay separate. Skin can be new every month because it does not wait for bone. In a building, too, the cover should come off without touching the insulation, and the insulation without touching the frame.
 
-drawing: hive/layer
+drawing: hive/layer | Room for the vessels and the nerves | A floor made of beams, from one of our sets. The space between them is 58 cm deep, enough for pipes, wires and storage.
 
 ## Holding and letting go
 
@@ -32,9 +50,9 @@ Every joint has to hold, and one day it has to open. Opening is the harder half.
 
 We learned this from one of our own sets, [the cuttlebone](#set/cuttlebone). We calculated one room with each plate missing in turn, in weather milder than our worst storm, and it always stood. But fewer than half of those plates could be taken out alone. The rest were caught between their neighbors. The room could bear a wound and could not heal it.
 
-Bodies have this trouble too. The core of the large tendon at your heel was made while you were growing, and is hardly renewed after that. Here a building could do better than a body, if every piece has a way out. A frame piece may need a prop while it is changed, as a broken arm needs a splint.
+When every piece has a way out, a building can do better than a body. The core of the large tendon at your heel was made while you were growing, and is hardly renewed after that. A building could change even its oldest bone.
 
-drawing: hive/one
+drawing: cuttlebone/room
 
 ## What grows from a wall
 
@@ -42,50 +60,66 @@ A joint that opens can hold more than the building. Today a building stops at th
 
 So think of a wall that takes things on both sides. Inside, a shelf grows out of it, then a seat, a bed, a workbench, a lamp, a sink. Outside, the same wall carries a balcony, a planter, a shade, a frame for climbing beans, a small tank. A shop turns its shelves into school desks over a weekend.
 
-The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. The bolts are steel, and we want wood. How our own walls can take hold of things in this way, and how much they may carry, is still to be worked out.
+The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. How our own walls can take hold of things in this way, and how much they may carry, is still to be worked out.
+
+## The way of the rain
+
+Follow one drop. It lands on a roof and runs into a tank. Somebody washes their hands with it. It goes on to the roots of a tomato plant, which drinks some of it and cleans the rest. What is left flushes a toilet or waters a tree. Then the sun lifts it up, and it falls again.
+
+The [Earthship](https://en.wikipedia.org/wiki/Earthship) does this now. Michael Reynolds began to develop these houses in the desert of New Mexico in the 1970s. Rain is caught on the roof and used about four times. Plants behind the glass front clean it on the way. The same sun that feeds the plants warms the rooms and makes the electricity.
+
+It takes care to make a little rain last. We once worked it out roughly for thirty people in a building of four storeys, stepped like a hill, in a place with a wet winter and a dry summer. If everyone uses water as most careful people do now, no tank is large enough. If they use less than half of that, the rain can be enough all year, with a very large tank. So a building cannot do it alone. It can make the careful way the easy way.
+
+Water also makes neighbors. On Bali, the farmers of a valley share one stream through hundreds of [rice terraces](https://en.wikipedia.org/wiki/Subak_(irrigation)), and meet to agree who gets water, and when. Everyone's field is below someone and above someone else. Where one terrace waters the next it would be the same, and that is a good reason to know the people upstairs.
+
+## A garden you can live in
+
+Put the garden and the building together, and each does work for the other. Plants cool the terraces in summer. A greenhouse on the sunny side is a warm coat in winter. The rooms give off heat that keeps the greenhouse from freezing. Kitchen and garden waste turns to soil, and the soil turns to supper.
+
+People have tried it for fifty years. In 1976 the [New Alchemists](https://en.wikipedia.org/wiki/The_Ark_(Prince_Edward_Island)) opened the Ark on Prince Edward Island in Canada: a home, a greenhouse and tanks full of fish under one roof, warmed by the sun. In the same years the architect Bengt Warne put a whole wooden house inside a greenhouse near Stockholm, and called it a [Naturhus](https://projects.arch.chalmers.se/2021/02/05/naturhus/), a nature house. Others have followed him. In [some of them](https://webthesis.biblio.polito.it/6763/) the used water of the house feeds the plant beds, and one family grows about three quarters of its fruit and vegetables in summer.
+
+Here, too, the numbers keep us honest. The terraces of that same building could give about a quarter of their fruit and vegetables, but only a few hundredths of all the food they need. Grain and potatoes want wide fields. So a building like this is not an island. It needs farms, a forest and a town around it, and it should be good for them.
+
+drawing: library/hill
+
+## Off the grid, together
+
+A small house that supplies itself has to do everything alone. It needs its own tank, its own stove, its own sun on the roof, and somebody who is good at all of it. Many rooms together can share. One large tank loses less than many small ones. One neighbor keeps the bees, another understands pumps. A roof in the sun helps a room in the shade.
+
+So living off the grid need not mean living far away. It can mean that the most needed things, water, warmth, light and some of the food, come from close by, and that you can see where. When the power fails in the town, the lamps here stay on. When there is more than enough, some goes to the town.
 
 ## Hands, and a kind of pain
 
 The muscle of a building is the people in it. They swing a lever, drive in a wedge, carry a piece light enough for one person.
 
-Hands also have to know where to go. Your body tells you with pain. A building keeps quiet. When we calculated our first frame without its slanted braces, it hardly moved on a normal day, and in a storm it would have carried far too much. A good building has to show what is wrong: a lock that stands open where everyone sees it, a pipe that drips in plain sight.
+Hands also have to know where to go. Your body tells you with pain. A building keeps quiet. A good one has to show what is wrong: a lock that stands open where everyone sees it, a pipe that drips in plain sight, a tank that shows how much is left.
 
-A bone that works hard grows thicker. A building could too, when somebody notices a tired place and adds a piece.
+In the rain forests of Meghalaya in India, people lead the roots of living fig trees across rivers until they form a [bridge](https://www.nature.com/articles/s41598-019-48652-w). It takes many years, and then the bridge keeps growing stronger by itself, some of them for hundreds of years. Our wood is cut, so it cannot do that. But somebody can notice a tired place and add a piece.
 
 ## Growing without a master
 
 No bee knows the plan of the comb. Each one finds the edge as the others left it, and adds a little. The cells are nearly all alike, and the same cell can hold honey, pollen or a young bee. A room can be such a cell: a bedroom, then a workshop, then one corner of a hall.
 
-People have long built this way. Around many great cities there are hillside towns that the residents made themselves, room on room, terrace on roof, bright and crowded and never finished. Many of them grew out of need, on ground that slides, without clean water or the right to stay. The skill is to be admired, the hardship is not. Give such a town safe ground, water, rights, and rooms that can also be taken down again, and it could be one of the best towns there are.
+People have long built this way. Around many great cities there are hillside towns that the residents made themselves, room on room, terrace on roof, bright and crowded and never finished. Many of them grew out of need, on ground that slides, without clean water or the right to stay. The skill is to be admired, the hardship is not. Give such a town safe ground, rights, its own water and gardens, and rooms that can also be taken down again, and it could be one of the best towns there are.
+
+drawing: belt/village
 
 The architect Christopher Alexander showed how small steps can add up to something whole, if each one mends the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He also distrusted ready-made parts, because in nature each part takes its shape from its place. That is a serious objection to ours. Our hope is that pieces can be few and equal, as letters are, and every place written with them still its own.
 
-Growth needs a limit too. A very small animal can breathe through its skin. A large one needs lungs. A large hill of rooms needs open courts, or its middle has no air and no sun.
-
-drawing: hive/mountain
-
-## Drinking, eating, keeping warm
-
-Most buildings use water and warmth once and throw them away. The Earthship does not. Michael Reynolds began to develop this kind of house in the desert of New Mexico in the 1970s. It catches its own rain and uses it about four times: for washing, for the plants behind its glass front, for the toilet, and for the garden outside. The same sun feeds the plants and warms the rooms.
-
-It does best in dry air and strong sun. Under gray skies it needs some heating, and in summer the space behind the glass can become too hot.
-
-A hill of rooms could pass water on in the same way, from roof to tank to kitchen to garden, with greenhouses on the sunny side. In winter they would be a warm coat. In summer they would open wide, so the hill can breathe out. One thing we cannot copy: the Earthship stores warmth in thick walls of earth, and our walls are light. Tanks of water could store some of it, but a cubic meter weighs a ton, so the big ones belong on the ground.
-
 ## Moving on
 
-A hive that does well sends out a swarm, and a new one begins somewhere else. A building could do that too. The pieces of one room become part of another. When the whole hill is no longer needed, it leaves as it came, piece by piece, and the ground is free again. A board that can no longer carry can be a shelf, and after that it can warm a stove.
+A hive that does well sends out a swarm, and a new one begins somewhere else. A building could do that too. The pieces of one room become part of another. When the whole building is no longer needed, it leaves as it came, piece by piece, and the ground is free again. A board that can no longer carry can be a shelf. After that it can warm a stove, and its ashes can go to the garden, where the next trees begin.
 
 ## Who is alive
 
 A building is not alive. Left alone, it only decays.
 
-The living part is the people. They notice, decide, carry, plant and repair, and the building is what they keep renewing. So the real test is whether an ordinary person, on an ordinary day, can change the room they are in without an expert, and without shaking the neighbor's wall.
+What is alive is everything it joins: the forest, the rain, the soil, the bees, and the people who notice, decide, carry, plant and repair. The building is how they hold on to each other. So the real test is whether an ordinary person, on an ordinary day, can change the room they are in, drink the rain, and eat something they grew.
 
-drawing: hive/cut
+drawing: cuttlebone/house
 
 ## What exists today
 
-Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. The hills on this page are drawn, not tested. Water, greenhouses, warmth, and furniture that grows from the walls are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
+Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Greenhouses, tanks, and furniture that grows from the walls are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
 
-Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [The Earthship](https://en.wikipedia.org/wiki/Earthship), and [a study of how warm it stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872).
+Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [How warm an Earthship stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872): best in dry air and strong sun, less so under gray skies.

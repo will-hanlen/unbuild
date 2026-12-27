@@ -13,16 +13,16 @@ const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real build
 async function overview() {
   const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
   return `<h1>Unbuild</h1><p class="lead">Research on modular building systems</p>
-  <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.<br>Like Lego for real buildings.</p><p>Over the years such a building could be renewed piece by piece, as a body is. We call this <a href="#organismic-architecture">organismic architecture</a>.</p>
+  <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Over the years such a building could be renewed piece by piece, as a body is. We call this <a href="#organismic-architecture">organismic architecture</a>.</p>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
   <h2>Explorations</h2><p>Nobody has built any of this yet. Below are ${S.length} different ideas for a set of pieces. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
   <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more are exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>The second set in work is <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
   <div class="wall">${S.map(s => tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, s.name)).join('')}</div>`;
 }
-// an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing
+// an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`
 async function essay() {
   const [head, ...parts] = (await text('memory/organism.md')).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
-  const show = async l => (await Promise.all(l.map(async p => { const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair">${figure(at[1], v, { wide: true })}</div>`; }))).join('');
+  const show = async l => (await Promise.all(l.map(async p => { const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))(?: \| (.+?) \| (.+))?$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair">${figure(at[1], at[4] ? { ...v, name: at[4], text: at[5] } : v, { wide: true })}</div>`; }))).join('');
   return `<h1>${title.slice(2)}</h1>${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
 }
 async function constraints() {

@@ -111,3 +111,10 @@ day: 2026-12-27
 see: sets/cuttlebone, sets/coral
 
 One room of the cuttlebone still stands when any one of its 151 plates is missing, but only 61 of them can be taken out alone. The others are caught between their neighbors. In the coral every box can leave alone, because it touches its neighbors only with flat sides. So both questions have to be asked of every set.
+
+## F16 Rain can be enough for careful people, a garden on the roofs cannot feed them
+status: holds
+how: calculated
+day: 2026-12-25
+
+Rough sums that nobody has checked, for a wide hill of four storeys with 30 people and one meter of rain a year, most of it in winter. With 98 liters a day for each person no tank is large enough. With 40 liters and dry toilets, a tank of about 300 cubic meters is. It has to stand on the ground, for it weighs 300 tons. 330 square meters of beds give about a quarter of the fruit and vegetables, but only one to three percent of all food energy. Wet soil for vegetables weighs about 340 kilos per square meter, more than a room full of people. No set has been tested with that yet.
