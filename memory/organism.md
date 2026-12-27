@@ -1,6 +1,6 @@
 # Vision | Living organ(ism/ization) architecture
 
-A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. We call this organismic architecture. This essay is about what it makes possible, and what it asks of the people inside.
+A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. We call this organismic architecture. Behind it is a philosophical idea: what you choose at the very bottom of a system decides what kind of world can grow from it. This essay is about what it makes possible, and what it asks of the people inside.
 
 picture: site/dream.jpg | A small town seen from above, in low morning sun. Rooms under wooden arches stand side by side along a spiral, up to five storeys high at the back and one at the front, with gardens on every terrace and greenhouses among the roofs. A blue channel carries rain from the highest roof down around the whole spiral to a pond in the middle, and on to a second pond among vegetable beds. At the outer end people put up new arches. At the inner end others take old ones down, and small groups carry them across. People eat at a long table and dance in front of a large lit hall. A wood stands behind. | A place for about a hundred people, grown from one shape. We imagined this picture, nothing in it is calculated.
 
@@ -9,6 +9,22 @@ drawing: hive/green | A building that is also a garden | One way it could look, 
 We usually think of a building as something that gets finished. It is built, then it is used for some decades while it slowly gets worse, and at some point it is renovated at great expense or pulled down. A tree or an animal is never finished in that sense. It stays in working order only because it keeps replacing the material it is made of.
 
 When architects compare buildings with organisms, they often mean the shape: curved walls, or columns that branch like trees. We are more interested in how an organism works. A plain rectangular school or workshop could be organismic in our sense if people could repair, alter and extend it piece by piece. It would also have to take part in the life around it, by using the rain, sun and wood of its own region and passing on what it no longer needs. Our project is a search for sets of light wooden pieces that would allow this, but the argument does not depend on any one set, and it applies to buildings of every kind.
+
+## A philosophical project
+
+Unbuild is a philosophical project. It uses wood and calculations, but the question underneath is how the first choices in a system shape everything that comes after them. Geometry is the clearest example. It rests on a few axioms, statements that are taken as given. If you change only the one about parallel lines, a different space follows, in which the angles of a triangle no longer add up to 180 degrees. Nobody has to design that space. It is already contained in the choice.
+
+We think that the built world works in the same way. Its axioms are names and forms. The forms are the shapes of the pieces and the way they join. If walls are poured in one block, every change means demolition, and only people with machines can make one. If a wall is held by keys that a person can pull out, a change is an afternoon's work, and the people in the room can decide on it themselves. The names matter just as much, because they tell us what may be done with a thing. A board that is called waste gets thrown away, and the same board, called a spare piece, goes on a shelf until somebody needs it.
+
+This is why we spend so much care on the lowest level: how large a piece is, how it locks and opens, and what it is called. If these few things agree with each other, with the human hand and with the forest that the wood comes from, then the rooms, houses and towns made from them have a much better chance of being in harmony as a whole. It is no guarantee, since people still have to build and live together well. But a poor choice at the bottom is repeated in everything above it, and it is very hard to correct later.
+
+## Name and form
+
+Our two words, name and form, are also an old pair in Buddhism, and the connection is meant. There, name and form, nāmarūpa, together make up a living being. Form is its body and the matter it is made of. Name is the side of the mind: [feeling, perception, intention, contact and attention](https://www.accesstoinsight.org/tipitaka/sn/sn12/sn12.002.than.html). Neither is a thing that stands on its own. One of the old texts says that consciousness depends on name and form, and name and form on consciousness, like [two sheaves of reeds that lean against each other](https://www.accesstoinsight.org/tipitaka/sn/sn12/sn12.067.than.html). If you pull one away, the other falls.
+
+It is hard to think of a better picture for what we are trying to make. The pieces are the form. What people notice about them, what they call them, what they want from them and how they care for them is the name. A pile of boards without that attention is only wood, and the attention without boards has nothing to live in. Where the two hold each other up, something begins to sense, to respond and to renew itself. In a way we are making a mind, or at least a living thing. We say this in the sense in which any ecosystem is a living thing: a forest has no center that thinks for it, and yet it takes in light and water, heals its gaps and changes with its weather.
+
+The Buddhist teaching is about how suffering arises and how it can end, not about houses, and we do not want to claim more of it than we understand. But it follows its chain in both directions, how things come to be and how they come apart again, and it treats the second as the more important lesson. A project called Unbuild can learn from that.
 
 ## Why it is called Unbuild
 

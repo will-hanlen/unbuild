@@ -37,6 +37,7 @@ code { font: 0.9em ui-monospace, Menlo, monospace }
 figure { margin: 0 }
 .picture { position: relative; background: var(--deep); aspect-ratio: 4 / 3; overflow: hidden }
 .wide .picture { aspect-ratio: 2 / 1 }
+.pair.aside { grid-template-columns: minmax(0, 440px); margin: 28px 0 } .aside .wide .picture { aspect-ratio: 3 / 2 }
 .picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
 .full { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; display: grid; place-items: center; background: #fff; border-radius: 6px }
 svg.icon { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
