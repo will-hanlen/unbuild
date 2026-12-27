@@ -10,11 +10,11 @@ export const join = L => { const g = new T.BufferGeometry(); for (const n of ['p
 export const view = (id, name, text, parts, { slide, look = [40, 24], near = 0.9, kind = 'flex', start = 0, floor = true, fresh, built } = {}) => {
   const v = { id, name, text, kind, near, fresh, built, slide: slide && [slide, start], cam: from(look), counts: {}, build() {
     if (floor) ground(0);
-    let made = [];
+    let made = []; const own = G; // G is always the drawing begun last, and by the time this one is moved that may be another
     const make = e => {
-      const { geo, list } = parts(e), by = {}, C = (v.counts = {}), whole = new T.Box3(); for (const g of made) (G.remove(g), g.geometry.dispose()); made = [];
+      const { geo, list } = parts(e), by = {}, C = (v.counts = {}), whole = new T.Box3(); for (const g of made) (own.remove(g), g.geometry.dispose()); made = [];
       list.forEach((q, i) => { if (fresh) q.id ??= i; }); for (const q of list) { (by[q.shape + q.color] ??= []).push(q); if (q.name) (C[q.name] ??= { n: 0, color: q.color }).n++; }
-      const sets = Object.values(by).map(l => { const g = geo[l[0].shape].clone(), m = new T.InstancedMesh(g, mat(l[0].color), l.length), rim = edges(g, 25), L = outlines(m, rim, line); m.frustumCulled = false; m.userData.of = l; m.userData.shape = geo[l[0].shape]; G.add(m, L); made.push(m, L); g.computeBoundingBox();
+      const sets = Object.values(by).map(l => { const g = geo[l[0].shape].clone(), m = new T.InstancedMesh(g, mat(l[0].color), l.length), rim = edges(g, 25), L = outlines(m, rim, line); m.frustumCulled = false; m.userData.of = l; m.userData.shape = geo[l[0].shape]; own.add(m, L); made.push(m, L); g.computeBoundingBox();
         // the points that may stick out furthest: all of a simple shape, else the corners of the box around it
         const a = rim.attributes.position.array, b = g.boundingBox.clone(), far = a.length * l.length < 60000 ? a : [b.min.x, b.max.x].flatMap(x => [b.min.y, b.max.y].flatMap(y => [b.min.z, b.max.z].flatMap(z => [x, y, z]))); return { m, l, far, mid: b.getCenter(new T.Vector3()) }; });
       const seen = {}, spots = []; for (const q of list) if (q.name && (seen[q.name] = (seen[q.name] ?? 0) + 1) % Math.ceil(C[q.name].n / 30) === 0) spots.push((q.spot = { name: q.name, at: [0, 0, 0], away: [0, 0, 0], r: 3 }));
