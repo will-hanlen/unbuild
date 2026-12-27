@@ -12,8 +12,8 @@ const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real build
 
 async function overview() {
   const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
-  return `<h1>Unbuild</h1><p class="lead">Buildings should change as easily as the lives inside them.</p>
-  <p>We are looking for a few simple wooden pieces that anyone can put together, live in, change and take apart.</p>
+  return `<h1>Unbuild</h1><p class="lead">A new way to build: by hand, in pieces, totally modular.</p>
+  <p>We are designing a small set of wooden pieces that can become almost any building, and then become another one.</p>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
   <h2>How far we are</h2><p>Nobody has built any of this yet. Below are ${S.length} different ideas for a set of pieces. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
   <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more are exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>The second set in work is <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
