@@ -13,11 +13,17 @@ const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real build
 async function overview() {
   const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
   return `<h1>Unbuild</h1><p class="lead">A new way to build: by hand, in pieces, totally modular.</p>
-  <p>We are designing a small set of wooden pieces that can become almost any building, and then become another one.</p>
+  <p>We are designing a small set of wooden pieces that can become almost any building, and then become another one.</p><p>Over the years such a building could be renewed piece by piece, as a body is. We call this <a href="#organismic-architecture">organismic architecture</a>.</p>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
   <h2>How far we are</h2><p>Nobody has built any of this yet. Below are ${S.length} different ideas for a set of pieces. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
   <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more are exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>The second set in work is <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
   <div class="wall">${S.map(s => tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, s.name)).join('')}</div>`;
+}
+// an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing
+async function essay() {
+  const [head, ...parts] = (await text('memory/organism.md')).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
+  const show = async l => (await Promise.all(l.map(async p => { const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair">${figure(at[1], v, { wide: true })}</div>`; }))).join('');
+  return `<h1>${title.slice(2)}</h1>${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
 }
 async function constraints() {
   const { entries } = await memory('constraints'), T = { yes: ['ok', 'Yes'], partly: ['open', 'Partly'], 'not yet': ['bad', 'Not yet'] }, to = await linker('F', 'Q'); let part;
@@ -65,7 +71,7 @@ async function research(part) {
   const { entries } = await memory('sources'), O = await drawings('others'), L = entries.filter(e => e.meta.group === 'Lessons'), rest = entries.filter(e => e.meta.group !== 'Lessons'), groups = [...new Set(rest.map(e => e.meta.group))];
   return `<h1>Research</h1><p class="lead">What others built before us, and the ideas we tried.</p><p>See also the <a href="#research/ideas">forty ideas</a> we tried once, and the <a href="#research/dropped">sets we dropped</a>.</p><h2>Lessons from real buildings</h2><div class="table"><table><tr class="head"><th>What happened</th><th>What we do</th></tr>${L.map(e => { const [a, b, c] = e.body.split(/\n\n(?:We|Read more): /); return `<tr><td>${html(a, to)}<div class="soft">${html(c, to)}</div></td><td class="long" data-t="What we do">${html(b, to)}</td></tr>`; }).join('')}</table></div>${groups.map(g => `<h2>${g}</h2><div class="pair">${rest.filter(e => e.meta.group === g).map(e => { const v = O.all.get(e.meta.drawing); return figure(`others/${v.id}`, { ...v, name: e.title }, { text: html(e.body.replace('Comes apart again?', '**Comes apart again?**'), to) }); }).join('')}</div>`).join('')}`;
 }
-export const PAGES = { overview, constraints, sets: all, set: one, engine, findings, research };
+export const PAGES = { overview, constraints, 'organismic-architecture': essay, sets: all, set: one, engine, findings, research };
 // what stands on the tab, and in a list of search results
 export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: wooden pieces for buildings you can take apart' : kind === 'set' ? `${name}: a set of wooden building pieces, Unbuild` : `${name}, Unbuild`);
-export async function menu() { const a = (u, t, c = '') => `<a href="#${u}"${c && ` class="${c}"`}>${t}</a>`; return [a('overview', 'Overview'), a('constraints', 'Constraints', 'sub'), a('sets', 'Piece sets', 'first'), ...(await sets()).map(s => a(`set/${s.id}`, s.name, 'sub')), a('engine', 'The engine', 'first'), a('findings', 'Findings', 'first'), a('research', 'Research', 'first'), a('research/ideas', 'Forty ideas', 'sub'), a('research/dropped', 'Sets we dropped', 'sub')].join(''); }
+export async function menu() { const a = (u, t, c = '') => `<a href="#${u}"${c && ` class="${c}"`}>${t}</a>`; return [a('overview', 'Overview'), a('constraints', 'Constraints', 'sub'), a('organismic-architecture', 'Organismic architecture', 'sub'), a('sets', 'Piece sets', 'first'), ...(await sets()).map(s => a(`set/${s.id}`, s.name, 'sub')), a('engine', 'The engine', 'first'), a('findings', 'Findings', 'first'), a('research', 'Research', 'first'), a('research/ideas', 'Forty ideas', 'sub'), a('research/dropped', 'Sets we dropped', 'sub')].join(''); }
