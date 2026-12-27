@@ -123,7 +123,7 @@ picture: belt
 
 Round rooms of crossed slats, with two belts around the top.
 
-Why: Large rooms need poles too long to carry, and round rooms waste floor. Never tested, only rough sums.
+Why: Large rooms need poles too long to carry. Never tested, only rough sums.
 
 Kept: Rooms that touch only through short passages, so that one can go without opening the next.
 
@@ -178,7 +178,7 @@ picture: plates
 
 Hollow plates that form a dome, never more than three at a corner.
 
-Why: We could not show that it is safe with two neighboring plates missing, and a flat area may snap inward. Domes waste floor.
+Why: We could not show that it is safe with two neighboring plates missing, and a flat area may snap inward.
 
 Kept: Three plates at every corner make a shell stiff without a frame.
 
