@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A key that is also a wedge keeps a hill of five storeys tight enough, but only just. Solid oak would shrink too much for it, plywood does not.
 - step: With the faster simulator we asked a new set, one plate for very large hills, one question after another. Four and five storeys stand in first looks if the joints are tight: [findings](#findings).
 - mistake: The first good results of that hill were flattered. Where four plates meet, six joints had been counted. Counted once, and with every plate pressed as well as pulled, the drawing had to change.
 - step: The simulator has a fast way beside the old one. A storm on a hill of 1566 plates takes about 6 seconds, not 54, by the same strict rule. In 12 comparisons the two were at most 0.0011 of the strength apart. Hills with loose joints now come to rest.
