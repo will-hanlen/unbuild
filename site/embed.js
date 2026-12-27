@@ -20,7 +20,7 @@ let all = [], busy = false; const size = el => `${el.clientWidth} ${el.clientHei
 const next1 = () => all.filter(el => el.near && !el.failed && el.isConnected && (!el.picture || el.stale)).sort((a, b) => off(a) - off(b))[0];
 async function next() { if (busy) return; busy = true; for (let el; (el = next1()); ) { try { if (el.picture) { el.stale = false; el.size = size(el); el.picture.draw(); } else await fill(el); } catch (e) { el.failed = true; console.error(el.dataset.view, e); } await new Promise(r => setTimeout(r)); } busy = false; }
 async function fill(el) {
-  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.draw(); el.picture = p; el.size = size(el); if (el.closest('a')) return;
+  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.build(); await new Promise(r => setTimeout(r)); /* the page can answer in between */ p.draw(); el.picture = p; el.size = size(el); if (el.closest('a')) return;
   // a finger that only taps opens the drawing on the whole screen
   const again = turnable(p, { tap: e => { if (e.pointerType === 'touch') location.hash = '#view/' + el.dataset.view; } }); alive(el, el.parentElement, v, p, again);
   if (!calm()) { if (el.dataset.plays === 't') el.plays.t = true; if (el.dataset.plays === 'e') el.shy = true; } run();
@@ -34,7 +34,7 @@ const there = (v, x) => { const P = parts(v); x %= P.reduce((s, p) => s + p[0], 
 function alive(el, root, v, p, again) {
   el.v = v; el.plays = { e: false, t: false }; el.x = 0; el.drag = {}; el.show = () => { for (const b of root.querySelectorAll('[data-play]')) { const on = el.plays[b.dataset.play]; if (b.ariaPressed !== String(on)) { b.setAttribute('aria-pressed', on); b.innerHTML = on ? STOP : PLAY; } } };
   for (const i of root.querySelectorAll('[data-on]')) { const k = i.dataset.on; el.drag[k] = i; i.oninput = () => { el.plays[k] = el.shy = false; el.show(); k === 'e' ? (p.e = +i.value) : p.go(+i.value); again(); }; }
-  for (const b of root.querySelectorAll('[data-play]')) b.onclick = () => { const k = b.dataset.play; el.plays[k] = !el.plays[k]; el.shy = false; if (k === 'e' && el.plays.e) el.x = from(v, p.e); el.show(); run(); };
+  for (const b of root.querySelectorAll('[data-play]')) b.onclick = () => { const k = b.dataset.play; el.plays[k] = !el.plays[k]; el.shy = false; if (k === 'e' && el.plays.e) el.x = from(v, p.e); el.show(); again(); run(); };
   el.show();
 }
 // where on the way there and back the slider stands now
@@ -45,7 +45,7 @@ function tick(now) {
   turning = 0; if (top && !top.isConnected) top = null; if (making) return;
   // of the drawings that build themselves up only the one nearest to the middle of the screen does
   const seen = (top ? [top] : all).filter(el => el.picture && el.plays && (top || el.seen)), shy = seen.filter(el => el.shy).sort((a, b) => off(a) - off(b))[0];
-  for (const el of seen) if (el.shy && el.plays.e !== (el === shy)) { el.plays.e = el === shy; el.show(); }
+  for (const el of seen) if (el.shy && el.plays.e !== (el === shy)) { el.plays.e = el === shy; el.show(); if (!el.plays.e) el.picture.draw(); }
   const L = seen.filter(el => el.plays.e || el.plays.t), start = performance.now(); if (!L.length) return;
   const pause = Math.max(30, L.reduce((s, el) => s + (el.cost ?? 2), 0) / 0.2); // the more there is to draw, the fewer pictures a second: a fifth of the time at most
   for (const el of L) if (!(now - el.at < 400)) el.at = now - 33; // it was out of sight for a while and goes on where it was

@@ -26,7 +26,9 @@ for (const at of all) {
   t = put(t, 'aria-label="Pages"></nav>', `aria-label="Pages">${real(menu(at))}</nav>`); t = put(t, 'aria-label="Breadcrumb"></div>', `aria-label="Breadcrumb">${real(crumbs(at, words.match(/<h1[^>]*>(.*?)<\/h1>/)[1]))}</div>`); t = put(t, '<main id="page"></main>', `<main id="page"><article>${real(words)}</article></main>${kind === 'moodboard' ? '\n' + HANG : ''}`);
   // a new address for each new version of the two files that must fit the page, and the scripts this page will need are fetched together, not one after the other
   for (const f of ['site/style.css', 'site/app.js']) t = put(t, `${up}${f}"`, `${up}${f}?v=${stamp(f)}"`);
-  const need = new Set(reach('site/files.js')); for (const [q, f] of PARTS) if (q.test(words)) for (const g of reach(`site/${f}.js`)) need.add(g); t = put(t, '<link rel="stylesheet"', [...need].map(f => `<link rel="modulepreload" href="${up}${f}">\n`).join('') + '<link rel="stylesheet"');
+  // where the first drawing stands near the top, also all that it needs. Further down it is fetched on the way there, see near in site/app.js
+  const first = words.slice(0, 5000).match(/ data-view="([^"/]+)/)?.[1], need = new Set(reach('site/files.js')), ask = first ? [`sets/${first}/set.md`, ...(first === 'hive' ? [] : [`sets/${first}/pieces.json`])] : [];
+  for (const [q, f] of PARTS) if (q.test(words) && (f !== 'embed' || first)) for (const g of reach(`site/${f}.js`)) need.add(g); if (first) for (const f of ['draw/tour.js', 'draw/piece.js', ...['draw', 'locks', 'pieces'].map(f => `sets/${first}/${f}.js`)]) if (existsSync(root + f)) for (const g of reach(f)) need.add(g); t = put(t, '<link rel="stylesheet"', [...need].map(f => `<link rel="modulepreload" href="${up}${f}">\n`).join('') + ask.map(f => `<link rel="preload" as="fetch" crossorigin href="${up}${f}">\n`).join('') + '<link rel="stylesheet"');
   mkdirSync(root + path(at), { recursive: true }); writeFileSync(root + path(at) + 'index.html', t);
 }
 // HIDDEN: a page to read before it takes its place. No menu, no list and no search engine leads to it, only a link on the page it may replace
