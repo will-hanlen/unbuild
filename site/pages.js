@@ -16,14 +16,13 @@ const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], 
 // the drawings at the end of the front page
 const SHOWN = ['sewn/court', 'fungus/evening', 'weave/hall', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street', 'leaf/room'];
 async function overview() {
-  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); }, hero = async at => `<div class="hero">${await show(at, true)}</div>`;
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at)}</section>`;
   const S = await sets(), musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{sets}', S.length));
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
-  <h2>The constraints</h2><div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`).join('')}</div>
-  ${await hero('hive/hill')}
-  ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return `<h2>${h}</h2><div class="abstract">${html(l.join('\n\n'))}</div>${await hero(at)}`; }))).join('')}
-  <h2>Examples</h2><div class="pair">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
+  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
+  ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
+  <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {
