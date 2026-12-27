@@ -1,0 +1,67 @@
+// Puts the pieces of this set together. Every hole lies 8 cm from the next, so a drawing can only be made from joints that can be made. Millimeters, y up
+// Lines stand 800 apart along x: line i holds an upright or a leg. Bay b lies between line b and b + 1. z goes from the wall into the room
+import { T } from '../../draw/base.js';
+import { join, slab, view as draw } from '../../draw/cut.js';
+import pieces from './pieces.json' with { type: 'json' };
+const V = (x, y, z) => new T.Vector3(x, y, z), BAY = 800, by = Object.fromEntries(pieces.map(p => [p.name, p])), PLANK = { 2320: 'Upright', 1600: 'Long arm', 800: 'Arm', 720: 'Table leg', 320: 'Short arm' };
+const mm = r => r.map(p => p.map(v => v * 10)), shape = l => join(l.map(s => { const R = [s.p, ...(s.holes ?? [])].map(mm), a = (s.from ?? 0) * 10, b = s.to * 10; return s.in === 'z' ? slab(R, a, b) : s.in === 'x' ? slab(R.map(r => r.map(([z, y]) => [-z, y])), a, b).rotateY(Math.PI / 2) : slab(R.map(r => r.map(([x, z]) => [x, -z])), a, b).rotateX(-Math.PI / 2); }));
+const limb = (r, l) => new T.CapsuleGeometry(r, l, 6, 20).toNonIndexed(), head = (y, x = 0) => new T.SphereGeometry(110, 20, 14).translate(x, y, 0).toNonIndexed();
+const solid = (w, h, d) => new T.BoxGeometry(w, h, d).translate(w / 2, h / 2, d / 2).toNonIndexed(), HOUSE = { strip: ['Wall of the house', 0x4f7f97, () => solid(396, 2400, 80)], floor: ['Floor of the house', 0x2f6379, () => solid(796, 40, 796)], man: [null, 0xf2d9c0, () => join([limb(170, 1000).translate(0, 700, 0), head(1600)])], sits: [null, 0xf2d9c0, () => join([limb(150, 380).scale(1, 1, 0.75).translate(0, 330, 0), head(850), ...[-90, 90].flatMap(x => [limb(80, 340).rotateX(Math.PI / 2).translate(x, 85, 200), limb(65, 300).translate(x, -190, 400)])])], lies: [null, 0xf2d9c0, () => join([limb(150, 380).scale(1, 1, 0.75).rotateZ(Math.PI / 2).translate(-250, 130, 0), head(130, -790), ...[-90, 90].map(z => limb(80, 640).rotateZ(Math.PI / 2).translate(420, 90, z))])], drain: ['Water pipe', 0x5aa2ff, () => new T.CylinderGeometry(25, 25, 1, 12).rotateZ(Math.PI / 2).translate(0.5, 0, 0).toNonIndexed()] };
+const cache = {}, geo = new Proxy(cache, { get: (c, n) => (c[n] ??= HOUSE[n] ? HOUSE[n][2]() : shape(by[n].draw)) });
+// which way the length, the width and the thickness of a piece point
+const turn = (x, y, z) => new T.Matrix4().makeBasis(V(...x), V(...y), V(...z)), FLAT = turn([1, 0, 0], [0, 1, 0], [0, 0, 1]), STANDS = turn([0, 1, 0], [0, 0, 1], [1, 0, 0]), REACHES = turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]), FACES = turn([1, 0, 0], [0, 0, 1], [0, -1, 0]), BACKS = turn([1, 0, 0], [0, 0, -1], [0, 1, 0]), TURNED = turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]);
+export const WALL = { back: (x, z) => FLAT.clone().setPosition(x, 0, z), left: (x, z) => turn([0, 0, -1], [0, 1, 0], [1, 0, 0]).setPosition(x, 0, z), right: (x, z) => turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]).setPosition(x, 0, z), front: (x, z) => turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]).setPosition(x, 0, z) };
+export class Kit {
+  constructor() { this.list = []; this.go = undefined; this.wall(FLAT); }
+  // a new row of lines, with its own place and direction. The pins of the row before are put in first
+  wall(at) { this.close(); this.W = at; this.held = new Set(); this.pins = new Map(); this.mid = new Map(); return this; }
+  put(name, at, x, y, z) { const [n, color] = HOUSE[name] ?? [name, by[name].color]; this.list.push({ shape: name, name: n, color, base: this.W.clone().multiply(at.clone().setPosition(x, y, z)), move: this.go }); return this; }
+  // slot: -2 foot of the board on the left, -1 arm, 0 upright or leg, 1 arm, 2 foot on the right
+  pin(i, y, z) { this.pins.set([i, y, z].join(), [i, y, z, this.go]); return this; }
+  close() { if (!this.pins) return; for (const m of this.mid.values()) this.#stand(...m); const last = this.go; for (const [i, y, z, go] of this.pins.values()) this.#pin(i, y, z, go); this.go = last; this.pins = null; }
+  // a short pin holds three pieces side by side, a long one five. The flat head lies on the side where nothing is
+  #pin(i, y, z, go) {
+    const has = [-2, -1, 0, 1, 2].filter(k => this.held.has([i, k, y, z].join())), lo = Math.min(0, ...has), hi = Math.max(0, ...has), long = hi - lo > 2, to = !long && lo < -1 ? -1 : hi < 1 ? -1 : 1, [a, b] = long ? [-2, 2] : lo < -1 ? [-2, 0] : hi > 1 ? [0, 2] : [-1, 1].map(k => (has.length === 2 && !has.includes(-1) && k < 0 ? 0 : has.length === 2 && !has.includes(1) && k > 0 ? 0 : k)), x = i * BAY, end = k => [-62, -36, -12, 12, 38][k + 2], far = k => [-38, -12, 12, 36, 62][k + 2];
+    this.go = go; for (let k = a; k <= b; k++) if (!has.includes(k)) this.put('Ring', FLAT, x + end(k), y - 25, z - 25); const least = b - a < 2 ? 1 : 0; if (least) this.put('Ring', FLAT, x + (to > 0 ? far(b) : end(a) - 24), y - 25, z - 25);
+    const head = to > 0 ? end(a) - 8 : far(b) + 8, tail = to > 0 ? far(b) + 24 * least : end(a) - 24 * least; this.put(long ? 'Long pin' : 'Pin', to > 0 ? FLAT : TURNED, x + head, y - 20, z - to * 20).put('Key', FLAT, x + tail + (to > 0 ? 3 : -11), y - 30, z - 6);
+  }
+  #stand(i, z, L, go) { const last = this.go; this.go = go; this.put(PLANK[L], STANDS, i * BAY - 12, 0, z); for (let y = 40; y < L; y += 80) for (const d of [40, 120]) this.held.add([i, 0, y, z + d].join()); this.go = last; }
+  // an upright or a leg on line i. Where two are asked for, the longer one stands
+  leg(i, z, L) { const k = i + ',' + z; if (!(this.mid.get(k)?.[2] >= L)) this.mid.set(k, [i, z, L, this.go]); return this; }
+  uprights(a, b) { for (let i = a; i <= b; i++) { this.leg(i, 0, 2320).put('Head', turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]), i * BAY + 36, 2240, 0); for (const d of [40, 120]) { this.pin(i, 2280, d); this.held.add([i, 1, 2280, d].join()); } } return this; }
+  arm(i, side, top, L, z = 0) { this.put(PLANK[L], REACHES, i * BAY + (side > 0 ? 36 : -12), top - 160, z); for (let d = 40; d < L; d += 80) for (const y of [40, 120]) this.held.add([i, side, top - y, z + d].join()); return this; }
+  #feet(b, y, z) { this.held.add([b, 2, y, z].join()); this.held.add([b + 1, -2, y, z].join()); return this; }
+  // a board lying in bay b. loose: it only lies between its neighbors
+  board(b, top, z, loose) { this.put('Board', FLAT, b * BAY + 20, top - 80, z); for (const d of [40, 120]) this.#feet(b, top - 40, z + d); return loose ? this : this.pin(b, top - 40, z + 40).pin(b + 1, top - 40, z + 40); }
+  // boards on edge. face: where the wood begins. to: 1 it looks into the room, -1 to the wall
+  side(b, y, face, to = 1) { this.put('Board', to > 0 ? FACES : BACKS, b * BAY + 20, to > 0 ? y + 160 : y, face - to * 80); for (const d of [40, 120]) { this.#feet(b, y + d, face - to * 40).pin(b, y + d, face - to * 40).pin(b + 1, y + d, face - to * 40); } return this; }
+  // two arms and the boards on them. at: where arms are pinned a second time below. basin: three boards give way to it
+  shelf(b, top, L = 320, { z = 0, at = [40], boards = L / 160, basin } = {}) {
+    this.arm(b, 1, top, L, z).arm(b + 1, -1, top, L, z); for (const d of at) this.pin(b, top - 120, d).pin(b + 1, top - 120, d); this.pin(b, top - 40, z + 120).pin(b + 1, top - 40, z + 120);
+    for (let k = 0; k < boards; k++) if (!basin || k < 1 || k > 3) this.board(b, top, z + 160 * k, k > 0 && k < boards - 1); if (basin) { this.put('Basin', FLAT, b * BAY + 20, top - 140, z + 160); for (let d = 200; d < 640; d += 80) this.#feet(b, top - 40, z + d); for (const d of [200, 600]) this.pin(b, top - 40, z + d).pin(b + 1, top - 40, z + d); } return this;
+  }
+  // a shelf so deep that it needs legs in front
+  deep(b, top, leg, o = {}) { const L = o.L ?? 800; for (const i of [b, b + 1]) for (const z of o.legs ?? [L - 160]) { this.leg(i, z, leg); this.pin(i, top - (leg < top ? 120 : 40), z + 120).pin(i, top - 120, z + 40); } return this.shelf(b, top, L, o); }
+  // a table or a bench that stands free: n bays
+  table(n, top, leg, L = 800) { for (let b = 0; b < n; b++) { this.deep(b, top, leg, { L, legs: [0, L - 160], at: [] }); this.side(b, leg > 400 ? 80 : 0, 160); if (L > 400) this.side(b, leg > 400 ? 80 : 0, L - 160, -1); } return this; }
+  // pads lie across a bay, or lean against something by so much
+  pad(b, top, z, { lean = 0, end = false, dx = 0 } = {}) { const c = Math.cos(lean), s = Math.sin(lean); return this.put('Pad', lean ? turn([1, 0, 0], [0, -s, -c], [0, c, -s]) : end ? turn([0, 0, -1], [0, 1, 0], [1, 0, 0]) : FLAT, b * BAY + 20 + dx, top, end ? z + 760 : z); }
+  lamp(i, y, z, side = 1) { this.put('Lamp', FLAT, i * BAY + 12, y - 120, z); for (const d of [40, 120]) { this.held.add([i, 1, y, z + d].join()); this.pin(i, y, z + d); } return this; }
+  people(...P) { for (const [x, z, y = 0, how = 'man', a = 0] of P) this.put(how, new T.Matrix4().makeRotationY((a * Math.PI) / 180), x, y, z); return this; }
+  floor(x0, z0, nx, nz) { for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) this.put('floor', FLAT, x0 + 800 * i, -40, z0 + 800 * k); return this; }
+  strips(n, skip = [], z = -110, x = 0) { for (let k = 0; k < n; k++) if (!skip.includes(k)) this.put('strip', FLAT, x + 400 * k + 2, 0, z); return this; }
+  done() { this.close(); for (const q of this.list) q.base = new T.Matrix4().makeTranslation(0, 60, 0).multiply(q.base); return { geo: cache, list: this.list, all: this.list.map(q => geo[q.shape]) }; }
+}
+export const view = (id, name, text, make, o) => draw(id, name, text, e => make(new Kit(), e).done(), o);
+// the same pieces twice, in two places: each goes to a piece of its own kind. What only one of the two needs (pins, rings) grows or shrinks away
+export const rebuild = (A, B) => {
+  const a = A.done().list, b = B.done().list, at = m => V(0, 0, 0).setFromMatrixPosition(m), [p, q, u, v, S] = [V(), V(), new T.Quaternion(), new T.Quaternion(), V(1, 1, 1)], pairs = [], left = { a: [], b: [] };
+  for (const n of new Set([...a, ...b].map(x => x.shape))) { const X = a.filter(x => x.shape === n), Y = b.filter(x => x.shape === n), all = X.flatMap(x => Y.map(y => [at(x.base).distanceTo(at(y.base)) + (x.base.elements[1] === y.base.elements[1] ? 0 : 1), x, y])).sort((c, d) => c[0] - d[0]), used = new Set(); if (HOUSE[n] && HOUSE[n][0] === null) { left.a.push(...X); left.b.push(...Y); continue; }
+    for (const [d, x, y] of all) if (!used.has(x) && !used.has(y)) { used.add(x).add(y); pairs.push([x, y, d]); } left.a.push(...X.filter(x => !used.has(x))); left.b.push(...Y.filter(y => !used.has(y))); }
+  const go = pairs.filter(x => x[2] > 1).length, only = l => l.filter(x => x.name && !/in$|Key|Ring/.test(x.name)).map(x => x.name); let k = 0; const list = pairs.map(([x, y, d]) => ({ x, y, d, when: d > 1 ? (0.55 * k++) / go : 0 }));
+  return { left: { a: only(left.a), b: only(left.b) }, moved: pairs.filter(([x, , d]) => d > 1 && !/in$|Key|Ring/.test(x.name)).length, at(e) {
+    const some = (l, f) => (f <= 0 ? [] : l.map(x => ({ ...x, base: x.base.clone().multiply(new T.Matrix4().makeScale(f, f, f)) })));
+    return { geo: cache, list: [...list.map(({ x, y, d, when }) => { if (d <= 1 || e <= 0) return x; const t = Math.min(1, Math.max(0, (e - when) / 0.45)), s = t * t * (3 - 2 * t); x.base.decompose(p, u, S); y.base.decompose(q, v, S); p.lerp(q, s).y += Math.sin(Math.PI * s) * Math.min(700, d / 2); u.slerp(v, s); return { ...x, base: new T.Matrix4().compose(p, u, S.set(1, 1, 1)) }; }), ...some(left.a, 1 - 2 * e), ...some(left.b, 2 * e - 1)] };
+  } };
+};
+export const moving = (id, name, text, make, o) => { let r; return draw(id, name, text, e => (r ??= rebuild(...make())).at(e), { ...o, fresh: true }); };
