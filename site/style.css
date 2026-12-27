@@ -1,17 +1,22 @@
 :root { --deep: #143b4d; --ink: #16252c; --orange: #eda64c; --red: #c94f2e; --link: #a83214; --soft: #4d5f66; --rule: #dde4e6 }
 * { box-sizing: border-box; min-width: 0 }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% } html:has(body.menu), html:has(dialog[open]) { overflow: hidden }
 [hidden] { display: none !important }
-body { margin: 0; height: 100dvh; display: grid; grid-template: minmax(0, 1fr) / 200px minmax(0, 1fr); color: var(--ink); background: #fff; font: 17px/1.55 'Avenir Next', 'Segoe UI', Ubuntu, sans-serif }
-/* room to scroll past the last thing, in every part that scrolls */
-:root { --end: 40vh; --crumb: 46px }
-nav { background: var(--orange); overflow-y: auto; padding: 18px 0 var(--end) }
-nav a { display: block; color: var(--ink); text-decoration: none; padding: 6px 14px; border-left: 4px solid transparent; font-weight: 600; line-height: 1.35 }
-nav a.sub { font-weight: 500; font-size: 16px; padding: 4px 10px 4px 30px }
-nav a.first { margin-top: 8px }
+body { margin: 0; display: grid; grid-template: auto minmax(0, 1fr) / 236px minmax(0, 1fr); color: var(--ink); background: var(--paper, #fff); font: 17px/1.55 'Avenir Next', 'Segoe UI', Ubuntu, sans-serif }
+/* the page scrolls as a whole, the menu stands still beside it. --end: room to scroll past the last thing, in the menu too */
+:root { --end: 40vh; --bar: 48px; --left: 36px; --right: 36px }
+nav { position: sticky; top: 0; grid-row: 1 / 3; height: 100vh; height: 100dvh; background: var(--orange); overflow-y: auto; padding: 14px 0 var(--end) }
+nav a { display: flex; align-items: center; min-height: 38px; color: var(--ink); text-decoration: none; padding: 5px 14px 5px 18px; border-left: 4px solid transparent; font-weight: 600; line-height: 1.25 }
+nav a.sub { font-weight: 500; font-size: 16px; min-height: 34px; padding-left: 32px } nav a:not(.sub, :first-child) { margin-top: 10px }
 nav a[aria-current] { border-color: var(--ink); background: #fff8 }
-#fold { display: none }
-main { overflow-y: auto; padding: 0 36px var(--end); scroll-padding-top: 60px; outline: 0 }
+/* one bar over the page: the way to it, and on a phone the button for the menu */
+header { position: sticky; top: 0; z-index: 3; grid-column: 2; display: flex; height: var(--bar); padding: 0 max(var(--right), (100% - 1240px) / 2) 0 max(var(--left), (100% - 1240px) / 2); background: var(--paper, #fff); border-bottom: 1px solid var(--rule); font-size: 15px }
+#way { flex: 1 } #way ol { list-style: none; display: flex; height: 100%; margin: 0; padding: 0; white-space: nowrap } #way li { display: flex; align-items: center; flex: none; margin: 0 }
+#way li + li::before { content: '/'; margin: 0 9px; opacity: .6 } #way li:last-child { flex: 0 1 auto; display: block; line-height: var(--bar); overflow: hidden; text-overflow: ellipsis }
+#way a { display: flex; align-items: center; height: 100%; color: var(--link); font-weight: 600; text-decoration: none } #fold { display: none }
+main { grid-area: 2 / 2; padding: 26px var(--right) var(--end) var(--left) }
+/* the front page has no way to it. Its name stands in the bar on a phone only */
+body:has(.board) header { padding: 0 10px; border: 0 } header:has(#way li:only-child) { display: none } body:has(#way li:only-child) main { padding-top: 44px }
 article { max-width: 1240px; margin: 0 auto }
 article > p, article > ul, article > ol, .text { max-width: 700px }
 h1 { font-size: 44px; line-height: 1.1; margin: 0 0 18px; text-wrap: balance }
@@ -20,9 +25,7 @@ h3 { font-size: 19px; line-height: 1.3; margin: 28px 0 6px }
 p { margin: 0 0 14px }
 .lead { font-size: 23px; line-height: 1.38; margin-bottom: 18px }
 .soft { color: var(--soft); font-size: 15px }
-main a { color: var(--link); font-weight: 600 }
-.crumbs { position: sticky; top: var(--top, 0px); z-index: 2; height: var(--crumb); margin: 0 0 24px; font-size: 15px; color: var(--soft); background: var(--paper, #fff); border-bottom: 1px solid var(--rule); box-shadow: 0 0 0 100vmax var(--paper, #fff); clip-path: inset(0 -100vmax) }
-.crumbs ol { list-style: none; display: flex; align-items: center; height: 100%; margin: 0; padding: 0; max-width: none; white-space: nowrap } .crumbs li { margin: 0 } .crumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis } .crumbs li + li::before { content: '/'; margin: 0 9px; opacity: .6 } article:not(:has(.crumbs)) { padding-top: 44px }
+main a { color: var(--link); font-weight: 600 } main :is(a, button, summary, input, select) { scroll-margin-top: calc(var(--bar) + 14px) }
 ul, ol { padding-left: 1.2em } li { margin: 6px 0 }
 code { font: 0.9em ui-monospace, Menlo, monospace }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
@@ -51,6 +54,8 @@ a.tile canvas { pointer-events: none }
 .state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft) }
 .state i, .key i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #0004; flex: none }
 /* prior art: large ones with the words beside the picture, small ones in between */
+.kelvin > p, .kelvin > ul { max-width: 68ch } .kelvin h3 { font-size: 19px; margin: 26px 0 8px } .scale { margin: 28px 0 14px; max-width: 900px } .scale > div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 30px; padding: 18px 0 18px 22px; border-left: 10px solid #1f566d } .scale > div:nth-child(2) { border-color: #8cc4d8 } .scale > div:nth-child(3) { border-color: #eda64c }
+.scale h3 { margin: 0; font-size: 22px } .scale h3 span { display: block; font-size: 15.5px; font-weight: 400 } .scale ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px } .scale li p { margin: 0 } @media (max-width: 600px) { .scale > div { grid-template-columns: 1fr } }
 .priors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 58px 30px; margin-top: 30px }
 .prior { grid-column: span 2 } .prior.half { grid-column: span 3 } .prior.large, .prior.broad { grid-column: 1 / -1 }
 .prior.large { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 36px; align-items: center } .prior.large:nth-of-type(even) .see { order: 1 } .prior.large:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
@@ -75,7 +80,7 @@ td p { margin: 0 0 4px } td:last-child, th:last-child { padding-right: 0 }
 .mark { font-weight: 600; white-space: nowrap } .ok { color: #2a6b43 } .bad { color: var(--link) } .open { color: var(--soft) }
 .hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 44px; max-width: 960px }
 /* one drawing on the whole screen, and the strength test */
-body.stage main { padding: 0; overflow: hidden } body.stage article { max-width: none; height: 100% }
+dialog.stage { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: inherit; background: #fff; overflow: hidden; overscroll-behavior: contain }
 .stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; height: 100% }
 .stage-grid .picture { aspect-ratio: auto; height: 100% }
 .side { overflow-y: auto; padding: 24px 24px var(--end) } .side h1 { font-size: 29px } .side h3 { margin-top: 20px }
@@ -96,31 +101,36 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
 .again { min-height: 30px; padding: 2px 8px; font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px }
 .runs td:nth-child(2), .runs td:nth-child(3) { white-space: nowrap }
 /* a finger leaves no hover behind */
-@media (hover: hover) { nav a:hover { background: #fff5 } .full:hover { background: var(--orange) } a.tile:hover b { color: var(--link) } button:not([aria-pressed=true]):hover { background: #e6ebed } #fold:hover { background: var(--orange) } }
-/* phones, upright and sideways. The same words stand in site/files.js */
-@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
-  :root { --bar: 48px; --left: max(18px, env(safe-area-inset-left)); --right: max(18px, env(safe-area-inset-right)) }
-  body { height: auto; display: block }
-  #fold { display: block; position: sticky; top: 0; z-index: 3; width: 100%; border-radius: 0; background: var(--orange); min-height: var(--bar); text-align: left; padding: 0 var(--right) 0 var(--left); font-size: 17px }
-  nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 3; overscroll-behavior: contain; padding: 4px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) calc(var(--left) - 14px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start }
-  body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub) { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
-  :root { --top: var(--bar); --crumb: 42px } .crumbs { margin-bottom: 18px } article:not(:has(.crumbs)) { padding-top: 26px }
-  main { padding: 0 var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
-  button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
-  select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
+@media (hover: hover) { nav a:hover { background: #fff5 } #way a:hover { text-decoration: underline } .full:hover { background: var(--orange) } a.tile:hover b { color: var(--link) } button:not([aria-pressed=true]):hover { background: #e6ebed } }
+/* fingers need room */
+@media (max-width: 860px), (pointer: coarse) {
+  nav a, nav a.sub { min-height: 44px } button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
   /* the sign for the whole screen stays small on a small drawing, the place to press does not */
   .full { top: 0; right: 0; width: 44px; height: 44px; background: none } .full svg { width: 30px; height: 30px; padding: 6px; background: #fff; border-radius: 6px }
-  .picture { width: 100%; max-height: calc(100vh - 130px); max-height: calc(100svh - 110px) } .wide .picture { aspect-ratio: 4 / 3 }
+  select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
   label.slide { flex-wrap: wrap; white-space: normal; gap: 0 12px; margin-top: 4px } label.slide span { flex: 0 1 auto }
   input[type=range] { appearance: none; -webkit-appearance: none; background: none; flex: 1 1 110px; width: 110px; height: 44px; touch-action: pan-y }
   input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #a9b6ba } input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #a9b6ba }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--red) } input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--red) }
+  .prior summary { padding: 10px 0 } .close { display: grid; place-items: center; min-height: 44px }
+}
+/* phones, upright and sideways */
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
+  :root { --bar: 50px; --left: max(18px, env(safe-area-inset-left)); --right: max(18px, env(safe-area-inset-right)) }
+  body { display: block }
+  header, header:has(#way li:only-child), body:has(.board) header { display: flex; background: var(--orange); border: 0; padding: 0 env(safe-area-inset-right) 0 var(--left) } #way a { color: inherit } #way li:only-child { font-size: 18px; font-weight: 700 }
+  #fold { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; background: none; border-radius: 0 } #fold:focus-visible { outline-offset: -4px } #fold svg { width: 24px; height: 24px } #fold[aria-expanded=false] .open, #fold[aria-expanded=true] .shut { display: none }
+  /* the menu lies over the page, which is dark beside it, and a tap there closes it */
+  nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 5; height: auto; --wide: 360px; padding: 6px env(safe-area-inset-right) calc(var(--end) + env(safe-area-inset-bottom)) max(0px, 100% - var(--wide)); background: linear-gradient(90deg, #16252c80 calc(100% - var(--wide)), var(--orange) 0); overscroll-behavior: contain; outline: 0 } nav a { font-size: 18px } nav a.sub { font-size: 17px }
+  body.menu nav { display: block } body.menu .board-bar { visibility: hidden }
+  main { padding: 20px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left) } body:has(#way li:only-child) main { padding-top: 20px } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
+  .picture { width: 100%; max-height: calc(100vh - 130px); max-height: calc(100svh - 110px) } .wide .picture { aspect-ratio: 4 / 3 }
   .in { padding-left: 0 }
-  body.stage main { overflow: visible } .stage-grid, .test { grid-template-columns: 1fr; height: auto } .stage-grid { position: relative }
+  dialog.stage { overflow-y: auto } .stage-grid, .test { grid-template-columns: 1fr; height: auto } .stage-grid { position: relative }
   .stage-grid .picture { height: 62vh; height: 62svh; max-height: none } .side { overflow: visible; padding: 20px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left) }
-  .close { position: absolute; top: 8px; right: max(8px, env(safe-area-inset-right)); z-index: 1; float: none; margin: 0; padding: 0 14px; line-height: 40px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); text-decoration: none }
+  .close { position: absolute; top: 8px; right: max(8px, env(safe-area-inset-right)); z-index: 1; float: none; margin: 0; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); text-decoration: none }
   /* the building stays in sight while the weather is chosen */
-  article:has(.crumbs) .test > :first-child { top: calc(var(--bar) + var(--crumb)) } .test > :first-child { position: sticky; top: var(--bar); z-index: 1; background: #fff; padding-bottom: 6px } .test .picture { aspect-ratio: 3 / 2 } .test .ramp { margin-top: 8px } .test { gap: 14px } .verdict { min-height: 150px }
+  .test > :first-child { position: sticky; top: var(--bar); z-index: 1; background: #fff; padding-bottom: 6px } .test .picture { aspect-ratio: 3 / 2 } .test .ramp { margin-top: 8px } .test { gap: 14px } .verdict { min-height: 150px }
 }
 @media (max-width: 1080px) { .prior { grid-column: span 3 } }
 @media (max-width: 640px) {
@@ -131,22 +141,28 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   .table tr:has(> th) { border: 0; padding: 22px 0 8px } .table th h3 { margin: 0 } td[data-t]::before { content: attr(data-t) ': '; color: var(--soft); font-size: 15px } td.long[data-t]::before { content: attr(data-t); display: block; font-weight: 600 }
 }
 @media (min-width: 641px) and (max-height: 500px) and (pointer: coarse) {
-  .stage-grid { grid-template-columns: minmax(0, 1fr) 280px; align-items: start } .stage-grid .picture { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)) } .stage-grid .side { padding-left: 18px; padding-top: 64px } .tools { left: max(12px, env(safe-area-inset-left)) }
+  .stage-grid { grid-template-columns: minmax(0, 1fr) 280px; align-items: start } .stage-grid .picture { position: sticky; top: 0; height: 100vh; height: 100svh } .stage-grid .side { padding-left: 18px; padding-top: 64px } .tools { left: max(12px, env(safe-area-inset-left)) }
   .test { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px } .test > :first-child { padding-top: 8px } .test .picture { max-height: calc(100vh - 150px); max-height: calc(100svh - 110px) }
 }
 /* the moodboard: rows of pictures over the whole page. site/board.js finds the best breaks, what stands here is enough without it */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-main:has(.board) { --paper: #f4efe6; padding: 0 10px var(--end); background: var(--paper) } article:has(.board) { max-width: none }
+body:has(.board) { --paper: #f4efe6 } main:has(.board) { padding: 10px 10px var(--end) } article:has(.board) { max-width: none }
 .board { display: flex; flex-wrap: wrap; gap: 10px }
 .hang { display: block; padding: 0; min-height: 0; border-radius: 0; background: none; cursor: pointer; flex: calc(var(--r) * 100) 1 calc(var(--r) * 270px) }
 .hang img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); background: var(--tone) } button.hang { cursor: zoom-in } button.hang:not([aria-pressed]):hover { background: none }
 main a.hang { color: var(--ink); text-decoration: none } .doors-of { row-gap: 26px } .hang b { display: block; font-size: 21px; line-height: 1.3; padding: 8px 2px 0 }
-main:has(.board) { --crumb: 50px } main:has(.board) .crumbs { margin: 0 0 10px; border: 0 } article:has(.board-bar) .crumbs { padding-right: 150px }
-.board-bar { position: sticky; top: calc(var(--top, 0px) + var(--crumb) + 10px); z-index: 3; height: 0 } .board-bar > div { position: absolute; right: 0; bottom: 13px; display: flex; gap: 4px } .board-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border-radius: 6px } .board-bar button svg { stroke-width: 1.8 } .board-bar button[aria-pressed=true] { background: var(--ink) } .board-bar button[aria-pressed=true] svg { stroke: #f4efe6 }
+body:has(.board-bar) #way { padding-right: 150px }
+.board-bar { position: sticky; top: calc(var(--bar) + 10px); z-index: 4; height: 0 } .board-bar > div { position: absolute; right: 0; bottom: calc(10px + (var(--bar) - 44px) / 2); display: flex; gap: 4px } .board-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border-radius: 6px } .board-bar button svg { stroke-width: 1.8 } .board-bar button[aria-pressed=true] { background: var(--ink) } .board-bar button[aria-pressed=true] svg { stroke: #f4efe6 }
 .onward { position: relative; margin: 60px auto 0; max-width: calc(82vh * var(--r)) } .onward i { position: absolute; right: 16px; bottom: 16px; width: 52px; height: 52px; display: grid; place-items: center; background: #f4efe6; border-radius: 50% }
 .alone { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #f4efe6; touch-action: pinch-zoom; overflow: hidden } .alone[open] { display: grid; place-items: center }
 .alone img { width: min(100vw, 100vh * var(--r)); width: min(100vw, 100dvh * var(--r)); height: auto; aspect-ratio: var(--r); display: block } .alone button { position: absolute; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; background: #f4efe6d9; border-radius: 50%; top: calc(50% - 24px) } .alone [data-go='-1'] { left: 10px } .alone [data-go='1'] { right: 10px } .alone [data-go='0'] { top: 10px; right: 10px }
-@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) { main:has(.board) { padding: 0 6px calc(var(--end) + env(safe-area-inset-bottom)) } .board { gap: 6px } .doors-of { row-gap: 20px } }
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) { main:has(.board) { padding: 10px max(6px, env(safe-area-inset-right)) calc(var(--end) + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)) } .board-bar > div { right: 46px; gap: 0 } body:has(.board-bar) #way { padding-right: 136px } .board { gap: 6px } .doors-of { row-gap: 20px } }
+/* a long way on a small phone is shortened from the front, the open page keeps its name. */
+@media (max-width: 480px) {
+  nav { --wide: 100% !important }
+  #way li:nth-last-child(3):first-child a, body:has(.board-bar) #way li:nth-child(2) a { font-size: 0; min-width: 28px } #way li:nth-last-child(3):first-child a::before, body:has(.board-bar) #way li:nth-child(2) a::before { content: '…'; font-size: 20px } body:has(.board-bar) #way li:first-child { display: none } body:has(.board-bar) #way li:nth-child(2)::before { display: none }
+}
+@media (max-width: 360px) { body:has(.board-bar) #way li:nth-child(2) { display: none } body:has(.board-bar) #way li:last-child::before { display: none } }
 /* tables written in the texts, notes.js. Label and value stay side by side, also on a phone */
 .said { margin: 4px 0 20px } td .said { margin-bottom: 8px } .said.two td:first-child { width: 36% } td h3 { margin: 0 0 6px }
 @media (max-width: 640px) { .table.two tr, .table.two tr.head { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 0 12px; padding: 7px 0 } .table.two td { margin: 0 } .table.two tr.head th + th { display: block } }
