@@ -11,6 +11,20 @@ day: 2026-12-27
 
 Wood shrinks and swells, so no joint stays tight. With a gap of one millimeter at each bolt, the roof of our first frame moved 13 to 18 mm. Many wooden joints we tried lost about three quarters of their grip.
 
+## F33 A key should be a wedge, and made of plywood
+status: holds
+how: calculated
+day: 2026-12-27
+
+A key shaped like a bow tie, 1 mm thinner on every 12 mm of its depth, draws two plates together when it is driven in. By hand sums, friction keeps it there, and it can be driven out from the other side.
+
+| Key of | Play in a dry winter |
+|---|---|
+| Solid oak | 0.9 mm |
+| Birch plywood | 0.06 mm |
+
+With such keys and 0.1 mm of play, a hill of five storeys stood in every storm we tried, also with one plate of a trunk missing. It moved up to 19.8 mm a storey, and 20 are allowed, so nothing is left over. How stiff the key is, and how much it rubs, are guesses.
+
 ## F23 Each set has its own joint that must stay tight
 status: holds
 how: calculated

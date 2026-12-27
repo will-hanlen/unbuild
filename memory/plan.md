@@ -215,7 +215,7 @@ A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one po
 
 To try:
 
-- a key that pulls itself tight and still opens by hand, drawn and added up
+- draw the key that pulls itself tight ([[F33]]), and see whether a person can reach every one
 - all directions of the wind, and joints of real stiffness, low and high
 - the order of building, and which plates come out alone
 - a hill with rooms, gardens, and pipes inside the trunks
