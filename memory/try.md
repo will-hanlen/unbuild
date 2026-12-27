@@ -94,7 +94,7 @@ We drop it if: with 1.0 instead of 1.6 the room moves less than 2 mm more.
 For us only: barnacle `pin` first number 2.5 in place of 4, `head` first number 5 in place of 8. Coral `tie` in the same way. For the frame sets, `JOINT.hold` in `engine/look.js` is 5 for two cuts; the pegs above suggest 2 to 4. Do this before drawing any new joint. Small.
 
 ## Screws in the ground, tested by pulling
-Steel in the ground is allowed, and ground screws need no concrete and come out again. One maker lists [42 kN upward for a screw of 76 mm](https://solarearthscrew.com/technical-guide/load-calculation/how-much-weight-can-ground-screw-hold/) in medium dense soil, as quoted by another seller. These are sellers' numbers, and the same page says that loose sand or soft clay gives less, sometimes by a lot. So the useful idea is the test: pull each kind of screw on the spot with a lever, to twice what it must hold, before building on it. Gravel boxes are no answer: our [filled feet](#set/feet) would need 13 tonnes for a small house.
+Steel in the ground is allowed, and ground screws need no concrete and come out again. One maker lists [42 kN upward for a screw of 76 mm](https://solarearthscrew.com/technical-guide/load-calculation/how-much-weight-can-ground-screw-hold/) in medium dense soil, as quoted by another seller. These are sellers' numbers, and the same page says that loose sand or soft clay gives less, sometimes by a lot. So the useful idea is the test: pull each kind of screw on the spot with a lever, to twice what it must hold, before building on it. Gravel boxes are no answer: our [filled feet](#research/dropped) would need 13 tonnes for a small house.
 
 We drop it if: the pull at one foot is more than half of what a screw holds in a test on the spot.
 

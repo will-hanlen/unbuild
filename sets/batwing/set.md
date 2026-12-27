@@ -1,5 +1,5 @@
 ---
-name: Bat wing
+name: Batwing
 part: weathering
 state: only sketched
 shape: Panel
@@ -19,7 +19,7 @@ Large sheets of cloth, stretched between wooden ribs. Each can be changed alone.
 | Behind it | 12 cm of air, 18 cm of insulation |
 | Ground | the cloth is not tied to it |
 
-| Our older tent | Bat wing |
+| Our older tent | Batwing |
 |---|---|
 | 2.6 times the cloth of the outside it covered | small overlaps, on raised ribs |
 | ropes and 196 pegs, a hard pull on the ground | spreaders between the ribs |
@@ -129,7 +129,7 @@ The house has to hold on to the ground more firmly than under scales.
 ### With other sets
 | [Barnacle](#set/barnacle) | fits. Three sheets cover one side |
 | [Cuttlebone](#set/cuttlebone) | fits a room of 4.4 m, with a row of half sheets for its higher storeys. With one storey much cloth is wasted. The ties to the floors are not drawn |
-| [The hive](#set/hive) | does not fit yet. Its sides are 2.4 m long, and its corners need another strip |
+| [Hive](#set/hive) | does not fit yet. Its sides are 2.4 m long, and its corners need another strip |
 | [Mangrove](#set/mangrove) | its ties have to pass through the cloth, perhaps in a laced sleeve that slopes outward. Not drawn, not calculated |
 
 ### Which cloth
@@ -148,7 +148,7 @@ All are cut to the same shape. We found no reliable prices.
 | Before a storm | close it. An open sheet is not calculated for wind |
 
 ### Cloth or scales?
-One room, against the [pine cone](#set/pinecone). Bold is better.
+One room, against the [pinecone](#set/pinecone). Bold is better.
 
 | | Cloth | Scales |
 |---|---|---|
@@ -171,7 +171,7 @@ One room, against the [pine cone](#set/pinecone). Bold is better.
 
 ## Open questions
 - Ridge: 8 cm against 7 is not much
-- Foot of each rib: not tied to the house, as in the pine cone
+- Foot of each rib: not tied to the house, as in the pinecone
 - Low roof against a higher wall: the cloth turns up 16 cm behind the wall cloth, enough between ribs. The fold over a rib is not trusted yet, and at the outer corner the drawing leaves a hole the size of a hand
 - Lowest 40 cm of a roof sheet: no wedge, because the rafter ends there. Needs a cord
 - Edge of the gable: only tied to the ribs behind it

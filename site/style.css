@@ -175,3 +175,4 @@ body:has(.board-bar) #way { padding-right: 150px }
 /* tables written in the texts, notes.js. Label and value stay side by side, also on a phone */
 .said { margin: 4px 0 20px } td .said { margin-bottom: 8px } .said.two td:first-child { width: 36% } td h3 { margin: 0 0 6px }
 @media (max-width: 640px) { .table.two tr, .table.two tr.head { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 0 12px; padding: 7px 0 } .table.two td { margin: 0 } .table.two tr.head th + th { display: block } }
+.gone td img { display: block; width: 100%; max-width: 340px; height: auto; margin-bottom: 8px } @media (min-width: 900px) { .gone table { table-layout: fixed } .gone th:first-child { width: 42% } }

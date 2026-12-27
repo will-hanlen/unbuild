@@ -1,5 +1,5 @@
 ---
-name: Sewn plates
+name: Lace
 state: fails some tests
 shape: Shell
 holds by: band

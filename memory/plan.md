@@ -41,7 +41,7 @@ status: open
 day: 2026-12-27
 answers: Q05
 
-Two sets are drawn: the [pine cone](#set/pinecone), wooden scales, and the [bat wing](#set/batwing), stretched cloth. We think cloth belongs on the roof and scales on the walls ([[F29]]).
+Two sets are drawn: the [pinecone](#set/pinecone), wooden scales, and the [batwing](#set/batwing), stretched cloth. We think cloth belongs on the roof and scales on the walls ([[F29]]).
 
 Next:
 
@@ -148,7 +148,7 @@ Enough when: one foot holds the worst storm in ordinary ground, and two people c
 status: open
 day: 2026-12-27
 
-The [shelf fungus](#set/fungus) and the [mangrove](#set/mangrove) are drawn next to imagined walls. In a real set they need:
+The [fungus](#set/fungus) and the [mangrove](#set/mangrove) are drawn next to imagined walls. In a real set they need:
 
 - holes in the ceiling for the furniture
 - slits in the edge of the floor for the balcony

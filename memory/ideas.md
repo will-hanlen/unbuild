@@ -22,7 +22,7 @@ The same poles with a narrow waist carry an open roof. It stands, but loses its 
 | Pieces | The same pole, 4.8 m, about 3.2 kg; three belts; top ring |
 | Lock | As the woven room; a narrow waist opens to a crown of 3 m |
 
-## I03 Sewn plates
+## I03 Lace
 status: tested, does not work yet
 share: 0.83
 day: 2026-12-25
@@ -58,7 +58,7 @@ day: 2026-12-25
 
 Six-sided rooms made from the laced plates.
 
-| Pieces | The squares and half squares of Sewn plates |
+| Pieces | The squares and half squares of Lace |
 | Lock | Laced edges |
 
 ## I07 French cleat
