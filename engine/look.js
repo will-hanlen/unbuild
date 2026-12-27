@@ -81,10 +81,11 @@ export class Look {
       for (const [j, w] of Object.entries(this.P)) { const d = min(...this.of[j].map(a => len(sub(this.X[a], x)))); if (abs(dot(sub(x, w.c), w.n)) < v.wide + w.k.deep && d < 150 && min(...w.edges.map(([p, q]) => { const u = unit(sub(q, p)), t = dot(sub(x, p), u); return t >= 0 && t <= len(sub(q, p)) ? len(cross(sub(x, p), u)) : 1e9; })) < v.wide + 30) tie(i, x, j, x, 'p' + h); } });
   }
   covers() {
-    const on = Object.keys(this.S).flatMap(i => this.of[i]), W = on.length ? on : this.X.map((_, k) => k); for (const [i, v] of Object.entries(this.C)) {
+    const on = Object.keys(this.S).flatMap(i => this.of[i]), W = on.length ? on : this.X.map((_, k) => k); const Z = 500, at = new Map(), cell = p => p.map(v => Math.floor(v / Z)); for (const n of W) { const k = cell(this.X[n]).join(); (at.get(k) ?? at.set(k, []).get(k)).push(n); }
+    const near1 = g => { const c = cell(g); let best = W[0], d = Infinity; for (let r = 0; r < 200 && d > (r - 1) * Z; r++) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) { if (max(abs(x), abs(y), abs(z)) < r) continue; for (const n of at.get([c[0] + x, c[1] + y, c[2] + z].join()) ?? []) { const e = len(sub(this.X[n], g)); if (e < d || (e === d && n < best)) { d = e; best = n; } } } return best; }; for (const [i, v] of Object.entries(this.C)) {
       const q = v.at, c = mean(q), half = (a, b) => mul(plus(a, b), 0.5); let nr = normal(q), T = q.slice(1, -1).map((p, a) => [q[0], p, q[a + 2]]); if (dot(nr, sub(c, this.mid)) < 0) nr = mul(nr, -1); const kg = v.kg ?? v.k.kg_m2 ?? 1.5; this.kg[i] = 0;
       while (max(...T.flatMap(t => [len(sub(t[0], t[2])), len(sub(t[1], t[0])), len(sub(t[2], t[1]))])) > 1.5 * this.fine) T = T.flatMap(([a, b, d]) => { const x = half(a, b), y = half(b, d), z = half(a, d); return [[a, x, z], [b, y, x], [d, z, y], [x, y, z]]; });
-      for (const t of T) { const g = mean(t), a = len(cross(sub(t[1], t[0]), sub(t[2], t[0]))) / 2e6; let best = W[0], d = Infinity; for (const n of W) { const e = len(sub(this.X[n], g)); if (e < d) { d = e; best = n; } } this.areas.push({ n: [best], a, nr, g, floor: v.k.floor }); this.kg[i] += a * kg; }
+      for (const t of T) { const g = mean(t), a = len(cross(sub(t[1], t[0]), sub(t[2], t[0]))) / 2e6; const best = near1(g); this.areas.push({ n: [best], a, nr, g, floor: v.k.floor }); this.kg[i] += a * kg; }
     } }
   // N at each node. The same storm and snow for every form
   loads(name, factor = 1) {
@@ -92,7 +93,8 @@ export class Look {
     for (const [i, m] of Object.entries(this.kg)) for (const a of this.of[i] ?? []) f[6 * a + 1] -= own * m * 9.81 / this.of[i].length;
     for (const { n, a, nr, g, floor, bare } of this.areas) { let F = [0, 0, 0]; const steep = abs(nr[1]) < 0.5;
       if (floor) F[1] -= (kind === 'lifts' ? 0 : 1.5 * 2 * (storm ? 0.7 : 1)) * a;
-      else if (!bare) { F[1] -= own * OWN * 0.3 * a; const v = hypot(nr[0], nr[2]) > 0.01 ? nr : sub(g, this.mid), az = hypot(v[0], v[2]) ? atan2(-v[2], v[0]) : 0, rel = cos(az - w), q = 1.5 * 1.11 * Q * a; // skin and insulation hang on it
+      else if (!bare) { F[1] -= own * OWN * 0.3 * a; const v = hypot(nr[0], nr[2]) > 0.01 ? nr : sub(g, this.mid), az = hypot(v[0], v[2]) ? atan2(-v[2], v[0]) : 0, rel = cos(az - w), q = 1.5 * 1.11 * Q * a * max(1, g[1] / 3000) ** 0.3; // wind grows with height: 1.5 times at 12 m
+        // skin and insulation hang on it
         if (storm && steep) F = plus(F, nr, -(cp(az - w) + (kind === 'presses' ? 0.3 : -0.2)) * q); else if (kind === 'lifts') F = plus(F, nr, ((rel > 0.7 ? 1.1 : 0.8) + 0.2) * q); else if (kind === 'presses') F = plus(F, nr, -((rel > 1e-9 ? 0.5 : -0.4) + 0.3) * q);
         if (kind !== 'lifts' && nr[1] > 0.1) F[1] -= 1.5 * SNOW * a * nr[1] * min(1, max(0, (60 - Math.acos(min(1, nr[1])) * 180 / PI) / 30)) * (storm ? 0.5 : kind === 'snow' || dot(sub(g, this.mid), to) > 1e-6 ? 1 : 0.5); }
       for (const p of n) for (let k = 0; k < 3; k++) f[6 * p + k] += F[k] * 1e3 / n.length; }
