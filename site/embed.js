@@ -6,6 +6,8 @@ const icon = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><pat
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // a drawing with its name. at: set/view
 export const figure = (at, v, { wide, text = v.text, more = '' } = {}) => `<figure${wide ? ' class="wide"' : ''}><div class="picture" data-view="${at}"><canvas aria-label="Drawing: ${esc(v.name)}"></canvas><a class="full" href="#view/${at}" aria-label="Full screen: ${esc(v.name)}">${OPEN}</a></div>${v.slide ? `<label class="slide">${v.slide[0]}<input type="range" min="0" max="1" step="0.01" value="${v.slide[1] ?? 0}"></label>` : ''}<figcaption><b>${v.name}</b>${text ?? ''}${more}</figcaption></figure>`;
+// a picture that does not move, 2000 × 1250 like all of them: the page keeps its place free before it has come (tools/check.mjs looks at the size)
+export const still = (src, shows, words) => `<figure class="wide"><img src="${esc(src)}" alt="${esc(shows)}" width="2000" height="1250" loading="lazy" decoding="async"><figcaption>${esc(words).replace(/</g, '&lt;')}</figcaption></figure>`;
 // a drawing that leads to a page. It cannot be turned
 export const tile = (at, href, name, more = '') => `<a class="tile" href="${href}"><div class="picture" data-view="${at}"><canvas></canvas></div><figcaption><b>${name}</b>${more}</figcaption></a>`;
 let all = [], busy = false; const size = el => `${el.clientWidth} ${el.clientHeight}`, off = el => { const b = el.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };

@@ -21,6 +21,8 @@ for (const f of files.filter(f => f.endsWith('.md') && f !== 'memory/README.md')
 for (const [name, e] of all.filter(([f]) => f === 'numbers').map(([, e]) => [e.meta.name, e])) ok(JSON.stringify(Engine[name]) === JSON.stringify(JSON.parse(e.meta.value)), `numbers.md ${e.id}: ${name} is not what engine/look.js says`);
 for (const d of notes(R('memory/log.md')).entries) { ok(/^\d{4}-\d\d-\d\d$/.test(d.title), 'log: day ' + d.title); for (const l of d.body.split('\n')) ok(/^- (step|dead end|mistake): /.test(l), 'log: ' + l.slice(0, 60)); }
 say(`memory: ${ids.size} entries`);
+// ---- pictures: each is there, has the size the page keeps free for it, and is light enough for a phone
+for (const [, f, words] of R('memory/organism.md').matchAll(/^picture: *([^ |]*)(.*)/gm)) if (ok(existsSync(root + f) && /\.jpg$/.test(f), `organism.md: no picture ${f}`)) { const b = readFileSync(root + f); let i = 2; while (i < b.length && !(b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2)) i += 2 + b.readUInt16BE(i + 2); ok(b.readUInt16BE(i + 7) === 2000 && b.readUInt16BE(i + 5) === 1250, f + ': not 2000 × 1250'); ok(b.length < 6e5, f + ': more than 600 KB'); ok(words.split('|').length === 3, f + ': say what it shows, and a caption'); }
 // ---- sets: their text, and every drawing is built once
 const { begin } = await import('../draw/base.js'), { pieceView, box } = await import('../draw/piece.js'), order = J('sets/order.json'); let drawn = 0;
 ok(String(readdirSync(root + 'sets').filter(f => f !== 'order.json' && !f.startsWith('.')).sort()) === String([...order].sort()), 'sets/order.json and the folders in sets/ differ');

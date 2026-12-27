@@ -7,6 +7,7 @@ const ask = async f => { const r = await fetch(new URL(f, root)); if (!r.ok) thr
 export const text = f => get(f, async () => globalThis.PACKED?.text[f] ?? (await ask(f)).text());
 export const json = async f => JSON.parse(await text(f));
 export const bytes = f => get('bytes ' + f, async () => globalThis.PACKED?.bytes(f) ?? (await ask(f)).arrayBuffer());
+export const picture = f => globalThis.PACKED?.picture(f) ?? new URL(f, root).href; // the address of an image
 export const module = f => (globalThis.PACKED ? import(PACKED.module(f)) : import(new URL(f, root)));
 export const worker = f => (globalThis.PACKED ? new Worker(PACKED.module(f)) : new Worker(new URL(f, root), { type: 'module' })); // the packed one is a single plain script
 // all sets: { id, name, state, line, parts .. }

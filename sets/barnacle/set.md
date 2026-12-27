@@ -13,6 +13,8 @@ A barnacle lives in a ring of upright plates and closes it with a lid. We took t
 Pieces touch only with flat sides. So nothing hooks into its neighbors, and nothing is caught.
 
 ## Does it work?
+**These numbers are too good.** We found on 27 December 2026 that our program counted each joint between two boxes four times. Counted once, one room fails under snow. We are calculating everything on this page again.
+
 Partly. These are quick looks. One room uses {barnacle/room share} of its strength and moves {barnacle/room mm}, and we allow 20. Two storeys use {barnacle/up share}, with twice as many ears between the strips. A room 6 m wide sags too much under snow, {barnacle/wide mm}.
 
 Loose joints are its weak spot. When every joint is one millimeter loose, the room moves {barnacle/loose mm}. Even if only the upright seams are loose, it moves {barnacle/ears mm}, just over the limit.

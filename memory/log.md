@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: One imagined [picture](#organismic-architecture) of the whole aim: a place for about a hundred people that grows at one end and is taken down at the other.
+- mistake: In the [barnacle](#set/barnacle) and the [coral](#set/coral) each joint between two boxes counted four times, because two sheets of each box end along the same line. Both rooms were called better than they are.
 - step: A program that puts up a building piece by piece. The walls of the [barnacle](#set/barnacle) stand while they are built. Its lid drops boxes and sags until it is complete.
 - step: We looked for the joints that matter in the [barnacle](#set/barnacle). They are the ones between the boxes of the lid.
 - step: The site has a new order: what it is for, the pieces, what we learned, what we try next, what others built.

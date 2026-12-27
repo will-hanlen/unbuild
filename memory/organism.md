@@ -2,6 +2,8 @@
 
 A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. This essay is about what that makes possible, and what it asks of the people inside.
 
+picture: site/dream.jpg | A small town seen from above, in low morning sun. Rooms under wooden arches stand side by side along a spiral, up to five storeys high at the back and one at the front, with gardens on every terrace and greenhouses among the roofs. A blue channel carries rain from the highest roof down around the whole spiral to a pond in the middle, and on to a second pond among vegetable beds. At the outer end people put up new arches. At the inner end others take old ones down, and small groups carry them across. People eat at a long table and dance in front of a large lit hall. A wood stands behind. | A place for about a hundred people, grown from one shape. We imagined this picture, nothing in it is calculated.
+
 drawing: hive/green | A building that is also a garden | One way it could look, drawn with one of our sets: greenhouses on the sunny side, beds on the terraces, rain led from the roofs to tanks. It is an aim. Nothing in it is calculated.
 
 We usually think of a building as something that gets finished. It is built, then it is used for some decades while it slowly gets worse, and at some point it is renovated at great expense or pulled down. A tree or an animal is never finished in that sense. It stays in working order only because it keeps replacing the material it is made of.

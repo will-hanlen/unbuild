@@ -11,6 +11,8 @@ One closed box, laid like bricks, is wall, floor and roof.
 Corals grow as many small cups, each complete, standing side by side. Here the cup is a light box of plywood, 80 × 40 × 40 cm. Two boxes touch with whole sides, so a joint can be a simple pin through both. No seam runs through two layers.
 
 ## Does it work?
+**These numbers are too good.** We found on 27 December 2026 that our program counted each joint between two boxes four times. Counted once, one room fails under snow. We are calculating everything on this page again.
+
 Not quite. These are quick looks. One room uses {coral/room share} of its strength but moves {coral/room mm}, and we allow 20. Two storeys pass, with {coral/up share}. A room 6 m wide sags too much under snow, {coral/wide mm}. With loose joints, one millimeter instead of a third, even the single room moves {coral/loose mm}.
 
 The first numbers were better, and wrong. They assumed that a pin also holds when two boxes are pulled straight apart, and a plain pin does not.

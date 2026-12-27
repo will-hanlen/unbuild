@@ -120,7 +120,7 @@ Wood warps and shrinks. Prefer joints that are pushed in and wedged, or squeezed
 status: holds
 day: 2026-12-27
 
-Pieces in fixed colors on a blue ground. The same piece has the same color everywhere. No trees, props or pretty light.
+Pieces in fixed colors on a blue ground. The same piece has the same color everywhere. No trees, props or pretty light. The one exception is `site/dream.jpg`, the picture of the whole aim.
 
 ## N21 The site uses few and simple words
 status: holds
