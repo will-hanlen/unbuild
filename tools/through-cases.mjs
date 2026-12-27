@@ -12,7 +12,11 @@ const board = (at, o) => box('Board', RED, at, [1, 0.5, 0.02], o), cone = d => C
 const cloth = () => slab([[[26, 424], [70, 300], [74, 300], [30, 424]]], 0, 640).rotateX(-Math.PI / 2).scale(1, 1, -1), wedge = (z, x = 0) => slab([[[24 + x, 0], [44 + x, 0], [68 + x, 240], [24 + x, 240]]], z, z + 40);
 // a block joined from two halves, and a blade 6 mm thick in front of the seam between them
 const halves = () => join([slab([rect(-100, 0, 200, 60)], 0, 100), slab([rect(-100, -60, 200, 60)], 0, 100)]), blade = () => slab([rect(-50, -3, 100, 6)], 101, 200);
+// a small block runs to a corner and back at a right angle. The corner lies between two steps of the check, at 64.5 of 128. path(e) -> how far along each of the two legs
+const corner = (x, y) => e => { const t = e * 128 - 64.5; return lift(t < 0 ? x * t : 0, t > 0 ? y * t : 0, 0); }, block = (x, y, s = 10) => slab([rect(x - s, y - s, 2 * s, 2 * s)], 0, 40), within1 = e => Math.min(1, Math.max(0, e * 128 - 64));
 export const HIT = {
+  'a block touches another only at the corner of its way, between two steps': C([[block(12, -12)], [block(0, 0), corner(200, 200)]]),
+  'two blocks at different speeds meet beside the straight line, between two steps': C([[block(-75, 0), e => lift(300 * within1(e) ** 2, 0, 0)], [block(0, -150), e => lift(0, 300 * within1(e), 0)]]),
   'a blade goes into a joined block, exactly along the seam': C([[halves()], [blade(), e => lift(0, 0, -50 * e)]]),
   'the corner of a wedge moves 3 mm into a thin cloth': C([[cloth()], [wedge(276, -8), e => lift(8 * e, 0, 0)]]),
   'a thin board jumps over another in a fiftieth of a second': S(() => { board([0, 1, 0]); board([0, 1, 1], { go: [0, 0, -2], when: [0.5, 0.503] }); }),
@@ -29,6 +33,7 @@ export const HIT = {
   'a piece grows into another': view('', '', '', e => ({ geo: { a: slab([rect(0, 0, 100, 100)], 0, 50), b: slab([rect(120, 0, 100 - 60 * -e, 100).map(([x, y]) => [x - 60 * e, y])], 0, 50) }, list: ['a', 'b'].map(k => ({ shape: k, name: k, color: RED, base: still() })) }), { slide: 'x', fresh: true }),
 };
 export const FREE = {
+  'a block goes around another, its corner between two steps': C([[block(-50, 50)], [block(0, 0), corner(200, 200)]]),
   'a wedge goes up, its corner 3 mm in a thin cloth from the beginning': C([[cloth()], [wedge(276), e => lift(0, 300 * e, 0)]]),
   'the corner of a wedge moves 1 mm into a thin cloth': C([[cloth()], [wedge(276, -8), e => lift(5.4 * e, 0, 0)]]),
   'slanted sticks pass, although the boxes around them meet': S(() => { stick('Stick', RED, [0, 1, 0], [1, 2, 0], 0.05, 0.05); stick('Stick', RED, [0.2, 1, 0.5], [1.2, 2, 0.5], 0.05, 0.05, { go: [0, 0, -1] }); }),
