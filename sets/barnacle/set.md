@@ -21,6 +21,8 @@ The weak place is the lid. If every joint is loose and we tighten only those bet
 
 With the new joint below, along the lower and the upper edges of the boxes, one room passes the same three with 17.5 mm and 91% of its strength. That holds only while the joints are freshly tightened. After a dry winter, 0.3 mm loose, it moves 27 mm.
 
+We also took out each of the 107 pieces of the room with plain pins, one at a time, in weaker weather. The room always stood. In 10 of these cases a joint carried more than it can, by up to 10%.
+
 Once its pins and ears are out, every strip and every box can come out on its own, in one room and in two storeys.
 
 ## A joint that pulls tight

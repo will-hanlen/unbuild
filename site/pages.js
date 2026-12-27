@@ -21,7 +21,7 @@ async function overview() {
   <h2>Explorations</h2><p>A building has layers, as a body has skin, bones and organs. We look for a set of pieces for each.</p>
   <div class="wall">${LAYERS.map(([id, name, , does]) => { const s = S.find(s => layer(s) === id); return s ? tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, name, `<span class="soft">${does}</span>`) : ''; }).join('')}</div>
   <p style="margin-top:24px"><a href="#sets">See all ${S.length} sets</a></p>
-  <h2>Where we stand</h2><p>Nobody has built any of this yet, and no set meets all our <a href="#constraints">constraints</a>. The furthest is <a href="#set/hive">the hive</a>: it passes ${t.ok} of ${t.all} tests. We <a href="#engine">test on a computer</a>, in storms and snow, write down <a href="#findings">what we learned</a>, and decide <a href="#next">what to try next</a>.</p>`;
+  <h2>Where we stand</h2><p>Nobody has built any of this yet, and no set meets all our <a href="#constraints">constraints</a>. The best tested is <a href="#set/hive">the hive</a>: it passes ${t.ok} of ${t.all} tests. We <a href="#engine">test on a computer</a>, in storms and snow, write down <a href="#findings">what we learned</a>, and decide <a href="#next">what to try next</a>.</p>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {

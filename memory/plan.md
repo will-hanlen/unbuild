@@ -80,7 +80,7 @@ Single boxes hang in the air while a lid is laid. On the floor they do not. One 
 Enough when: a row on two walls sinks less than 10 mm under its own weight and one person, and the room stands after every row.
 
 ## W16 Press the walls down between lid and foot
-status: open
+status: answered by F25
 day: 2026-12-27
 
 A joint under pressure has no play. In a [test of walls](https://engrxiv.org/preprint/download/2266/4446/3381) made of loose plywood boxes, weight on top made a plain wall 45% stiffer and a wall with windows 110%. We could do the same without weight, with a wooden tie and wedges inside a few wall strips.
@@ -88,7 +88,7 @@ A joint under pressure has no play. In a [test of walls](https://engrxiv.org/pre
 Enough when: the worst storm moves the room less than 20 mm, with ties in no more than every third strip.
 
 ## W17 Turn every second box
-status: open
+status: answered by F25
 day: 2026-12-27
 
 In our lids all long boxes lie the same way, so across them only the pins carry. If they lie in turn like a woven mat, each seam ends against the side of another box. A [thesis from Eindhoven](https://pure.tue.nl/ws/files/350868549/EMBARGO_Pieloor_0904769_ABP_Moonen_MSc_thesis.pdf) calculated such a floor for 5.4 m.

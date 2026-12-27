@@ -51,6 +51,14 @@ see: sets/barnacle, sets/coral
 
 Two boxes touch along a line where two sheets of each box end. Our program tied every pair of sheets there, so one wooden pin counted four times, and two sets looked good that are not. Since then a check adds up what stands on each line. Before we believe a good result, we ask whether the joint in the drawing could carry that much.
 
+## F25 A soft lid cannot be saved from outside
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/barnacle
+
+We tried two cheap ways to stiffen a barnacle room that keeps its plain pins. With every second pair of boxes turned, the lid used less of its strength, but it moved 36 mm in place of 32. With all walls pressed down tight between lid and foot, it still moved 31, and the worst storm 28. We allow 20. Only tight joints between the boxes themselves have helped so far.
+
 # Shape
 What a building made of light pieces can stand on: plates, edges and floors.
 

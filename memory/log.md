@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- dead end: Turning every second pair of boxes in the lid of the [barnacle](#set/barnacle), and pressing its walls down. Neither makes the room stiff enough.
 - step: The sets are sorted by layers now, like those of a body: weathering, structure, interior, gardening. We have no set for the skin yet.
 - step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.
 - step: A new wooden joint for the [barnacle](#set/barnacle): a pin with two cones and a key. Freshly tightened, it brings one room back under the limits in the three storms and snows we tried. After a dry winter it does not.
