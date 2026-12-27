@@ -4,6 +4,10 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.
+- mistake: The insulation of the [pine cone](#set/pinecone) was drawn as a thin reed mat for a few hours, because two different pieces had the same name. The program now stops when that happens.
+- step: A second set for the skin, [Bat wing](#set/batwing): sheets of cloth, stretched between ribs with wooden wedges. Sums by hand. It is lighter than the pine cone and has fewer seams, but it does not last as long.
+- mistake: In the first drawing of the [bat wing](#set/batwing) the ends of the rafters stood in the cloth of the wall, and the eave was open to rain above every rib. A check for overlaps that includes slanted pieces found it.
+- dead end: Staying under 1.4 times the cloth for every building with the [bat wing](#set/batwing). One room and two storeys do, rooms of different heights and the taller cuttlebone do not.
 - step: The page about what others built is called [Prior art](#prior-art) now. It also tells which animals, crafts, people and toys shaped our pieces, and says what we do not copy.
 - step: The first set for the skin, [Pine cone](#set/pinecone): wooden scales on hooks, with insulation and air behind them. One worn scale can be changed alone. Sums by hand. The feet of its ribs are not solved yet.
 - mistake: In the first drawing of the [pine cone](#set/pinecone) the scales ran into the rafters and a lath stood on edge. Our check for overlaps had left out slanted pieces.

@@ -21,6 +21,7 @@ p { margin: 0 0 14px }
 .lead { font-size: 23px; line-height: 1.38; margin-bottom: 18px }
 .soft { color: var(--soft); font-size: 15px }
 main a { color: var(--link); font-weight: 600 }
+.crumbs { margin: -18px 0 22px; font-size: 15px; color: var(--soft, #5b6b70) } .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; max-width: none } .crumbs li { margin: 0 } .crumbs li + li::before { content: '/'; margin: 0 9px; opacity: .6 }
 ul, ol { padding-left: 1.2em } li { margin: 6px 0 }
 code { font: 0.9em ui-monospace, Menlo, monospace }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
@@ -100,6 +101,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   #fold { display: block; position: sticky; top: 0; z-index: 3; width: 100%; border-radius: 0; background: var(--orange); min-height: var(--bar); text-align: left; padding: 0 var(--right) 0 var(--left); font-size: 17px }
   nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 3; overscroll-behavior: contain; padding: 4px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) calc(var(--left) - 14px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start }
   body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub) { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
+  .crumbs { margin: -6px 0 18px }
   main { padding: 26px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
   button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
   select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
@@ -136,7 +138,8 @@ main:has(.board) { padding: 10px; background: #f4efe6 } article:has(.board) { ma
 .hang { display: block; padding: 0; min-height: 0; border-radius: 0; background: none; cursor: pointer; flex: calc(var(--r) * 100) 1 calc(var(--r) * 270px) }
 .hang img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); background: var(--tone) } button.hang { cursor: zoom-in } button.hang:not([aria-pressed]):hover { background: none }
 main a.hang { color: var(--ink); text-decoration: none } .doors-of { row-gap: 26px } .hang b { display: block; font-size: 21px; line-height: 1.3; padding: 8px 2px 0 }
-.board-bar { display: flex; justify-content: space-between; margin-bottom: 10px } .board-bar > div { display: flex; gap: 4px } .board-bar a, .board-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border-radius: 6px } .board-bar button svg { stroke-width: 1.8 } .board-bar button[aria-pressed=true] { background: var(--ink) } .board-bar button[aria-pressed=true] svg { stroke: #f4efe6 }
+article:has(.board) { position: relative } main:has(.board) .crumbs { margin: 0 0 6px; min-height: 44px; display: flex; align-items: center } article:has(.board-bar) .crumbs { padding-right: 150px }
+.board-bar { position: absolute; top: 0; right: 0 } .board-bar > div { display: flex; gap: 4px } .board-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border-radius: 6px } .board-bar button svg { stroke-width: 1.8 } .board-bar button[aria-pressed=true] { background: var(--ink) } .board-bar button[aria-pressed=true] svg { stroke: #f4efe6 }
 .onward { position: relative; margin: 60px auto 0; max-width: calc(82vh * var(--r)) } .onward i { position: absolute; right: 16px; bottom: 16px; width: 52px; height: 52px; display: grid; place-items: center; background: #f4efe6; border-radius: 50% }
 .alone { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #f4efe6; touch-action: pinch-zoom; overflow: hidden } .alone[open] { display: grid; place-items: center }
 .alone img { width: min(100vw, 100vh * var(--r)); width: min(100vw, 100dvh * var(--r)); height: auto; aspect-ratio: var(--r); display: block } .alone button { position: absolute; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; background: #f4efe6d9; border-radius: 50%; top: calc(50% - 24px) } .alone [data-go='-1'] { left: 10px } .alone [data-go='1'] { right: 10px } .alone [data-go='0'] { top: 10px; right: 10px }

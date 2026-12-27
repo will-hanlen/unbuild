@@ -165,6 +165,30 @@ see: sets/pinecone
 
 Wooden scales keep rain out only on a slope. A storm can hold water up about 7 cm. On a roof that rises 5 cm on every 12, our overlap is 8 cm high, just enough. On 4 cm it already fails. So a flat lid of boxes needs posts, rafters and a ridge above it. This roof and its insulation weigh about 35 kg on each square meter, all that we counted for the rooms. A garden on the roof does not fit in as well. Worked out by hand.
 
+## F27 Cloth can cover a house in small overlaps if its seams lie on raised ribs
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/batwing
+
+A sheet of cloth is stretched between two ribs, and the overlap lies on top of the rib, about 10 cm above the cloth. Rain runs down the middle of the sheet and stays away from the seam. One room then needs 1.37 times as much cloth as the outside it covers. An older tent of ours needed 2.6 times. Buildings with rooms of different heights still need up to 1.48. Worked out by hand.
+
+## F28 Stretched cloth pulls ribs together, so the ribs must hold each other apart
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/batwing
+
+In our storm a sheet pulls with up to 2.6 kN at every loop, one loop every 40 cm. That is almost what one oak pin holds. Between two sheets the pulls cancel out. At a corner they do not, and boards between the ribs have to take them. Then nothing has to be tied to the ground, and the house only feels the wind itself. This also means that the boards may only be taken out when the sheets beside them are loose.
+
+## F29 Cloth suits the roof and wooden scales suit the walls
+status: holds
+how: judgment
+day: 2026-12-27
+see: sets/batwing, sets/pinecone
+
+With insulation a roof of cloth weighs about 19 kg on each square meter, one of wooden scales 35. Cloth has far fewer seams. Scales are easier to change, last longer by most accounts, grow nearby and need no care every autumn. So we would combine them. How the two meet at the eave is not drawn. A light roof also needs a house that holds on to the ground more firmly.
+
 # Furniture and balconies
 What people hang on a building needs a frame of its own.
 
