@@ -69,8 +69,9 @@ export function steps(q, list, turn) {
   return e => { const t = e * TICKS, d = V(); let r = 0; for (const [a, b, v, spin] of list) { const x = Math.min(1, Math.max(0, (t - a) / (b - a))), s = x * x * (3 - 2 * x); d.addScaledVector(from.set(...v), s); if (spin) r = s; }
     return turn ? new T.Matrix4().makeTranslation(c.x + d.x, c.y + d.y, c.z + d.z).multiply(new T.Matrix4().makeRotationFromQuaternion(quiet.identity().slerp(all, r))).multiply(new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z)) : d; };
 }
-export const changing = (id, name, text, make, plan, o) => { let r; return draw(id, name, text, () => r ??= (() => {
-  const [A, B] = make().map(k => k.done().list), inA = new Set(A.map(same)), inB = new Set(B.map(same)), out = A.filter(q => inB.has(same(q))), a = A.filter(q => !inB.has(same(q))), b = B.filter(q => !inA.has(same(q)));
+// loose(q, c): a piece that is in the same place before and after, but has to go out of the way in between
+export const changing = (id, name, text, make, plan, { loose = () => false, ...o }) => { let r; return draw(id, name, text, () => r ??= (() => {
+  const [A, B] = make().map(k => k.done().list), still = l => new Set(l.filter(q => !loose(q, middle(q))).map(same)), inA = still(A), inB = still(B), out = A.filter(q => inB.has(same(q))), a = A.filter(q => !inB.has(same(q))), b = B.filter(q => !inA.has(same(q)));
   plan({ a, b, middle, move: (q, list, to) => { const turn = to && new T.Matrix4().extractRotation(to.base).multiply(new T.Matrix4().extractRotation(q.base).invert()); out.push({ ...q, move: steps(q, list, turn && Math.abs(turn.elements[0] + turn.elements[5] + turn.elements[10] - 3) > 1e-6 ? turn : null) }); } });
   return { geo: cache, list: out }; })(), { ...o, built: [0, 1] }); };
 export const rebuild = (A, B) => {
