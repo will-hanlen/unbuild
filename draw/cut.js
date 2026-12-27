@@ -3,17 +3,18 @@ import { T, G, UNIT, from, ground, line, mat } from './base.js';
 import { edges, outlines } from './edges.js';
 const K = 1 / UNIT;
 const shape = ([a, ...holes]) => { const s = new T.Shape(a.map(p => new T.Vector2(...p))); s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p)))); return s; };
-export const slab = (rings, z0, z1) => new T.ExtrudeGeometry(shape(rings), { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0);
-export const join = L => { const g = new T.BufferGeometry(); for (const n of ['position', 'normal']) { const A = L.map(x => (x.index ? x.toNonIndexed() : x).attributes[n].array), b = new Float32Array(A.reduce((t, a) => t + a.length, 0)); let o = 0; for (const a of A) { b.set(a, o); o += a.length; } g.setAttribute(n, new T.BufferAttribute(b, 3)); } return g; };
-// parts(): { geo: shapes by name, list: [{ shape, name, color, base: Matrix4, move(e): Vector3 }] }. fresh: the shapes themselves change with the slider
-export const view = (id, name, text, parts, { slide, look = [40, 24], near = 0.9, kind = 'flex', start = 0, floor = true, fresh } = {}) => {
-  const v = { id, name, text, kind, near, slide: slide && [slide, start], cam: from(look), counts: {}, build() {
+// userData.cells: which corners lie over which, so that tools/through.mjs knows the solid between them, whatever is done to the corners afterwards
+export const slab = (rings, z0, z1) => { const g = new T.ExtrudeGeometry(shape(rings), { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0), n = g.groups[0].count / 6, f = Array.from({ length: n }, (_, i) => 3 * i); g.userData.cells = [{ from: 0, count: g.attributes.position.count, lo: f.map(i => [i, i + 1, i + 2]), hi: f.map(i => [3 * n + i + 2, 3 * n + i + 1, 3 * n + i]) }]; return g; };
+export const join = L => { const g = new T.BufferGeometry(); for (const n of ['position', 'normal']) { const A = L.map(x => (x.index ? x.toNonIndexed() : x).attributes[n].array), b = new Float32Array(A.reduce((t, a) => t + a.length, 0)); let o = 0; for (const a of A) { b.set(a, o); o += a.length; } g.setAttribute(n, new T.BufferAttribute(b, 3)); } let at = 0; g.userData.cells = L.flatMap(x => { const o = at; at += (x.index ?? x.attributes.position).count; return (x.userData.cells ?? []).map(c => ({ ...c, from: c.from + o })); }); return g; };
+// parts(): { geo: shapes by name, list: [{ shape, name, color, base: Matrix4, move(e): Vector3 }] }. fresh: the shapes themselves change with the slider. built: where on the slider the drawing shows a finished building, [0] if not said: tools/through.mjs lets nothing run through anything else in between
+export const view = (id, name, text, parts, { slide, look = [40, 24], near = 0.9, kind = 'flex', start = 0, floor = true, fresh, built } = {}) => {
+  const v = { id, name, text, kind, near, fresh, built, slide: slide && [slide, start], cam: from(look), counts: {}, build() {
     if (floor) ground(0);
     let made = [];
     const make = e => {
       const { geo, list } = parts(e), by = {}, C = (v.counts = {}), whole = new T.Box3(); for (const g of made) (G.remove(g), g.geometry.dispose()); made = [];
-      for (const q of list) { (by[q.shape + q.color] ??= []).push(q); if (q.name) (C[q.name] ??= { n: 0, color: q.color }).n++; }
-      const sets = Object.values(by).map(l => { const g = geo[l[0].shape].clone(), m = new T.InstancedMesh(g, mat(l[0].color), l.length), rim = edges(g, 25), L = outlines(m, rim, line); m.frustumCulled = false; G.add(m, L); made.push(m, L); g.computeBoundingBox();
+      list.forEach((q, i) => { if (fresh) q.id ??= i; }); for (const q of list) { (by[q.shape + q.color] ??= []).push(q); if (q.name) (C[q.name] ??= { n: 0, color: q.color }).n++; }
+      const sets = Object.values(by).map(l => { const g = geo[l[0].shape].clone(), m = new T.InstancedMesh(g, mat(l[0].color), l.length), rim = edges(g, 25), L = outlines(m, rim, line); m.frustumCulled = false; m.userData.of = l; m.userData.shape = geo[l[0].shape]; G.add(m, L); made.push(m, L); g.computeBoundingBox();
         // the points that may stick out furthest: all of a simple shape, else the corners of the box around it
         const a = rim.attributes.position.array, b = g.boundingBox.clone(), far = a.length * l.length < 60000 ? a : [b.min.x, b.max.x].flatMap(x => [b.min.y, b.max.y].flatMap(y => [b.min.z, b.max.z].flatMap(z => [x, y, z]))); return { m, l, far, mid: b.getCenter(new T.Vector3()) }; });
       const seen = {}, spots = []; for (const q of list) if (q.name && (seen[q.name] = (seen[q.name] ?? 0) + 1) % Math.ceil(C[q.name].n / 30) === 0) spots.push((q.spot = { name: q.name, at: [0, 0, 0], away: [0, 0, 0], r: 3 }));

@@ -1,0 +1,41 @@
+// Is tools/through.mjs right? Small made-up cases: these must hit, those must not. node tools/through.mjs prove
+import { T } from '../draw/base.js'; import { join, lift, slab, view } from '../draw/cut.js'; import { box, band, sheet, sketch, stick } from '../draw/sketch.js'; import { L, locks, part, box as mm } from '../draw/lock.js'; import { conePin, wholeBlock } from '../sets/barnacle/joint.js';
+const S = draw => sketch('', '', '', draw, { slide: 'x' }), RED = 0xff0000, rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], still = () => new T.Matrix4().makeTranslation(0, 500, 0);
+// shapes in mm, each with its way
+const C = (list, o) => view('', '', '', () => ({ geo: Object.fromEntries(list.map(([g], i) => [i, g])), list: list.map(([, move], i) => ({ shape: i, name: 'piece ' + i, color: RED, base: still(), move })) }), { slide: 'x', floor: false, ...o });
+const lock = (...parts) => locks([], [L('', '', [], '', () => parts)])[0];
+const ring = () => slab([rect(-100, -100, 200, 200), rect(-30, -30, 60, 60)], -20, 20), peg = () => slab([rect(-28, -28, 56, 56)], -100, 100);
+// a groove that is narrow at its mouth, and a tongue with a thick head in it
+const groove = () => slab([[[-100, 0], [-100, -100], [100, -100], [100, 0], [20, 0], [20, -20], [50, -20], [50, -60], [-50, -60], [-50, -20], [-20, -20], [-20, 0]]], 0, 300), tongue = () => slab([[[-17, 60], [-17, -23], [-47, -23], [-47, -57], [47, -57], [47, -23], [17, -23], [17, 60]]], 0, 300);
+const board = (at, o) => box('Board', RED, at, [1, 0.5, 0.02], o), cone = d => C([[join([wholeBlock(-1)])], [conePin(), e => lift(d * e, 0, 0)]]);
+export const HIT = {
+  'a thin board jumps over another in a fiftieth of a second': S(() => { board([0, 1, 0]); board([0, 1, 1], { go: [0, 0, -2], when: [0.5, 0.503] }); }),
+  'two sheets of cloth, 2 mm thick, go through each other': S(() => { const q = z => [[[0, 1, z], [1, 1, z], [1, 2, z], [0, 2, z]]]; sheet('Cloth', RED, q(0), 0.002); sheet('Cloth', RED, q(0.5), 0.002, { go: [0, 0, -1] }); }),
+  'a slanted stick meets another': S(() => { stick('Stick', RED, [0, 1, 0], [1, 2, 0], 0.05, 0.05); stick('Stick', RED, [0, 2, 0.5], [1, 1, 0.5], 0.05, 0.05, { go: [0, 0, -1] }); }),
+  'a peg goes sideways in its hole': C([[ring()], [peg(), e => lift(40 * e, 0, 0)]]),
+  'a tongue goes up out of a groove that is narrow at its mouth': C([[groove()], [tongue(), e => lift(0, 300 * e, 0)]]),
+  'a pin leaves a hole that is not drawn and goes on into the next board': S(() => { box('Pin', RED, [0, 1, 0], [0.02, 0.02, 0.1], { go: [0, 0, 0.5] }); board([0, 1, 0]); board([0, 1, 0.3]); }),
+  'a beam lies 1 cm too deep and sinks another 8 mm': S(() => { board([0, 1, 0]); box('Beam', RED, [0, 1.29, 0], [0.5, 0.1, 0.1], { go: [0, -0.008, 0] }); }),
+  'a lever turns through a post': lock(part('Lever', [mm(0, 400, 0, 20, -10, 10)], [[0, 1, [0, 0, 0], 180, [0, 0]]]), part('Post', [mm(-20, 20, -100, 100, 200, 240), mm(-20, 20, -100, 100, -240, -200)])),
+  'a piece sinks into the ground': S(() => box('Post', RED, [0, 0.5, 0], [0.1, 1, 0.1], { go: [0, -0.1, 0] })),
+  'a band is pulled through a post': S(() => { band('Band', [[-1, 1, 0.5], [0, 1.2, 0.5], [1, 1, 0.5]], 0.02, { go: [0, 0, -1] }); box('Post', RED, [0, 1, 0], [0.1, 2, 0.1]); }),
+  'a cone is pushed the wrong way': cone(20),
+  'a piece grows into another': view('', '', '', e => ({ geo: { a: slab([rect(0, 0, 100, 100)], 0, 50), b: slab([rect(120, 0, 100 - 60 * -e, 100).map(([x, y]) => [x - 60 * e, y])], 0, 50) }, list: ['a', 'b'].map(k => ({ shape: k, name: k, color: RED, base: still() })) }), { slide: 'x', fresh: true }),
+};
+export const FREE = {
+  'slanted sticks pass, although the boxes around them meet': S(() => { stick('Stick', RED, [0, 1, 0], [1, 2, 0], 0.05, 0.05); stick('Stick', RED, [0.2, 1, 0.5], [1.2, 2, 0.5], 0.05, 0.05, { go: [0, 0, -1] }); }),
+  'a peg goes straight out of its hole': C([[ring()], [peg(), e => lift(0, 0, 400 * e)]]),
+  'a peg goes straight through a ring that it was not in': C([[ring()], [peg().translate(0, 0, 300), e => lift(0, 0, -600 * e)]]),
+  'a tongue slides along its groove': C([[groove()], [tongue(), e => lift(0, 0, 400 * e)]]),
+  'a pin is pulled out of a hole that is not drawn': S(() => { box('Pin', RED, [0, 1, 0], [0.02, 0.02, 0.1], { go: [0, 0, 0.5] }); board([0, 1, 0]); }),
+  'two halved beams, notches not drawn, are lifted off each other': S(() => { box('Beam', RED, [0, 1, 0], [1, 0.1, 0.05]); box('Beam', RED, [0, 1, 0], [0.05, 0.1, 1], { go: [0, 1, 0] }); }),
+  'a board slides along another, 3 mm too deep': S(() => { board([0, 1, 0]); board([0, 1, 0.017], { go: [0.9, 0, 0] }); }),
+  'a lever turns the free way': lock(part('Lever', [mm(0, 400, 0, 20, -10, 10)], [[0, 1, [0, 0, 0], 60, [0, 0]]]), part('Post', [mm(-20, 20, -100, 100, 200, 240)])),
+  'what moves together stays together': S(() => { board([0, 1, 0], { go: [0, 1, 0] }); box('Beam', RED, [0, 1.1, 0], [0.5, 0.1, 0.1], { go: [0, 1, 0] }); }),
+  'two pieces change places, one after the other': S(() => { board([0, 1, 0], { go: [0, 1, 0], when: [0, 0.5] }); board([0, 1, 1], { go: [0, 0, -1], when: [0.5, 1] }); }),
+  'a cone is pulled back': cone(-120),
+};
+export async function prove(through) {
+  const wrong = []; for (const [name, v] of Object.entries(HIT)) if (!through(v).length) wrong.push(`through: not seen: ${name}`);
+  for (const [name, v] of Object.entries(FREE)) { const h = through(v)[0]; if (h) wrong.push(`through: should be free: ${name}, ${h.a} and ${h.b}, ${h.deep.toFixed(1)} mm at ${h.at.toFixed(2)}`); } return { wrong, n: Object.keys(HIT).length + Object.keys(FREE).length };
+}

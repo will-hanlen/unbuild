@@ -13,9 +13,9 @@ export const NAMES = { Post: WOOD, Beam: 0xe9d3a3, Plate: DARK, Wedge: LOCK, 'Sl
   Plank: WOOD, 'Half plank': DARK, 'Cross stick': LOCK, Rafter: 0xe9d3a3, Rail: 0x8c5a3c, 'Roof sheet': SKIN, 'Rung plate': 0x8c5a3c, 'Knee plate': LOCK, 'Foot block': STONE, Board: WOOD, 'Foot board': DARK, 'Cross board': 0x8c5a3c, 'Bag of gravel': STONE, 'Leg plank': WOOD, Prop: LOCK, 'Rafter plank': 0xe9d3a3, Lid: WOOL, 'Foot box': WOOD,
   Sill: DARK, 'Borrowed rafter': SKIN, 'Brick from inside': WOOD, 'Brick from outside': DARK, 'Window brick': SKIN, 'Top beam': WOOL, Drum: WOOD, 'Wall lath': LOCK, Stringer: DARK, 'Tower plate': DARK, 'Tower lath': LOCK, Strut: 0x8c5a3c, 'Wall box': SKIN, Step: WOOL, 'Rail post': 0x8c5a3c, Deck: WOOL };
 const V = (...a) => new T.Vector3(...a), cl = (e, [a, b]) => { const x = Math.min(1, Math.max(0, (e - a) / (b - a))); return x * x * (3 - 2 * x); };
-let list, things, counts;
-const note = (name, color) => { if (name) { const c = (counts[name] ??= { n: 0, color }); c.n++; } }, tint = (name, color) => NAMES[name] ?? color;
-const push = (name, color, at, size, turn, go, when = [0, 1], whole) => { color = tint(name, color); note(name, color); list.push({ name, color, at, size, turn, go: go && V(...go), when, whole }); };
+let list, things, counts, who = 0; // who: the number of the piece that is being drawn. Parts without a name belong to the piece before them
+const note = (name, color) => { if (name) { who++; const c = (counts[name] ??= { n: 0, color }); c.n++; } }, tint = (name, color) => NAMES[name] ?? color;
+const push = (name, color, at, size, turn, go, when = [0, 1], whole) => { color = tint(name, color); note(name, color); list.push({ name, piece: who, color, at, size, turn, go: go && V(...go), when, whole }); };
 // whole: { at, size } of a piece drawn from several boxes, for the checker. The other boxes have no name
 export const box = (name, color, at, size, { ry = 0, rz = 0, rx = 0, go, when, whole } = {}) => push(name, color, V(...at), size, new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz, 'YXZ')), go, when, whole);
 // from a to b. w: across, level. d: the other way
@@ -38,7 +38,7 @@ export function plate(name, color, P, thick, { go, when = [0, 1], out } = {}) {
 export function shaped(name, color, solids, move, whole) {
   color = tint(name, color); note(name, color);
   solids.forEach((q, i) => {
-    if (Array.isArray(q)) { const at = [0, 2, 4].map(k => (q[k] + q[k + 1]) / 2000), size = [0, 2, 4].map(k => (q[k + 1] - q[k]) / 1000); return void list.push({ name: i ? null : name, color, at: V(...at), size, turn: new T.Quaternion(), move, when: [0, 1], whole: i ? undefined : whole }); }
+    if (Array.isArray(q)) { const at = [0, 2, 4].map(k => (q[k] + q[k + 1]) / 2000), size = [0, 2, 4].map(k => (q[k + 1] - q[k]) / 1000); return void list.push({ name: i ? null : name, piece: who, color, at: V(...at), size, turn: new T.Quaternion(), move, when: [0, 1], whole: i ? undefined : whole }); }
     const put = ([a, b], t) => V(...(q.axis === 'z' ? [a, b, t] : q.axis === 'y' ? [a, t, b] : [t, b, a])).divideScalar(1000), lo = q.p.map(c => put(c, q.from)), up = q.p.map(c => put(c, q.to)), mid = [...lo, ...up].reduce((s, c) => s.add(c), V()).divideScalar(2 * lo.length), v = [], tri = (...t) => t.forEach(c => v.push(...c.clone().sub(mid).multiplyScalar(M).toArray()));
     lo.forEach((_, k) => { const j = (k + 1) % lo.length; if (k && j) { tri(up[0], up[k], up[j]); tri(lo[0], lo[j], lo[k]); } tri(up[k], lo[k], lo[j]); tri(up[k], lo[j], up[j]); });
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
@@ -46,25 +46,25 @@ export function shaped(name, color, solids, move, whole) {
   });
 }
 const UP = new T.Vector3(0, 1, 0), far = (p, turn, f) => { const o = V(f.o[0], 0, f.o[1]); p.sub(o).applyAxisAngle(UP, f.r).add(o).add(V(...f.d)); return new T.Quaternion().setFromAxisAngle(UP, f.r).multiply(turn); };
-function solid(name, m, at, go, when = [0, 1]) { m.position.copy(at).multiplyScalar(M); G.add(m); if (name) { m.geometry.computeBoundingBox(); const p = m.geometry.attributes.position, i = m.geometry.type === 'TubeGeometry' ? Math.floor(p.count / 2) : -1; m.userData.spots = [{ name, at: i < 0 ? [0, 0, 0] : [p.getX(i), p.getY(i), p.getZ(i)], away: [0, 0, 0], r: 6 }]; } things.push({ m, at: at.clone(), go: go && V(...go), when }); }
+function solid(name, m, at, go, when = [0, 1]) { m.position.copy(at).multiplyScalar(M); G.add(m); if (name) { m.geometry.computeBoundingBox(); const p = m.geometry.attributes.position, i = m.geometry.type === 'TubeGeometry' ? Math.floor(p.count / 2) : -1; m.userData.spots = [{ name, at: i < 0 ? [0, 0, 0] : [p.getX(i), p.getY(i), p.getZ(i)], away: [0, 0, 0], r: 6 }]; } m.userData.piece = { name, piece: who }; things.push({ m, at: at.clone(), go: go && V(...go), when }); }
 // a thin sheet bent into flat parts, each with its corners
 export function sheet(name, color, parts, thick, { go, when = [0, 1] } = {}) {
   color = tint(name, color); note(name, color); const all = parts.flat(), mid = all.reduce((s, p) => s.add(V(...p)), V()).divideScalar(all.length), v = [], tri = (...t) => t.forEach(p => v.push(p.x * M, p.y * M, p.z * M));
   for (const q of parts) { const P = q.map(p => V(...p).sub(mid)); for (let i = 1; i + 1 < P.length; i++) tri(P[0], P[i], P[i + 1]); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); g.userData.parts = parts.map(q => q.map(p => V(...p).sub(mid).multiplyScalar(M).toArray())); g.userData.thick = thick * 1000;
   const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.add(new T.LineSegments(edges(g, 50), line)); solid(name, m, mid, go, when);
 }
 export function band(name, points, r = 0.02, { go, when, closed = false, color = LOCK } = {}) { color = tint(name, color); note(name, color); solid(name, new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => V(...p).multiplyScalar(M)), closed, 'centripetal'), points.length * 4, r * M, 8, closed), mat(color)), V(), go, when); }
 export const people = (...P) => P.forEach(([x, z, y = 0]) => person(x * M, z * M, y * M));
 // a view for the stage. look: [from which side, how high], in degrees. draw: builds the sketch
-export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35, 18], near = 0.93 } = {}) => {
-  const view = { id, name, text, kind, near, slide: slide && [slide], counts: {},
+export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35, 18], near = 0.93, built } = {}) => {
+  const view = { id, name, text, kind, near, built, slide: slide && [slide], counts: {},
     cam: from(look),
     build() {
       list = []; things = []; counts = {}; draw(); view.counts = counts;
       const all = list, own = things, by = {}, unit = new T.BoxGeometry(1, 1, 1), box = unit.computeBoundingBox(), rim = edges(unit), m4 = new T.Matrix4(), p = V(), s = V();
       for (const q of all) (by[q.color] ??= []).push(q);
-      const mesh = Object.entries(by).map(([c, l]) => { const m = new T.InstancedMesh(unit, mat(+c), l.length); m.frustumCulled = false; G.add(m, outlines(m, rim, line)); return [m, l]; });
+      const mesh = Object.entries(by).map(([c, l]) => { const m = new T.InstancedMesh(unit, mat(+c), l.length); m.frustumCulled = false; m.userData.of = l; G.add(m, outlines(m, rim, line)); return [m, l]; });
       const spots = [], seen = {}; for (const q of all) if (q.name && (seen[q.name] = (seen[q.name] ?? 0) + 1) % Math.ceil(counts[q.name].n / 30) === 0) spots.push(q.spot = { name: q.name, at: [0, 0, 0], away: [0, 0, 0], r: 2 + Math.min(...q.size) * M });
       let now = null; const set = e => {
         if (!slide) e = 0; if (e === now) return; now = e;
