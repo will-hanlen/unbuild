@@ -1,4 +1,4 @@
-// towers with laths
+// Towers
 import { box, stick, people, sketch, WOOD, DARK, LOCK, WOOL } from '../../draw/sketch.js';
 function tower(x, z, storeys, { part = 0 } = {}) { const n = 9; for (let s = 0; s < storeys; s++) { const y = s * 2.79; for (let i = 0; i < n; i++) box('Drum', i % 2 ? DARK : WOOD, [x, y + 0.15 + i * 0.3, z], [0.4, 0.29, 0.4], { go: part ? [0, part * (i + s * n) * 0.07, 0] : undefined }); box('Tower plate', LOCK, [x, y + 2.73, z], [0.52, 0.03, 0.52], { go: part ? [0, part * (n + s * n) * 0.07, 0] : undefined }); } for (const a of [-0.07, 0.07]) for (const b of [-0.07, 0.07]) box('Lath', LOCK, [x + a, storeys * 1.395 + 0.1, z + b], [0.09, storeys * 2.79 + 0.1, 0.025]); }
 const cross = (a, b, y) => { for (const [p, q] of [[a, b], [b, a]]) stick('Strut', DARK, [p[0], y + 0.1, p[1]], [q[0], y + 2.6, q[1]], 0.09, 0.15); }, girder = (a, b, y) => stick('Beam', WOOD, [a[0], y + 2.84, a[1]], [b[0], y + 2.84, b[1]], 0.08, 0.19);

@@ -166,7 +166,7 @@ status: maybe
 share: 0.73
 day: 2026-12-25
 
-Shelves stiffen the frames of the Close ribs set.
+Shelves stiffen the frames of a set we dropped, [[D11]].
 
 | Pieces | Plank 12 x 2.5 cm, shelf box, pin |
 | Lock | Pins, three at each knee |
@@ -385,7 +385,7 @@ day: 2026-12-25
 
 Tangled stars that hold each other. Nobody can calculate why it stands.
 
-| Pieces | Star of three sticks |
+| Pieces | Stars of three sticks, as in [[D16]] |
 | Lock | Tangle |
 
 ## I40 Rod packing
