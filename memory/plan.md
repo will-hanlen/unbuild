@@ -192,3 +192,17 @@ answers: Q08
 A set can be strong and dull, or clever and impossible to take apart. We want to ask every set the same few questions and show the answers side by side.
 
 Enough when: one table shows every set we have calculated, and the best set is not only a matter of taste.
+
+## W19 A building that can be read as a program
+status: open
+day: 2026-12-27
+
+In [Dynamicland](#prior-art) a room is the computer, and its programs are things that people move by hand. Our buildings are made of few kinds of pieces on one grid, so their form is already close to a text.
+
+To try:
+
+- a mark on every piece that says what it is, readable by eye and by camera
+- a building that shows its own weak or loose pieces with light
+- a change tried out by laying small cards on a table, before anybody lifts a plate
+
+Enough when: a small model of one room is read by a camera, and the simulator says whether it would stand.

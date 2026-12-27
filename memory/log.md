@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Dynamicland is in [Prior art](#prior-art), and a building that can be read as a program is on the [roadmap](#roadmap).
 - step: The [vision](#vision) explains the connection to name and form in Buddhism, and in what sense a building with its people is a living thing.
 - step: The [vision](#vision) now says that this is a philosophical project: the first choices, forms and names, decide what can grow from them.
 - step: [Prior art](#prior-art) has spider webs and tree nets, two ways to hang a large light surface between a few strong points.

@@ -336,6 +336,20 @@ Comes apart again? The homes inside can. In Osaka this was tried about every fiv
 
 Read more: [the Dutch block](https://habraken.com/html/molenvliet.htm), [NEXT21](https://data.shinkenchiku.online/en/projects/articles/SK_2025_08_163-2), [Lunetten, a thesis](https://repository.tudelft.nl/record/uuid:d81308c4-a23d-4a50-b42d-a676a1c06cf0)
 
+## P-dynamicland Dynamicland
+drawing: dynamicland
+no picture: We found no photograph of Dynamicland that is free to use
+
+A computer that is a room. Bret Victor and others began it in Oakland. Programs are paper cards and other things on tables and walls. Cameras see them, and projectors answer with light. People change the system by hand, together, and nothing is hidden behind a screen. Even the system itself is made of cards that hang in the room.
+
+We took: The building can store its own program, and be read as one. Our pieces lie on one grid and carry names, so a building could one day tell what it is made of and what it needs. We want to join the two: [roadmap](#roadmap).
+
+We do not copy: Their room needs cameras, projectors and electricity. A building of ours must stand and be understood without any of them.
+
+Comes apart again? The cards do. Moving them is how one writes a program.
+
+Read more: [Dynamicland](https://dynamicland.org/), [how it works, in their own words](https://dynamicland.org/2024/FAQ/)
+
 ## A11 Earthships
 picture: site/prior-art/earthship.webp 1000 × 750
 shows: A low house in the desert with a glass front, a green tower with round holes and old tires stacked beside it

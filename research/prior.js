@@ -265,10 +265,25 @@ function treenet() {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(lines, 3)); G.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: CLOTH })));
   for (const [t, r] of [[0.08, 0.5], [0.62, 0.55]]) { const [x, y, z] = deck(t, r); person(x, z, y); } { const [x, y, z] = high(0.4, 0.3); person(x, z, y); }
 }
+// a room that is a computer: programs are cards on a table and on the wall, a camera and a lamp above see them and answer with light
+function dynamicland() {
+  const GREEN = 0x6d9a5b, INK = 0x33465a, dots = [RED, BLUE, GREEN, 0xeda64c], lines = [], T0 = 19;
+  block([0, 18, 0], [76, 2, 40], OAK); for (const x of [-34, 34]) for (const z of [-16, 16]) block([x, 8.5, z], [2.4, 17, 2.4], DARK);
+  for (const x of [-52, 52]) block([x, 34, -46], [3, 68, 3], DARK); block([0, 66.5, -46], [107, 3, 3], DARK); block([0, 38, -46], [101, 44, 1], CLOTH); // the wall with the cards the system itself is made of
+  for (const x of [-52, 52]) stick([x, 66.5, -46], [x, 66.5, 1.5], 3, 3, DARK); stick([-52, 66.5, 0], [52, 66.5, 0], 3, 3, DARK);
+  const card = (at, w, h, i, up) => { block(at, up ? [w, h, 0.4] : [w, 0.3, h], 0xfbf6ea); for (let k = 0; k < 4; k++) { const a = (k % 2 ? 1 : -1) * (w / 2 - 1), b = (k > 1 ? 1 : -1) * (h / 2 - 1); block(up ? [at[0] + a, at[1] + b, at[2] + 0.3] : [at[0] + a, at[1] + 0.25, at[2] + b], up ? [1.3, 1.3, 0.3] : [1.3, 0.3, 1.3], dots[(i * 3 + k * (1 + (i % 3))) % 4]); } for (let k = 0; k < 3; k++) { const l = w * (0.62 - 0.13 * ((i + k) % 3)), y = (k - 1) * h * 0.2; block(up ? [at[0] - (w * 0.62 - l) / 2, at[1] - y, at[2] + 0.3] : [at[0] - (w * 0.62 - l) / 2, at[1] + 0.25, at[2] + y], up ? [l, 0.5, 0.2] : [l, 0.2, 0.5], INK); } };
+  for (let i = 0; i < 9; i++) for (let k = 0; k < 4; k++) card([-44 + i * 11, 23 + k * 10, -45.2], 8, 7.4, i * 4 + k, true);
+  const L = [[-27, -8], [-14, 6], [-2, -9], [11, 5], [25, -7], [27, 9], [-29, 10]]; L.forEach(([x, z], i) => card([x, T0 + 0.2, z], 9, 7, i + 5));
+  block([0, 61, 0], [11, 5, 8], GREY); shape(new T.CylinderGeometry(1.8, 1.8, 2, 20), INK, [0, 57.6, 0]); block([10, 62, 0], [4, 3.6, 4], INK);
+  for (const [x, z] of [[-38, -20], [38, -20], [38, 20], [-38, 20]]) lines.push(0, 56.6, 0, x, T0, z); for (const [[a, b], [c, d]] of [[L[0], L[1]], [L[1], L[2]], [L[2], L[3]], [L[3], L[4]], [L[3], L[5]]]) block([(a + c) / 2, T0 + 0.1, (b + d) / 2], [2, 0.2, 2], 0xeda64c);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(lines, 3)); G.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xf6d98a })));
+  person(-22, 30); person(16, 31); person(50, 2); person(-18, -32);
+}
 const view = (id, [x, y, z, a, b, c], build, slide) => ({ id, name: id, cam: [x - a, y - b, z - c], slide: slide && [slide], counts: {}, build() { moving = []; ground(0); build(); const all = moving; return e => all.forEach(([m, o, way]) => { m.position.copy(o); for (const [d, a, b] of way) m.position.addScaledVector(d, cut(e, a, b)); }); } });
 export const views = [
   view('boards', [150, 92, 190, 36, 42, 30], itakura, 'Lift the boards out'),
   view('treenet', [290, 200, 215, 0, 84, 0], treenet),
+  view('dynamicland', [95, 95, 165, 0, 34, -8], dynamicland),
   view('yurt', [150, 95, 135, 0, 34, 0], yurt, 'Open the roof'),
   view('plates', [150, 100, 260, 0, 50, 0], plates, 'Pull the plates apart'),
   view('weave', [120, 105, 260, 0, 34, 0], weave),

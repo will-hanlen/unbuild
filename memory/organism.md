@@ -24,6 +24,8 @@ Our two words, name and form, are also an old pair in Buddhism, and the connecti
 
 It is hard to think of a better picture for what we are trying to make. The pieces are the form. What people notice about them, what they call them, what they want from them and how they care for them is the name. A pile of boards without that attention is only wood, and the attention without boards has nothing to live in. Where the two hold each other up, something begins to sense, to respond and to renew itself. In a way we are making a mind, or at least a living thing. We say this in the sense in which any ecosystem is a living thing: a forest has no center that thinks for it, and yet it takes in light and water, heals its gaps and changes with its weather.
 
+One day this may be true in a more literal way as well. In [Dynamicland](#prior-art), a research lab begun by Bret Victor and others, the room itself is the computer. Its programs are cards and other things that people move with their hands, and even the system that runs them hangs on the wall where everybody can see it. We hope to join our work with a computer of this kind. A building made of a few kinds of pieces on one grid can already be read almost like a text. It could then hold its own program in its body, and changing the building and changing the program would be the same act.
+
 The Buddhist teaching is about how suffering arises and how it can end, not about houses, and we do not want to claim more of it than we understand. But it follows its chain in both directions, how things come to be and how they come apart again, and it treats the second as the more important lesson. A project called Unbuild can learn from that.
 
 ## Why it is called Unbuild
