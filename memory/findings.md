@@ -23,7 +23,7 @@ A key shaped like a bow tie, 1 mm thinner on every 12 mm of its depth, draws two
 | Solid oak | 0.9 mm |
 | Birch plywood | 0.06 mm |
 
-With such keys and 0.1 mm of play, a hill of five storeys stood in every storm we tried, also with one plate of a trunk missing. It moved up to 19.8 mm a storey, and 20 are allowed, so nothing is left over. How stiff the key is, and how much it rubs, are guesses.
+What a hill with such keys can do stands in [[F34]]. How stiff the key is, and how much it rubs, are guesses.
 
 ## F23 Each set has its own joint that must stay tight
 status: holds
@@ -172,21 +172,35 @@ A stepped hill on hollow trunks, 1.3 m wide and 4.8 m apart, made of one light p
 | 0.3 mm loose | 17.1 mm |
 | 1 mm loose | 27.5 mm, too much |
 
-Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet.
+Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet. The plates of this first hill did not quite fit together ([[F32]]). The better one shows the same: 0.1 mm loose it passes, 1 mm loose it moves 29.5 mm.
 
 ## F32 Trunks should be closed, and walls should rest on walls
 status: holds
 how: calculated
 day: 2026-12-27
 
-The same hill, larger. When posts lay between the plates of a wall, the wood was crushed across its grain, and four storeys failed at 115% of the strength. With the posts inside the corners, a wall rests on the wall below, and four storeys stood.
+When posts lay between the plates of a wall, the wood was crushed across its grain, and four storeys failed at 115% of the strength. With the posts inside the corners a wall rests on the wall below, and that weakness was gone.
 
-| Closed trunks, wind stronger higher up | Tight keys | 0.3 mm loose |
+Our first numbers for this were too good: the model still left 16 cm for the posts between the plates. The numbers in [[F34]] come from plates that touch.
+
+## F34 The floor bands between the trunks should be as deep as a plate is long
+status: holds
+how: calculated
+day: 2026-12-27
+
+Trunks 1.1 m wide, 3.4 m from one to the next, storeys of 3.36 m, gardens on every terrace. Hollow bands join the trunks. Rooms lie between the bands and are 3.2 m high. One walks through under a band at 2.16 m. Keys as in [[F33]], 0.1 mm loose.
+
+| Hill | Bands 56 cm deep | Bands 112 cm deep |
 |---|---|---|
-| Four storeys | 13.0 mm, 71% | 21.0 mm, too much |
-| Five storeys, 2765 m² | 16.6 mm, 74% | 23.6 mm, too much |
+| Three storeys | 19.7 mm, joints 144%, fails | 11.6 mm, 76% |
+| Four storeys | 40.3 mm, fails | 15.4 mm, 88%, with plywood of 7.5 mm |
+| Five storeys | | 19.6 mm, 108%, fails |
 
-At four storeys with tight keys, one plate of a trunk or a girder could be missing. Not looked at: other wind directions at five storeys, plates that buckle, the order of building, and whether a person can get such a plate out.
+- One plate of the busiest trunk missing, four storeys: 97%.
+- Joints 0.3 mm loose, four storeys: 20.0 mm, just at the limit.
+- At five storeys the plywood at the foot of the middle trunk is too weak.
+
+Two or three storms and snows each, not all. Plates that buckle and the order of building were not looked at.
 
 # Building and changing
 

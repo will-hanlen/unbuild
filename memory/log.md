@@ -4,6 +4,8 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: Pages with drawings load faster: files are fetched together, not one after another, and finding the place of the camera takes far fewer steps. A drawing is a little coarser while it moves and sharp when it rests. Lowering only the resolution did not make loading faster.
+- step: Floor bands as deep as a plate is long save the big hill. Four storeys stand in first looks, with plates that fit.
+- mistake: Five storeys do not stand. When we came to draw the hill, its plates did not fit together: the model had left room for posts where walls should touch. With plates that fit, five storeys use 108% of the plywood. The findings are corrected.
 - step: A key that is also a wedge keeps a hill of five storeys tight enough, but only just. Solid oak would shrink too much for it, plywood does not.
 - step: With the faster simulator we asked a new set, one plate for very large hills, one question after another. Four and five storeys stand in first looks if the joints are tight: [findings](#findings).
 - mistake: The first good results of that hill were flattered. Where four plates meet, six joints had been counted. Counted once, and with every plate pressed as well as pulled, the drawing had to change.
