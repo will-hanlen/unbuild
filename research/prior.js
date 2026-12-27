@@ -5,7 +5,8 @@ import { edges } from '../draw/edges.js';
 const OAK = 0xc99a5b, PINE = 0xe3c48f, DARK = 0x8a5a34, RED = 0xc94f2e, BLUE = 0x5b8fa8, CLOTH = 0xefe6d2, GREY = 0x8d979b;
 const { sin, cos, PI, hypot } = Math, plus = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), cut = (e, a, b) => Math.min(1, Math.max(0, (e - a) / (b - a)));
 let moving = [];
-const own = (m, go, when = [0, 1]) => (go && moving.push([m, m.position.clone(), new T.Vector3(...go), when]), m);
+const own = (m, go, when = [0, 1]) => (go && moving.push([m, m.position.clone(), (Array.isArray(go[0]) ? go : [[...when, go]]).map(([a, b, d]) => [new T.Vector3(...d), a, b])]), m);
+// go: how far it goes within `when`, or a way in steps: [[from, to, [x, y, z]], ...]
 // a straight piece from a to b, w wide and d deep. go: where the slider moves it
 function stick(a, b, w, d, c, go, when) {
   const flat = Math.abs(a[0] - b[0]) + Math.abs(a[2] - b[2]) < 1e-6; // an upright piece needs a hair of slant, or it has no sideways direction
@@ -50,7 +51,7 @@ function yurt() {
   for (const y of [H - 3, H - 5]) for (let i = 0; i < n; i++) stick(on(i, y, R + 1.6), on(i + 1, y, R + 1.6), 0.4, 1.2, RED);
   for (const i of [0, 4]) stick(on(i, 0), on(i, H + 1), 2.4, 2.4, DARK);
   stick(on(0, H), on(4, H), 2.4, 2.4, DARK);
-  for (let i = 0; i < n; i += 1) stick(on(i, H - 0.5), on(i, H + 26, 12), 0.9, 0.9, PINE, plus([0, 26, 0], on(i, 0, 12)), [0.35, 1]);
+  for (let i = 0; i < n; i += 1) stick(on(i, H - 0.5), on(i, H + 26, 12), 0.9, 0.9, PINE, [[0.35, 0.7, [0, 26, 0]], [0.65, 1, on(i, 0, 12)]]);
   own(shape(new T.TorusGeometry(12, 1.3, 10, 44).rotateX(PI / 2), RED, [0, H + 26, 0]), [0, 52, 0], [0, 0.7]);
   person(20, 10);
 }
@@ -86,7 +87,7 @@ function reciprocal() {
   for (let i = 0; i < n; i++) {
     const t = i * 2 * PI / n, a = [R * cos(t), H, R * sin(t)], q = t + 1.75, b = [r * cos(q), H + 40, r * sin(q)];
     stick([a[0] * 0.94, 0, a[2] * 0.94], [a[0] * 0.94, H - 1, a[2] * 0.94], 4, 4, DARK);
-    stick(a, plus(b, plus(b, a, -1), 0.06), 3.4, 3.4, i ? OAK : RED, i ? null : [-(b[0] - a[0]) * 0.75, 6 - (b[1] - a[1]) * 0.75 + 30, -(b[2] - a[2]) * 0.75]);
+    stick(a, plus(b, plus(b, a, -1), 0.06), 3.4, 3.4, i ? OAK : RED, i ? null : plus([0, 0, 0], plus(b, a, -1), -0.75));
     const u = (i + 1) * 2 * PI / n; stick([a[0] * 0.94, H - 2, a[2] * 0.94], [R * 0.94 * cos(u), H - 2, R * 0.94 * sin(u)], 3, 3, PINE);
   }
   person(0, 10); person(-30, 26);
@@ -134,10 +135,10 @@ function scaffold() {
   for (const y of [16, 56]) {
     disc([0, y, 0], 7, 0.9, GREY);
     for (let i = 0; i < 4; i++) {
-      const t = i * PI / 2 + 0.0001, u = [cos(t), 0, sin(t)], w = [0.12 + i * 0.12, 0.3 + i * 0.12], g = [u[0] * 16, 11, u[2] * 16];
-      stick(plus([0, y, 0], u, 8), plus([0, y, 0], u, 64), 3.4, 3.4, PINE, g, [w[0] + 0.3, w[1] + 0.34]);
-      stick(plus([0, y, 0], u, 3.4), plus([0, y, 0], u, 9), 3, 6, DARK, g, [w[0] + 0.3, w[1] + 0.34]);
-      stick(plus([0, y - 5, 0], u, 5.4), plus([0, y + 6, 0], u, 5.4), 1.3, 2, RED, [g[0], g[1] + 9, g[2]], [w[0], w[1] + 0.34]);
+      const t = i * PI / 2 + 0.0001, u = [cos(t), 0, sin(t)], w = i * 0.12 + (y > 20 ? 0 : 0.06), g = [[w + 0.18, w + 0.4, [u[0] * 16, 0, u[2] * 16]], [w + 0.38, w + 0.52, [0, 8, 0]]]; // the wedge up, the bar out, then away
+      stick(plus([0, y, 0], u, 8), plus([0, y, 0], u, 64), 3.4, 3.4, PINE, g);
+      stick(plus([0, y, 0], u, 3.4), plus([0, y, 0], u, 9), 3, 6, DARK, g);
+      stick(plus([0, y - 5, 0], u, 5.4), plus([0, y + 6, 0], u, 5.4), 1.3, 2, RED, [[w, w + 0.2, [0, 16, 0]]]);
     }
   }
 }
@@ -191,9 +192,9 @@ function pods() {
   const lift = { 6: [220, 0, 0.35], 5: [180, 0.2, 0.55], 4: [140, 0.4, 0.75], 3: [70, 0.72, 1] };
   for (const x of [-34, 34]) block([x, 190, 0], [30, 380, 30], GREY);
   for (let l = 0; l < 7; l++) for (const [k, x] of [-34, 34].entries()) for (const [a, b] of [[0, 1], [0, -1], [k ? 1 : -1, 0]]) {
-    const at = [x + a * 48, 62 + l * 44 + (b > 0 ? 6 : 0), b * 48], up = k === 1 && b === 1 && lift[l], go = up && [0, up[0], 0], when = up ? [up[1], up[2]] : undefined;
-    block(at, a ? [62, 38, 40] : [40, 38, 62], !up ? CLOTH : l === 3 ? RED : OAK, go, when);
-    const w = shape(new T.CylinderGeometry(10, 10, 1.2, 28).rotateX(PI / 2).rotateY(a ? PI / 2 : 0), BLUE, [at[0] + a * 31.4, at[1], at[2] + b * 31.4], go, when);
+    const at = [x + a * 48, 62 + l * 44 + (b > 0 ? 6 : 0), b * 52], up = k === 1 && b === 1 && lift[l], go = up && [[up[1], up[1] + 0.05, [0, 3, 0]], [up[1] + 0.05, up[1] + 0.12, [0, 0, 8]], [up[1] + 0.12, up[2], [0, up[0] - 3, 0]]]; // off the brackets, out, up
+    block(at, a ? [62, 38, 40] : [40, 38, 62], !up ? CLOTH : l === 3 ? RED : OAK, go);
+    const w = shape(new T.CylinderGeometry(10, 10, 1.2, 28).rotateX(PI / 2).rotateY(a ? PI / 2 : 0), BLUE, [at[0] + a * 31.4, at[1], at[2] + b * 31.4], go);
   }
   person(0, 130);
 }
@@ -219,7 +220,7 @@ function half() {
     }
   }
   block([3 * W, 3 * H + 2, 0], [7 * W + 6, 4, D + 6], GREY);
-  person(40, 78);
+  person(0, 78);
 }
 function walled() {
   let r = 7; const next = () => (r = (r * 16807) % 2147483647) / 2147483647, paint = [CLOTH, GREY, PINE, 0xb9b3a4, 0xcbb79a];
@@ -248,7 +249,7 @@ function pagoda() {
   }
   person(0, 128); person(40, 122);
 }
-const view = (id, [x, y, z, a, b, c], build, slide) => ({ id, name: id, cam: [x - a, y - b, z - c], slide: slide && [slide], counts: {}, build() { moving = []; ground(0); build(); const all = moving; return e => all.forEach(([m, o, go, [a, b]]) => m.position.copy(o).addScaledVector(go, cut(e, a, b))); } });
+const view = (id, [x, y, z, a, b, c], build, slide) => ({ id, name: id, cam: [x - a, y - b, z - c], slide: slide && [slide], counts: {}, build() { moving = []; ground(0); build(); const all = moving; return e => all.forEach(([m, o, way]) => { m.position.copy(o); for (const [d, a, b] of way) m.position.addScaledVector(d, cut(e, a, b)); }); } });
 export const views = [
   view('boards', [150, 92, 190, 36, 42, 30], itakura, 'Lift the boards out'),
   view('yurt', [150, 95, 135, 0, 34, 0], yurt, 'Open the roof'),

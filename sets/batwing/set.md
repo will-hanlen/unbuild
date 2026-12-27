@@ -175,6 +175,7 @@ One room, against the [pinecone](#set/pinecone). Bold is better.
 - Low roof against a higher wall: the cloth turns up 16 cm behind the wall cloth, enough between ribs. The fold over a rib is not trusted yet, and at the outer corner the drawing leaves a hole the size of a hand
 - Lowest 40 cm of a roof sheet: no wedge, because the rafter ends there. Needs a cord
 - Edge of the gable: only tied to the ribs behind it
+- Wedges: at its upper end a wedge is 3 mm too wide for the gap between rib and cloth, and presses into the cloth
 - Wedges: the pins of the rib sit right above them. Half of them cannot be knocked up at all, the others only 8 cm. So a wedge has to be tipped out at its upper end. Better if the pins move
 - Noise in rain and wind
 - Thieves, mice, children with scissors
