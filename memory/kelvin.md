@@ -1,6 +1,14 @@
 # Zero kelvin
 
-[Kelvin versioning](https://moronlab.blogspot.com/2010/01/urbit-functional-programming-from.html), from the software project Urbit, counts versions down like a temperature. At 0 K a design never changes again. We look for building pieces that cold. The places on this scale are our judgment.
+Imagine every possible set of building pieces laid out in one space: every shape, every joint, every way to put them together. The rules of geometry and mechanics are the same everywhere in it, and nobody can change them. So the best answers are already there. They are found, not invented.
+
+We search this space for an answer that is timeless and still practical. Three things tell us that we are getting closer:
+
+- **Mechanical simplicity.** Few pieces, few movements, and nothing left to take away.
+- **Use in the real world.** Real wood, real weather, and hands that make mistakes.
+- **Elegance of what is built on top.** Simple pieces should lead to beautiful buildings, and to whole towns that nobody planned in advance.
+
+How close an answer is can be read like a temperature. The idea comes from [kelvin versioning](https://moronlab.blogspot.com/2010/01/urbit-functional-programming-from.html) in the software project Urbit, where versions count down. Every change must make the design simpler or better, and at zero it is finished for good. The places on this scale are our judgment.
 
 # 0 K, cannot change
 
