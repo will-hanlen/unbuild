@@ -118,7 +118,7 @@ function meet(A, B, off, way) {
   for (const e of A.E) for (const f of B.E) { const x = e[1] * f[2] - e[2] * f[1], y = e[2] * f[0] - e[0] * f[2], z = e[0] * f[1] - e[1] * f[0], l = hypot(x, y, z); if (l > 1e-3 && !ask(x / l, y / l, z / l)) return null; }
   const deep = s => { let d = Infinity; for (let i = 0; i < tests.length; i += 3) d = min(d, tests[i] + tests[i + 1] * s, tests[i + 2] - tests[i + 1] * s); return d; }; let a = lo, b = hi; for (let i = 0; i < 24; i++) { const u = a + (b - a) / 3, v = b - (b - a) / 3; if (deep(u) < deep(v)) a = u; else b = v; } return [lo, hi, (a + b) / 2, deep((a + b) / 2)];
 }
-let seed = 1; const dice = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; // the same dice every time
+let seed = 1; const FIRST = +(process.env.DICE ?? 1), dice = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; // the same dice every time
 // moves: [turn (9 numbers) or null, shift]: a point of the first body at the start -> where it is, seen from the second
 const go = ([R, d], p) => (R ? [R[0] * p[0] + R[1] * p[1] + R[2] * p[2] + d[0], R[3] * p[0] + R[4] * p[1] + R[5] * p[2] + d[1], R[6] * p[0] + R[7] * p[1] + R[8] * p[2] + d[2]] : [p[0] + d[0], p[1] + d[1], p[2] + d[2]]), back = ([R, d], p) => { const x = p[0] - d[0], y = p[1] - d[1], z = p[2] - d[2]; return R ? [R[0] * x + R[3] * y + R[6] * z, R[1] * x + R[4] * y + R[7] * z, R[2] * x + R[5] * y + R[8] * z] : [x, y, z]; };
 // the largest new ball in two cells at one moment. a, b: solids, A, B: all solids of the two pieces, built: the moves at which the drawing is a finished building
@@ -144,7 +144,7 @@ const both = (s, u, box, f) => { if (!s || !u || apart(shifted(s.box, box), u.bo
 const shifted = (b, d) => [b[0] + d[0], b[1] + d[1], b[2] + d[2], b[3] + d[3], b[4] + d[4], b[5] + d[5]];
 
 // ---- the check of one drawing -> [{ a, b, from, at, deep, limit, n }]: two pieces, where on the slider it begins, where it is deepest, how deep in mm, how many such pairs, and where in the drawing, x y z in mm, seen from the second piece where it stands at the start
-export function through(view) {
+export function through(view) { seed = FIRST; /* so that a drawing gets the same answer whatever was looked at before it */
   if (!view.slide) return []; const look_ = look(view), { L, at } = look_, built = view.built ?? [0], Tm = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS), n = L.length, D = new Float32Array(n * Tm.length * 3), turns = new Uint8Array(n), soft = new Set();
   Tm.forEach((t, j) => { const e_ = at(t); for (let k = 0; k < n; k++) { const s = L[k], e = e_(k), o = (k * Tm.length + j) * 3; if (!e) { soft.add(s); continue; } for (let i = 0; i < 3; i++) D[o + i] = (e[12 + i] - s.e[12 + i]) * UNIT; if (soft.has(s)) continue; for (const c of [0, 4, 8]) if (abs(hypot(e[c], e[c + 1], e[c + 2]) - hypot(s.e[c], s.e[c + 1], s.e[c + 2])) > 1e-4 * hypot(s.e[c], s.e[c + 1], s.e[c + 2])) soft.add(s); /* it is squeezed */ if (turns[k]) continue; const big = max(hypot(s.e[0], s.e[1], s.e[2]), hypot(s.e[4], s.e[5], s.e[6]), hypot(s.e[8], s.e[9], s.e[10])); for (const c of [0, 1, 2, 4, 5, 6, 8, 9, 10]) if (abs(e[c] - s.e[c]) > 1e-5 * big) { turns[k] = 1; break; } } });
   if (view.fresh) { const ends = [0, 0.37, 1].map(look_.shape); for (const s of L) { const l = ends.map(f => f(s.k)); if (l.some(q => !q || own(q) !== own(l[0])) || l.some(q => abs(hypot(q.e[0], q.e[1], q.e[2]) - hypot(s.e[0], s.e[1], s.e[2])) > 1e-5)) soft.add(s); } }

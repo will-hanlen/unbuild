@@ -114,7 +114,7 @@ from: https://commons.wikimedia.org/wiki/File:20170108Pinus_sylvestris3.jpg
 
 The scales of a pine cone open in dry air and close in damp air, even long after it has fallen, because the wood swells.
 
-We took: Overlapping scales, each held only at its upper end, can be replaced one by one: [pine cone](#set/pinecone).
+We took: Overlapping scales, each held only at its upper end, come off without tools, from the top down: [pine cone](#set/pinecone).
 
 We do not copy: Our scales must stay flat when wet, to keep rain out.
 

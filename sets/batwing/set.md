@@ -160,7 +160,7 @@ One room, against the [pine cone](#set/pinecone). Bold is better.
 | Seams | **far fewer** | more |
 | Overlap on a wall | 10 to 16 cm | **24 cm** |
 | Roof slope | 5 on 12, for the ridge | 5 on 12, for the seams |
-| Changing one | 14 wedges, a second pair of hands | **lifted off its hooks** |
+| Changing one | 14 wedges, a second pair of hands | the scales above it come off first. Nothing to loosen |
 | Cut by a knife | yes | **no** |
 | Care | wedges every autumn, noise in wind | **neither** |
 | Years, uncertain | 10 to 20 | **20 to 30, larch** |

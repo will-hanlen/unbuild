@@ -27,4 +27,4 @@ function parts(e) {
 }
 // one part by itself, as it is in the drawing
 export const one = (kind, most = 9) => { const { geo, list } = parts(0); return join(list.filter(q => q.shape.replace(/\d+$/, '') === kind).slice(0, most).map(q => geo[q.shape])); };
-export const latch = [view('latch', 'The lever that presses the wall tight', 'It works like the clip on a preserving jar. Swing it down and two wooden bows bend, press the seams of the wall together and keep the lever shut. Shown from inside the room, without the inner board.', parts, { slide: 'Swing the lever', look: [18, 14], fresh: true, built: [1], floor: false, near: 0.85 })];
+export const latch = [view('latch', 'The lever that presses the wall tight', 'Two wooden bows bend, press the seams together and keep the lever shut. Seen from the room, without the inner board.', parts, { slide: 'Swing the lever', look: [18, 14], fresh: true, built: [1], floor: false, near: 0.85 })];

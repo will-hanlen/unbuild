@@ -3,6 +3,10 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The captions under the drawings are shorter. The first set of every layer stands in the menu.
+- step: Zero kelvin is shorter and stands at the end of [Prior art](#prior-art).
+- mistake: We said that each scale of the [pine cone](#set/pinecone) can be replaced alone. It cannot: the one above covers it, so a bay opens only from the top down. A new program found this. It follows every slider of our drawings and looks for pieces that go through each other, and 42 of 97 did.
+- step: A picture of the [moodboard](#moodboard) that is opened large now shows its description and the name of its file.
 - step: A ninth wall of the [moodboard](#moodboard/nature-home), Nature home: living bridges, stone terraces, houses in trees and cliffs, old jungle pictures. [Pulled tight](#moodboard/pulled-tight) has three photographs of what Frei Otto helped to build. The large view names who made a picture where its license asks for it.
 - step: [Prior art](#prior-art) says the same in far fewer words, and seven building toys joined it: Froebel’s gifts, Anchor stones, Lincoln Logs, Meccano, Tinkertoy, Zometool and Bionicle.
 - step: The front page now tells the goal, the constraints, how the search goes, and our current findings, with one drawing for each part.
