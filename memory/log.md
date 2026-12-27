@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A set for the outside, [Mangrove](#set/mangrove): one frame that is a balcony in summer and a greenhouse in winter, with no board or window left over. Plain sawn wood, sums by hand.
+- mistake: In the first winter drawing the railing had become a shelf, and only old window glass kept people from falling. Now the railing stays all year.
 - step: An essay on our long-term aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
 - step: The first set for only one part of a building: [Shelf fungus](#set/fungus), a wall that is furniture. Shelves, seats, beds and desks from the same planks and boards, for homes, shops, workshops and schools. Drawn, with sums by hand.
 - dead end: Shelves pinned straight into the walls of the house. The sheets are too thin, and the holes would weaken them.

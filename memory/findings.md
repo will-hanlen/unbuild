@@ -134,3 +134,27 @@ day: 2026-12-27
 see: sets/fungus
 
 With oak pins in a square of 8 cm, an arm of 32 cm carries books and even a person. A desk 80 cm deep, held only at the wall, does not carry somebody who leans on its edge. With a leg in front the same desk is far from its limit. Worked out by hand.
+
+## F19 What hangs outside needs its own posts, and the front row should carry it
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/mangrove
+
+A trough of wet soil 76 cm long weighs about 75 kg, and a full balcony far more. Walls of thin sheets cannot hold that ([[F17]]). Two rows of posts can: one front post carries about 450 kg with half its strength, if its three planks are pinned so that they work together. If they slide on each other it has only half the strength it needs. The house keeps the frame from tipping, at the edge of its floor. With everything heavy on the front row, a wall piece can still come out between the posts. Worked out by hand.
+
+## F20 An arm should lie on wood, not hang on pins
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/mangrove
+
+If the arm lies on the end of a plank in the post, the wood carries the weight and the pins only stop it from tipping. Then planks of plain sawn wood are strong enough by hand sums: splitting uses 61% at most. Their last holes are still closer to the end than the building rule allows. In the furniture inside, where the arm hangs on its pins, the same plain wood is at its limit.
+
+## F21 A light glass roof wants to fly
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/mangrove
+
+In our storm the wind lifts a glass roof over a balcony with 123% of what the frame weighs, after we take a tenth off its weight to be careful. With dry earth in the troughs it is 97%, just enough. So the earth is part of what holds the frame down, and empty troughs need stones. Worked out by hand.
