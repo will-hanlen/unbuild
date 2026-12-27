@@ -5,7 +5,6 @@ import { bullets, holds, html, notes, quicks, said } from './notes.js';
 export const STATES = { 'most promising': 0x2f7d4f, 'passes some tests': 0xeda64c, 'fails some tests': 0xc94f2e, 'only sketched': 0xfff2dc, 'not for houses': 0x6d777b }, css = c => '#' + c.toString(16).padStart(6, '0');
 // the layers of a building, as those of a body: the word in `part:` of a set.md, its name, what it is in a body, what it does. A set without `part` is structure
 export const LAYERS = [['weathering', 'Weathering', 'The skin', 'It keeps rain, wind and sun out, and it wears out first.'], ['structure', 'Structure', 'The bones', 'It carries everything else and stands up to storms and snow.'], ['interior', 'Interior', 'The organs', 'What people use every day: places to sit, sleep, cook, work and store things.'], ['gardening', 'Gardening', 'The leaves', 'Where the building takes in sun and rain, and grows food.']], layer = s => s.part ?? 'structure';
-const GROWS = { interior: ['Walls that become furniture', 'Shelves, seats, beds, tables and lamps grow along the walls and move as easily as the walls do. The same pieces suit a home, a shop, a workshop or a school.'], gardening: ['A front that changes with the seasons', 'Balconies, planters, shade, beans and a greenhouse hang on one frame in front of the house. Its boards and holes match those of the furniture.'] };
 const state = s => `<span class="state"><i style="background:${css(STATES[s.state])}"></i>${s.state[0].toUpperCase() + s.state.slice(1)}</span>`, mark = (c, t) => `<span class="mark ${c}">${t}</span>`, top = s => s.top.split(', '), whole = S => S.filter(s => !s.part), parts = S => S.filter(s => s.part);
 const memory = async f => notes(await text(`memory/${f}.md`)), RUNS = async () => ({ hive: await json('sets/hive/runs.json'), ...quicks(await json('tests/runs.json')) });
 // where an entry of the memory stands on the site, and its words
@@ -14,15 +13,15 @@ async function linker(...letters) { const by = new Map(); for (const f of new Se
 const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
 async function overview() {
-  const all = await sets(), S = whole(all), grown = await Promise.all(parts(all).map(async s => [s, (await drawings(s.id)).all.get(top(s)[0])])), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json'));
+  const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json')), [, f, shows, words] = (await text('memory/organism.md')).match(/^picture: (\S+) \| (.+) \| (.+)$/m);
   return `<h1>Unbuild</h1><p class="lead">Research on modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
+  <div class="pair">${still(picture(f), shows, words)}</div>
   <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
-  ${grown.map(([s, v]) => `<h2>${GROWS[s.part][0]}</h2><p>${GROWS[s.part][1]} <a href="#set/${s.id}">See the set for ${s.part === 'interior' ? 'the interior' : s.part}</a>.</p><div class="pair">${figure(`${s.id}/${v.id}`, v, { wide: true })}</div>`).join('')}
-  <h2>Explorations</h2><p>Nobody has built any of this yet. Below are ${S.length} ideas for a set of pieces that can make a whole building. We draw them in 3D and use a computer to test whether they would stand up to storms and snow. None of them meets all our <a href="#constraints">constraints</a> yet.</p>
-  <p>Right now we are working on <a href="#set/hive">the hive</a>: ${hive.line[0].toLowerCase() + hive.line.slice(1).replace(/\.$/, '')}. It passes ${t.ok} of ${t.all} tests, and ${t.edge} more ${t.edge === 1 ? 'is' : 'are'} exactly at the limit. You can <a href="#engine">test a room yourself</a>.</p><p>We are also working on <a href="#set/cuttlebone">the cuttlebone</a>, with zigzag walls between deep floors.</p>
-  <div class="wall">${S.map(s => tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, s.name)).join('')}</div>
-  <h2>How the search works</h2><ol><li>We say <a href="#constraints">what a building must do</a> for the people who use it.</li><li>We draw a <a href="#sets">set of pieces</a> that might do it.</li><li>We <a href="#engine">test it on a computer</a>, in storms and snow, with loose joints and missing pieces.</li><li>We write down <a href="#findings">what we learned</a>, also when it failed.</li><li>That tells us <a href="#next">what to try next</a>.</li></ol><p>We also look at <a href="#research">what others built</a> before us.</p>`;
+  <h2>Explorations</h2><p>A building has layers, as a body has skin, bones and organs. We look for a set of pieces for each.</p>
+  <div class="wall">${LAYERS.map(([id, name, , does]) => { const s = S.find(s => layer(s) === id); return s ? tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, name, `<span class="soft">${does}</span>`) : ''; }).join('')}</div>
+  <p style="margin-top:24px"><a href="#sets">See all ${S.length} sets</a></p>
+  <h2>Where we stand</h2><p>Nobody has built any of this yet, and no set meets all our <a href="#constraints">constraints</a>. The furthest is <a href="#set/hive">the hive</a>: it passes ${t.ok} of ${t.all} tests. We <a href="#engine">test on a computer</a>, in storms and snow, write down <a href="#findings">what we learned</a>, and decide <a href="#next">what to try next</a>.</p>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {
