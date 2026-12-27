@@ -54,6 +54,8 @@ a.tile canvas { pointer-events: none }
 .state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft) }
 .state i, .key i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #0004; flex: none }
 /* prior art: large ones with the words beside the picture, small ones in between */
+.kelvin > p, .kelvin > ul { max-width: 68ch } .kelvin h3 { font-size: 19px; margin: 26px 0 8px } .scale { margin: 28px 0 14px; max-width: 900px } .scale > div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 30px; padding: 18px 0 18px 22px; border-left: 10px solid #1f566d } .scale > div:nth-child(2) { border-color: #8cc4d8 } .scale > div:nth-child(3) { border-color: #eda64c }
+.scale h3 { margin: 0; font-size: 22px } .scale h3 span { display: block; font-size: 15.5px; font-weight: 400 } .scale ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px } .scale li p { margin: 0 } @media (max-width: 600px) { .scale > div { grid-template-columns: 1fr } }
 .priors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 58px 30px; margin-top: 30px }
 .prior { grid-column: span 2 } .prior.half { grid-column: span 3 } .prior.large, .prior.broad { grid-column: 1 / -1 }
 .prior.large { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 36px; align-items: center } .prior.large:nth-of-type(even) .see { order: 1 } .prior.large:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
