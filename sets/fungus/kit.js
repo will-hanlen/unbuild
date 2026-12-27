@@ -13,10 +13,13 @@ const turn = (x, y, z) => new T.Matrix4().makeBasis(V(...x), V(...y), V(...z)), 
 // a set that shares these holes brings its own pieces: more planks { length: name }, and more shapes { id: [name, color, () => shape] }
 export const more = (list, planks = {}, shapes = {}) => { for (const p of list) { const was = by[p.name]; if (was && JSON.stringify(was.draw) !== JSON.stringify(p.draw)) throw new Error(`two different pieces are called ${p.name}`); by[p.name] ??= p; } Object.assign(PLANK, planks); Object.assign(HOUSE, shapes); };
 export const WALL = { back: (x, z) => FLAT.clone().setPosition(x, 0, z), left: (x, z) => turn([0, 0, -1], [0, 1, 0], [1, 0, 0]).setPosition(x, 0, z), right: (x, z) => turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]).setPosition(x, 0, z), front: (x, z) => turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]).setPosition(x, 0, z) };
+// the holes that are filled, and which section filled them. rank: which section is later
+const rank = g => (!g?.t ? -1 : g.n ?? (g.t.call ? 0 : g.t));
+class Held extends Set { constructor(kit) { super(); this.kit = kit; this.of = new Map(); } add(k) { this.of?.set(k, this.kit.go); return super.add(k); } }
 export class Kit {
   constructor() { this.list = []; this.go = undefined; this.wall(FLAT); }
   // a new row of lines, with its own place and direction. The pins of the row before are put in first
-  wall(at) { this.close(); this.W = at; this.held = new Set(); this.pins = new Map(); this.mid = new Map(); return this; }
+  wall(at) { this.close(); this.W = at; this.held = new Held(this); this.pins = new Map(); this.mid = new Map(); return this; }
   put(name, at, x, y, z) { const [n, color] = HOUSE[name] ?? [name, by[name].color]; this.list.push({ shape: name, name: n, color, base: this.W.clone().multiply(at.clone().setPosition(x, y, z)), move: this.go }); return this; }
   // for assembled(): what is put in from now on belongs to the section that begins at t. A pin belongs to the last section that needs it
   when(t, how = 'out', o = {}) { this.go = t === null ? undefined : { t, how, out: V(0, 0, 1).transformDirection(this.W), along: V(1, 0, 0).transformDirection(this.W), ...o }; return this; }
@@ -27,7 +30,8 @@ export class Kit {
   close() { if (!this.pins) return; for (const m of this.mid.values()) this.#stand(...m); const last = this.go; for (const [i, y, z, go] of this.pins.values()) this.#pin(i, y, z, go); this.go = last; this.pins = null; }
   // a short pin holds three pieces side by side, a long one five. The flat head lies on the side where nothing is. away: which way along the line each of them leaves, a pin toward its head, its key toward its tail
   #pin(i, y, z, go) {
-    const has = [-2, -1, 0, 1, 2].filter(k => this.held.has([i, k, y, z].join())), lo = Math.min(0, ...has), hi = Math.max(0, ...has), long = hi - lo > 2, to = !long && lo < -1 ? -1 : hi < 1 ? -1 : 1, [a, b] = long ? [-2, 2] : lo < -1 ? [-2, 0] : hi > 1 ? [0, 2] : [-1, 1].map(k => (has.length === 2 && !has.includes(-1) && k < 0 ? 0 : has.length === 2 && !has.includes(1) && k > 0 ? 0 : k)), x = i * BAY, end = k => [-62, -36, -12, 12, 38][k + 2], far = k => [-38, -12, 12, 36, 62][k + 2];
+    const has = [-2, -1, 0, 1, 2].filter(k => this.held.has([i, k, y, z].join())); for (const k of has) { const g = this.held.of.get([i, k, y, z].join()); if (g && !(rank(g) <= rank(go))) go = g; } // it goes in after the last piece that it holds
+    const lo = Math.min(0, ...has), hi = Math.max(0, ...has), long = hi - lo > 2, to = !long && lo < -1 ? -1 : hi < 1 ? -1 : 1, [a, b] = long ? [-2, 2] : lo < -1 ? [-2, 0] : hi > 1 ? [0, 2] : [-1, 1].map(k => (has.length === 2 && !has.includes(-1) && k < 0 ? 0 : has.length === 2 && !has.includes(1) && k > 0 ? 0 : k)), x = i * BAY, end = k => [-62, -36, -12, 12, 38][k + 2], far = k => [-38, -12, 12, 36, 62][k + 2];
     const as = n => { this.list.at(-1).away = n; }; this.go = go; for (let k = a; k <= b; k++) if (!has.includes(k)) { this.put('Ring', FLAT, x + end(k), y - 25, z - 25); as(k > 0 ? 1 : k < 0 ? -1 : -to); } const least = b - a < 2 ? 1 : 0; if (least) { this.put('Ring', FLAT, x + (to > 0 ? far(b) : end(a) - 24), y - 25, z - 25); as(to); }
     const head = to > 0 ? end(a) - 8 : far(b) + 8, tail = to > 0 ? far(b) + 24 * least : end(a) - 24 * least; this.put(long ? 'Long pin' : 'Pin', to > 0 ? FLAT : TURNED, x + head, y - 20, z - to * 20); as(-to); this.put('Key', FLAT, x + tail + (to > 0 ? 3 : -11), y - 30, z - 6); as(to);
   }
@@ -62,19 +66,20 @@ export class Kit {
 }
 export const view = (id, name, text, make, o) => draw(id, name, text, e => make(new Kit(), e).done(), o);
 // the same pieces twice, in two places: each goes to a piece of its own kind. What only one of the two needs (pins, rings) grows or shrinks away
-// a building puts itself together. Every piece carries, in place of its way, when and how it comes: { t: in which 128th of the slider its section begins, how, out: into the open, along: the line }, see Kit.when
+// a building puts itself together. Every piece carries, in place of its way, when and how it comes: { t: in which 128th of the slider its section begins, or a function of the piece and its middle, how, out: into the open, along: the line }, see Kit.when
 // how: 'out' it slides in from the open, 'down' it is let down, 'over' it slides in so much higher and is let down, 'whole' a group that comes finished. Planks first, then boards, then rings, pins, keys. steps: the last part of the way, for one that has to go around something
 export function assembled(list) {
-  const small = q => /^(Pin|Long pin|Key|Ring)$/.test(q.shape), at = new Map(list.map(q => [q, middle(q)])), row = (q, y) => { const c = at.get(q); return [Math.round(c.dot(q.move.along) / 200), Math.round(c.dot(q.move.out) / 40), Math.round((c.y - 60 + y) / 80 - 0.5)].join(); }, pins = new Set(list.filter(q => q.move?.t !== undefined && /in$/.test(q.shape)).map(q => row(q, 0)));
-  for (const q of list) { const g = q.move; if (g?.t === undefined) continue; const { t, how, out, along } = g, FAR = 9000 + 170 * t + (g.far ?? 0), S = [], // the later it comes, the farther away it waits, so that nothing has to pass through what waits
-       far = how === 'down' ? V(0, -3600, 0) : out.clone().multiplyScalar(-FAR), go = (a, b, v) => S.push([a, b, v]);
+  const small = q => /^(Pin|Long pin|Key|Ring)$/.test(q.shape), at = new Map(list.map(q => [q, middle(q)])), row = (q, y) => { const c = at.get(q); return [Math.round(c.dot(q.move.along) / 200), Math.round(c.dot(q.move.out) / 40), Math.round((c.y - 60 + y) / 80 - 0.5)].join(); }, pins = new Set(list.filter(q => q.move?.t !== undefined && /in$/.test(q.shape)).map(q => rank(q.move) + row(q, 0)));
+  for (const q of list) { const g = q.move; if (g?.t === undefined) continue; const { along } = g, how = g.how.call ? g.how(q, at.get(q)) : g.how, out = g.level ? V(g.out.x, 0, g.out.z).normalize() : g.out, t = g.t.call ? g.t(q, at.get(q)) : g.t, FAR = 9000 + 340 * t + (g.far ?? 0) + (small(q) && how !== 'whole' ? 1700 : 0), S = [], // the later it comes, the farther away it waits, so that nothing has to pass through what waits
+       far = how === 'down' ? V(0, -6000 - 240 * t, 0) : out.clone().multiplyScalar(-FAR), go = (a, b, v) => S.push([a, b, v]);
     if (g.steps) for (const [a, b, [x, y, z]] of g.steps(q)) go(t + a, t + b, V(0, y, 0).addScaledVector(along, x).addScaledVector(out, z));
-    else if (how === 'whole') go(t, t + (g.long ?? 4), far);
+    else if (how === 'whole') go(g.long ? t : t - 2, t + (g.long ?? 2), far);
     else if (!small(q) && how === 'over') { const late = /board/i.test(q.shape) ? 1 : 0; go(t + late - 2, t + late + 2, V(0, 0, 0).addScaledVector(out, -FAR)); go(t + late + 2, t + late + 3, V(0, -g.high, 0)); }
-    else if (!small(q)) { const late = /board|Pane|Pad|Basin|Lamp|Trough|Mat/i.test(q.shape) ? 1 : 0; go(t + late - 2, t + late + 2, far); }
-    else { let lag = 0; while (lag < 4 && pins.has(row(q, 80 * (lag + 1)))) lag++; const s = t + (how === 'over' ? 5 : 3) + 3 * lag, pulled = 160, away = V(0, 0, 0).addScaledVector(along, -q.away), side = lag % 2 ? 230 : 200, z = g.pins?.(q, at.get(q), lag) ?? [[0, 0, -FAR]];
-      const from = (a, b) => z.forEach(([x, y, d], i) => { const n = z.length; go(a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n, V(0, y, 0).addScaledVector(along, x).addScaledVector(out, d === -Infinity ? -FAR : d)); });
-      if (q.shape === 'Ring') from(s - (z.length > 2 ? 3 : 4), s); else if (q.shape === 'Key') { from(s - 3, s + 1); go(s + 1, s + 2, away.clone().multiplyScalar(side)); go(s + 2, s + 3, V(0, 75, 0)); } else { from(s - 4, s); go(s, s + 1, away.clone().multiplyScalar(pulled)); } }
+    else if (!small(q)) { const late = /board|Pane|Pad|Basin|Lamp|Trough|Mat|green|beans/i.test(q.shape) ? 1 : 0; go(t + late - 2, t + late + 2, far); }
+    else { let lag = 0; /* the later one waits farther away */ while (lag < 4 && pins.has(rank(g) + row(q, 80 * (lag + 1)))) lag++; const s = t + (how === 'over' || how === 'down' ? 5 : 3) + 3 * lag, pulled = 160, away = V(0, 0, 0).addScaledVector(along, -q.away), side = lag % 2 ? 230 : 200, z = g.pins?.(q, at.get(q), lag) ?? [[0, 0, -Infinity]];
+      // every corner of a way must lie on a whole tick: the check takes the way between two ticks as straight
+      const from = (a, b) => z.forEach(([x, y, d], i) => { if (d === -Infinity) d = -FAR - 500 * lag; const n = z.length; go(a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n, V(0, y, 0).addScaledVector(along, x).addScaledVector(out, d)); });
+      if (q.shape === 'Ring') from(s - (z.length > 2 ? 3 : 4), s); else if (q.shape === 'Key') { from(s - (z.length > 2 ? 2 : 3), s + 1); go(s + 1, s + 2, away.clone().multiplyScalar(side)); go(s + 2, s + 3, V(0, 75, 0).transformDirection(q.base).multiplyScalar(62)); } else { from(s - (z.length > 2 ? 3 : 4), s); go(s, s + 1, away.clone().multiplyScalar(pulled)); } }
     q.move = e => { const c = e * TICKS, d = V(0, 0, 0); for (const [a, b, v] of S) { const x = Math.min(1, Math.max(0, (c - a) / (b - a))); d.addScaledVector(v, x * x * (3 - 2 * x) - 1); } return d; }; }
   return list;
 }

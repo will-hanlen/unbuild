@@ -78,6 +78,8 @@ Plain wood does not work for the planks yet, because it splits along the grain. 
 - Stairs. Rows of deep seats make steps, but not a good stair to the next floor
 - A gap of 3 cm between boards at every upright: good for wires, bad for crumbs
 - The lowest keys of a bench: on the floor there is no room to push them out. The bench has to be lifted, or put together on a table
+- Two seats in a corner: one pin of the first seat has to wait until the second seat is pinned, and some pins there can only come from above
+- The low table has to be put together before it stands on the floor
 - Children who pull out keys
 - The basin, its tap and drain
 

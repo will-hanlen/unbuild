@@ -1,6 +1,6 @@
 // Galleries from this set: a frame on two rows of posts in front of a house, and what hangs on it
 import { T } from '../../draw/base.js';
-import { changing } from '../fungus/kit.js';
+import { assembled, changing } from '../fungus/kit.js';
 import { DECK, FRONT, Out, RAIL, view, WALL } from './kit.js';
 const each = (n, f, a = 0) => { for (let i = a; i < n; i++) f(i); }, TOP = 5400; // the hole in a front post that holds the roof
 const rain = (k, n, y, x = 0) => { for (let b = 0; b + 1 < n; b += 2) k.put('Gutter', new T.Matrix4(), 800 * b + x, y - 230, FRONT + 215); return k; };
@@ -57,18 +57,35 @@ function turnOfYear({ a, b, middle, move }) {
   const mats = only(a, 'Mat').sort((p, q) => at.get(p).x - at.get(q).x), ends = only(b, 'Mat'); for (const s of [-1, 1]) { const from = mats.filter(q => (at.get(q).x < 1600) === (s < 0)).sort((p, q) => at.get(p).y - at.get(q).y || s * (at.get(q).x - at.get(p).x)), to = ends.filter(q => (at.get(q).x < 1600) === (s < 0)).sort((p, q) => s * (at.get(p).x - at.get(q).x));
     from.forEach((q, i) => { const c = at.get(q), e = at.get(to[i]), t = 116 + 2 * i, X = 1600 + s * 3000, roof = c.y > 4000; move(q, [[t, t + 1, roof ? [0, 500, 0] : [0, 0, 600]], [t + 1, t + 2, [X - c.x, 0, 0]], [t + 2, t + 4, [0, e.y - c.y - (roof ? 500 : 0), e.z - c.z - (roof ? 0 : 600)], true], [t + 4, t + 5, [e.x - X, 0, 0]]], to[i]); }); }
 }
+// a long front, each part used in its own way. It puts itself together: posts, deck, what lies on the arms, railing, roof, and last what hangs on it
+// The ties and their pins sit in the floor of the house from the beginning: how to reach them is an open question
+function street(k) {
+  const out = [0, 0, -Infinity], line = c => Math.abs(c.x - 800 * Math.round(c.x / 800)) < 4;
+  // a ring between two arms, in front of a post or behind it: past the post, then sideways and up from below
+  const beside = (q, c) => (q.shape === 'Ring' && line(c) && (c.z < 0 || (c.z > 160 && c.z < 1280)) ? [out, [-300, 0, 0], [0, 350, 0]] : [out]);
+  const below = (q, c) => q.shape === 'Ring' && line(c) ? [[0, -20000, 0]] : [out, [0, 800, -1500], [0, 110, 0]], through = (q, c) => { const h = (c.y - 60 - DECK - 80) % 800, key = q.shape === 'Key' ? 62 : 0; return h > 100 && h < 700 ? [out, [0, -100, 0]] : [out, [0, h < 400 ? -75 - key : 70, 0]]; };
+  // the ties and their pins sit in the floor of the house from the beginning: how to reach them is an open question
+  // the lowest pins sit so close above the stone that there is no room for their keys: they come with the post
+  k.house(8, 2, ['0.2', '0.3', '1.4', '1.5', '1.8', '1.9', '0.10', '0.11', '1.12', '1.13']).ties(0, 8).posts(0, 8, true, false, (z, y) => k.when(z ? (y < 3000 && y !== 3120 ? 11 : y < 3600 ? 27 : 47) : y < 2640 ? 5 : 27, (q, c) => (small(q) && c.y < 200 ? 'whole' : c.z < 600 && c.y > 2640 && !small(q) ? 'down' : 'out')));
+  // the boards are wider than the room between two posts, so they come from above, as long as there are no pins above them and no roof
+  k.when(q => (/arm/i.test(q.shape) ? 17 : 20), q => (/arm/i.test(q.shape) ? 'out' : 'down'), { pins: beside, n: 20 }); each(8, b => k.deck(b));
+  k.when(33).ends(0, 8); for (const b of [0, 1, 2, 5, 6, 7]) k.arms(b, FRONT); k.fill(0, 8);
+  k.when(41, 'down'); each(8, b => k.rail(b));
+  k.when(53, 'down', { pins: below, level: true }).roof(0, 8, TOP, b => { k.when(59, 'down', { pins: below, level: true }).glass(b, 0).glass(b, 800); if (b === 0 || b === 7) k.pin(b && 8, 40, 40); /* below a pin of the glass, so after it */ if (b < 2 || b === 7) k.when(66, 'down').mat('roof', b * 800 + 40, 192, 0); k.when(53, 'down', { pins: below, level: true }); });
+  k.when(72, 'out', { pins: through }); each(3, i => { for (const b of [3, 4]) k.pane(b, DECK + 80 + 800 * i); });
+  rain(k.when(84), 8, TOP); for (const b of [0, 1, 2, 5, 6, 7]) k.when(86 + (b % 5)).troughs(b, RAIL, FRONT + 240);
+  [4360, 4680, 5000].forEach((y, n) => { for (const b of [0, 6]) { k.when(92 + n, 'out', { steps: () => [[0, 4, [b ? -14000 : 14000, 0, 0]]] }).rod(b, y); each(2, i => k.when(98 + n).put('beans', new T.Matrix4(), (b + i) * 800 + 90 + (y % 3) * 40, y, FRONT + 40)); } });
+  k.when(102); for (const b of [2, 3]) k.mat('hangs', b * 800 + 40, 2540, FRONT + 170);
+  barrel(k.when(105), 2440, TOP); barrel(k, 6470, TOP);
+  // people: those on the balcony come out of the house, one after the other
+  const walk = (t, x, z, y, ...steps) => k.when(t, 'out', { steps: () => steps }).people([x, z, y]);
+  walk(110, 1500, 700, DECK + 30, [0, 2, [1300, 0, 0]], [2, 5, [0, 0, 2000]], [5, 7, [-500, 0, 0]], [7, 8, [0, -70, 0]]); walk(112, 3440, 700, DECK + 30, [0, 2, [900, 0, 0]], [2, 5, [0, 0, 2000]], [5, 6, [0, -70, 0]]); walk(114, 5080, 800, DECK + 30, [0, 2, [900, 0, 0]], [2, 5, [0, 0, 2100]], [5, 6, [0, -70, 0]]);
+  walk(113, 1100, 2100, -60, [0, 5, [0, 0, -30000]]); walk(115, 5200, 2300, -60, [0, 5, [0, 0, -30000]]); walk(111, 5400, 600, -60, [0, 4, [0, 0, -30000]], [4, 5, [200, 0, 0]]);
+  return k.wall(WALL.back(3300, 1900)).when(107, 'whole', { long: 6 }).table(2, 880, 800).wall(WALL.back(0, 0));
+}
 export const rooms = {
   summer: () => year(false), winter: () => year(true),
-  // a long front, each part used in its own way
-  street(k) {
-    k.house(8, 2, ['0.2', '0.3', '1.4', '1.5', '1.8', '1.9', '0.10', '0.11', '1.12', '1.13']).posts(0, 8).ends(0, 8); each(8, b => k.deck(b).rail(b));
-    k.roof(0, 8, TOP, b => { k.glass(b, 0).glass(b, 800); if (b < 2 || b === 7) k.mat('roof', b * 800 + 40, 192, 0); }); rain(k, 8, TOP); barrel(k, 200, TOP); barrel(k, 6200, TOP);
-    for (const b of [0, 1, 2, 5, 6, 7]) k.arms(b, FRONT).troughs(b, RAIL, FRONT + 240); for (const b of [3, 4]) each(3, i => k.pane(b, DECK + 80 + 800 * i)); k.fill(0, 8);
-    for (const b of [0, 6]) for (const y of [4360, 4680, 5000]) { k.rod(b, y); each(2, i => k.put('beans', new T.Matrix4(), (b + i) * 800 + 90 + (y % 3) * 60, y, FRONT + 40)); }
-    for (const b of [2, 3]) k.mat('hangs', b * 800 + 40, 2540, FRONT + 170);
-    k.people([1500, 700, DECK + 30], [5000, 800, DECK + 30], [3300, 700, DECK + 30], [1100, 2100, -60], [4900, 2300, -60], [5400, 600, -60]);
-    return k.wall(WALL.back(3300, 1900)).table(2, 880, 800);
-  },
+  street,
   // a wall strip comes out below, and another one onto the balcony
   leave(k) {
     const step = (e, a, b) => { const t = Math.min(1, Math.max(0, (e - a) / (b - a))); return t * t * (3 - 2 * t); }, way = far => e => new T.Vector3(200 * step(e, 0.15, 0.3), 0, 110 * step(e, 0, 0.15) + (far - 110) * step(e, 0.3, 1));
@@ -85,7 +102,7 @@ export const rooms = {
 };
 export const views = [
 changing('seasons', 'A balcony in summer, a greenhouse in winter', 'Move the slider. In summer the bays are open, with mats for shade, beans on sticks and earth in troughs in front of the railing. In winter the windows from the garden beds close the front, the mats close the ends, and the troughs stand inside. No board, plank or window is left over. The pins for winter lie ready on the floor of the balcony, those of summer end on the ground.', () => [year(false), year(true)], turnOfYear, { slide: 'From summer to winter', look: [28, 20], loose }),
-  view('street', 'A front that people changed bay by bay', 'Eight bays of the same frame, 80 cm each. Some hold beans and flowers, two are glazed, some have shade. Rain runs from the glass roof into barrels on the ground.', rooms.street, { look: [24, 14] }),
+  { ...view('street', 'A front that people changed bay by bay', 'Eight bays of the same frame, 80 cm each. Some hold beans and flowers, two are glazed, some have shade. Rain runs from the glass roof into barrels on the ground.', k => ({ done() { const d = rooms.street(k).done(); assembled(d.list); return d; } }), { look: [24, 14], slide: 'Build it', start: 1, built: [1] }), frame: 'end' },
   view('leave', 'A wall piece comes out', 'Everything heavy hangs on the front row of posts. So a piece of the wall can slide out between two posts, below or onto the balcony, while the troughs stay full.', rooms.leave, { slide: 'Pull out two wall pieces', look: [40, 16] }),
   view('market', 'A market in front of a shop', 'One storey of the same frame shades the front of a shop. In another place it could be where a school does its work outside. Tables and garden beds use the same boards.', rooms.market, { look: [30, 20] }),
 ];

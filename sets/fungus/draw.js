@@ -57,7 +57,7 @@ function evening(k) {
   k.when(22, 'over', { high: 760, pins: under }); for (const b of [0, 1, 2]) k.deep(b, 320, 320);
   some(k.when(24, 'out', { far: 1400, pins: under }), [3, 4], [320]); some(k.when(31), [3, 4], [640]); some(k.when(36), [3, 4], [960]); [1280, 1600, 1920].forEach((y, i) => some(k.when(41 + 5 * i, 'out', { pins: shelf }), [0, 1, 2, 3, 4], [y]));
   k.when(76, 'over', { high: 400 }); for (const b of [0, 1, 2]) k.pad(b, 350, 0).pad(b, 350, 400); k.when(82, 'over', { high: 280, far: 600 }); for (const b of [1, 2]) k.pad(b, 450, 235, { lean: 0.3 });
-  k.when(84, 'out', { steps: () => [[0, 2, [0, 0, -27000]], [2, 4, [-800, 0, 0]], [4, 5, [0, -60, -450]]] }).pad(0, 450, 235, { lean: 0.3 }); // the one in the corner comes in beside the desk
+  k.when(84, 'out', { steps: () => [[0, 2, [0, 0, -45000]], [2, 4, [-800, 0, 0]], [4, 5, [0, -60, -450]]] }).pad(0, 450, 235, { lean: 0.3 }); // the one in the corner comes in beside the desk
   k.when(86, 'whole').lamp(2, 1080, 160).when(104, 'over', { high: 60 }).people([2050, 400, 455, 'sits']);
   k.wall(WALL.left(-240, 4000)).when(null).strips(10, [4, 5, 6, 7], -110, 0).when(7).uprights(0, 4).when(12); for (const b of [0, 1]) k.deep(b, 720, 720); k.when(17); for (const b of [2, 3]) k.deep(b, 320, 320);
   // one pin in the corner sits where the pins of the second seat have to pass. It goes in after them, from above

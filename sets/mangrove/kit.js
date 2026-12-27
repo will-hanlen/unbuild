@@ -16,16 +16,17 @@ export class Out extends Kit {
   // two low planks beside each back post reach into the edge of the floor of the house
   ties(a, b) { for (let i = a; i <= b; i++) { for (const s of [-2, 2]) { this.put('Low plank', REACHES, i * 800 + (s > 0 ? 62 : -38), 2400, -320); for (let d = 40; d < 480; d += 80) for (const y of [2440, 2520]) this.held.add([i, s, y, d - 320].join()); } for (const s of [-1, 0, 1]) this.held.add([i, s, 2440, -280].join()); this.pin(i, 2440, -280).pin(i, 2440, 40).pin(i, 2520, 120); } return this; }
   // one post, from its middle plank and the planks left and right of it. Arms lie on the ends of the outer planks
-  #post(i, z, middle, outer) { let y = 0; for (const L of middle) { this.plank(i, 0, z, y, L); for (const h of L > 800 ? [40, L - 40] : [40]) for (const d of h === 40 ? [40] : [120]) this.pin(i, y + h, z + d); y += L; } for (const [a, L] of outer) { for (const s of [-1, 1]) this.plank(i, s, z, a, L); this.pin(i, a + 120, z + 120); if (L > 400) this.pin(i, a + L - 120, z + 40); } this.put('Foot stone', FLAT, i * 800 - 160, -60, z - 40); }
+  // level: told before each plank, for drawings that put themselves together. The top pin of a middle plank is that of the roof
+  #post(i, z, middle, outer, level) { let y = 0; for (const L of middle) { level?.(z, y + L / 2); this.plank(i, 0, z, y, L); for (const h of L > 800 && y + L < 5000 ? [40, L - 40] : [40]) for (const d of h === 40 ? [40] : [120]) this.pin(i, y + h, z + d); y += L; } for (const [a, L] of outer) { level?.(z, a + L / 2); for (const s of [-1, 1]) this.plank(i, s, z, a, L); this.pin(i, a + 120, z + 120); if (L > 400) this.pin(i, a + L - 120, z + 40); } level?.(z, 0); this.put('Foot stone', FLAT, i * 800 - 160, -60, z - 40); }
   // deck: false: one storey, with a roof
-  posts(a, b, deck = true) {
-    for (let i = a; i <= b; i++) for (const z of [0, FRONT]) if (deck) this.#post(i, z, z ? [1600, 2560, 1280] : [1600, 1600, 1600, 1280], [[0, 2560], [DECK, 800], [RAIL, 1600], ...(z ? [] : [[5280, 480]])]); else this.#post(i, z, z ? [1280, 1600] : [1600, 1600, 160], z ? [[0, 2560]] : [[0, 2560], [2560, 480]]);
-    return this.ties(a, b);
+  posts(a, b, deck = true, ties = true, level) {
+    for (let i = a; i <= b; i++) for (const z of [0, FRONT]) if (deck) this.#post(i, z, z ? [1600, 2560, 1280] : [1600, 1600, 1600, 1280], [[0, 2560], [DECK, 800], [RAIL, 1600], ...(z ? [] : [[5280, 480]])], level); else this.#post(i, z, z ? [1280, 1600] : [1600, 1600, 160], z ? [[0, 2560]] : [[0, 2560], [2560, 480]], level);
+    return ties ? this.ties(a, b) : this;
   }
   // where no arm lies on a post at the height of the rail, blocks keep its place
   fill(a, b) { for (let i = a; i <= b; i++) for (const z of [0, FRONT]) { for (const s of [-1, 1]) if (!this.held.has([i, s, RAIL - 120, z + 40].join())) this.plank(i, s, z, RAIL - 160, 160); this.pin(i, RAIL - 120, z + 40).pin(i, RAIL - 40, z + 120); } return this; }
   // the floor of the balcony, up to the wall of the house
-  deck(b) { this.arm(b, 1, DECK, 1600, -160).arm(b + 1, -1, DECK, 1600, -160); for (const i of [b, b + 1]) for (const z of [0, FRONT]) this.pin(i, DECK - 120, z + 40).pin(i, DECK - 40, z + 120); for (let k = 0; k < 10; k++) { const loose = k % 3 > 0; if (k === 1 || k === 9) this.short(b, DECK, 160 * k - 160); else this.board(b, DECK, 160 * k - 160, loose); } return this; }
+  deck(b) { this.arm(b, 1, DECK, 1600, -160).arm(b + 1, -1, DECK, 1600, -160); for (const i of [b, b + 1]) for (const z of [0, FRONT]) this.pin(i, DECK - (z ? 120 : 40), z + 40).pin(i, DECK - 40, z + 120); /* at the back the ties are in the way of a key 12 cm down */ for (let k = 0; k < 10; k++) { const loose = k % 3 > 0; if (k === 1 || k === 9) this.short(b, DECK, 160 * k - 160); else this.board(b, DECK, 160 * k - 160, loose); } return this; }
   short(b, top, z) { this.put('Post board', FLAT, b * 800 + 20, top - 80, z); for (const d of [40, 120]) this.held.add([b, 2, top - 40, z + d].join()).add([b + 1, -2, top - 40, z + d].join()); return this; }
   rail(b) { for (let k = 0; k < 5; k++) { const y = DECK + 80 + 240 * k; this.side(b, y, FRONT, -1); } return this; }
   // the railing at both ends of the balcony: long arms lying on edge across two posts
