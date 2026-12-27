@@ -1,0 +1,14 @@
+// How a scale hangs, and how two scales meet over a rib
+import { T } from '../../draw/base.js';
+import { ease, FACE, STEP, view } from './kit.js';
+const FIRST = 160, way = (...l) => e => l.reduce((v, [a, b, d]) => v.addScaledVector(new T.Vector3(...d), ease(e, a, b)), new T.Vector3());
+const own = 'The pieces are drawn at their real size. The insulation is left out. Their strength is worked out by hand.';
+export const views = [
+  view('hook', 'One scale comes off', 'Seen from behind. Four hooks hang on pins that go through the ribs. Behind each pin a finger of the hook keeps the storm from pulling the scale away. To take one off: lift the scale above it by 2 cm with a wedge, push this one up by 4 cm, and pull it out toward you. Nothing else moves.', k => {
+    k.ribs(0, 1); [0, 1, 2].forEach(c => { k.go = c === 1 ? way([0.12, 0.35, [0, 38, 0]], [0.35, 0.7, [0, 0, 420]], [0.6, 1, [0, -260, 260]]) : c === 2 ? way([0, 0.12, [0, 18, 0]], [0.8, 0.95, [0, -18, 0]]) : undefined; k.scale(0, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(0, FIRST + STEP * c); }); return k;
+  }, { slide: 'Take out the middle one', look: [205, 12] }),
+  view('seam', 'Two scales side by side', 'Between two scales stays a gap of 8 mm, so that the wood can swell. Rain that blows in falls on the lath behind it, runs down one of its two grooves, and leaves at the foot of the wall.', k => {
+    k.plank(1, 0, FACE, 0, 1280); k.put('Lath', new T.Matrix4().makeBasis(new T.Vector3(0, 1, 0), new T.Vector3(-1, 0, 0), new T.Vector3(0, 0, 1)), 837, 0, FACE + 162); [0, 1].forEach(b => { k.go = way([0, 0.3, [0, 36, 0]], [0.3, 1, [(b ? 1 : -1) * 260, 0, 260]]); k.scale(b, 160, FACE, true); }); k.go = undefined; for (const h of [440, 760]) k.pin(1, h, FACE + 120); return k;
+  }, { slide: 'Open the seam', look: [20, 40] }),
+].map(v => Object.assign(v, { labels: true, own }));
+

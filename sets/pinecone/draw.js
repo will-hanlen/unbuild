@@ -1,0 +1,50 @@
+// Houses in this skin
+import { T } from '../../draw/base.js';
+import { ease, FACE, STEP, view, WALL } from './kit.js';
+const I = new T.Matrix4(), V = (x, y, z) => new T.Vector3(x, y, z), each = (n, f, a = 0) => { for (let i = a; i < n; i++) f(i); }, N = 11, S = 4400, B = 6, FIRST = 160, OUTSIDE = 78; // under the eave the scales begin one hole lower, so that the highest can still be lifted off under the rafters
+// the four sides of a house of 11 strips: where a wall begins. Each line of ribs starts 8 cm outside one corner and ends 32 cm outside the next, like a pinwheel, so that the ribs of two walls never cross
+const SIDES = [new T.Matrix4().makeTranslation(-OUTSIDE, 0, 0), WALL.left(S, OUTSIDE), new T.Matrix4().makeRotationY(Math.PI).setPosition(S + OUTSIDE, 0, -S), WALL.right(0, -S - OUTSIDE)];
+const OUT = [V(0, 0, 1), V(1, 0, 0), V(0, 0, -1), V(-1, 0, 0)];
+export const rooms = {
+  house(k) {
+    const off = (dir, far, a, b) => e => dir.clone().multiplyScalar(far * ease(e, a, b)), up = (far, a, b) => off(V(0, 1, 0), far, a, b), door = [2, 3];
+    k.lid(N, 2402);
+    SIDES.forEach((at, s) => { const d = OUT[s], low = s % 2 ? FIRST : FIRST - 80, win = s === 0 ? [[4, 8]] : s === 1 ? [[1, 2], [3, 6]] : [];
+      k.go = undefined; k.wall(at); each(N, i => { if (!(s === 0 && i > 3 && i < 7) && !win.some(w => w[1] === i)) k.put('strip', I, OUTSIDE + 400 * i + 2, 0, -80); });
+      k.go = off(d, 700, 0.35, 0.65); each(B, b => each(2, r => { if (!(s === 0 && door.includes(b)) && !win.some(w => w[0] === b)) k.fat(b, 60 + 1370 * r, b === B - 1 ? 'Slim mat' : 'Mat'); else if (win.some(w => w[0] === b) && r === 0) k.fat(b, 60); }));
+      k.go = off(d, 1100, 0.2, 0.55); each(B + 1, i => { if (!(s === 0 && i === 3)) k.ribs(i, i); });
+      k.go = off(d, 1700, 0, 0.45); each(B, b => { const w = win.find(w => w[0] === b); each(5, c => { if (s === 0 && door.includes(b) && c < 4) return; k.scale(b, low + STEP * c, FACE, false, w && c > 1 && c < 4 ? 'Glass scale' : 'Scale'); }); });
+      if (s === 0) for (const b of door) k.put('Hood', I, b * 800 + 5, 1900, 262);
+      each(2, r => k.corner(4866, 110 + 1290 * r, 373)); });
+    // the roof: two slopes, each on ribs that lie on posts
+    k.wall(SIDES[0]); [0, 2].forEach(side => { k.wall(SIDES[side]);
+      k.go = up(500, 0.35, 0.65); each(B, b => each(side ? 1 : 2, r => k.put(b === B - 1 ? 'Slim mat' : 'Mat', new T.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)), b * 800 + 13, 2802, -1370 * r - (side ? 180 : 110))));
+      each(B, i => { for (const [z, L] of [[-780, 480], [-1548, 800]]) k.plank(i, 0, z, 2800, L); }, 1);
+      k.slope(I, () => { k.go = up(950, 0.2, 0.55); k.ribs(0, B, { rib: 0, stones: false }); k.go = up(1700, 0, 0.45); each(B, b => each(6, c => k.scale(b, -240 + STEP * c, 0))); each(3, r => k.corner(4866 + r * 27, -300 + 960 * r, 273 + 34, { roof: 1, lean: 0.027 }).corner(OUTSIDE - 397 - r * 27, -300 + 960 * r, 273 + 34, { roof: -1, lean: 0.027 })); }); });
+    k.wall(SIDES[0]); k.go = up(1900, 0, 0.45); each(B + 1, b => k.put('Ridge cap', new T.Matrix4().makeBasis(V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)).multiply(new T.Matrix4().makeRotationX(-0.031)), b * 800 + 420 + OUTSIDE, 3948, -S / 2 - 225));
+    // gills in the gables
+    for (const g of [1, 3]) { k.wall(SIDES[g]); k.go = off(OUT[g], 1100, 0.2, 0.55); const lie = new T.Matrix4().makeRotationX(-0.6), NAME = { 1600: 'Long arm', 1280: 'Middle plank', 800: 'Arm', 480: 'Low plank' };
+      [[1600, 480], [1600, 480], [1600], [1600], [1280], [800], [480]].forEach((l, r) => { let x = 0; for (const L of l) { for (const side of [2400 + x, 2400 - x - L]) k.put(NAME[L], r ? lie : I, side + OUTSIDE - 200, r ? 2764 + 120 * r : 2720, r ? 313 : 310.8); x += L; } }); }
+    k.go = undefined; k.wall(I); return k.people([1000, 1900, -60], [2300, -900], [6700, -900, -60]);
+  },
+  // one scale and one wall strip leave. The ribs stand between the strips here. On the house above every second strip lies across a rib and needs two bays open
+  leave(k) {
+    const way = (...l) => e => l.reduce((v, [a, b, d]) => v.addScaledVector(V(...d), ease(e, a, b)), V(0, 0, 0)), b = 1;
+    each(8, i => { k.go = i === 3 ? way([0.55, 0.66, [0, 0, 92]], [0.66, 0.74, [-40, 0, 0]], [0.74, 1, [0, 0, 1900]]) : undefined; k.put('strip', I, 400 * i + 2, 0, -80); }); k.go = undefined;
+    k.ribs(0, 4); each(4, x => each(2, r => { if (x !== b) k.fat(x, 60 + 1370 * r); else { k.go = way([0.35, 0.6, [-1900 + r * 200, 0, 700 + r * 300]]); k.fat(x, 60 + 1370 * r); k.go = undefined; } }));
+    each(4, x => each(5, c => { if (x === b) k.go = c === 2 ? way([0, 0.05, [0, 36, 0]], [0.05, 0.2, [0, -60, 700]], [0.2, 0.35, [2600, -900, 300]]) : way([0.2 + c * 0.03, 0.25 + c * 0.03, [0, 36, 0]], [0.25 + c * 0.03, 0.4 + c * 0.03, [0, -60, 500 + c * 60]], [0.4 + c * 0.03, 0.55 + c * 0.03, [2600, -FIRST - 400 * c + c * 60, 200 + c * 150]]); k.scale(x, FIRST + STEP * c, FACE, true); k.go = undefined; k.hang(x, FIRST + STEP * c); }));
+    return k.people([4000, 1900, -60]);
+  },
+  // the balcony of the mangrove stands before the skin. Its ties go through between two scales
+  balcony(k, e) {
+    const n = 4; k.wall(new T.Matrix4().makeTranslation(0, 0, 180)).house(n, 2, ['1.4', '1.5']); k.wall(I).ribs(0, n); k.ribs(0, n, { stones: false, from: 2880 });
+    each(n, b => { each(4, r => { if (r < 2 || b !== 2) k.fat(b, 60 + 1370 * r + (r > 1 ? 60 : 0)); }); each(11, c => { if (b === 2 && c > 5 && c < 10) return; k.scale(b, FIRST + STEP * c, FACE, false, c === 4 ? 'Notched scale' : c > 6 && c < 9 && b === 0 ? 'Glass scale' : 'Scale'); }); });
+    k.go = e => V(0, 0, 1500 * ease(e, 0, 1)); k.wall(new T.Matrix4().makeTranslation(0, 0, 520)).posts(0, n); each(n, b => k.deck(b).rail(b)); k.fill(0, n).ends(0, n); k.go = undefined;
+    return k.wall(I).people([2000, 1300, 2750], [600, 3400, -60]);
+  },
+};
+export const views = [
+  view('house', 'One room in its skin', 'A room of the barnacle, covered on all sides. The slider takes the layers off: first the scales, then the ribs, then the insulation, until the bones stand bare. The door itself is not drawn, and the glass is left out.', rooms.house, { slide: 'Take the layers off', look: [38, 18] }),
+  view('balcony', 'With a balcony in front', 'The balcony of the mangrove stands on its own posts, 52 cm from the wall. Only its ties go through the skin, between notched scales. One bay is open as a door, and another has a window made of glass scales.', rooms.balcony, { slide: 'Pull the balcony away', look: [38, 12] }),
+  view('leave', 'One scale comes off, then a wall strip', 'First a single scale leaves, and its neighbors stay. To change a piece of the wall behind, one bay is opened: five scales and four mats of insulation. Then the wall strip comes out between two ribs, which stay where they are. A strip that lies across a rib needs two bays open.', rooms.leave, { slide: 'Take one off, then open the wall', look: [28, 14] }),
+];

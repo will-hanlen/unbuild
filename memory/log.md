@@ -4,6 +4,8 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: The page about what others built is called [Prior art](#prior-art) now. It also tells which animals, crafts, people and toys shaped our pieces, and says what we do not copy.
+- step: The first set for the skin, [Pine cone](#set/pinecone): wooden scales on hooks, with insulation and air behind them. One worn scale can be changed alone. Sums by hand. The feet of its ribs are not solved yet.
+- mistake: In the first drawing of the [pine cone](#set/pinecone) the scales ran into the rafters and a lath stood on edge. Our check for overlaps had left out slanted pieces.
 - dead end: Turning every second pair of boxes in the lid of the [barnacle](#set/barnacle), and pressing its walls down. Neither makes the room stiff enough.
 - step: The sets are sorted by layers now, like those of a body: weathering, structure, interior, gardening. We have no set for the skin yet.
 - step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.

@@ -5,7 +5,7 @@ Animals, builders, toys and brave mistakes that shaped our pieces.
 Under each one stands what we took from it, or what we do not copy, and sometimes both. Most of this comes from articles and short summaries that we read. The drawings are ours, and simplified.
 
 # Animals and plants got there first
-Seven of our sets began with something that grows.
+Eight of our sets began with something that grows.
 
 ## A01 Bees make mistakes too
 size: large
@@ -81,12 +81,12 @@ We took: Posts like stilts in front of the house, with life between them. In our
 Read more: [mangroves](https://en.wikipedia.org/wiki/Mangrove)
 
 ## A06 A leaf that knows origami
-size: half
-picture: site/prior-art/palm.webp 1000 × 667
+picture: site/prior-art/palm.webp 1000 × 750
 shows: A large round palm leaf, folded into many narrow pleats like a fan
 by: Emőke Dénes
 license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 from: https://commons.wikimedia.org/wiki/File:Arecales_-_Licuala_grandis_-_3.jpg
+cropped: yes
 
 A fan palm holds up a leaf as wide as an umbrella, and the leaf is hardly thicker than paper. It can do that because it is folded. Try it with a sheet of paper: flat it droops, pleated it carries a pencil.
 
@@ -95,8 +95,7 @@ We took: One deep wave in a flat sheet. The [palm leaf](#set/leaf) makes wall, c
 Read more: [fan palms](https://en.wikipedia.org/wiki/Licuala), [how folded palm leaves stay stiff](https://www.ntu.edu.sg/research/research-hub/news/detail/taking-a-leaf-from-nature)
 
 ## A07 Shelves that put themselves up
-size: half
-picture: site/prior-art/fungus.webp 1000 × 667
+picture: site/prior-art/fungus.webp 1000 × 750
 shows: A dead birch trunk with many pale shelf fungi growing out of it one above the other
 by: Second-petra
 license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
@@ -108,6 +107,21 @@ Some fungi grow out of a tree like shelves in a kitchen, one above the other, an
 We took: A trunk with arms, and boards on the arms. In the [shelf fungus](#set/fungus) the same board is a bed at 19 cm, a seat at 35 and a desk at 75.
 
 Read more: [shelf fungi](https://en.wikipedia.org/wiki/Bracket_fungus)
+
+## A15 It is dead, and it still shuts its doors in the rain
+picture: site/prior-art/pinecone.webp 960 × 720
+shows: A pine cone on its branch in winter, with snow on top of its stiff overlapping scales
+by: AnRo0002
+license: CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en
+from: https://commons.wikimedia.org/wiki/File:20170108Pinus_sylvestris3.jpg
+
+Pick up an old pine cone. In dry air its scales stand open, in damp air they close, over and over, although nothing in it is alive any more. The wood does it alone, by swelling.
+
+We took: Stiff scales that lie over each other, each held only at its inner end. That is the skin of our [pine cone](#set/pinecone).
+
+We do not copy: The moving. Our scales should lie still when they get wet.
+
+Read more: [how a pine cone opens and closes](https://pmc.ncbi.nlm.nih.gov/articles/PMC2838359/)
 
 # Old builders knew how to take things apart
 Without screws or glue, a building has to hold in cleverer ways.

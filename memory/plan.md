@@ -37,7 +37,7 @@ status: open
 day: 2026-12-27
 answers: Q05
 
-We have sets for the bones, the organs and the leaves of a building, and none for its skin. Every seam is a place where water can get in, and the skin wears out first. We are drawing a first set for it: a cover of overlapping pieces, where each one can be replaced alone and the frame behind stays dry.
+Every seam is a place where water can get in, and the skin of a building wears out first. We have drawn a first set for it, the [pine cone](#set/pinecone): wooden scales that overlap, each of which can be replaced alone. Its feet are not tied to the house yet, and we do not know how far wind drives water up between the scales.
 
 Enough when: a roof and a wall are drawn with a way for the water at every seam.
 
