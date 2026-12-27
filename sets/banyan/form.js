@@ -1,6 +1,6 @@
 // The banyan: many hollow trunks, joined by deep floors. One description for the test. Rooms, skin, furniture and gardens are plugged in and carry nothing. Millimeters, y up
 export const CLEAR = 2400, DEEP = 600, STOREY = CLEAR + DEEP, W = 1200; // height of a room, depth of a floor; a trunk is 1.2 m wide, each of its walls three strips
-const all = (stiff, hold, play) => ({ play, pull: [stiff, hold], push: [Math.max(stiff, 30), 120], slide: [stiff, hold], out: [stiff / 2, hold / 3] });
+const all = ([stiff, hold, slide = hold], play) => ({ play, pull: [stiff, hold], push: [Math.max(stiff, 30), 120], slide: [stiff, slide], out: [stiff / 2, hold / 3] });
 export const block = (nx, nz, n) => Array.from({ length: nx }, () => Array(nz).fill(n));
 // a hill: `edge` storeys at the rim, `step` more with every trunk further in, at most `top`
 export const hill = (nx, nz, top, edge = 1, step = 1) => Array.from({ length: nx }, (_, i) => Array.from({ length: nz }, (_, j) => Math.min(top, edge + step * Math.min(i, j, nx - 1 - i, nz - 1 - j))));
@@ -20,5 +20,5 @@ export function build(name, high, { grid = 4800, soil = 350, floor = 60, seam = 
     // wind on every outside, people on every floor with a room above, snow on the terraces
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (bay(s, i, j)) { area += grid * grid / 1e6; const [L, R, N, S] = [bay(s, i - 1, j), bay(s, i + 1, j), bay(s, i, j - 1), bay(s, i, j + 1)], x0 = x(i) - (L ? 0 : h), x1 = x(i + 1) + (R ? 0 : h), z0 = x(j) - (N ? 0 : h), z1 = x(j + 1) + (S ? 0 : h), put = (n, at, kind = 'side') => { covers[`${n}${s}.${i}.${j}`] = { at, kind }; }, side = (n, a, b) => put(n, [[a[0], y, a[1]], [b[0], y, b[1]], [b[0], t, b[1]], [a[0], t, a[1]]]);
       put('o', [[x0, t, z0], [x1, t, z0], [x1, t, z1], [x0, t, z1]], bay(s + 1, i, j) ? 'people' : 'side'); if (!L) side('w', [x0, z0], [x0, z1]); if (!R) side('e', [x1, z0], [x1, z1]); if (!N) side('n', [x0, z0], [x1, z0]); if (!S) side('s', [x0, z1], [x1, z1]); } }
-  return { name, most: 20 * top, storeys: top, area, fine: 400, plates, covers, kinds: { ...kinds, trunk: web, ring: web, deck: { skin: 6, deep: 60, web: 0.3, bare: true }, people: { floor: true }, side: {} }, inside: [x(nx - 1) / 2, STOREY * 0.4, x(nz - 1) / 2], lock: { both: true, ...all(...splice, play) }, locks: { 'trunk|trunk': all(...seam, play) }, foot: { play, up, side: [30, 30], down: [100, 300] } };
+  return { name, most: 20 * top, storeys: top, area, fine: 400, plates, covers, kinds: { ...kinds, trunk: web, ring: web, deck: { skin: 6, deep: 60, web: 0.3, bare: true }, people: { floor: true }, side: {} }, inside: [x(nx - 1) / 2, STOREY * 0.4, x(nz - 1) / 2], lock: { both: true, ...all(splice, play) }, locks: { 'trunk|trunk': all(seam, play) }, foot: { play, up, side: [30, 30], down: [100, 300] } };
 }
