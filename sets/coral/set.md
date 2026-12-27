@@ -13,6 +13,8 @@ Corals grow as many small cups, each complete, standing side by side. Here the c
 ## Does it work?
 Partly. These are quick looks. One room uses {coral/room share} of its strength and moves {coral/room mm}, and we allow 20. Two storeys use {coral/up share}. A room 6 m wide sags too much under snow, {coral/wide mm}. With loose joints, one millimeter instead of a third, even the single room moves {coral/loose mm}.
 
+These numbers are slightly too good. They assume that a pin also holds when two boxes are pulled straight apart, and a plain pin does not. Without that, the single room moves just over 20 mm under snow. We will calculate all of them again.
+
 Once its pins are pulled, every box can slide out without moving another one, in one room and in two storeys.
 
 We first used longer boxes from thinner sheets. They looked fine until we calculated them more finely: the sheets themselves bend too much.

@@ -3,10 +3,12 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Every page of the site has its own address now, with its words already in it. Before, search engines saw one empty page.
 - step: A check whether each piece can really slide out past its neighbors. In the [coral](#set/coral) every box can, in the [cuttlebone](#set/cuttlebone) only 61 of 151 plates.
 - step: A new set, [Coral](#set/coral): one closed box, laid like bricks, for walls, floors and roofs. One small room and two storeys pass a quick look. It is heavy, and a wide room sags too much.
 - step: The [cuttlebone](#set/cuttlebone) needs about a quarter fewer small parts, and has a first drawing of its feet. With the feet as drawn, the high room with a balcony just passes a quick look. Before, we had guessed how much a foot holds sideways.
 - dead end: A roof of open boxes. Without the closed side it is far too soft. In walls, open boxes come close.
+- mistake: In the [coral](#set/coral) we let the pins hold boxes that are pulled straight apart. A plain pin slides out. Without that, its single room just misses the limit.
 - mistake: Our first box building could not have been built. Two of its corners overlapped and two were empty. Now the program refuses such a building.
 - mistake: Long boxes from thin sheets passed only because we calculated them too roughly. The cuttlebone was checked in the same way and did not change.
 - step: The site now works well on a phone. We looked at it in the browsers phones use, but not yet on a real phone.
@@ -38,7 +40,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - dead end: [Plates sewn together](#set/sewn) as a house. It falls under drifted snow after a dry winter has loosened the cords.
 - step: We tried [forty ideas](#research/ideas) on the same small room, with one quick calculation each.
 - step: We stopped improving one design and began to compare many sets, with the same loads for all.
-- dead end: Large sails that stay up all year. In a storm they carry three to six times too much, so we only use them for [shade](#set/shade).
+- dead end: Large sails that stay up all year. In a storm they carry three to six times too much, so we only use them for shade.
 
 ## 2026-12-24
 - dead end: One big tent over everything, held up by masts. The masts would bend more than ten times too far.

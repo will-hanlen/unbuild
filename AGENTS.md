@@ -2,7 +2,7 @@
 
 We search for sets of light wooden pieces that people can build with, live in, change, and take apart again. Nothing has been built. We draw sets and calculate whether they would stand.
 
-This folder is everything: the site, the memory, the engine and the tools. Nothing needs to be installed and nothing is built. The files you edit are the files the browser reads.
+This folder is everything: the site, the memory, the engine and the tools. Nothing needs to be installed and nothing is built. The files you edit are the files the browser reads. Only the published copy gets something more: a page with its words already in it for each address, so that search engines find them.
 
 ## Start
 1. Read `memory/now.md`, then `memory/decisions.md`. `memory/README.md` explains the other files.
@@ -20,7 +20,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built |
 | `tests/` | `python.json`: answers of the older Python program, the engine must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
-| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
+| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs` |
 
 ## Common jobs
 - **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more.
