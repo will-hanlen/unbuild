@@ -54,8 +54,8 @@ function beam() {
 }
 const o = (slide, look, more) => ({ slide, look, floor: false, near: 0.95, start: 0.3, built: [1], ...more });
 export const joints = {
-  tongues: view('tongues', 'Tongues go into pockets', 'A plate slides straight in from the room. Its flared tongues fit the pockets of the next plate, so the two cannot be pulled apart sideways.', tongues, o('Push the plate in', [38, 20])),
-  cards: view('cards', 'Hidden cards keep it from falling out', 'Inside each plate, thin cards sit on a rod. Push the rod 10 cm and the cards slip in behind the tongues of the next plate. Drawn with the upper skins off.', cards, o('Plate in, then push the rod', [20, 48])),
-  key: view('key', 'A key ties the corners', 'Two folded bars meet at a corner. The two halves of the key go in close together, then a wedge spreads them until they grip both bars.', corner, o('Key in, then the wedge', [-28, 30])),
-  beam: view('beam', 'Beams drop into the floor plates', 'The head of the beam drops into its pocket from above. A wedge behind it takes up the play, and a flat latch is laid over both.', beam, o('Beam, wedge, latch', [-35, 38])),
+  tongues: view('tongues', 'Tongues go into pockets', 'The flared tongues cannot be pulled out of the pockets sideways.', tongues, o('Push the plate in', [38, 20])),
+  cards: view('cards', 'Hidden cards keep it from falling out', 'The cards sit on a rod inside each plate. Drawn without the upper skins.', cards, o('Plate in, then push the rod', [20, 48])),
+  key: view('key', 'A key ties the corners', 'The wedge spreads the two halves of the key until they grip both folded bars.', corner, o('Key in, then the wedge', [-28, 30])),
+  beam: view('beam', 'Beams drop into the floor plates', 'The wedge takes up the play. A flat latch lies over both.', beam, o('Beam, wedge, latch', [-35, 38])),
 };

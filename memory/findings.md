@@ -269,7 +269,7 @@ see: sets/batwing, sets/pinecone
 |---|---|---|
 | Roof with insulation | about 19 kg/m² | about 35 kg/m² |
 | Seams | far fewer | more |
-| Changing one | harder | easier |
+| Changing one | 14 wedges, neighbors stay | nothing to loosen, but the scales above it come off first |
 | Years, by most accounts | fewer | more |
 | Material | from far away | grows nearby |
 | Care | every autumn | none |

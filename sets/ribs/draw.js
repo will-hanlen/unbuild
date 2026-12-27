@@ -20,12 +20,12 @@ function rib(leg, roof, { at = [0, 0], turn = 0, go } = {}) {
   return { p, X, top };
 }
 export const views = [
-  sketch('house', 'A long house', 'A light frame every ninety centimeters, from whole planks and plates. Shelves, wool, doors and windows fit between them, nothing is cut.', () => {
+  sketch('house', 'A long house', 'A frame every 90 cm, from whole planks and plates.', () => {
     let X; const g = i => [0, 0, (i - 4.5) * 0.28]; for (let i = 0; i < 10; i++) X = rib(2, 2, { at: [0, i * 0.9], go: g(i) }).X;
     for (let i = 0; i < 9; i++) { for (let q = 0; q < 26; q++) box('Board', WOOL, [-1.84 + q * 0.147, 0.132, i * 0.9 + 0.45], [0.14, 0.024, 0.876], { go: g(i + 0.5) }); for (const s of [-1, 1]) if (some(i, s) > 0.4) for (const y of [0.32, 0.82, 1.34]) box('Board', WOOL, [s * (X - 0.175), y, i * 0.9 + 0.45], [0.14, 0.024, 0.876], { go: g(i + 0.5) }); }
     // four slanted planks in each long wall: from the foot of one rib to the head of the fourth, joined on a rib
     for (const s of [-1, 1]) for (const [a, b, l] of [[0, 3, 0], [9, 6, 0], [3, 0, 1], [6, 9, 1]]) { const A = [a * 0.9, 0.14], u = [Math.sign(b - a) * 2.7 / 3.66, sqrt(1 - (2.7 / 3.66) ** 2)], q = t => [s * (X + 0.107 + l * 0.024), A[1] + u[1] * t, A[0] + u[0] * t]; stick('Plank', WOOD, q(0), q(2.44), 0.19, 0.024, { up: [1, 0, 0] }); stick('Plank', WOOD, q(2.44), q(3.66), 0.19, 0.024, { up: [1, 0, 0] }); }
     people([0.4, 5.9, 0.18], [1.2, 9.8]);
   }, { kind: 'test', slide: 'Pull the ribs apart', look: [30, 16] }),
-  sketch('whale', 'The whale', 'The ribs grow and shrink along a bend. Planks are never cut, so they grow in steps, not little by little.', () => { let x = 0, z = 0, t = -0.55; const N = 26, S = [[1, 1], [1, 1], [1, 1], [1, 2], [1, 2], [1, 2], [2, 2], [2, 2], [2, 2], [2, 3], [2, 3], [2, 3], [3, 3], [3, 3], [3, 3], [3, 3], [2, 3], [2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [1, 2], [1, 2], [1, 1], [1, 1]]; for (let i = 0; i < N; i++) { rib(...S[i], { at: [x, z], turn: t }); x += 0.9 * sin(t); z += 0.9 * cos(t); t += 0.045; } people([x - 0.4, z + 0.8], [-6, 9]); }, { look: [58, 20] }),
+  sketch('whale', 'The whale', 'Planks are never cut, so the ribs grow in steps.', () => { let x = 0, z = 0, t = -0.55; const N = 26, S = [[1, 1], [1, 1], [1, 1], [1, 2], [1, 2], [1, 2], [2, 2], [2, 2], [2, 2], [2, 3], [2, 3], [2, 3], [3, 3], [3, 3], [3, 3], [3, 3], [2, 3], [2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [1, 2], [1, 2], [1, 1], [1, 1]]; for (let i = 0; i < N; i++) { rib(...S[i], { at: [x, z], turn: t }); x += 0.9 * sin(t); z += 0.9 * cos(t); t += 0.045; } people([x - 0.4, z + 0.8], [-6, 9]); }, { look: [58, 20] }),
 ];

@@ -51,7 +51,7 @@ export const rooms = {
   },
 };
 export const views = [
-  view('house', 'One room in its skin', 'A room of the barnacle, covered on all sides. The slider takes the layers off: first the scales, then the ribs, then the insulation, until the bones stand bare. The door itself is not drawn, and the glass is left out.', rooms.house, { slide: 'Take the layers off', look: [38, 18] }),
-  view('balcony', 'With a balcony in front', 'The balcony of the mangrove stands on its own posts, 52 cm from the wall. Only its ties go through the skin, between notched scales. When their pins are pulled, the balcony can leave and the ties stay in the house. One bay is open as a door, and another has a window made of glass scales.', rooms.balcony, { slide: 'Pull the balcony away', look: [38, 12] }),
-  view('leave', 'A bay is opened, then a wall strip leaves', 'The scales of one bay leave from the top down, because each covers the upper third of the one below. The neighboring bays stay. Then four mats of insulation are squeezed out between the pins. Then the wall strip comes out between two ribs, which stay where they are. A strip that lies across a rib needs two bays open.', rooms.leave, { slide: 'Open the bay, then the wall', look: [28, 14] }),
+  view('house', 'One room in its skin', 'On a room of the barnacle. Not drawn: the door itself, the glass.', rooms.house, { slide: 'Take the layers off', look: [38, 18] }),
+  view('balcony', 'With a balcony in front', 'The balcony of the mangrove, 52 cm from the wall. Only its ties go through the skin, and they stay in the house when it leaves.', rooms.balcony, { slide: 'Pull the balcony away', look: [38, 12] }),
+  view('leave', 'A bay is opened, then a wall strip leaves', 'Scales leave from the top down, because each covers the upper third of the one below. Four mats are squeezed out between the pins, then the strip. A strip that lies across a rib needs two bays open.', rooms.leave, { slide: 'Open the bay, then the wall', look: [28, 14] }),
 ];

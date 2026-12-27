@@ -26,7 +26,7 @@ const grown = roofed => {
   for (let q = -5; q <= 5; q++) for (let r = -5; r <= 5; r++) { const c = at(q, r); if (ring(q, r) === 5 && c[1] > 6000 && !onLine(q, r)) for (const k of [-1, 0, 1]) put(BED, 'bed', c, 0, 1, 700 + k * 1250); }
   return { geo, list };
 };
-const hill = mega.find(v => v.id === 'hill'), green = view('green', 'The hive as a garden', 'A hill of rooms as we would like it to live: greenhouses on the sunny side, beds on the terraces, and rain led from the roofs to tanks beside the beds. This drawing is an aim. Nothing in it is calculated, and the greenhouses, beds, pipes and tanks are not part of the set yet.', null, { look: [20, 34], near: 0.68 });
+const hill = mega.find(v => v.id === 'hill'), green = view('green', 'The hive as a garden', 'An aim, nothing in it is calculated. The greenhouses, beds, pipes and tanks are not part of the set yet.', null, { look: [20, 34], near: 0.68 });
 green.build = () => {
   hill.build(); const roofed = new Set(), m = new T.Matrix4(), p = new T.Vector3(); // which rooms have a roof is read from the drawing of the hill: the large red pieces
   for (const o of G.children) if (o.isInstancedMesh && o.material.color.getHex() === KIND.triangle[1] && o.geometry.boundingBox.min.x < -600) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m); p.setFromMatrixPosition(m).multiplyScalar(38.1); for (let q = -4; q <= 4; q++) for (let r = -4; r <= 4; r++) { const [x, z] = at(q, r); if (hypot(p.x - x, p.z - z) < EDGE) roofed.add(`${q},${r}`); } }

@@ -33,6 +33,8 @@ Drum, plate, stick, pad, lath, oak bar, key, peg and wedge, strut plank, beam pl
 ## To unlock
 1. Knock the wedges back.
 2. Take off the bars and the pad.
+3. Pull the pegs at the edges. Lift the sticks off, the top ones first.
+4. Take out the laths, then lift the drums.
 
 ## Not decided yet
 - How the rims of two trees are tied

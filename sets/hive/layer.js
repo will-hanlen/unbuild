@@ -51,7 +51,7 @@ function parts(v, plates) {
   return { geo: shapes(), list };
 }
 export const layer = [
-  view('layer', 'The floor between storeys', 'Twelve equal beams form a ring with six spokes. The space between them is 58 cm deep, enough for pipes, wires and storage.', () => parts('cell', true), { slide: 'Take it apart', look: [35, 20], start: 0.35, kind: 'test' }),
-  view('gone', 'Leaving out a room below', 'The middle room on the ground floor is gone, and its neighbors carry the floor above. This works for one storey above, with slightly too much sag, but not for two.', () => parts('gone', true), { slide: 'Take the floor apart', look: [35, 26], kind: 'test' }),
-  view('wide', 'One room, more than 8 m wide', 'Three rooms joined into one, without a post in the middle. The floor above is exactly at its limit.', () => parts('wide', false), { slide: 'Take the floor apart', look: [30, 26] }),
+  view('layer', 'The floor between storeys', 'Twelve equal beams, with 58 cm between them for pipes, wires and storage.', () => parts('cell', true), { slide: 'Take it apart', look: [35, 20], start: 0.35, kind: 'test' }),
+  view('gone', 'Leaving out a room below', 'The neighbors carry the floor above. With one storey above it sags slightly too much, with two it fails.', () => parts('gone', true), { slide: 'Take the floor apart', look: [35, 26], kind: 'test' }),
+  view('wide', 'One room, more than 8 m wide', 'Three rooms joined, without a post in the middle. The floor above is exactly at its limit.', () => parts('wide', false), { slide: 'Take the floor apart', look: [30, 26] }),
 ];

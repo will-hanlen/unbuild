@@ -32,7 +32,7 @@ function parts(n, how) {
 }
 const room = (id, name, text, n, how, o) => { const v = view(id, name, text, () => parts(n, how), o), build = v.build; v.build = () => { const f = build(); parts(n, how).bars(v); return f; }; return v; };
 export const rooms = [
-  room('three', 'Three rooms joined into one', 'There are no walls between them, only one post in the middle. Each room keeps its own frame, so adding another does not weaken the first.', 3, 'apart', { slide: 'Slide the rooms apart', look: [45, 28] }),
-  room('inside', 'Look inside', 'The same three rooms with the roofs lifted.', 3, 'roof', { slide: 'Lift the roofs', look: [45, 38], start: 0.6 }),
-  room('one', 'One room', 'Six walls, each 2.4 m long, about 15 m² of floor. Any plate can come out alone while the frame stays standing.', 1, 'pieces', { slide: 'Take it apart', look: [40, 22], kind: 'test' }),
+  room('three', 'Three rooms joined into one', 'One post in the middle, no walls between. Each room keeps its own frame, so another one does not weaken the first.', 3, 'apart', { slide: 'Slide the rooms apart', look: [45, 28] }),
+  room('inside', 'Look inside', 'The same three rooms.', 3, 'roof', { slide: 'Lift the roofs', look: [45, 38], start: 0.6 }),
+  room('one', 'One room', 'Six walls of 2.4 m, about 15 m² of floor. Any plate can come out alone while the frame stands.', 1, 'pieces', { slide: 'Take it apart', look: [40, 22], kind: 'test' }),
 ];
