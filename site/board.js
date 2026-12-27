@@ -18,7 +18,7 @@ export async function board(id) {
   return `<h1 class="unseen">${wall.name}</h1><div class="board-bar"><div role="group" aria-label="How many pictures in a row">${['Few', 'Some', 'Many'].map((t, i) => `<button data-many="${i}" aria-label="${t} in a row" aria-pressed="${i === 1}">${bars(i + 1)}</button>`).join('')}</div></div>
   <div class="board">${wall.pictures.map(p => `<button class="hang" ${shape(p)}${credit(p) && ` data-credit="${esc(credit(p))}"`}>${img(p)}</button>`).join('')}</div>
   <a class="hang onward" href="#moodboard/${next.id}" ${shape(next.pictures[0])} aria-label="The next wall: ${next.name}. ${esc(next.pictures[0].alt)}">${img(next.pictures[0])}<i>${ON}</i></a>
-  <dialog class="alone" aria-label="One picture"><img alt=""><p hidden><span></span></p><button data-go="-1" aria-label="The picture before">${BACK}</button><button data-go="1" aria-label="The next picture">${ON}</button><button data-go="0" aria-label="Close">${SHUT}</button></dialog>`;
+  <dialog class="alone" aria-label="One picture"><img alt=""><button data-go="-1" aria-label="The picture before">${BACK}</button><button data-go="1" aria-label="The next picture">${ON}</button><button data-go="0" aria-label="Close">${SHUT}</button><p hidden><span></span></p></dialog>`;
 }
 // Rows of equal height that fill the width exactly. The breaks are chosen for the whole wall at once, so that every row comes as near as possible to the same height and the last one is no exception. Without this the style sheet makes rows that are nearly as good
 export function rows(R, width, gap, height) {
