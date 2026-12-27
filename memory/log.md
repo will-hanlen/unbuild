@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A ninth wall of the [moodboard](#moodboard/nature-home), Nature home: living bridges, stone terraces, houses in trees and cliffs, old jungle pictures. [Pulled tight](#moodboard/pulled-tight) has three photographs of what Frei Otto helped to build. The large view names who made a picture where its license asks for it.
 - step: [Prior art](#prior-art) says the same in far fewer words, and seven building toys joined it: Froebel’s gifts, Anchor stones, Lincoln Logs, Meccano, Tinkertoy, Zometool and Bionicle.
 - step: The front page now tells the goal, the constraints, how the search goes, and our current findings, with one drawing for each part.
 - step: The essay on organismic architecture is now the page [Vision](#vision).
