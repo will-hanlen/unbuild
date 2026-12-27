@@ -17,7 +17,7 @@ const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], 
 const SHOWN = ['sewn/court', 'pinecone/house', 'weave/hall', 'necklace/shell', 'batwing/row', 'library/cave', 'towers/forest', 'cuttlebone/house', 'hang/tower', 'leaf/room'];
 async function overview() {
   const S = await sets(), gone = (await memory('dropped')).entries;
-  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); const up = wide === 'part' && (await drawings('built')).all.get(at.replace('/', '-')); return figure(up ? 'built/' + up.id : at, up || v, { bare: !up, plays: up ? 'e' : 't', title: `Set: <a href="#set/${id}">${S.find(s => s.id === id).name}</a>`, text: '' }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at, 'part')}</section>`;
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); const up = wide === 'part' && v.frame === 'end'; return figure(at, v, { bare: !up, plays: up ? 'e' : 't', title: `Set: <a href="#set/${id}">${S.find(s => s.id === id).name}</a>`, text: '' }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at, 'part')}</section>`;
   const musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{drawn}', S.length + gone.length).replace('{dropped}', gone.length));
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular buildings</p>
   <p class="lead">Designing a “lego” for off-grid structures</p>

@@ -1,4 +1,5 @@
 // Buildings from the barnacle set, drawn from the same description that is tested (form.js)
+import { assemble, storeys } from '../../draw/assembly.js';
 import { T } from '../../draw/base.js';
 import { join, view } from '../../draw/cut.js';
 import { box, people, sketch, stick } from '../../draw/sketch.js';
@@ -32,7 +33,7 @@ function lidPart() {
   for (const q of list) geo[q.shape] ??= shapes[q.shape](); return { geo, list };
 }
 export const views = [
-  sketch('up', 'Two storeys', 'The lid below is the floor above. The stair and its hole are not drawn.', () => { put({ storeys: 2, far: 1.4 }); people([2.2, -1.4], [5.6, 1.6]); }, { slide: 'Lift the upper storey', look: [205, 20], kind: 'test' }),
+  assemble(sketch('up', 'Two storeys', 'The lid below is the floor above. The stair and its hole are not drawn.', () => { put({ storeys: 2, far: 1.4 }); people([2.2, -1.4], [5.6, 1.6]); }, { slide: 'Lift the upper storey', look: [205, 20], kind: 'test' }), storeys(STOREY, 2250, [2200, 2200])),
   sketch('room', 'One room, pulled apart', '4.4 m wide, 2.4 m high.', () => { put({ lift: 1.1, by: 0.7 }); people([2.2, 2.2], [2.2, -1.8]); }, { slide: 'Pull the pieces apart', look: [215, 24], kind: 'test' }),
   sketch('inside', 'A look inside', 'The front is left out.', () => { put({ show: s => s !== 's' }); people([1.4, 2.6], [3, 1.8]); }, { look: [195, 10], kind: 'test' }),
   view('alone', 'One box leaves the lid', 'Two joints with cones hold each 40 cm of seam. When they are open, nothing sticks through a seam. Not drawn: the top sheets, the holes in the sides.', () => lidPart(), { slide: 'Take out one box', look: [28, 58], near: 0.8 }),

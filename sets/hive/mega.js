@@ -4,6 +4,7 @@ import d from './rooms.json' with { type: 'json' };
 import { KIND } from './rooms.js';
 import { KIND as DEEP } from './layer.js';
 import { join, lift, slab, view } from '../../draw/cut.js';
+import { assemble, man, side as part } from '../../draw/assembly.js';
 const { PI, cos, sin, sqrt, abs, max, min, hypot, atan2, round } = Math;
 export const GLASS = ['Glass strip', 0x8fd0e6], RAIL = ['Railing', 0x8c5a3c];
 const t = d.thick, STEP = 2 * hypot(d.faces[0][2][0], d.faces[0][2][2]) + t, WALL = 2400, DEEPNESS = 590, UP = WALL + DEEPNESS, RISE = 1700; // a storey is 2.99 m from floor to floor
@@ -53,13 +54,19 @@ export function building({ cells, cap = () => false, cut = () => false, people =
   const color = Object.fromEntries([...Object.values(KIND), ...Object.values(DEEP), GLASS, RAIL]);
   return { list, counts: Object.fromEntries(Object.entries(real).sort((a, b) => b[1] - a[1]).map(([n, k]) => [n, { n: k, color: color[n] }])) };
 }
+// ---- how they are put together: storey by storey. All that stands on one floor comes at once, with its roofs, because walls, railings and roofs reach into each other. A floor comes in six parts
+const MIDS = []; for (let q = -9; q <= 9; q++) for (let r = -9; r <= 9; r++) MIDS.push(at(q, r)); const near = p => MIDS.reduce((a, b) => (hypot(b[0] - p.x, b[1] - p.z) < hypot(a[0] - p.x, a[1] - p.z) ? b : a));
+const storey = ({ name, low, mid }) => {
+  if (man(name) && low < 200) return null; const k = Math.floor(low / UP), r = low - k * UP;
+  if (name === 'Neck of a post') return k * 100 + 10; if (/^(Hub|Beam|Floor|Ceiling)/.test(name)) return k * 100 + 20 + part(...near(mid), 6); return (r > 1000 && r < 2100 ? k - 1 : k) * 100;
+};
 // ---- the buildings
 const disk = (R, f = () => true) => { const l = []; for (let q = -R; q <= R; q++) for (let r = -R; r <= R; r++) if (ring(q, r) <= R && f(q, r)) l.push([q, r]); return l; }, stack = (R, high, hall = () => false) => disk(R).flatMap(([q, r]) => Array.from({ length: high(q, r) }, (_, k) => ({ q, r, k, hall: hall(q, r, k) })));
 const hill = () => stack(4, (q, r) => max(1, 5 - max(1, ring(q, r))), (q, r) => ring(q, r) < 2), front = c => { return at(c.q, c.r)[1] > 1000; };
 const GATE = (q, r) => (q === 0 && r > 0) || (r === 0 && q < 0), court = () => stack(5, (q, r) => (ring(q, r) < 3 || GATE(q, r) ? 0 : max(1, round(2.2 + 1.3 * cos(atan2(at(q, r)[1], at(q, r)[0]) + 1.9)) - (ring(q, r) === 5 ? 1 : 0))));
 const mountain = () => { const peaks = [[0, -1, 6.4, 1.05], [-5, 3, 4.6, 1.1], [5, -4, 4.4, 1], [4, 3, 3.4, 1]], courts = [[-2, 3], [3, -1], [-3, -1]]; return stack(8, (q, r) => (courts.some(([a, b]) => ring(q - a, r - b) < 1.5) ? 0 : max(0, round(max(...peaks.map(([a, b, h, s]) => h - s * ring(q - a, r - b))) + 0.6 * luck(q, r))))); };
 const AREA = 14.96, say = f => { const l = f(), m = l.filter(c => !c.hall || !c.k).length; return `${l.length} rooms on up to ${max(...l.map(c => c.k)) + 1} storeys, ${(round((m * AREA) / 10) * 10).toLocaleString('en-US')} m² of floor.`; };
-const show = (id, name, text, f, more, o) => { let made; const get = () => (made ??= building({ cells: f(), ...more })), v = view(id, name, text, () => ({ geo: shapes(), list: get().list }), { slide: 'Lift the storeys apart', kind: 'flex', near: 0.68, ...o }), build = v.build; v.build = () => { const s = build(); v.counts = get().counts; return s; }; return v; };
+const show = (id, name, text, f, more, o) => { let made; const get = () => (made ??= building({ cells: f(), ...more })), v = view(id, name, text, () => ({ geo: shapes(), list: get().list }), { slide: 'Lift the storeys apart', kind: 'flex', near: 0.68, ...o }), build = v.build; v.build = () => { const s = build(); v.counts = get().counts; return s; }; return assemble(v, storey); };
 const roofs = p => c => luck(c.q, c.r, 77) < p, NOTE = 'Not drawn: stairs, drainage, insulation.';
 export const mega = [
   show('hill', 'A hive to live in', `${say(hill)} ${NOTE}`, hill, { cap: c => ring(c.q, c.r) < 2 || roofs(0.2)(c), people: [[2000, 21500], [-4200, 22500], [3200, 23500], [0, 15900, 1], [8600, 7600, 2]] }, { look: [28, 30] }),

@@ -65,11 +65,11 @@ export async function whole(el, at, back, address) {
     <p class="soft">${touch() ? 'Drag to turn. Pinch to zoom. Use two fingers to move.' : 'Drag to turn. Scroll or pinch to zoom. Hold shift, or use two fingers, to move.'}</p></div></div>`;
   for (const a of el.querySelectorAll('.side a[href^="#"]:not([href^="#view/"], .close)')) a.href = address(a.getAttribute('href').slice(1));
   const box = el.querySelector('.picture'), p = new Picture(v, box.firstElementChild), side = el.querySelector('.side'); p.draw(); const again = turnable(p, { free: true }); box.picture = p; alive(box, side, v, p, again); top = box;
-  const D = ['built', 'others'].includes(set) ? null : await drawings(set), link = n => { const q = D?.pieces.find(q => q.name === n && q.view); return q && q.view.id !== id ? `<a href="#view/${set}/${q.view.id}">${n}</a>` : n; };
+  const D = set === 'others' ? null : await drawings(set), link = n => { const q = D?.pieces.find(q => q.name === n && q.view); return q && q.view.id !== id ? `<a href="#view/${set}/${q.view.id}">${n}</a>` : n; };
   el.querySelector('.key').innerHTML = Object.entries(v.counts ?? {}).sort((a, b) => b[1].n - a[1].n).map(([n, c]) => `<span><i style="background:#${c.color.toString(16).padStart(6, '0')}"></i>${Math.round(c.n).toLocaleString('en-US')} × ${link(n)}</span>`).join('');
   const names = el.querySelector('[data-do=labels]'), show = () => names.setAttribute('aria-pressed', p.labels); show(); names.hidden = !Object.keys(v.counts ?? {}).length;
   el.querySelector('.tools').onclick = e => { const d = e.target.dataset.do; if (d === 'labels') { p.labels = !p.labels; show(); } if (d === 'in') p.zoom *= 1.25; if (d === 'out') p.zoom /= 1.25; if (d === 'home') { p.home(); box.plays.t = false; if (box.drag.t) box.drag.t.value = 0; box.show(); } if (d) p.draw(); };
-  side.addEventListener('click', e => { const b = e.target.closest('[data-take]'); if (!b) return; e.preventDefault(); take(b, side, v, p, `unbuild-${set === 'built' ? '' : set + '-'}${id}`); });
+  side.addEventListener('click', e => { const b = e.target.closest('[data-take]'); if (!b) return; e.preventDefault(); take(b, side, v, p, `unbuild-${set}-${id}`); });
   new ResizeObserver(() => p.draw()).observe(box); return v.name;
 }
 const pick = (name, id, l, on = 0) => `<fieldset><legend>${name}</legend>${l.map((t, i) => `<label><input type="radio" name="${id}" value="${i}"${i === on ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>`;
