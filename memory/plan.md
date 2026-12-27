@@ -211,11 +211,12 @@ Enough when: a small model of one room is read by a camera, and the simulator sa
 status: open
 day: 2026-12-27
 
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one post, one key, one foot. In first looks a hill of four storeys stands if the keys are tight ([[F31]], [[F34]]).
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight ([[F31]], [[F34]]).
 
 To try:
 
-- draw the key that pulls itself tight ([[F33]]), and see whether a person can reach every one
+- a band that holds with one side missing
+- see whether a person can reach every key ([[F33]])
 - all directions of the wind, and joints of real stiffness, low and high
 - the order of building, and which plates come out alone
 - a hill with rooms, gardens, and pipes inside the trunks

@@ -172,7 +172,7 @@ A stepped hill on hollow trunks, 1.3 m wide and 4.8 m apart, made of one light p
 | 0.3 mm loose | 17.1 mm |
 | 1 mm loose | 27.5 mm, too much |
 
-Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet. The plates of this first hill did not quite fit together ([[F32]]). The better one shows the same: 0.1 mm loose it passes, 1 mm loose it moves 29.5 mm.
+Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet. The plates of this first hill did not quite fit together ([[F32]]). The better one shows the same.
 
 ## F32 Trunks should be closed, and walls should rest on walls
 status: holds
@@ -190,17 +190,16 @@ day: 2026-12-27
 
 Trunks 1.1 m wide, 3.4 m from one to the next, storeys of 3.36 m, gardens on every terrace. Hollow bands join the trunks. Rooms lie between the bands and are 3.2 m high. One walks through under a band at 2.16 m. Keys as in [[F33]], 0.1 mm loose.
 
-| Hill | Bands 56 cm deep | Bands 112 cm deep |
+Two storeys of rooms, 16 rooms below and 4 above, in the worst of two storms and one snow:
+
+| Bands | Most movement | Strength used |
 |---|---|---|
-| Three storeys | 19.7 mm, joints 144%, fails | 11.6 mm, 76% |
-| Four storeys | 40.3 mm, fails | 15.4 mm, 88%, with plywood of 7.5 mm |
-| Five storeys | | 19.6 mm, 108%, fails |
+| 56 cm deep | 59 mm | 144%, fails |
+| 112 cm deep | 35 mm | 76% |
 
-- One plate of the busiest trunk missing, four storeys: 97%.
-- Joints 0.3 mm loose, four storeys: 20.0 mm, just at the limit.
-- At five storeys the plywood at the foot of the middle trunk is too weak.
+Larger hills with deep bands stand on the page of the [banyan](#set/banyan): three storeys stand, four need stronger trunks at their foot. We had written that four and five storeys stand. When we drew the hill we saw that its top storey was a single trunk without a room, so it had been one storey too many.
 
-Two or three storms and snows each, not all. Plates that buckle and the order of building were not looked at.
+A few storms and snows, not all. Plates that buckle and the order of building were not looked at.
 
 # Building and changing
 

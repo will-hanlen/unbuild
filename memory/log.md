@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A new set, [Banyan](#set/banyan): hollow trunks and deep bands, one plate and one key, for very large hills. Three storeys stand in first looks.
+- mistake: The top storey of our hills was a lone trunk without a room. So four storeys were really three. Only the drawing showed it.
 - step: Pages with drawings load faster: files are fetched together, not one after another, and finding the place of the camera takes far fewer steps. A drawing is a little coarser while it moves and sharp when it rests. Lowering only the resolution did not make loading faster.
 - step: Floor bands as deep as a plate is long save the big hill. Four storeys stand in first looks, with plates that fit.
 - mistake: Five storeys do not stand. When we came to draw the hill, its plates did not fit together: the model had left room for posts where walls should touch. With plates that fit, five storeys use 108% of the plywood. The findings are corrected.
