@@ -85,6 +85,11 @@ async function research(part) {
 }
 // what shaped our pieces. The body of an entry: the story, then paragraphs that begin with one of the words below. size: large, half or broad, else three stand in a row. A drawing beside a photograph waits in the fold
 const TELLS = { took: 'We took: ', not: 'We do not copy: ', again: 'Comes apart again? ', more: 'Read more: ' };
+// the scale at the top of Prior art: how close a design is to never changing again
+async function kelvin() {
+  const { about, entries, parts } = await memory('kelvin'), g = Object.keys(parts), of = p => entries.filter(e => e.part === p), signs = g.pop();
+  return `<section class="kelvin"><h2>Zero kelvin</h2>${html(about)}<div class="scale">${g.map(p => `<div><h3>${p.replace(/, (.*)/, '<span>$1</span>')}</h3><ul>${of(p).map(e => `<li><b>${e.title}</b>${html(e.body)}</li>`).join('')}</ul></div>`).join('')}</div><p class="soft">Where each thing stands is our judgment.</p><h3>${signs}</h3><ul>${of(signs).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`;
+}
 async function prior() {
   const { about, entries, parts } = await memory('prior-art'), O = await drawings('others'), to = await linker('F', 'Q', 'D'), [lead, ...rest] = about.split('\n\n');
   const one = e => {
@@ -92,7 +97,7 @@ async function prior() {
     const m = e.meta, drawn = (m.drawing?.split(', ') ?? []).map(d => figure(`others/${d}`, { ...O.all.get(d), name: '' }, { text: '' })).join(''), fold = (m.picture ? drawn : '') + (say.again ? `<p><b>Can it be taken apart?</b> ${say.again.slice(3)}` : '');
     return `<section class="prior ${m.size ?? ''}"><div class="see">${m.picture ? photo(m) : drawn}</div><div class="tell"><h3>${e.title}</h3>${html(say.story.join('\n\n'), to)}${say.took ? `<div class="took"><b>What we learned</b>${say.took}</div>` : ''}${say.not ? `<div class="not"><b>What we do differently</b>${say.not}</div>` : ''}${fold ? `<details><summary><b>${m.picture && drawn ? 'See how it is made' : 'Can it be taken apart?'}</b></summary><div class="in">${m.picture ? fold : say.again}</div></details>` : ''}<div class="soft">Read more: ${say.more.slice(3)}</div></div></section>`;
   };
-  return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
+  return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${await kelvin()}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
 }
 export const PAGES = { overview, 'organismic-architecture': essay, sets: all, set: one, engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board };
 // what stands on the tab, and in a list of search results
