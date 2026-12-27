@@ -1,8 +1,10 @@
-// Is everything still true and in its place? node tools/check.mjs (about ten seconds). It must pass before anything is published
-import { createHash } from 'node:crypto'; import { readdirSync, readFileSync, existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+// Is everything still true and in its place? node tools/check.mjs (about fifteen seconds). It must pass before anything is published
+import { createHash } from 'node:crypto'; import { Worker } from 'node:worker_threads'; import { readdirSync, readFileSync, existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 import { mark, FORMS } from './mark.mjs'; import { notes, set, said } from '../site/notes.js'; import * as Engine from '../engine/look.js';
 const root = fileURLToPath(new URL('../', import.meta.url)), R = f => readFileSync(root + f, 'utf8'), J = f => JSON.parse(R(f)), wrong = [], ok = (c, t) => { if (!c) wrong.push(t); return c; }, say = t => console.log(t);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => (f.parentPath + '/' + f.name).replace(/\/+/g, '/').slice(root.length)).filter(f => !/^(\.git|out)\//.test(f));
+
+const slow = new Promise((go, no) => new Worker(new URL('check-hive.mjs', import.meta.url)).on('message', go).on('error', no));
 
 // ---- nothing private. The words themselves are not written here, only their marks
 const SECRET = ["a8b738ab67781981","d1e954db64bc2318","6d6a3b0830efbaff"], hash = w => createHash('sha256').update(w).digest('hex').slice(0, 16);
@@ -12,8 +14,8 @@ for (const f of files.filter(f => /\.(md|js|mjs|json|html|css|c)$/.test(f) && f 
 }
 // ---- memory: form, ids, links, numbers
 const STATUS = /^(holds|open|dropped|replaced by [A-Z]\d+|answered by [A-Z]\d+|worth a closer look|tested, does not work yet|maybe|not now)$/, runs = { hive: J('sets/hive/runs.json') }, ids = new Map(), all = [];
-const MEMORY = ['findings', 'questions', 'constraints', 'decisions', 'dropped', 'ideas', 'sources', 'numbers'];
-for (const f of MEMORY) for (const e of notes(R(`memory/${f}.md`)).entries) { all.push([f, e]); ok(e.id, `${f}: no id: ${e.title}`); ok(!ids.has(e.id), `${f}: ${e.id} twice`); ids.set(e.id, e); if (f !== 'sources') ok(STATUS.test(e.meta.status ?? ''), `${f} ${e.id}: status "${e.meta.status}"`); if (f === 'findings') ok(/^(calculated|seen|read|judgment|guess)$/.test(e.meta.how), `${e.id}: how "${e.meta.how}"`); ok(e.body, `${e.id}: empty`); }
+const MEMORY = ['findings', 'questions', 'constraints', 'decisions', 'dropped', 'ideas', 'sources', 'numbers', 'trust'];
+for (const f of MEMORY) for (const e of notes(R(`memory/${f}.md`)).entries) { all.push([f, e]); ok(e.id, `${f}: no id: ${e.title}`); ok(!ids.has(e.id), `${f}: ${e.id} twice`); ids.set(e.id, e); if (!['sources', 'trust'].includes(f)) ok(STATUS.test(e.meta.status ?? ''), `${f} ${e.id}: status "${e.meta.status}"`); if (f === 'findings') ok(/^(calculated|seen|read|judgment|guess)$/.test(e.meta.how), `${e.id}: how "${e.meta.how}"`); ok(e.body, `${e.id}: empty`); }
 for (const [f, e] of all) { const to = e.meta.status?.match(/by ([A-Z]\d+)/)?.[1]; if (to) ok(ids.has(to), `${e.id}: replaced by ${to}, which does not exist`); }
 for (const f of files.filter(f => f.endsWith('.md') && f !== 'memory/README.md')) { const t = R(f); for (const [, id] of t.matchAll(/\[\[([\w-]+)\]\]/g)) if (ok(ids.has(id), `${f}: link to ${id}, which does not exist`)) ok(!/^replaced/.test(ids.get(id).meta.status ?? ''), `${f}: link to ${id}, which is replaced`); try { said(t, runs); } catch (e) { ok(false, `${f}: ${e.message}`); } }
 for (const [name, e] of all.filter(([f]) => f === 'numbers').map(([, e]) => [e.meta.name, e])) ok(JSON.stringify(Engine[name]) === JSON.stringify(JSON.parse(e.meta.value)), `numbers.md ${e.id}: ${name} is not what engine/look.js says`);
@@ -34,6 +36,7 @@ say(`drawings: ${drawn} built`);
 // ---- the engine: the same answers as the Python program it came from, and results that are not older than what made them
 const wasm = readFileSync(root + 'engine/numbers.wasm'); let far = 0, storms = 0;
 for (const [f, c] of Object.entries(J('tests/python.json'))) { const L = new Engine.Look(J(f), { nets: c.nets, wasm }); for (const q of c.runs) { const r = L.run(q.load); storms++; far = Math.max(far, Math.abs(r.share - q.share), Math.abs(r.moves - q.moves) / 10); ok(r.rest === q.rest, `${f} ${q.load}: rest`); } }
+{ const at = x => [[x, 0, 0], [x + 400, 0, 0], [x + 400, 1000, 0], [x, 1000, 0]], k = { skin: 4, deep: 60 }, f = locks => new Engine.Look({ kinds: { a: k, b: k }, plates: { p: { at: at(0), kind: 'b' }, q: { at: at(400), kind: 'a' } }, locks }).rows.filter(r => r.key[0] === 'seam')[1].lim, a = f({ 'a|b': { slide: [2, 5] }, 'a|a': { slide: [1, 1] } }), b = f({}); ok(Math.abs(a[1] / b[1] - 2 / 15) + Math.abs(a[2] / b[2] - 5 / 9) < 1e-9 && a[0] === b[0], 'engine: a lock of its own for two kinds'); }
 ok(far < 1e-9, `engine: ${far.toExponential(1)} away from Python`); say(`engine: ${storms} storms, at most ${far.toExponential(0)} away from Python`);
 for (const { form, mark: m } of J('tests/runs.json').forms) ok(m === mark(form), `tests/runs.json: ${form} or the engine has changed since. Run node tools/run.mjs`); ok(J('tests/runs.json').forms.length === FORMS.length, 'tests/runs.json: a form is missing');
-ok(files.filter(f => f.endsWith('.js')).every(f => existsSync(root + f)), 'files'); if (wrong.length) { console.log('\nWRONG\n' + wrong.map(w => '- ' + w).join('\n')); process.exit(1); } say('all good');
+ok(files.filter(f => f.endsWith('.js')).every(f => existsSync(root + f)), 'files'); const { say: hive, wrong: more } = await slow; say(hive); wrong.push(...more); if (wrong.length) { console.log('\nWRONG\n' + wrong.map(w => '- ' + w).join('\n')); process.exit(1); } say('all good');

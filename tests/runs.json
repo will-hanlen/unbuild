@@ -5,7 +5,7 @@
   {
    "form": "sets/hive/room.json",
    "name": "One hive room, one wall open",
-   "mark": "26a0b0d51980",
+   "mark": "a9903f6b5552",
    "worst": { "load": "presses 225", "rest": true, "share": 1.2688, "mm": 24.39 },
    "moves": 26.76,
    "runs": [
@@ -33,7 +33,7 @@
   {
    "form": "forms/box.json",
    "name": "A box of plates",
-   "mark": "84bef4bcdf93",
+   "mark": "e592916228ab",
    "worst": { "load": "snow 0", "rest": true, "share": 0.8334, "mm": 15.81 },
    "moves": 15.83,
    "runs": [
@@ -61,7 +61,7 @@
   {
    "form": "forms/shed.json",
    "name": "A shed of crossed sticks",
-   "mark": "265f07bb5073",
+   "mark": "e9f0af05497a",
    "worst": { "load": "presses 90", "rest": true, "share": 3.1854, "mm": 202.19 },
    "moves": 202.19,
    "runs": [

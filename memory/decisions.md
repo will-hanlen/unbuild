@@ -163,3 +163,9 @@ status: holds
 day: 2026-12-27
 
 The folder, the site and the address use this name.
+
+## N28 All work happens in this folder
+status: holds
+day: 2026-12-27
+
+The older project stays as it is, as an archive with its full history. Nothing in it is deleted, nothing new is made there.

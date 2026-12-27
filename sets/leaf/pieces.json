@@ -1,0 +1,9 @@
+[
+  {"name":"Wall leaf","size":"155 × 60 × 24","kg":"6","wood":"pressed flax sheet, 3.5 mm","note":"in two widths, one fits inside the other"},
+  {"name":"Knee","size":"116 on each side of the corner","kg":"9.6","wood":"pressed flax sheet, 3.5 mm","note":"bent once by 60 degrees"},
+  {"name":"End leaf","kg":"7.2","wood":"pressed flax sheet, 3.5 mm","note":"its top follows the roof"},
+  {"name":"Floor knee","kg":"4.4","wood":"pressed flax sheet, 3.5 mm","note":"bent by 90 degrees"},
+  {"name":"Floor leaf","size":"204 × 60 × 24","kg":"7.8","wood":"pressed flax sheet, 3.5 mm"},
+  {"name":"Ribbed strip","note":"in the corner of each knee, so that the wave cannot go flat"},
+  {"name":"Button","note":"a cone, 3 cm wide, turned to hold"}
+]

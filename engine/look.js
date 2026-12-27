@@ -3,11 +3,14 @@
 //   plates { name: { at: [corners in order, no inward corners], kind } }   sticks { name: { at: [p, q], kind } }   covers { name: { at: [corners] } }: cloth or light boards, they only pass their load on
 //   kinds  { kind: { skin: mm of plywood on each side, deep: mm over all, web: share of the stiffness across, along: direction of the webs } or { size: [wide, high] }, kg, floor: true for people on it and no wind }
 //   lock: what one meter of seam does, joint: what one stick joint does, foot: what a meter of foot or one stick foot does. Defaults below, each can be changed in part
+//   locks  { 'kind|kind', in the order of the alphabet: what differs in seams between these two }
 // It finds by itself where edges touch, where sticks meet, and what stands on the ground (y < 1).
 // COUNTED: bending of plates and sticks; joints with play that only then push back; storms from eight sides that press and that lift, snow all over and on one half, with safety on them; a lean of 1 in 200; sticks that buckle.
 // NOT COUNTED: plates and whole shells that buckle, holes and cuts in the wood, friction, creep, people who climb, pieces that collide, how anything is put together. Joint strengths are guesses until somebody has drawn the joint.
 import { System } from './rest.js';
 import { delaunay } from './delaunay.js';
+import { dot, sub, plus, mul, cross, len, unit, mean, triangle, turned, beam as stick } from './wood.js';
+const beam = (p, q, k) => stick(p, q, { E: ES, G: GS, ...k });
 // Every number here is explained in memory/numbers.md under the same name
 export const WOOD = { E: 8500, G: 620, NU: 0.1, ES: 11000, GS: 690, BEND: 14, PRESS: 9, SKIN: 12 }; // N/mm2: birch plywood with half its plies each way; spruce sticks: stiffness, and what bending and pressing may use; what a skin may use
 export const LOCK = { play: 0.3, pull: [15, 13.5], push: [15, 33], slide: [15, 9], out: [10, 3.2], both: true }; // kN a mm and kN, for one meter. both: grips at both skins, so the seam also bends; false: a hinge
@@ -17,35 +20,9 @@ export const WEATHER = { Q: 0.7, OWN: 0.35, SNOW: 1.2 }; // kN/m2 without safety
 export const CP = [[0, 1], [20, 0.7], [40, -0.1], [75, -1.1], [100, -0.7], [120, -0.5], [180, -0.5]]; // wind pressure on a wall, by degrees away from the wind: that of a round drum
 const { E, G, NU, ES, GS, BEND, PRESS, SKIN } = WOOD, { Q, OWN, SNOW } = WEATHER, { PI, abs, atan2, ceil, cos, hypot, max, min, sin, sqrt } = Math;
 export const LOADS = [0, 45, 90, 135, 180, 225, 270, 315].flatMap(w => [`presses ${w}`, `lifts ${w}`]).concat('snow 0', 'half 0', 'half 90');
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], plus = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => hypot(a[0], a[1], a[2]), unit = a => mul(a, 1 / len(a)), mean = l => mul(l.reduce((s, p) => plus(s, p), [0, 0, 0]), 1 / l.length);
 const even = v => { const r = Math.round(v); return abs(v % 1) === 0.5 && r % 2 ? r - 1 : r; }; // halves go to the even number, as in Python
 export const cp = t => { const a = abs((((t * 180 / PI + 180) % 360) + 360) % 360 - 180); let k = 1; while (k < CP.length - 1 && a > CP[k][0]) k++; const [x, y] = CP[k - 1], [u, v] = CP[k]; return y + (v - y) * min(1, max(0, (a - x) / (u - x))); };
 const normal = q => { let n = [0, 0, 0]; const c = q[0]; for (let k = 1; k + 1 < q.length; k++) n = plus(n, cross(sub(q[k], c), sub(q[k + 1], c))); return unit(n); };
-// A flat triangle that stretches (constant strain) and bends (DKT). x: three corners in its plane, C and D: stretching and bending already turned to the grain. -> 18 x 18, area, strains from the moves
-function triangle(x, C, D) {
-  const [[x1, y1], [x2, y2], [x3, y3]] = x, A2 = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1), A = A2 / 2, K = new Float64Array(324), b = [(y2 - y3) / A2, (y3 - y1) / A2, (y1 - y2) / A2], c = [(x3 - x2) / A2, (x1 - x3) / A2, (x2 - x1) / A2];
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const Bi = [[b[i], 0, c[i]], [0, c[i], b[i]]], Bj = [[b[j], 0, c[j]], [0, c[j], b[j]]]; for (let r = 0; r < 2; r++) for (let s = 0; s < 2; s++) { let t = 0; for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) t += Bi[r][p] * C[p][q] * Bj[s][q]; K[(6 * i + r) * 18 + 6 * j + s] = A * t; } }
-  const d = [[x2 - x3, y2 - y3], [x3 - x1, y3 - y1], [x1 - x2, y1 - y2]], L = d.map(([u, v]) => u * u + v * v), [P4, P5, P6] = d.map((v, k) => -6 * v[0] / L[k]), [t4, t5, t6] = d.map((v, k) => -6 * v[1] / L[k]), [q4, q5, q6] = d.map((v, k) => 3 * v[0] * v[1] / L[k]), [r4, r5, r6] = d.map((v, k) => 3 * v[1] ** 2 / L[k]), [x31, y31] = d[1], [x12, y12] = d[2], Kb = new Float64Array(81);
-  for (const [s, m] of [[0.5, 0], [0.5, 0.5], [0, 0.5]]) {
-    const a = 1 - 2 * s, e = 1 - 2 * m;
-    const Hxs = [P6*a+(P5-P6)*m, q6*a-(q5+q6)*m, -4+6*(s+m)+r6*a-m*(r5+r6), -P6*a+m*(P4+P6), q6*a-m*(q6-q4), -2+6*s+r6*a+m*(r4-r6), -m*(P5+P4), m*(q4-q5), -m*(r5-r4)];
-    const Hys = [t6*a+m*(t5-t6), 1+r6*a-m*(r5+r6), -q6*a+m*(q5+q6), -t6*a+m*(t4+t6), -1+r6*a+m*(r4-r6), -q6*a-m*(q4-q6), -m*(t4+t5), m*(r4-r5), -m*(q4-q5)];
-    const Hxn = [-P5*e-s*(P6-P5), q5*e-s*(q5+q6), -4+6*(s+m)+r5*e-s*(r5+r6), s*(P4+P6), s*(q4-q6), -s*(r6-r4), P5*e-s*(P4+P5), q5*e+s*(q4-q5), -2+6*m+r5*e+s*(r4-r5)];
-    const Hyn = [-t5*e-s*(t6-t5), 1+r5*e-s*(r5+r6), -q5*e+s*(q5+q6), s*(t4+t6), s*(r4-r6), -s*(q4-q6), t5*e-s*(t4+t5), -1+r5*e+s*(r4-r5), -q5*e-s*(q4-q5)];
-    const B = [Hxs.map((h, k) => (y31 * h + y12 * Hxn[k]) / A2), Hys.map((h, k) => (-x31 * h - x12 * Hyn[k]) / A2), Hxs.map((h, k) => (-x31 * h - x12 * Hxn[k] + y31 * Hys[k] + y12 * Hyn[k]) / A2)], DB = D.map(r => B[0].map((_, k) => r[0] * B[0][k] + r[1] * B[1][k] + r[2] * B[2][k]));
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) Kb[9 * i + j] += A / 3 * (B[0][i] * DB[0][j] + B[1][i] * DB[1][j] + B[2][i] * DB[2][j]);
-  }
-  const w = k => 6 * (k / 3 | 0) + 2 + k % 3; let trace = 0; for (let i = 0; i < 9; i++) { trace += Kb[10 * i]; for (let j = 0; j < 9; j++) K[w(i) * 18 + w(j)] += Kb[9 * i + j]; } for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) K[(6 * i + 5) * 18 + 6 * j + 5] += 1e-3 * trace / 9 * (i === j ? 1 : -0.5);
-  return { K, A, b, c };
-}
-// K in the axes R (three rows) to the axes of the world, three ways at a time
-function turned(K, m, R) { const T = new Float64Array(m * m), O = new Float64Array(m * m); for (let i = 0; i < m; i++) for (let j = 0; j < m; j += 3) for (let s = 0; s < 3; s++) T[i * m + j + s] = K[i * m + j] * R[0][s] + K[i * m + j + 1] * R[1][s] + K[i * m + j + 2] * R[2][s]; for (let i = 0; i < m; i += 3) for (let j = 0; j < m; j++) for (let s = 0; s < 3; s++) O[(i + s) * m + j] = R[0][s] * T[i * m + j] + R[1][s] * T[(i + 1) * m + j] + R[2][s] * T[(i + 2) * m + j]; return O; }
-function beam(p, q, k) {
-  const d = sub(q, p), L = len(d), x = mul(d, 1 / L), y = unit(cross(abs(x[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], x)), R = [x, y, cross(x, y)], K = new Float64Array(144), [b, h] = k.size, lo = min(b, h), hi = max(b, h), Es = k.E ?? ES; // y lies flat: turning about it bends the height
-  for (const [a, v] of [[0, Es * b * h / L], [3, (k.G ?? GS) * 0.2 * hi * lo ** 3 / L]]) { K[a * 13] += v; K[(a + 6) * 13] += v; K[a * 12 + a + 6] -= v; K[(a + 6) * 12 + a] -= v; }
-  for (const [v, t, s, I] of [[1, 5, 1, h * b ** 3 / 12], [2, 4, -1, b * h ** 3 / 12]]) { const w = [v, t, v + 6, t + 6], M = [[12, s * 6 * L, -12, s * 6 * L], [s * 6 * L, 4 * L * L, -s * 6 * L, 2 * L * L], [-12, -s * 6 * L, 12, -s * 6 * L], [s * 6 * L, 2 * L * L, -s * 6 * L, 4 * L * L]]; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) K[w[i] * 12 + w[j]] += Es * I / L ** 3 * M[i][j]; }
-  return { local: K, K: turned(K, 12, R), R, L };
-}
 // where two straight lines come closest: parts of the way along both, distance
 function near(p, q, r, s) { const d1 = sub(q, p), d2 = sub(s, r), w = sub(p, r), a = dot(d1, d1), e = dot(d2, d2), f = dot(d2, w), c = dot(d1, w), b = dot(d1, d2), m = a * e - b * b, clip = v => min(1, max(0, v)); let u = m > 1e-9 * a * e ? clip((b * f - c * e) / m) : 0; const v = clip((b * u + f) / e); u = clip((b * v - c) / a); return [u, v, len(sub(plus(p, d1, u), plus(r, d2, v)))]; }
 
@@ -88,11 +65,11 @@ export class Look {
     return [[n[a], sign, sub(x, X[a])]];
   }
   seams() {
-    const { fine, foot: F, lock: K } = this, list = Object.entries(this.P).flatMap(([i, v]) => v.edges.map(([p, q]) => ({ i, p, q }))), tol = this.form.near ?? 1, two = (d, m) => [d[0] * 1e3 * m, d[1] * 1e3 * m], shift = (l, z) => l.map(([n, w, r]) => [n, w, plus(r, z)]); this.length = {};
+    const { fine, foot: F } = this, list = Object.entries(this.P).flatMap(([i, v]) => v.edges.map(([p, q]) => ({ i, p, q }))), tol = this.form.near ?? 1, two = (d, m) => [d[0] * 1e3 * m, d[1] * 1e3 * m], shift = (l, z) => l.map(([n, w, r]) => [n, w, plus(r, z)]); this.length = {};
     list.forEach(({ i, p, q }, a) => { const u = unit(sub(q, p)), L = len(sub(q, p)), v = this.P[i], H = v.k.deep / 2;
       if (max(p[1], q[1]) < 1) { const m = max(1, even(L / fine)), g = L / 1e3 / m / 2, dn = two(F.down, g), up = two(F.up, g), sd = two(F.side, g); for (let h = 0; h < m; h++) for (const z of [-H, H]) { const e = shift(this.hang(i, plus(p, sub(q, p), (h + 0.5) / m), 1), mul(v.n, z)), key = ['foot', i, 'ground', a, h]; this.row(e, [0, 1, 0], [F.play, ...up, 0, ...dn], key); this.row(e, [1, 0, 0], [F.play, ...sd, F.play, ...sd], key); this.row(e, [0, 0, 1], [F.play, ...sd, F.play, ...sd], key); } return; }
       for (let b = a + 1; b < list.length; b++) { const { i: j, p: r, q: t } = list[b]; if (i === j || [0, 1, 2].some(k => min(r[k], t[k]) > max(p[k], q[k]) + tol || max(r[k], t[k]) < min(p[k], q[k]) - tol) || abs(dot(unit(sub(t, r)), u)) < 1 - 1e-4 || len(cross(sub(r, p), u)) > tol) continue;
-        const x0 = dot(sub(r, p), u), x1 = dot(sub(t, p), u), lo = max(0, min(x0, x1)), hi = min(L, max(x0, x1)); if (hi - lo < 20) continue; const w = this.P[j], nb = dot(w.n, v.n) >= -0.2 ? w.n : mul(w.n, -1), nm = unit(plus(v.n, nb)), h_ = K.both ? min(H, w.k.deep / 2) : 0; let o = cross(u, nm); if (dot(o, sub(w.c, v.c)) <= 0) o = mul(o, -1);
+        const x0 = dot(sub(r, p), u), x1 = dot(sub(t, p), u), lo = max(0, min(x0, x1)), hi = min(L, max(x0, x1)); if (hi - lo < 20) continue; const w = this.P[j], K = { ...this.lock, ...this.form.locks?.[[v.kind ?? '', w.kind ?? ''].sort().join('|')] }, nb = dot(w.n, v.n) >= -0.2 ? w.n : mul(w.n, -1), nm = unit(plus(v.n, nb)), h_ = K.both ? min(H, w.k.deep / 2) : 0; let o = cross(u, nm); if (dot(o, sub(w.c, v.c)) <= 0) o = mul(o, -1);
         const m = max(1, even((hi - lo) / fine)), zs = K.both ? [-h_, h_] : [0], name = [v.kind ?? '', w.kind ?? ''].sort().join(' | '), g = (hi - lo) / 1e3 / m / zs.length, push = two(K.push, g), pull = two(K.pull, g), sl = two(K.slide, g), ou = two(K.out, g), y = K.play; this.length[name] = (this.length[name] ?? 0) + (hi - lo) / 1e3; // a goes toward b: pressed
         for (let h = 0; h < m; h++) for (const z of zs) { const x = plus(p, u, lo + (hi - lo) * (h + 0.5) / m), e = shift([...this.hang(i, x, 1), ...this.hang(j, x, -1)], mul(nm, z)), key = ['seam', i, j, b, h + (z > 0 ? '+' : '-')]; this.row(e, o, [y, ...push, y, ...pull], key); this.row(e, u, [y, ...sl, y, ...sl], key); this.row(e, nm, [y, ...ou, y, ...ou], key); } } });
   }

@@ -14,6 +14,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Research |
 | `sources.md` | what others built, L.. and P-.. | Research |
 | `numbers.md` | every number the engine uses, and where it comes from, E.. | The engine |
+| `trust.md` | experiments by others that we calculated, T.. | The engine |
 
 ## An entry
 

@@ -3,6 +3,10 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The detailed test of the hive now runs in the browser. It gives the same numbers as before, to less than a millionth of a millimeter.
+- mistake: A list of hive tests said the lever pulls with 4.7 kN, but 4.0 was calculated. With 4.7 the numbers change little, and nothing that passed now fails, or the other way round.
+- mistake: Rounding decided some joints in the old quick look, so the same room came out at 93% or 95%. Now a fixed rule decides.
+- dead end: [Palm leaf](#set/leaf). Strong enough for one room, but too soft to change.
 - step: We started looking for a second set of pieces, this time beginning with an idea from nature.
 - mistake: We checked every piece of the hive. The beam had the wrong size, some parts were drawn as plain boxes, and three small parts were missing. All are corrected.
 - step: Testing one room in one storm now takes 13 seconds instead of five minutes.

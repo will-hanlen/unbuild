@@ -1,0 +1,3 @@
+#!/bin/sh
+# Publishes every commit on main, if an address is set: git config unbuild.to host:path/unbuild. Turn on with: git config core.hooksPath tools/hooks
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE; [ "$(git symbolic-ref --short -q HEAD)" = main ] && [ -n "$(git config unbuild.to)" ] && sh tools/publish.sh; exit 0

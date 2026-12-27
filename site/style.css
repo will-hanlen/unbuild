@@ -83,3 +83,5 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   .wall { grid-template-columns: 1fr 1fr; gap: 24px 14px } .stage-grid, .test { grid-template-columns: 1fr; height: auto } .stage-grid .picture { height: 62vh } .wide .picture { aspect-ratio: 4 / 3 } .in { padding-left: 0 }
   body.stage main { overflow: visible }
 }
+.again { min-height: 30px; padding: 2px 8px; font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap }

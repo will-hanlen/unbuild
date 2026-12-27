@@ -47,6 +47,13 @@ export function shaped(name, color, solids, move, whole) {
 }
 const UP = new T.Vector3(0, 1, 0), far = (p, turn, f) => { const o = V(f.o[0], 0, f.o[1]); p.sub(o).applyAxisAngle(UP, f.r).add(o).add(V(...f.d)); return new T.Quaternion().setFromAxisAngle(UP, f.r).multiply(turn); };
 function solid(name, m, at, go, when = [0, 1]) { m.position.copy(at).multiplyScalar(M); G.add(m); if (name) { m.geometry.computeBoundingBox(); const p = m.geometry.attributes.position, i = m.geometry.type === 'TubeGeometry' ? Math.floor(p.count / 2) : -1; m.userData.spots = [{ name, at: i < 0 ? [0, 0, 0] : [p.getX(i), p.getY(i), p.getZ(i)], away: [0, 0, 0], r: 6 }]; } things.push({ m, at: at.clone(), go: go && V(...go), when }); }
+// a thin sheet bent into flat parts, each with its corners
+export function sheet(name, color, parts, thick, { go, when = [0, 1] } = {}) {
+  color = tint(name, color); note(name, color); const all = parts.flat(), mid = all.reduce((s, p) => s.add(V(...p)), V()).divideScalar(all.length), v = [], tri = (...t) => t.forEach(p => v.push(p.x * M, p.y * M, p.z * M));
+  for (const q of parts) { const P = q.map(p => V(...p).sub(mid)); for (let i = 1; i + 1 < P.length; i++) tri(P[0], P[i], P[i + 1]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+  const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.add(new T.LineSegments(edges(g, 50), line)); solid(name, m, mid, go, when);
+}
 export function band(name, points, r = 0.02, { go, when, closed = false, color = LOCK } = {}) { color = tint(name, color); note(name, color); solid(name, new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => V(...p).multiplyScalar(M)), closed, 'centripetal'), points.length * 4, r * M, 8, closed), mat(color)), V(), go, when); }
 export const people = (...P) => P.forEach(([x, z, y = 0]) => person(x * M, z * M, y * M));
 // a view for the stage. look: [from which side, how high], in degrees. draw: builds the sketch

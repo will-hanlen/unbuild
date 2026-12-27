@@ -7,7 +7,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 ## Start
 1. Read `memory/now.md`, then `memory/decisions.md`. `memory/README.md` explains the other files.
 2. `python3 -m http.server 8000`, then open `http://localhost:8000`. Any plain web server will do. Opening `index.html` by double click does not work in every browser.
-3. `node tools/check.mjs` must pass before you commit and before you publish.
+3. `node tools/check.mjs` must pass before you commit to `main`.
 
 ## Where things are
 | | |
@@ -15,20 +15,22 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `memory/` | what we know: goals, constraints, decisions, findings, questions, log, ideas, sources, numbers |
 | `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order in the menu |
 | `forms/`, `sets/*/room.json` | buildings the engine can calculate. The site draws the same file |
-| `engine/` | the strength test. `look.js` is the quick look, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part |
+| `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part |
 | `draw/` | how drawings are made and put on the screen |
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built |
-| `tests/` | `python.json`: answers of the older Python program, the engine must match them. `runs.json`: results shown on the site |
-| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
+| `tests/` | `python.json`: answers of the older Python program, the engine must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
+| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
 
 ## Common jobs
 - **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more.
 - **Is an idea any good?** Write a form like `forms/shed.json` and look at it: `new Look(form, { wasm }).run('presses 0')`. The head of `engine/look.js` lists what is counted and what is not. Add the form to `tools/mark.mjs` and `site/test.js` when it is worth keeping.
-- **You changed the engine or a form:** `node tools/run.mjs`, then the check. It fails while results are older than what made them.
+- **A detailed test:** `sets/hive/strength.js` turns a building into plates, joints and loads, `engine/detail.js` calculates it. What is tested stands in `sets/hive/runs.json`. Try one: `node tools/hive.mjs into`. For another set, copy the pattern.
+- **You changed the engine or a form:** `node tools/run.mjs` (a quarter of a minute). `engine/` or the hive's test: also `node tools/hive.mjs` (three minutes). Then the check. It fails while results are older than what made them.
 - **You changed `engine/numbers.c`:** `sh tools/numbers.sh`, needs zig. Without zig, the engine also runs on `numbers.js`, three times slower.
 - **You learned something:** one entry in `memory/findings.md`, one line in `memory/log.md`. Dead ends too. Nothing is quietly rewritten: mark the old entry `replaced by`.
-- **Publish:** `sh tools/publish.sh host:path/unbuild`. It checks first and copies only what is committed. Ask the owner where.
+- **Publish:** where `git config unbuild.to` is set, every commit on `main` is checked and published by itself (`tools/hooks`). Look for "published". If the check fails, the old site stays. Work on a branch as long as something is half done.
+- **Several at once:** each session works in its own worktree and branch, `git worktree add ../unbuild-name -b name`, and merges into `main` in small steps.
 - **End of a session:** rewrite `memory/now.md`.
 
 ## Rules
