@@ -1,6 +1,6 @@
 {
   "overview": "Research on radically modular building systems. We are searching for a small set of wooden pieces that can become almost any building.",
-  "organismic-architecture": "An essay about buildings made of small pieces that can be renewed, moved and added to, so that a house or a town can change the way a living thing does.",
+  "vision": "An essay about buildings made of small pieces that can be renewed, moved and added to, so that a house or a town can change the way a living thing does.",
   "sets": "All our sets of wooden building pieces, sorted into structure, weathering, interior and gardening, with drawings you can turn and take apart.",
   "findings": "What we have learned so far about light wooden pieces that lock together into buildings: what holds in a storm, what fails, and why.",
   "engine": "How we simulate a building made of wooden pieces under storm and snow, and find which piece breaks first. You can run the simulation in your browser.",

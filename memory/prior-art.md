@@ -234,7 +234,7 @@ cropped: yes
 
 The main shrine at Ise in Japan is rebuilt every twenty years on an empty plot next to the old one. This has been going on, with some breaks, for more than a thousand years. The photograph from 1953 shows both buildings, with the new one above and the old one below.
 
-We took: A building can last for a very long time if its parts keep being renewed. This idea is central to our essay on [organismic architecture](#organismic-architecture).
+We took: A building can last for a very long time if its parts keep being renewed. This idea is central to our essay on [organismic architecture](#vision).
 
 We do not copy: At Ise the whole building is replaced at once. We want people to be able to replace one worn piece at a time and leave the rest alone.
 
@@ -268,7 +268,7 @@ from: https://commons.wikimedia.org/wiki/File:ChristopherAlexander2012.jpg
 
 Christopher Alexander was an architect who wrote about what makes places feel alive, from whole towns down to doors and window seats. Alexander believed that the people who use a place should help to shape it, in small steps, and that every repair should improve the whole. These ideas also influenced software. The person who made the first wiki has said that it was directly inspired by Alexander's work.
 
-We took: Buildings should be able to change in small steps, and the people who live in them should decide how. Our essay on [organismic architecture](#organismic-architecture) builds on this.
+We took: Buildings should be able to change in small steps, and the people who live in them should decide how. Our essay on [organismic architecture](#vision) builds on this.
 
 We do not copy: Alexander was critical of ready-made parts, because in nature every part is shaped by its place. We are designing ready-made parts, so this criticism applies to us. We discuss it in the essay, and we have only part of an answer.
 
