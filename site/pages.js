@@ -13,15 +13,11 @@ async function linker(...letters) { const by = new Map(); for (const f of new Se
 const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
 async function overview() {
-  const S = await sets(), hive = S[0], goals = await text('memory/goals.md'), t = tally(await json('sets/hive/runs.json')), [, f, shows, words] = (await text('memory/organism.md')).match(/^picture: (\S+) \| (.+) \| (.+)$/m);
+  const S = await sets(), runs = await RUNS(), n = tally(runs.hive), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n'), count = { sets: S.length, tried: S.filter(s => runs[s.id]).length, passed: n.ok, tests: n.all }, soft = t => `<span class="soft">${t}</span>`;
   return `<h1>Unbuild</h1><p class="lead">Research on modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
-  <div class="pair">${still(picture(f), shows, words)}</div>
-  <h2>What the pieces are for</h2>${html(goals.slice(goals.indexOf('\n- ') + 1).trim())}
-  <h2>Explorations</h2><p>A building has layers, as a body has skin, bones and organs. We look for a set of pieces for each.</p>
-  <div class="wall">${LAYERS.map(([id, name, , does]) => { const s = S.find(s => layer(s) === id); return s ? tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, name, `<span class="soft">${does}</span>`) : ''; }).join('')}</div>
-  <p style="margin-top:24px"><a href="#sets">See all ${S.length} sets</a></p>
-  <h2>Where we stand</h2><p>Nobody has built any of this yet, and no set meets all our <a href="#constraints">constraints</a>. The best tested is <a href="#set/hive">the hive</a>: it passes ${t.ok} of ${t.all} tests. We <a href="#engine">test on a computer</a>, in storms and snow, write down <a href="#findings">what we learned</a>, and decide <a href="#next">what to try next</a>.</p>`;
+  <div class="abstract">${html(words.replace(/\{(\w+)\}/g, (_, k) => count[k]))}</div>
+  <div class="wall doors"><a class="tile" href="#organismic-architecture"><div class="picture"><img src="${picture('site/dream.jpg')}" alt="" width="2000" height="1250"></div><figcaption><b>Organismic architecture</b>${soft('The vision, in an essay and one imagined picture.')}</figcaption></a>${LAYERS.map(([id, name, , does]) => { const s = S.find(s => layer(s) === id); return s ? tile(`${s.id}/${top(s)[0]}`, `#set/${s.id}`, name, soft(does)) : ''; }).join('')}${tile('barnacle/cones', '#next', 'What we try next', soft('The plan, and the questions it should answer.'))}${tile('others/yurt', '#research', 'What others built', soft('Real buildings, and what we take from them.'))}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {

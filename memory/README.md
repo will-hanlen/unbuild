@@ -5,7 +5,8 @@ Everything the project knows, in plain text. The site shows most of these files,
 | File | What | Shown on the site |
 |---|---|---|
 | `now.md` | what is being worked on, and what comes next. Read this first, rewrite it at the end of a session | no |
-| `goals.md` | what people should be able to do | Overview |
+| `overview.md` | the text of the front page, a long abstract | Overview |
+| `goals.md` | what people should be able to do | no |
 | `constraints.md` | what every set must meet, C.. | Constraints |
 | `organism.md` | the long aim: a building that is renewed like a body. A line `drawing: set/view` puts that drawing there, a line `picture: site/dream.jpg \| what it shows, for people who cannot see it \| caption` an image of 2000 × 1250 points | Organismic architecture |
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
