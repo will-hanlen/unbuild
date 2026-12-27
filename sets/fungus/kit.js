@@ -11,7 +11,7 @@ const cache = {}, geo = new Proxy(cache, { get: (c, n) => (c[n] ??= HOUSE[n] ? H
 // which way the length, the width and the thickness of a piece point
 const turn = (x, y, z) => new T.Matrix4().makeBasis(V(...x), V(...y), V(...z)), FLAT = turn([1, 0, 0], [0, 1, 0], [0, 0, 1]), STANDS = turn([0, 1, 0], [0, 0, 1], [1, 0, 0]), REACHES = turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]), FACES = turn([1, 0, 0], [0, 0, 1], [0, -1, 0]), BACKS = turn([1, 0, 0], [0, 0, -1], [0, 1, 0]), TURNED = turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]);
 // a set that shares these holes brings its own pieces: more planks { length: name }, and more shapes { id: [name, color, () => shape] }
-export const more = (list, planks = {}, shapes = {}) => { for (const p of list) by[p.name] ??= p; Object.assign(PLANK, planks); Object.assign(HOUSE, shapes); };
+export const more = (list, planks = {}, shapes = {}) => { for (const p of list) { const was = by[p.name]; if (was && JSON.stringify(was.draw) !== JSON.stringify(p.draw)) throw new Error(`two different pieces are called ${p.name}`); by[p.name] ??= p; } Object.assign(PLANK, planks); Object.assign(HOUSE, shapes); };
 export const WALL = { back: (x, z) => FLAT.clone().setPosition(x, 0, z), left: (x, z) => turn([0, 0, -1], [0, 1, 0], [1, 0, 0]).setPosition(x, 0, z), right: (x, z) => turn([0, 0, 1], [0, 1, 0], [-1, 0, 0]).setPosition(x, 0, z), front: (x, z) => turn([-1, 0, 0], [0, 1, 0], [0, 0, -1]).setPosition(x, 0, z) };
 export class Kit {
   constructor() { this.list = []; this.go = undefined; this.wall(FLAT); }

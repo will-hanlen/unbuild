@@ -11,14 +11,14 @@ export const rooms = {
     k.lid(N, 2402);
     SIDES.forEach((at, s) => { const d = OUT[s], low = s % 2 ? FIRST : FIRST - 80, win = s === 0 ? [[4, 8]] : s === 1 ? [[1, 2], [3, 6]] : [];
       k.go = undefined; k.wall(at); each(N, i => { if (!(s === 0 && i > 3 && i < 7) && !win.some(w => w[1] === i)) k.put('strip', I, OUTSIDE + 400 * i + 2, 0, -80); });
-      k.go = off(d, 700, 0.35, 0.65); each(B, b => each(2, r => { if (!(s === 0 && door.includes(b)) && !win.some(w => w[0] === b)) k.fat(b, 60 + 1370 * r, b === B - 1 ? 'Slim mat' : 'Mat'); else if (win.some(w => w[0] === b) && r === 0) k.fat(b, 60); }));
+      k.go = off(d, 700, 0.35, 0.65); each(B, b => each(2, r => { if (!(s === 0 && door.includes(b)) && !win.some(w => w[0] === b)) k.fat(b, 60 + 1370 * r, b === B - 1 ? 'Slim insulation' : 'Insulation'); else if (win.some(w => w[0] === b) && r === 0) k.fat(b, 60); }));
       k.go = off(d, 1100, 0.2, 0.55); each(B + 1, i => { if (!(s === 0 && i === 3)) k.ribs(i, i); });
       k.go = off(d, 1700, 0, 0.45); each(B, b => { const w = win.find(w => w[0] === b); each(5, c => { if (s === 0 && door.includes(b) && c < 4) return; k.scale(b, low + STEP * c, FACE, false, w && c > 1 && c < 4 ? 'Glass scale' : 'Scale'); }); });
       if (s === 0) for (const b of door) k.put('Hood', I, b * 800 + 5, 1900, 262);
       each(2, r => k.corner(4866, 110 + 1290 * r, 373)); });
     // the roof: two slopes, each on ribs that lie on posts
     k.wall(SIDES[0]); [0, 2].forEach(side => { k.wall(SIDES[side]);
-      k.go = up(500, 0.35, 0.65); each(B, b => each(side ? 1 : 2, r => k.put(b === B - 1 ? 'Slim mat' : 'Mat', new T.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)), b * 800 + 13, 2802, -1370 * r - (side ? 180 : 110))));
+      k.go = up(500, 0.35, 0.65); each(B, b => each(side ? 1 : 2, r => k.put(b === B - 1 ? 'Slim insulation' : 'Insulation', new T.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)), b * 800 + 13, 2802, -1370 * r - (side ? 180 : 110))));
       each(B, i => { for (const [z, L] of [[-780, 480], [-1548, 800]]) k.plank(i, 0, z, 2800, L); }, 1);
       k.slope(I, () => { k.go = up(950, 0.2, 0.55); k.ribs(0, B, { rib: 0, stones: false }); k.go = up(1700, 0, 0.45); each(B, b => each(6, c => k.scale(b, -240 + STEP * c, 0))); each(3, r => k.corner(4866 + r * 27, -300 + 960 * r, 273 + 34, { roof: 1, lean: 0.027 }).corner(OUTSIDE - 397 - r * 27, -300 + 960 * r, 273 + 34, { roof: -1, lean: 0.027 })); }); });
     k.wall(SIDES[0]); k.go = up(1900, 0, 0.45); each(B + 1, b => k.put('Ridge cap', new T.Matrix4().makeBasis(V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)).multiply(new T.Matrix4().makeRotationX(-0.031)), b * 800 + 420 + OUTSIDE, 3948, -S / 2 - 225));

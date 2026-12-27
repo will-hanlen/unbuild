@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- mistake: The insulation of the [pine cone](#set/pinecone) was drawn as a thin reed mat for a few hours, because two different pieces had the same name. The program now stops when that happens.
 - step: A second set for the skin, [Bat wing](#set/batwing): sheets of cloth, stretched between ribs with wooden wedges. Sums by hand. It is lighter than the pine cone and has fewer seams, but it does not last as long.
 - mistake: In the first drawing of the [bat wing](#set/batwing) the ends of the rafters stood in the cloth of the wall, and the eave was open to rain above every rib. A check for overlaps that includes slanted pieces found it.
 - dead end: Staying under 1.4 times the cloth for every building with the [bat wing](#set/batwing). One room and two storeys do, rooms of different heights and the taller cuttlebone do not.
