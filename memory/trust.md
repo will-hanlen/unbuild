@@ -36,7 +36,8 @@ verdict: poor
 read: [Yang and others, 2021](https://bioresources.cnr.ncsu.edu/wp-content/uploads/2021/07/BioRes_16_3_6135_Yang_XC_Seismic_Perform_Chinese_Traditional_Timber_Frames_19015-1.pdf)
 
 | Movement | up to three times too soft |
-| Known before | the real stiffness |
+
+A weaker check: we knew the real stiffness before we calculated.
 
 ## T06 A post on a short peg
 verdict: poor
@@ -44,4 +45,5 @@ read: [Sakata and others, 2012](https://www.iitk.ac.in/nicee/wcee/article/WCEE20
 
 | Strength | about a third of the real one |
 | Way it fails | the wrong piece broke first |
-| Known before | how it failed |
+
+A weaker check: we knew how the real post failed before we calculated.

@@ -72,7 +72,7 @@ async function findings() {
 // the plan, and the open questions, each with the part of the plan that works on it
 async function next() {
   const [W, Q, S, runs] = await Promise.all([memory('plan'), memory('questions'), sets(), RUNS()]), to = await linker('F', 'Q', 'C'), E = W.entries.filter(holds);
-  return `<h1>Roadmap</h1><p>"Done when" is set before we start.</p>
+  return `<h1>Roadmap</h1>
   ${Object.entries(W.parts).map(([p, about]) => `<h2>${p}</h2>${html(about, to)}<div class="table"><table>${E.filter(e => e.part === p).map(e => { const [what, done] = said(e.body, runs).split('\n\nEnough when: '); return `<tr><td><h3>${e.title}</h3>${html(what, to)}<div class="soft">${html('**Done when** ' + done, to)}</div></td></tr>`; }).join('')}</table></div>`).join('')}
   <h2>Open questions</h2><div class="hands">${Q.entries.filter(holds).map(q => { const by = E.filter(e => e.meta.answers?.split(', ').includes(q.id)); return `<div><h3>${q.title}</h3>${html(q.body, to)}${by.length ? `<p class="soft">Roadmap: ${by.map(e => e.title).join('; ')}.</p>` : ''}</div>`; }).join('')}</div><p style="margin-top:20px">Questions of each set: ${S.filter(s => s.parts['Open questions']).map(s => `<a href="#set/${s.id}">${s.name}</a>`).join(', ')}.</p>`;
 }
