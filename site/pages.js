@@ -13,18 +13,16 @@ const PLACE = { F: 'findings', Q: 'roadmap', W: 'roadmap', C: 'constraints', D: 
 async function linker(...letters) { const by = new Map(); for (const f of new Set(letters.map(l => FILES[l]))) for (const e of (await memory(f)).entries) for (const id of [e.id, ...(e.meta.also?.split(', ') ?? [])]) by.set(id, e); return id => [`#${PLACE[id[0]]}`, by.get(id)?.title ?? id]; }
 const HOW = { calculated: ['ok', 'Calculated'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
-// the building in the live simulation on the front page: the largest that stands in all weather
-const BEST = 'sets/cuttlebone/form.js#three';
-// the drawings at the end of the front page. The first is large
-const SHOWN = ['hive/hill', 'sewn/court', 'fungus/evening', 'weave/hall', 'pinecone/house', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street'];
+// the drawings at the end of the front page
+const SHOWN = ['sewn/court', 'fungus/evening', 'weave/hall', 'pinecone/house', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street'];
 async function overview() {
-  const all = Object.values((await json('tests/best.json')).runs); if (all.some(r => !r.rest || r.share > 1)) throw new Error('the building on the front page no longer stands in every weather');
-  const S = await sets(), runs = await RUNS(), n = tally(runs.hive), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n'), count = { sets: S.length, tried: S.filter(s => runs[s.id]).length, passed: n.ok, tests: n.all };
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, v, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); };
+  const S = await sets(), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n').replace('{sets}', S.length);
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p><p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
-  <section class="best"><h2>Our best simulation so far</h2><p>Three rooms made of <a href="#set/cuttlebone">cuttlebone</a> pieces stand in a storm. With tight joints they stand in all ${all.length} kinds of storm and snow we calculated and use at most ${Math.round(100 * Math.max(...all.map(r => r.share)))}% of their strength. In ${all.filter(r => r.moves > 20).length} of them they move a little more than the 20 mm we allow, up to ${Math.max(...all.map(r => r.moves)).toFixed(0)} mm. Change the weather and the direction it comes from, or take a piece out to see what happens.</p><div id="test" data-form="${BEST}"></div></section>
-  <div class="abstract">${html(words.replace(/\{(\w+)\}/g, (_, k) => count[k]))}</div>
-  <h2>Some of what we have drawn</h2><p>These are sketches of what the pieces could become. You can turn each one, and those with a slider also come apart.</p><div class="pair">${(await Promise.all(SHOWN.map(async (at, i) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, v, { wide: !i, more: ` <a href="#set/${id}">See the set</a>` }); }))).join('')}</div>`;
+  <div class="hero">${await show('hive/hill', true)}</div>
+  <div class="abstract">${html(words)}</div>
+  <h2>More drawings</h2><div class="pair">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {

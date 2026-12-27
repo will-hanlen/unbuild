@@ -689,16 +689,6 @@ cropped: edges of the photograph or scan
 
 A huge, shining balloon fills a dark hangar, and the people and the car below it look like toys. Its skin is a very thin film, pulled smooth by nothing but the air inside.
 
-## Bridge of ropes near Penipe
-file: site/moodboard/rope-bridge.webp 1100 × 632 #aba27f
-who: after Alexander von Humboldt
-when: 1814
-from: https://commons.wikimedia.org/wiki/File:Researches_concerning_the_institutions_and_monuments_of_the_ancient_inhabitants_of_America_(Plate_13)_(8113271832).jpg
-license: Public domain
-cropped: edges of the photograph or scan
-
-A bridge of ropes over a river in the Andes. It hangs in one long, low curve between wooden posts on both banks, and the path across it follows the ropes.
-
 ## Painters on the cables of the Brooklyn Bridge
 file: site/moodboard/bridge-painters.webp 900 × 816 #cecece
 who: Eugene de Salignac
