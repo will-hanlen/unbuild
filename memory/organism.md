@@ -32,7 +32,7 @@ If every piece has a way out, a building can even do something that the body can
 
 ## Participation
 
-Pieces that come apart only make change possible. Somebody still has to want the change and carry it out, and this is why participation is the central idea here. By participation we mean that the people who use a building take part in making and changing it for as long as it stands. It is their taking part that makes the building alive.
+Pieces that come apart only make change possible. Somebody still has to want the change and carry it out, and this is why participation is the central idea here. By participation we mean that the people who use a building take part in making and changing it for as long as it stands. Without them it is only a kit of parts that happens to be standing.
 
 In most buildings people have no such part. The decisions were made before they arrived, and if a window is in the wrong place, it stays there. After a while they stop noticing it, because nothing would follow from noticing. In a building that can be changed, it is worth observing that the morning sun misses the table, or that people always stop to talk at the same corner. Somebody may put a bench there, and later somebody else may plant a vine to shade it. A designer could hardly have planned that corner in advance, because it depends on things that people only learn by using the place. They also come to care for it, since part of it is their own work.
 
@@ -64,7 +64,7 @@ The [Earthship](https://en.wikipedia.org/wiki/Earthship), which Michael Reynolds
 
 Others have worked along the same lines in colder places. In 1976 the New Alchemists opened [the Ark](https://en.wikipedia.org/wiki/The_Ark_%28Prince_Edward_Island%29) on Prince Edward Island in Canada, with a home, a greenhouse and tanks of fish under one roof, warmed by the sun. In the same years the architect Bengt Warne put a whole wooden house inside a greenhouse near Stockholm and called it a [Naturhus](https://projects.arch.chalmers.se/2021/02/05/naturhus/), a nature house. In [some of the houses that followed](https://webthesis.biblio.polito.it/6763/), used water feeds the plant beds, and one family grows about three quarters of its fruit and vegetables in summer.
 
-In buildings like these, each part helps another. A greenhouse on the sunny side warms the rooms behind it in winter, and heat from the rooms keeps the greenhouse from freezing. Rain waters the beans, which shade the wall and keep the room behind it cool. Kitchen waste becomes soil, and the flowers bring bees to the fruit trees. A tank, a garden and some solar panels bought separately and set side by side would do much less.
+What these buildings have in common is that hardly anything in them serves only one purpose. A greenhouse on the sunny side warms the rooms behind it in winter, and heat from the rooms keeps the greenhouse from freezing. Rain waters the beans, which shade the wall and keep the room behind it cool. Kitchen waste becomes soil, and the flowers bring bees to the fruit trees. A tank, a garden and some solar panels bought separately and set side by side would do much less.
 
 We have worked out roughly how far this could go for thirty people in a building of four storeys, stepped like a hill, in a place with a wet winter and a dry summer. If everyone uses water as most careful people do now, no tank is large enough. If they use less than half of that, the rain can be enough all year, with a very large tank. The terraces could give about a quarter of their fruit and vegetables, but only a few hundredths of all the food they need, because grain and potatoes want wide fields. Such a building would still depend on farms, a forest and a town.
 
@@ -88,7 +88,7 @@ People have built like this too. Around many great cities there are hillside tow
 
 drawing: belt/village
 
-Alexander asked how small steps can add up to something whole, and his answer was that each step should mend the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He is also the source of the most serious objection to our work. He distrusted ready-made parts, because in nature each part takes its shape from its place. Our hope is that pieces can be like letters, which are few and always the same, although the texts written with them differ. We do not know yet whether that holds for buildings.
+Alexander asked how small steps can add up to something whole, and his answer was that each step should mend the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He is also the source of the most serious objection to our work. He distrusted ready-made parts, because in nature each part takes its shape from its place. Our answer is only partial. If the pieces are small enough, the place can still shape how they are put together, much as ordinary bricks allow very different houses. But a brick can be cut to fit and our pieces cannot, so he may turn out to be right about some of what gets lost.
 
 ## Where the comparison ends
 

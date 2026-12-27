@@ -17,7 +17,9 @@ Partly. These are quick looks. One room uses {barnacle/room share} of its streng
 
 Loose joints are its weak spot. When every joint is one millimeter loose, the room moves {barnacle/loose mm}. Even if only the upright seams are loose, it moves {barnacle/ears mm}, just over the limit.
 
-GONE
+We also took out each of the 107 pieces of one room, one at a time, in weaker weather. The room always stood, used at most 49% of its strength and moved at most 26 mm.
+
+Which joints need to be tight? Mostly those between the boxes of the lid. If only they are tight and all others are loose, the room moves 25 mm in the wind that is worst for it, instead of 39. The other joints matter much less.
 
 Once its pins and ears are out, every strip and every box can come out on its own, in one room and in two storeys.
 
