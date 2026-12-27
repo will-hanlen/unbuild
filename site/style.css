@@ -9,7 +9,6 @@ nav { background: var(--orange); overflow-y: auto; padding: 18px 0 var(--end) }
 nav a { display: block; color: var(--ink); text-decoration: none; padding: 6px 14px; border-left: 4px solid transparent; font-weight: 600; line-height: 1.35 }
 nav a.sub { font-weight: 500; font-size: 16px; padding: 4px 10px 4px 30px }
 nav a.first { margin-top: 8px }
-nav span { display: block; padding: 8px 10px 2px 18px; font-size: 14px }
 nav a[aria-current] { border-color: var(--ink); background: #fff8 }
 #fold { display: none }
 main { overflow-y: auto; padding: 44px 36px var(--end); outline: 0 }
@@ -100,7 +99,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   body { height: auto; display: block }
   #fold { display: block; position: sticky; top: 0; z-index: 3; width: 100%; border-radius: 0; background: var(--orange); min-height: var(--bar); text-align: left; padding: 0 var(--right) 0 var(--left); font-size: 17px }
   nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 3; overscroll-behavior: contain; padding: 4px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) calc(var(--left) - 14px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start }
-  body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub), nav span { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
+  body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub) { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
   main { padding: 26px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
   button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
   select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
