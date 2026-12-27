@@ -4,6 +4,8 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: No slider of our drawings moves a piece through another any more. A program follows each one from end to end, and every check runs it. Some drawings now show the real order of work: in the [mangrove](#set/mangrove) the pins come first, then troughs, blocks and arms, windows, and the mats last.
+- step: The [Vision](#vision) says why it is called Unbuild.
+- step: Everything we made has the MIT license.
 - step: The [Vision](#vision) has a new part, "Found, not invented": we uncover what is possible in a space, down to zero kelvin.
 - step: The whole project is public on GitHub. A new page, [Collaborate](#collaborate), says where to find it and us.
 - step: In [Prior art](#prior-art) every idea now looks the same, one below the other.

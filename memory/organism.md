@@ -10,6 +10,14 @@ We usually think of a building as something that gets finished. It is built, the
 
 When architects compare buildings with organisms, they often mean the shape: curved walls, or columns that branch like trees. We are more interested in how an organism works. A plain rectangular school or workshop could be organismic in our sense if people could repair, alter and extend it piece by piece. It would also have to take part in the life around it, by using the rain, sun and wood of its own region and passing on what it no longer needs. Our project is a search for sets of light wooden pieces that would allow this, but the argument does not depend on any one set, and it applies to buildings of every kind.
 
+## Why it is called Unbuild
+
+The first reason is simple. Everything made from these pieces can be unbuilt: taken apart by hand and put together again as something else.
+
+The second reason is larger. A lot of mud has collected in the way buildings are made today. By mud we mean everything that sits between the people who need a building and the building itself: products shipped halfway around the world, layers that only a specialist can open, papers that only another specialist can read, and materials that nobody nearby could make or mend. Each part of this once had a reason, but together they leave most people as spectators of the places they live in. If our search succeeds, it would unbuild some of that as well.
+
+What would remain is shorter and clearer. The supply chain could be a forest, a workshop and a street. A town that can make its own pieces decides for itself what it builds, and does not have to wait for a factory far away. And a frame that you can see, whose joints open in your hands, explains itself. Anyone could look at a wall and understand what holds it up, what it is made of, and how to change it.
+
 ## How a body stays the same
 
 Most of your skeleton is replaced in about ten years, and your outer skin in about a month. Food, water and air pass through you every day. You are still you, because the arrangement persists while the material comes and goes.

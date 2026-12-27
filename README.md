@@ -1,6 +1,6 @@
 # Unbuild
 
-Research on radically modular building systems. Like Lego for real buildings.
+Research on radically modular buildings. Like Lego for off-grid structures.
 
 We search for sets of light wooden pieces that people can build with, live in, change, and take apart again. This folder is the whole project: the website, the drawings, the simulator and everything we have learned, including what did not work.
 
@@ -41,6 +41,6 @@ You need [Node](https://nodejs.org), nothing else.
 
 Open an issue, or write to [@migrev_dolseg](https://x.com/migrev_dolseg) on X.
 
-## Licenses
+## License
 
-No license has been chosen for our own work yet. [three.js](https://threejs.org) has the MIT license (`lib/three.LICENSE`). Photographs belong to their makers: names and licenses are in `memory/prior-art.md` and `memory/moodboard.md`.
+[MIT](LICENSE), for everything we made. [three.js](https://threejs.org) has the MIT license (`lib/three.LICENSE`). Photographs belong to their makers: names and licenses are in `memory/prior-art.md` and `memory/moodboard.md`.
