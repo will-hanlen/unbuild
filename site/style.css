@@ -53,14 +53,12 @@ a.tile { color: var(--ink); text-decoration: none; font-weight: 400; display: bl
 a.tile canvas { pointer-events: none }
 .state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft) }
 .state i, .key i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #0004; flex: none }
-/* prior art: large ones with the words beside the picture, small ones in between */
+/* prior art: every entry the same, picture left, words right */
 .kelvin > p, .kelvin > ul { max-width: 68ch } .scale { margin: 28px 0 14px; max-width: 900px } .scale > div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 30px; padding: 18px 0 18px 22px; border-left: 10px solid #1f566d } .scale > div:nth-child(2) { border-color: #8cc4d8 } .scale > div:nth-child(3) { border-color: #eda64c }
 .scale h3 { margin: 0; font-size: 22px } .scale h3 span { display: block; font-size: 15.5px; font-weight: 400 } .scale ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px } .scale li p { margin: 0 } @media (max-width: 600px) { .scale > div { grid-template-columns: 1fr } }
-.priors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 58px 30px; margin-top: 30px }
-.prior { grid-column: span 2 } .prior.half { grid-column: span 3 } .prior.large, .prior.broad { grid-column: 1 / -1 }
-.prior.large { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 36px; align-items: center } .prior.large:nth-of-type(even) .see { order: 1 } .prior.large:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
-.prior.broad .tell { max-width: 760px } .prior.broad .see img { width: 100% }
-.prior h3 { font-size: 22px; line-height: 1.22; margin: 14px 0 8px; text-wrap: balance } .prior.large h3, .prior.broad h3 { font-size: 30px } .prior.large h3 { margin-top: 0 }
+.priors { margin-top: 26px } .priors + h2 { margin-top: 70px }
+.prior { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 36px; align-items: start; max-width: 960px; padding: 30px 0; border-top: 1px solid var(--rule) }
+.prior h3 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance } .prior .see img { aspect-ratio: 4 / 3; object-fit: cover }
 .see img { display: block; width: 100%; height: auto; background: var(--rule) } .see figcaption, .prior .in figcaption { display: none } .see figure + figure, .in figure + figure { margin-top: 12px }
 .credit { margin: 4px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--soft) } .credit a { color: inherit; font-weight: 400 }
 .took, .not { border-left: 4px solid #2a6b43; padding: 1px 0 1px 12px; margin: 0 0 12px } .not { border-color: var(--red) } .took > b, .not > b { display: block; font-size: 15px; color: #2a6b43 } .not > b { color: var(--link) } .took p, .not p { margin: 0 }
@@ -136,9 +134,9 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   /* the building stays in sight while the weather is chosen */
   .test > :first-child { position: sticky; top: var(--bar); z-index: 1; background: #fff; padding-bottom: 6px } .test .picture { aspect-ratio: 3 / 2 } .test .ramp { margin-top: 8px } .test { gap: 14px } .verdict { min-height: 150px }
 }
-@media (max-width: 1080px) { .prior { grid-column: span 3 } }
+@media (max-width: 1080px) { .prior { grid-template-columns: 260px minmax(0, 1fr); gap: 0 26px } }
 @media (max-width: 640px) {
-  .priors { display: block } .prior { margin-bottom: 52px } .prior.large { display: block } .prior.large h3, .prior.broad h3 { font-size: 25px; margin-top: 14px }
+  .prior { display: block } .prior .see:not(:empty) + .tell { margin-top: 14px }
   .wall { grid-template-columns: 1fr 1fr; gap: 24px 14px }
   /* a row of a table becomes a small block, and each number says what it is */
   .table table, .table tbody, .table tr, .table td, .table th { display: block; width: auto !important; padding: 0 } .table tr { border-top: 1px solid var(--rule); padding: 12px 0 } .table td { border: 0; white-space: normal !important; margin-bottom: 4px } .table .again { margin-left: -12px } .table td:empty, .table th + th, .table tr.head { display: none }

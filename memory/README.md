@@ -48,7 +48,6 @@ What it means and where it stops being true: a small table, or one to three shor
 
 ```
 ## A02 The plain name of the thing
-size: large
 picture: site/prior-art/cuttlebone.webp 1000 × 750
 shows: What is to be seen, for people who cannot see it
 by: Who made the picture
