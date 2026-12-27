@@ -37,7 +37,7 @@ status: open
 day: 2026-12-27
 answers: Q05
 
-Every seam is a place where water can get in, and the skin of a building wears out first. We have drawn a first set for it, the [pine cone](#set/pinecone): wooden scales that overlap, each of which can be replaced alone. Its feet are not tied to the house yet, and we do not know how far wind drives water up between the scales.
+Every seam is a place where water can get in, and the skin of a building wears out first. We have drawn a first set for it, the [pine cone](#set/pinecone): wooden scales that overlap, each of which can be replaced alone. Its feet are not tied to the house yet, and we do not know how far wind drives water up between the scales. A second set, the [bat wing](#set/batwing), is a skin of stretched cloth. We think cloth belongs on the roof and scales on the walls ([[F29]]). Next: the eave where the two meet, the foot of the ribs, which is open in both sets, and the place where a low roof meets a higher wall.
 
 Enough when: a roof and a wall are drawn with a way for the water at every seam.
 
