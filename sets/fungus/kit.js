@@ -18,6 +18,8 @@ export class Kit {
   // a new row of lines, with its own place and direction. The pins of the row before are put in first
   wall(at) { this.close(); this.W = at; this.held = new Set(); this.pins = new Map(); this.mid = new Map(); return this; }
   put(name, at, x, y, z) { const [n, color] = HOUSE[name] ?? [name, by[name].color]; this.list.push({ shape: name, name: n, color, base: this.W.clone().multiply(at.clone().setPosition(x, y, z)), move: this.go }); return this; }
+  // for assembled(): what is put in from now on belongs to the section that begins at t. A pin belongs to the last section that needs it
+  when(t, how = 'out', o = {}) { this.go = t === null ? undefined : { t, how, out: V(0, 0, 1).transformDirection(this.W), along: V(1, 0, 0).transformDirection(this.W), ...o }; return this; }
   // a way in steps, seen from the wall that is being built: x along it, y up, z out into the open. [from, to, [x, y, z]] on the slider, one after the other or together
   way(...steps) { const L = steps.map(([a, b, d]) => [a, b, V(...d).transformDirection(this.W).multiplyScalar(Math.hypot(...d))]); return e => L.reduce((v, [a, b, d]) => { const t = Math.min(1, Math.max(0, (e - a) / (b - a))); return v.addScaledVector(d, t * t * (3 - 2 * t)); }, V(0, 0, 0)); }
   // slot: -2 foot of the board on the left, -1 arm, 0 upright or leg, 1 arm, 2 foot on the right
@@ -60,6 +62,22 @@ export class Kit {
 }
 export const view = (id, name, text, make, o) => draw(id, name, text, e => make(new Kit(), e).done(), o);
 // the same pieces twice, in two places: each goes to a piece of its own kind. What only one of the two needs (pins, rings) grows or shrinks away
+// a building puts itself together. Every piece carries, in place of its way, when and how it comes: { t: in which 128th of the slider its section begins, how, out: into the open, along: the line }, see Kit.when
+// how: 'out' it slides in from the open, 'down' it is let down, 'over' it slides in so much higher and is let down, 'whole' a group that comes finished. Planks first, then boards, then rings, pins, keys. steps: the last part of the way, for one that has to go around something
+export function assembled(list) {
+  const small = q => /^(Pin|Long pin|Key|Ring)$/.test(q.shape), at = new Map(list.map(q => [q, middle(q)])), row = (q, y) => { const c = at.get(q); return [Math.round(c.dot(q.move.along) / 200), Math.round(c.dot(q.move.out) / 40), Math.round((c.y - 60 + y) / 80 - 0.5)].join(); }, pins = new Set(list.filter(q => q.move?.t !== undefined && /in$/.test(q.shape)).map(q => row(q, 0)));
+  for (const q of list) { const g = q.move; if (g?.t === undefined) continue; const { t, how, out, along } = g, FAR = 4600 + 170 * t + (g.far ?? 0), S = [], // the later it comes, the farther away it waits, so that nothing has to pass through what waits
+       far = how === 'down' ? V(0, -3600, 0) : out.clone().multiplyScalar(-FAR), go = (a, b, v) => S.push([a, b, v]);
+    if (g.steps) for (const [a, b, [x, y, z]] of g.steps(q)) go(t + a, t + b, V(0, y, 0).addScaledVector(along, x).addScaledVector(out, z));
+    else if (how === 'whole') go(t, t + (g.long ?? 4), far);
+    else if (!small(q) && how === 'over') { const late = /board/i.test(q.shape) ? 1 : 0; go(t + late, t + late + 2, V(0, 0, 0).addScaledVector(out, -FAR)); go(t + late + 2, t + late + 3, V(0, -g.high, 0)); }
+    else if (!small(q)) { const late = /board|Pane|Pad|Basin|Lamp|Trough|Mat/i.test(q.shape) ? 1 : 0; go(t + late, t + late + 2, far); }
+    else { let lag = 0; while (lag < 4 && pins.has(row(q, 80 * (lag + 1)))) lag++; const s = t + (how === 'over' ? 5 : 3) + 3 * lag, pulled = 160, away = V(0, 0, 0).addScaledVector(along, -q.away), side = lag % 2 ? 230 : 200, z = g.pins?.(q, at.get(q), lag) ?? [[0, 0, -FAR]];
+      const from = (a, b) => z.forEach(([x, y, d], i) => { const n = z.length; go(a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n, V(0, y, 0).addScaledVector(along, x).addScaledVector(out, d === -Infinity ? -FAR : d)); });
+      if (q.shape === 'Ring') from(s - Math.max(2, z.length), s); else if (q.shape === 'Key') { from(s - 1, s + 1); go(s + 1, s + 2, away.clone().multiplyScalar(side)); go(s + 2, s + 3, V(0, 75, 0)); } else { from(s - 2, s); go(s, s + 1, away.clone().multiplyScalar(pulled)); } }
+    q.move = e => { const c = e * TICKS, d = V(0, 0, 0); for (const [a, b, v] of S) { const x = Math.min(1, Math.max(0, (c - a) / (b - a))); d.addScaledVector(v, x * x * (3 - 2 * x) - 1); } return d; }; }
+  return list;
+}
 // a building becomes another one, step by step. A, B: how it is at first and at the end. plan(q, c, to) -> steps for a piece q of A whose middle is c, or for a piece of B that waits somewhere at first (to: true).
 // Steps are [from, to, [x, y, z], turn], in 128ths of the slider, so that the check (tools/through.mjs) sees every corner of a way. become(a) -> the piece of B that a turns into. Each step goes straight on from the one before
 export const TICKS = 128;

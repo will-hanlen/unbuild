@@ -1,6 +1,6 @@
 // Rooms and walls from this set. Shelf, seat, bed, table and bench are the same few pieces at other heights
 import { T } from '../../draw/base.js';
-import { changing, Kit, view, WALL } from './kit.js';
+import { assembled, changing, Kit, view, WALL } from './kit.js';
 const some = (k, bays, tops, o) => { for (const b of bays) for (const y of tops) k.shelf(b, y, 320, o); return k; };
 // a seat 80 cm deep, soft. back: with a pad to lean on
 const seat = (k, bays, back = true) => { for (const b of bays) { k.deep(b, 320, 320).pad(b, 350, 0).pad(b, 350, 400); if (back) k.pad(b, 450, 235, { lean: 0.3 }); } return k; };
@@ -50,7 +50,7 @@ export const rooms = {
   // a deep seat runs around the corner, books behind it, a desk at the window
   evening(k) {
     k.floor(-240, 0, 5, 5).strips(11, [], -110, -350).uprights(0, 5); seat(k, [0, 1, 2]); some(k, [0, 1, 2], [1280, 1600, 1920]); some(k, [3, 4], [320, 640, 960, 1280, 1600, 1920]); k.lamp(2, 1080, 160).people([2050, 400, 455, 'sits']);
-    k.wall(WALL.left(-240, 4000)).strips(10, [4, 5, 6, 7], -110, 0).uprights(0, 4); seat(k, [2, 3], false); desk(k, [0, 1]); some(k, [0, 1], [1440, 1760, 2080]); some(k, [2, 3], [2080]); k.lamp(1, 1240, 160).people([2350, 520, 450, 'lies', 180]);
+    k.wall(WALL.left(-240, 4000)).strips(10, [4, 5, 6, 7], -110, 0).uprights(0, 4); seat(k, [2, 3], false); desk(k, [0, 1]); some(k, [0, 1], [1440, 1760, 2080]); some(k, [2, 3], [2080]); k.lamp(1, 1240, 160).people([2420, 520, 450, 'lies', 180]);
     return k.wall(WALL.back(1500, 1900)).table(2, 320, 320).wall(WALL.back(0, 0)).people([3700, 650]);
   },
   // one wall, from standing to lying
@@ -75,6 +75,29 @@ export const rooms = {
   },
   shop: () => shop(false), school: () => shop(true),
 };
+// the room for the evening puts itself together: the same pieces as in rooms.evening, in the order in which they can be put in.
+// The seats meet in the corner. The one on the left wall comes first, the one at the back is let down beside it, and its pins come from below. The table stands so low that its keys only go in before it stands on the floor: it comes finished
+function putTogether(k) {
+  const behind = (q, c) => q.shape === 'Ring' && Math.abs(c.x - 800 * Math.round(c.x / 800)) < 4 && c.z > 160; // a ring behind a leg: past the leg, then sideways and up
+  const corner = (c, lag) => (c.z > 720 ? [[0, -3600, 0], [0, 0, 100]] : [[0, -3600 - c.y - 400 * lag, 0]]), out = [[0, 0, -Infinity]], inCorner = (q, c) => c.x < 100 && q.away < 0 && /in$/.test(q.shape);
+  const under = (q, c, lag) => (inCorner(q, c) ? corner(c, lag) : behind(q, c) ? [...out, [-260, 0, 0], [0, c.y - 95, 0]] : [...out, [0, c.y - (q.shape === 'Key' ? 75 : 0) - (c.y > 300 ? 180 : 95), 0]]), shelf = (q, c, lag) => (inCorner(q, c) ? corner(c, lag) : out);
+  k.floor(-240, 0, 5, 5).strips(11, [], -110, -350).when(2).uprights(0, 5);
+  // the second seat comes in above the desk. Its pins: along the floor under the first seat, then up. Behind the corner post there is no way out to the front, there the pins come from above
+  k.when(22, 'over', { high: 760, pins: under }); for (const b of [0, 1, 2]) k.deep(b, 320, 320);
+  some(k.when(24, 'out', { far: 1400, pins: under }), [3, 4], [320]); some(k.when(31), [3, 4], [640]); some(k.when(36), [3, 4], [960]); [1280, 1600, 1920].forEach((y, i) => some(k.when(41 + 5 * i, 'out', { pins: shelf }), [0, 1, 2, 3, 4], [y]));
+  k.when(76, 'over', { high: 400 }); for (const b of [0, 1, 2]) k.pad(b, 350, 0).pad(b, 350, 400); k.when(82, 'over', { high: 280, far: 600 }); for (const b of [1, 2]) k.pad(b, 450, 235, { lean: 0.3 });
+  k.when(84, 'out', { steps: () => [[0, 2, [0, 0, -20000]], [2, 4, [-800, 0, 0]], [4, 5, [0, -60, -450]]] }).pad(0, 450, 235, { lean: 0.3 }); // the one in the corner comes in beside the desk
+  k.when(86, 'whole').lamp(2, 1080, 160).when(104, 'over', { high: 60 }).people([2050, 400, 455, 'sits']);
+  k.wall(WALL.left(-240, 4000)).when(null).strips(10, [4, 5, 6, 7], -110, 0).when(7).uprights(0, 4).when(12); for (const b of [0, 1]) k.deep(b, 720, 720); k.when(17); for (const b of [2, 3]) k.deep(b, 320, 320);
+  // one pin in the corner sits where the pins of the second seat have to pass. It goes in after them, from above
+  k.when(37, 'out', { pins: q => (q.shape === 'Key' ? out : [[0, -7000, 0], [q.shape === 'Ring' && q.away > 0 ? -240 : -80, 0, 0]]) }).pin(4, 280, 120);
+  [[1440, [0, 1]], [1760, [0, 1]], [2080, [0, 1, 2, 3]]].forEach(([y, b], i) => some(k.when(56 + 5 * i), b, [y]));
+  k.when(79, 'over', { high: 400 }); for (const b of [2, 3]) k.pad(b, 350, 0).pad(b, 350, 400);
+  k.when(86, 'whole').lamp(1, 1240, 160).when(97, 'out', { steps: () => [[0, 3, [0, 0, -20000]], [3, 5, [-250, 0, 0]], [5, 6, [0, -20, 0]]] }).people([2420, 520, 450, 'lies', 180]);
+  return k.wall(WALL.back(1500, 1900)).when(109, 'whole', { long: 6 }).table(2, 320, 320).wall(WALL.back(0, 0)).when(117).people([3700, 650]);
+}
+export const parts = k => { const d = putTogether(k).done(); assembled(d.list); return d; };
+export const assembly = view('assembly', 'A room for the evening', 'It puts itself together, one part after the other.', k => ({ done: () => parts(k) }), { look: [30, 20], near: 1, slide: 'Build it', start: 1, built: [1] });
 export const views = [
   view('evening', 'A room for the evening', 'A deep seat runs around the corner and is wide enough to sleep on. Books stand behind it, a desk stands at the window. Everything here is made of planks, boards, pins and pads.', rooms.evening, { look: [30, 20], near: 1 }),
   view('grows', 'One wall, from standing to lying', 'A kitchen bench with a basin, a desk, a seat and a wide bed. The same board lies at a height of 91, 75, 35 and 19 cm.', rooms.grows, { look: [22, 18] }),
