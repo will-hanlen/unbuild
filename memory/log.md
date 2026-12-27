@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A program that puts up a building piece by piece. The walls of the [barnacle](#set/barnacle) stand while they are built. Its lid drops boxes and sags until it is complete.
+- step: We looked for the joints that matter in the [barnacle](#set/barnacle). They are the ones between the boxes of the lid.
+- step: The site has a new order: what it is for, the pieces, what we learned, what we try next, what others built.
 - step: A new set, [Barnacle](#set/barnacle): thin upright strips with a lid of light boxes. One small room and two storeys pass a quick look, and every piece can come out on its own. With loose joints it moves too much.
 - step: The [coral](#set/coral) calculated again with pins that do not hold when boxes are pulled apart. Its single room now moves slightly too much. Two storeys still pass.
 - step: A set for the outside, [Mangrove](#set/mangrove): one frame that is a balcony in summer and a greenhouse in winter, with no board or window left over. Plain sawn wood, sums by hand.

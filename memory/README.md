@@ -10,12 +10,13 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `organism.md` | the long aim: a building that is renewed like a body. A line `drawing: set/view` puts that drawing there | Organismic architecture |
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
 | `findings.md` | what we learned, F.. | Findings |
-| `questions.md` | what we do not know, Q.. | Findings |
-| `log.md` | steps, dead ends, mistakes, by day | Findings |
-| `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Research |
-| `sources.md` | what others built, L.. and P-.. | Research |
-| `numbers.md` | every number the engine uses, and where it comes from, E.. | The engine |
-| `trust.md` | experiments by others that we calculated, T.. | The engine |
+| `plan.md` | what we try next and when it is done, W.. | What we try next |
+| `questions.md` | what we do not know, Q.. | What we try next |
+| `log.md` | steps, dead ends, mistakes, by day | Log |
+| `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Ideas we tried, Sets we dropped |
+| `sources.md` | what others built, L.. and P-.. | What others built |
+| `numbers.md` | every number the engine uses, and where it comes from, E.. | How we test |
+| `trust.md` | experiments by others that we calculated, T.. | How we test |
 
 ## An entry
 

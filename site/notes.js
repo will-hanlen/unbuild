@@ -2,11 +2,11 @@
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // `key: value` lines -> { key: value }
 const pairs = l => Object.fromEntries(l.map(t => [t.slice(0, t.indexOf(':')), t.slice(t.indexOf(':') + 1).trim()]));
-// -> { title, about, entries: [{ id, title, meta, body, part }] }. part: the last heading of the first order above it
+// -> { title, about, entries: [{ id, title, meta, body, part }], parts: { heading: the words right under it } }. part: the last heading of the first order above it
 export function notes(text) {
-  const [head, ...rest] = text.split(/^(?=##? )/m).filter(Boolean), out = { title: head.match(/^# (.*)/)?.[1], about: head.replace(/^# .*\n/, '').trim(), entries: [] }; let part = '';
+  const [head, ...rest] = text.split(/^(?=##? )/m).filter(Boolean), out = { title: head.match(/^# (.*)/)?.[1], about: head.replace(/^# .*\n/, '').trim(), entries: [], parts: {} }; let part = '';
   for (const t of rest) {
-    if (t.startsWith('# ')) { part = t.slice(2).split('\n')[0]; continue; }
+    if (t.startsWith('# ')) { part = t.slice(2).split('\n')[0]; out.parts[part] = t.slice(t.indexOf('\n') + 1).trim(); continue; }
     const [first, ...l] = t.trimEnd().split('\n'), m = first.match(/^## (?:([A-Z]\d+|[A-Z]-[\w-]+) )?(.*)/); let n = 0; while (/^[\w ]+: /.test(l[n] ?? '')) n++;
     out.entries.push({ id: m[1], title: m[2], meta: pairs(l.slice(0, n)), body: l.slice(n).join('\n').trim(), part });
   }

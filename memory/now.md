@@ -9,6 +9,8 @@ Rewrite this file at the end of every session. Keep it under a page.
 - `tools/change.mjs` repeats the cuttlebone's tests with one plate gone and of changes step by step. The numbers are those of the old project. `edge` adds up single edges.
 
 ## Next
+The plan that everybody can read is `plan.md`. Here are only the details for whoever does the work. Change both.
+
 Two sets are always in work ([[N05]]): the hive goes deep, the cuttlebone is the new one.
 1. **Cuttlebone.** Only quick looks so far. Upright seams and feet do the work ([[F12]]), every second key and peg went, the foot has a first drawing. Only 61 of 151 plates can leave alone ([[F15]]): the short strips and the tiles over walls are caught. Next: a joint that lets them go; draw keys and pegs that pull tight and can be driven in again (tongues with slanted sides); only the ears may stay loose ([[F13]]). Then the corner where four strips meet on a pin, now the most loaded joint, and the 6.2 m room, a millimeter too soft. After that a detailed test with holes in the tile, and somebody who tries to prove it wrong.
    **Coral** is a third set, tried once: simple, but heavy. Next only if somebody finds a lighter box, a wide roof, or a wall box with an open front ([[F14]]).

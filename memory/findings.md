@@ -1,13 +1,9 @@
 # Findings
 
-What we have learned so far. Newest knowledge wins: a finding that no longer holds gets `status: replaced by F..`, it is not deleted.
+What we have learned so far. Newest knowledge wins: a finding that no longer holds gets `status: replaced by F..`, it is not deleted. They stand in groups, and a new one goes into the group it belongs to. Ids say nothing about the order.
 
-## F01 Rooms can stand without screws or steel
-status: holds
-how: calculated
-day: 2026-12-27
-
-In the [hive](#set/hive), wooden plates hold each other by the shape of their edges. One room, and three rooms joined into one, stay within our limits in most of the storms and snow we tested. Wind blowing into an open side is still {hive/into over} too much.
+# Joints
+Wood moves, so joints get loose. Which joints stay tight decides more than how strong they are.
 
 ## F02 Small gaps matter more than strength
 status: holds
@@ -16,77 +12,13 @@ day: 2026-12-27
 
 Wood shrinks and swells, so no joint stays tight. In our first frame, a gap of one millimeter at each bolt made the roof move 13 to 18 mm. Many wooden joints we tried lost about three quarters of their grip with the same gap.
 
-## F03 Plates forgive mistakes, sticks do not
+## F23 Each set has its own joint that must stay tight
 status: holds
 how: calculated
 day: 2026-12-27
+see: sets/barnacle, sets/cuttlebone
 
-We left out one joint in five. The plate buildings we tried still had strength to spare, though the joints next to the gaps were pushed hard. Every stick frame we tried was loaded to more than three times its limit.
-
-## F04 A dangerous building can feel firm
-status: holds
-how: calculated
-day: 2026-12-27
-
-Without its slanted braces, our first frame moved only 4 mm on a normal day. In a storm it would have carried six times too much. So an open lock has to be easy to see.
-
-## F05 A light house blows away before it breaks
-status: holds
-how: calculated
-day: 2026-12-27
-
-Without anchors, our first room had only about half of what it needs to stay upright. The feet are pulled harder than any other part.
-
-## F06 Round shapes waste floor
-status: holds
-how: calculated
-day: 2026-12-27
-
-In a dome you can stand up on 4 m² of floor, in a square room of similar size on 14 m². Domes also leave gaps when you put them side by side.
-
-## F07 One tight band holds many pieces
-status: holds
-how: calculated
-day: 2026-12-27
-
-That makes simple walls. But open the band for one piece, and all the others come loose too.
-
-## F08 Support first, then change
-status: holds
-how: calculated
-day: 2026-12-27
-
-Before a piece that carries weight comes out, something else has to hold the load. In the hive, some roof bars need a prop before you remove them.
-
-## F09 Homes only change if the neighbors are left alone
-status: holds
-how: seen
-day: 2026-12-27
-
-A [tower in Tokyo](https://docomomojournal.com/index.php/journal/article/download/5/40/40) was made of 140 homes that could be swapped. None ever was, because the ones above had to come out first and every owner had to agree.
-
-## F10 A village must grow wide as it grows tall
-status: holds
-how: judgment
-day: 2026-12-27
-
-Rain and light reach the ground and the terraces, not the floors in between.
-
-## F11 A high wall needs a floor to hold it, or at least a balcony
-status: holds
-how: calculated
-day: 2026-12-27
-see: sets/cuttlebone
-
-Zigzag walls two storeys high swayed about 20 cm in a storm. With a balcony all round, halfway up, a wider room of the same height moved about 3 cm.
-
-## F12 In a wall of strips, a few joints do most of the work
-status: holds
-how: calculated
-day: 2026-12-27
-see: sets/cuttlebone
-
-In the cuttlebone we weakened one kind of joint at a time. Half as many keys in the floors, or half as many pegs at the tops of the walls, changed almost nothing. With half as many ears between the tall wall strips, a house of two storeys was a third too weak. So upright seams and feet deserve the strongest joints, and the others can be quick to open.
+We tightened one kind of joint at a time in a room where everything else was loose. In the barnacle, the joints between the boxes of the lid do most of the work: tight, they bring the room from 39 mm down to 25. All its other joints change little. In the cuttlebone it is the feet, the floors and the tops of the walls together. So wedges and other joints that take work belong only where they matter.
 
 ## F13 It matters where the loose joints are
 status: holds
@@ -96,6 +28,38 @@ see: sets/cuttlebone, sets/coral, sets/barnacle
 
 With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, at its floors and at the tops of its walls, its upright seams may be loose. Then a wedge is only needed where a hand can reach it. In the barnacle, a set with straight walls, that is not quite enough: with loose upright seams its room moves 22 mm, and we allow 20.
 
+## F12 In a wall of strips, a few joints do most of the work
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone
+
+In the cuttlebone we weakened one kind of joint at a time. Half as many keys in the floors, or half as many pegs at the tops of the walls, changed almost nothing. With half as many ears between the tall wall strips, a house of two storeys was a third too weak. So upright seams and feet deserve the strongest joints, and the others can be quick to open.
+
+## F07 One tight band holds many pieces
+status: holds
+how: calculated
+day: 2026-12-27
+
+That makes simple walls. But open the band for one piece, and all the others come loose too.
+
+# Shape
+What a building made of light pieces can stand on: plates, edges and floors.
+
+## F01 Rooms can stand without screws or steel
+status: holds
+how: calculated
+day: 2026-12-27
+
+In the [hive](#set/hive), wooden plates hold each other by the shape of their edges. One room, and three rooms joined into one, stay within our limits in most of the storms and snow we tested. Wind blowing into an open side is still {hive/into over} too much.
+
+## F03 Plates forgive mistakes, sticks do not
+status: holds
+how: calculated
+day: 2026-12-27
+
+We left out one joint in five. The plate buildings we tried still had strength to spare, though the joints next to the gaps were pushed hard. Every stick frame we tried was loaded to more than three times its limit.
+
 ## F14 A light box is stiff only while it is closed
 status: holds
 how: calculated
@@ -103,6 +67,32 @@ day: 2026-12-27
 see: sets/coral
 
 A small room laid from closed boxes comes out close to our limit. With one side of every box open it moved 92 mm, and we allow 20. With only the walls open it moved 23 mm, but the narrow frame around each opening was loaded far too much. So a roof must be closed, and a shelf that also carries the house needs a strong frame.
+
+## F11 A high wall needs a floor to hold it, or at least a balcony
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone
+
+Zigzag walls two storeys high swayed about 20 cm in a storm. With a balcony all round, halfway up, a wider room of the same height moved about 3 cm.
+
+## F06 Round shapes waste floor
+status: holds
+how: calculated
+day: 2026-12-27
+
+In a dome you can stand up on 4 m² of floor, in a square room of similar size on 14 m². Domes also leave gaps when you put them side by side.
+
+# Building and changing
+A finished building that stands is not enough. People have to put it up, open it and close it again.
+
+## F22 Walls stand while you build them, a lid of boxes does not
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/barnacle
+
+We put up one room of the barnacle on the computer, piece by piece, on a calm day. If you start at a corner, the walls stand by themselves nearly all the time. Only a strip that starts a new side may need a hand. The lid of boxes is different. Before it is complete, single boxes drop. Laid row by row from one wall, the rest sags by up to 4 cm, laid in rings from the walls inward only by 2. So it needs props, or a joint that carries a box from one side.
 
 ## F15 A building can stand without a piece that you cannot get out
 status: holds
@@ -112,12 +102,47 @@ see: sets/cuttlebone, sets/coral, sets/barnacle
 
 One room of the cuttlebone still stands when any one of its 151 plates is missing, but only 61 of them can be taken out without moving others first. The others are caught between their neighbors. In the coral and the barnacle every piece can come out on its own, because pieces touch only with flat sides. So we have to ask both questions of every set.
 
-## F16 Rain can supply careful people, but roof gardens cannot feed them
+## F08 Support first, then change
 status: holds
 how: calculated
-day: 2026-12-25
+day: 2026-12-27
 
-Rough sums that nobody has checked, for a wide hill of four storeys with 30 people and one meter of rain a year, most of it in winter. With 98 liters a day for each person no tank is large enough. With 40 liters and dry toilets, a tank of about 300 cubic meters is. It has to stand on the ground, for it weighs 300 tons. 330 square meters of beds give about a quarter of the fruit and vegetables, but only one to three percent of all food energy. Wet soil for vegetables weighs about 340 kilos per square meter, more than a room full of people. No set has been tested with that yet.
+Before a piece that carries weight comes out, something else has to hold the load. In the hive, some roof bars need a prop before you remove them.
+
+## F04 A dangerous building can feel firm
+status: holds
+how: calculated
+day: 2026-12-27
+
+Without its slanted braces, our first frame moved only 4 mm on a normal day. In a storm it would have carried six times too much. So an open lock has to be easy to see.
+
+## F09 Homes only change if the neighbors are left alone
+status: holds
+how: seen
+day: 2026-12-27
+
+A [tower in Tokyo](https://docomomojournal.com/index.php/journal/article/download/5/40/40) was made of 140 homes that could be swapped. None ever was, because the ones above had to come out first and every owner had to agree.
+
+# Wind and ground
+A light building has to be held down.
+
+## F05 A light house blows away before it breaks
+status: holds
+how: calculated
+day: 2026-12-27
+
+Without anchors, our first room had only about half of what it needs to stay upright. The feet are pulled harder than any other part.
+
+## F21 The wind can lift a light glass roof
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/mangrove
+
+In our storm the wind lifts a glass roof over a balcony with 123% of what the frame weighs, after we take a tenth off its weight to be careful. With dry earth in the troughs it is 97%, just enough. So the earth is part of what holds the frame down, and empty troughs need stones. Worked out by hand.
+
+# Furniture and balconies
+What people hang on a building needs a frame of its own.
 
 ## F17 Furniture should not hang from a thin wall
 status: holds
@@ -151,10 +176,19 @@ see: sets/mangrove
 
 If the arm lies on the end of a plank in the post, the wood carries the weight and the pins only stop it from tipping. Then planks of plain sawn wood are strong enough by hand sums: splitting uses 61% at most. Their last holes are still closer to the end than the building rule allows. In the furniture inside, where the arm hangs on its pins, the same plain wood is at its limit.
 
-## F21 The wind can lift a light glass roof
+# Water, light and food
+What a whole village of such buildings could do for itself.
+
+## F10 A village must grow wide as it grows tall
+status: holds
+how: judgment
+day: 2026-12-27
+
+Rain and light reach the ground and the terraces, not the floors in between.
+
+## F16 Rain can supply careful people, but roof gardens cannot feed them
 status: holds
 how: calculated
-day: 2026-12-27
-see: sets/mangrove
+day: 2026-12-25
 
-In our storm the wind lifts a glass roof over a balcony with 123% of what the frame weighs, after we take a tenth off its weight to be careful. With dry earth in the troughs it is 97%, just enough. So the earth is part of what holds the frame down, and empty troughs need stones. Worked out by hand.
+Rough sums that nobody has checked, for a wide hill of four storeys with 30 people and one meter of rain a year, most of it in winter. With 98 liters a day for each person no tank is large enough. With 40 liters and dry toilets, a tank of about 300 cubic meters is. It has to stand on the ground, for it weighs 300 tons. 330 square meters of beds give about a quarter of the fruit and vegetables, but only one to three percent of all food energy. Wet soil for vegetables weighs about 340 kilos per square meter, more than a room full of people. No set has been tested with that yet.

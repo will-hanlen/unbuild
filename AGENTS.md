@@ -12,7 +12,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 ## Where things are
 | | |
 |---|---|
-| `memory/` | what we know: goals, constraints, decisions, findings, questions, log, ideas, sources, numbers |
+| `memory/` | what we know: goals, constraints, decisions, findings, plan, questions, log, ideas, sources, numbers |
 | `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order in the menu |
 | `forms/`, `sets/*/room.json` | buildings the engine can calculate. The site draws the same file |
 | `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part, built twice: `numbers.wasm` for every browser, `numbers-fused.wasm` for the tools |
