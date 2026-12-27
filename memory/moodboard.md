@@ -602,6 +602,15 @@ A wide cloth divided into four fields, two yellow and two blue. The color comes 
 
 # Pulled tight | pulled-tight
 
+## Otto Lilienthal before a flight
+file: site/moodboard/lilienthal.webp 1100 × 564 #c0c0c0
+who: Ottomar Anschütz
+when: 1894
+from: https://commons.wikimedia.org/wiki/File:Otto_is_going_to_fly.jpg
+license: Public domain
+
+A man stands on the edge of a hill and wears a pair of wide wings. They are made of cloth over thin bent ribs, much like the wings of a bat, and wires from above hold them up.
+
 ## Abu Zayd in his tent, from the Maqamat of al-Hariri
 file: site/moodboard/tent-with-stars.webp 960 × 752 #988775
 who: a painter in Egypt or Syria
@@ -640,15 +649,6 @@ license: CC0
 cropped: edges of the photograph or scan
 
 A large bat with a brown, furry body, painted with one wing open and the other folded. The dark skin of the open wing is stretched between long, thin finger bones, and its edge hangs in curves from tip to tip.
-
-## Otto Lilienthal before a flight
-file: site/moodboard/lilienthal.webp 1100 × 564 #c0c0c0
-who: Ottomar Anschütz
-when: 1894
-from: https://commons.wikimedia.org/wiki/File:Otto_is_going_to_fly.jpg
-license: Public domain
-
-A man stands on the edge of a hill and wears a pair of wide wings. They are made of cloth over thin bent ribs, much like the wings of a bat, and wires from above hold them up.
 
 ## Parasol
 file: site/moodboard/parasol.webp 800 × 793 #c4bdb5
