@@ -1,6 +1,6 @@
-# Organismic architecture
+# Vision | Living organ(ism/ization) architecture
 
-A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. This essay is about what that makes possible, and what it asks of the people inside.
+A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. We call this organismic architecture. This essay is about what it makes possible, and what it asks of the people inside.
 
 picture: site/dream.jpg | A small town seen from above, in low morning sun. Rooms under wooden arches stand side by side along a spiral, up to five storeys high at the back and one at the front, with gardens on every terrace and greenhouses among the roofs. A blue channel carries rain from the highest roof down around the whole spiral to a pond in the middle, and on to a second pond among vegetable beds. At the outer end people put up new arches. At the inner end others take old ones down, and small groups carry them across. People eat at a long table and dance in front of a large lit hall. A wood stands behind. | A place for about a hundred people, grown from one shape. We imagined this picture, nothing in it is calculated.
 
@@ -104,6 +104,6 @@ drawing: cuttlebone/house
 
 So far there are drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page have been drawn but not tested. The sets we calculate use plywood, which is glued in a mill, so they are still some way from the simple local materials described above.
 
-The amounts of water and food are [rough sums](#findings) that nobody has checked. Wet soil is heavy, and no roof of ours has been tested with a garden on it. The furniture and the balcony that becomes a greenhouse are first sketches, with sums done by hand. Larger greenhouses and tanks are only an aim. We began with the frame because everything else hangs on it. You can read [what we ask of the pieces](#constraints) and [what we have learned](#findings) so far.
+The amounts of water and food are [rough sums](#findings) that nobody has checked. Wet soil is heavy, and no roof of ours has been tested with a garden on it. The furniture and the balcony that becomes a greenhouse are first sketches, with sums done by hand. Larger greenhouses and tanks are only an aim. We began with the frame because everything else hangs on it. You can read [what we ask of the pieces](#overview) and [what we have learned](#findings) so far.
 
 Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [How warm an Earthship stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872): best in dry air and strong sun, less so under gray skies.

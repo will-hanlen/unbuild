@@ -8,37 +8,55 @@ top: up, inside, room
 One closed box, laid like bricks, is wall, floor and roof.
 
 ## The idea
-Corals grow as many small cups, each complete, standing side by side. Here the cup is a light box of plywood, 80 × 40 × 40 cm. Two boxes touch with whole sides, so a joint can be a simple pin through both. No seam runs through two layers.
+| Corals | many small, complete cups side by side |
+| Box | light plywood, 80 × 40 × 40 cm |
+| Joint | whole sides touch, so a simple pin through both is enough |
+| Seams | none runs through two layers |
 
 ## Does it work?
-No. These are quick looks. One room uses {coral/room share} of its strength and moves {coral/room mm}, and we allow 20. Two storeys use {coral/up share}. A room 6 m wide moves {coral/wide mm}. With loose joints, one millimeter instead of a third, the single room moves {coral/loose mm}.
+No. Quick looks.
 
-We first published much better numbers, and they were wrong twice. We let plain pins hold boxes that are pulled straight apart, and our program counted each joint between two boxes four times. The new joint of the [barnacle](#set/barnacle) may help here too. We have not calculated that yet.
+| Building | Strength used | Movement, limit 20 mm |
+|---|---|---|
+| One room | **{coral/room share}** | **{coral/room mm}** |
+| Two storeys | **{coral/up share}** | |
+| Room 6 m wide | | **{coral/wide mm}** |
+| One room, joints 1 mm loose, not a third | | **{coral/loose mm}** |
 
-Once its pins are pulled, every box can slide out without moving another one, in one room and in two storeys.
+The new joint of the [barnacle](#set/barnacle) may help here too. Not calculated yet.
 
-We first used longer boxes from thinner sheets. They looked fine until we calculated them more finely: the sheets themselves bend too much.
+### Our first numbers were wrong
+They were much better, for two reasons.
 
-We also hoped the boxes could be open shelves, so that a wall would be furniture too. In the roof that does not work at all. In the walls it nearly does, but the frame around the opening would have to be much stronger.
+- Plain pins held boxes that are pulled straight apart.
+- The program counted each joint between two boxes four times.
+
+### Taking boxes out
+Once its pins are pulled, every box slides out alone, in one room and in two storeys.
+
+### What we gave up
+| Longer boxes from thinner sheets | looked fine until calculated more finely. The sheets bend too much |
+| Open boxes as shelves, in the roof | do not work at all |
+| Open boxes as shelves, in the walls | nearly work. The frame around the opening must be much stronger |
 
 ## Open questions
-- Wood. One room weighs about 1.8 tons, almost twice as much as a room of the [cuttlebone](#set/cuttlebone).
-- About 1,300 pins for one room. Nobody has tried whether fewer are enough.
-- A roof for wide rooms.
-- A box with an open front and a strong frame, for walls that are shelves.
-- Rain, windows and insulation.
+- Wood: about 1.8 tons for one room, almost twice a room of the [cuttlebone](#set/cuttlebone)
+- About 1,300 pins for one room. Fewer not tried
+- A roof for wide rooms
+- A box with an open front and a strong frame, for walls that are shelves
+- Rain, windows, insulation
 
 ## Pieces
 Long box, short box, pin. Heaviest 9.1 kg.
 
 ## To lock
-1. Lay the box in its place, so that it covers the seam below.
+1. Lay the box so that it covers the seam below.
 2. Reach through the hole and push the pins into the boxes beside, above and below it.
 
 ## To unlock
 1. Pull the pins back, and those of the neighbors that reach into this box.
-2. Slide the box out, into the room or away from it.
+2. Slide the box in or out.
 
 ## Not decided yet
-- The exact shape of the pin, and how the wood around it is made thicker.
-- The feet on the ground.
+- The exact shape of the pin, and thicker wood around it
+- The feet on the ground

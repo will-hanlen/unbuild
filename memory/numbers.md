@@ -1,6 +1,6 @@
 # Numbers
 
-Every number the engine starts from. `value` is compared with `engine/look.js` by the check, so the two cannot drift apart.
+Every number the simulator starts from. `value` is compared with `engine/look.js` by the check, so the two cannot drift apart.
 
 ## E01 Wood
 status: holds
@@ -8,7 +8,10 @@ how: read and guessed
 name: WOOD
 value: {"E": 8500, "G": 620, "NU": 0.1, "ES": 11000, "GS": 690, "BEND": 14, "PRESS": 9, "SKIN": 12}
 
-E, G, NU: stiffness of birch plywood with half its layers each way. ES, GS: spruce sticks, from the European standard EN 338, class C24. BEND, PRESS and SKIN say how much stress bending, pressing and the thin faces may use. They are guesses on the safe side of that standard. N/mm².
+| E, G, NU | stiffness of birch plywood, half its layers each way |
+| ES, GS | stiffness of spruce sticks, European standard EN 338, class C24 |
+| BEND, PRESS, SKIN | stress allowed in bending, in pressing and in the thin faces. Guesses on the safe side of that standard |
+| Unit | N/mm² |
 
 ## E02 One meter of seam between two plates
 status: holds
@@ -16,7 +19,9 @@ how: guess
 name: LOCK
 value: {"play": 0.3, "pull": [15, 13.5], "push": [15, 33], "slide": [15, 9], "out": [10, 3.2], "both": true}
 
-Taken from our sums for the dovetails and hidden cards of the hive. play: mm it moves before it holds. Then stiffness in kN a mm and strength in kN, in four directions.
+| play | mm it moves before it holds |
+| pull, push, slide, out | stiffness in kN a mm, strength in kN |
+| From | our sums for the dovetails and hidden cards of the hive |
 
 ## E03 One joint between two sticks
 status: holds
@@ -40,7 +45,12 @@ how: judgment
 name: WEATHER
 value: {"Q": 0.7, "OWN": 0.35, "SNOW": 1.2}
 
-Q: a strong storm at 3 m above open land. SNOW: snow on the roof, from 1.5 kN/m² on the ground. OWN: insulation and skin on the frame. kN/m². The place itself is our choice.
+| Q | a strong storm at 3 m above open land |
+| SNOW | snow on the roof, from 1.5 kN/m² on the ground |
+| OWN | insulation and skin on the frame |
+| Unit | kN/m² |
+
+The place itself is our choice.
 
 ## E06 Wind pressure around a round building
 status: holds
@@ -48,4 +58,7 @@ how: guess
 name: CP
 value: [[0, 1], [20, 0.7], [40, -0.1], [75, -1.1], [100, -0.7], [120, -0.5], [180, -0.5]]
 
-Degrees away from the wind, and the share of its pressure. Below zero it pulls. Rounded, from memory.
+| First number | degrees away from the wind |
+| Second number | share of its pressure. Below zero it pulls |
+
+Rounded, from memory.

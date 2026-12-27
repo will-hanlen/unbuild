@@ -1,34 +1,40 @@
 # Constraints
 
-What a set of pieces must get right before people can use what they build with it. `tested` says how far a program really checks it: change it only when one does.
+What every set of pieces must do. The titles are the list on the front page, so each is one short sentence that is clear alone. `tested` says how far a program really checks it: change it only when one does. The page How we test shows that.
 
-# Building it and changing it
+# Pieces
 
-## C01 You can actually put it together
+## C11 No piece weighs more than 10 kg
+status: holds
+tested: yes
+
+How: A program works out the weight of every piece that has a size.
+
+## C12 A set has at most 40 kinds of pieces
+status: holds
+tested: yes
+
+Fewer is better.
+
+How: Counted by a program.
+
+## C13 Pieces are never cut, so they can be used again
 status: holds
 tested: partly
 
-Each piece needs a way into its place, past the pieces that are already there.
+How: A program checks the drawings of most sets.
 
-How: A program checks that each piece can slide out. It does not plan the whole order of building.
-
-## C02 It never falls while you work on it
+## C14 The whole frame is wood, even the joints
 status: holds
-tested: not yet
+tested: yes
 
-It has to stand after every step, when you build it and when you take it apart.
+Only the anchors in the ground may be steel.
 
-How: We only test finished buildings, some with one piece missing.
+How: Checked when we define a set.
 
-## C03 You can take out one piece without disturbing the rest
-status: holds
-tested: partly
+# Building
 
-Changing your wall should not mean asking the neighbors.
-
-How: A program counts the pieces that are free to come out. It ignores weight and stuck joints.
-
-## C04 One or two people can do it
+## C04 One or two people can do most of the work by hand
 status: holds
 tested: not yet
 
@@ -36,93 +42,42 @@ A mallet and a ladder are enough for most changes. A new room or floor may take 
 
 How: Nobody has built anything yet.
 
-## C05 You can see when something is not locked
+## C02 The building stands safely at every step of the work
+status: holds
+also: C01
+tested: not yet
+
+When you build it and when you take it apart. Each piece needs a way into its place, past the pieces that are already there.
+
+How: A program checks that each piece can slide out. It does not plan the order of building, and we test only finished buildings, some with one piece missing.
+
+## C05 You can see when a joint is not locked
 status: holds
 tested: not yet
 
-A loose wall can feel firm on a calm day, so an open lock must be obvious.
+A loose wall can feel firm on a calm day.
 
 How: Only real people can test this.
 
-# Staying up
+# Changing
 
-## C06 It survives storms and heavy snow
+## C03 Any piece can be taken out without disturbing the rest
 status: holds
 tested: partly
 
-From any side, and also when snow piles up in one place.
+Changing your wall should not mean asking the neighbors.
 
-How: Tested on a computer for a few sets.
+How: A program counts the pieces that are free to come out. It ignores weight and stuck joints.
 
-## C07 It survives losing a piece
+## C16 The skin, the insulation and the frame can be replaced separately
 status: holds
-tested: partly
+tested: not yet
 
-If one piece breaks or is taken out, the rest still stands.
+You can always see and reach the pipes and wires.
 
-How: Tested for the pieces that seemed most important.
+How: Drawn for a few sets.
 
-## C08 It works with real wood
-status: holds
-tested: partly
-
-Wood shrinks, swells and bends, so the joints must hold even when they are a little loose.
-
-How: Our detailed tests include loose joints and crooked wood.
-
-## C09 It hardly moves
-status: holds
-tested: partly
-
-In the worst storm, each floor may lean 2 cm at most.
-
-How: Tested for a few sets.
-
-## C10 It stays on the ground
-status: holds
-tested: partly
-
-A light building must not lift off, slide or tip over in the wind.
-
-How: We know how hard the wind pulls, but no set has a finished way to hold on to the ground.
-
-# The pieces
-
-## C11 You can carry every piece
-status: holds
-tested: yes
-
-None weighs more than 10 kg.
-
-How: A program works out the weight of every piece that has a size.
-
-## C12 There are few kinds to learn
-status: holds
-tested: yes
-
-40 at most, and fewer is better.
-
-How: Counted by a program.
-
-## C13 You never have to cut anything
-status: holds
-tested: partly
-
-Pieces stay whole, so you can use them again.
-
-How: A program checks the drawings of most sets.
-
-## C14 The frame is all wood
-status: holds
-tested: yes
-
-The joints too. Only the anchors in the ground may be steel.
-
-How: Checked when we define a set.
-
-# Living in it
-
-## C15 It needs care only once a year
+## C15 The building needs care only once a year
 status: holds
 tested: partly
 
@@ -130,10 +85,19 @@ You tighten the wedges and straps, and it is safe for another year.
 
 How: Some tests include joints that have loosened for a year. How much they loosen is a guess.
 
-## C16 You can replace one layer at a time
+# Standing
+
+## C06 The building stands firm in storms and heavy snow
 status: holds
-tested: not yet
+also: C08, C09, C10
+tested: partly
 
-The outer cover, the insulation and the frame are separate. You can always see and reach the pipes and wires.
+With wind from any side, and also when snow piles up in one place. Each floor may lean 2 cm at most. It must not lift off, slide or tip over. The joints must hold even when the wood has shrunk, swollen or bent and they are a little loose.
 
-How: Drawn for one set only.
+How: Tested on a computer for a few sets, some with loose joints and crooked wood. No set has a finished way to hold on to the ground.
+
+## C07 The building still stands when one piece breaks
+status: holds
+tested: partly
+
+How: Tested for the pieces that seemed most important.
