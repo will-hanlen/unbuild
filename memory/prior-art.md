@@ -359,7 +359,7 @@ from: https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg
 
 Six equal bricks can be combined in 915,103,765 ways. Bricks from 1958 still fit those made today.
 
-We took: Few parts make many things if they keep fitting over time. We allow [40 kinds of pieces](#constraints) in a set.
+We took: Few parts make many things if they keep fitting over time. We allow [40 kinds of pieces](#overview) in a set.
 
 We do not copy: A tight fit comes apart when pulled. Our joints are locked against wind with pins, wedges or levers.
 
