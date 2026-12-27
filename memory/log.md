@@ -3,6 +3,11 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A new set, [Coral](#set/coral): one closed box, laid like bricks, for walls, floors and roofs. One small room and two storeys pass a quick look. It is heavy, and a wide room sags too much.
+- step: The [cuttlebone](#set/cuttlebone) needs about a quarter fewer small parts, and has a first drawing of its feet. With the feet as drawn, the high room with a balcony just passes a quick look. Before, we had guessed how much a foot holds sideways.
+- dead end: A roof of open boxes. Without the closed side it is far too soft. In walls, open boxes come close.
+- mistake: Our first box building could not have been built. Two of its corners overlapped and two were empty. Now the program refuses such a building.
+- mistake: Long boxes from thin sheets passed only because we calculated them too roughly. The cuttlebone was checked in the same way and did not change.
 - step: The site now works well on a phone. We looked at it in the browsers phones use, but not yet on a real phone.
 - step: The [cuttlebone](#set/cuttlebone) with one plate missing, with a room added and with a wall opened: calculated again with the new program, with the same results.
 - step: The strength test takes nine minutes for all buildings instead of twenty. All 210 results stayed the same.

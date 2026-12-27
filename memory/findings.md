@@ -79,3 +79,27 @@ day: 2026-12-27
 see: sets/cuttlebone
 
 Zigzag walls two storeys high swayed about 20 cm in a storm. With a balcony all round, halfway up, a wider room of the same height moved about 3 cm.
+
+## F12 In a wall of strips, few joints do most of the work
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone
+
+In the cuttlebone we weakened one kind of joint at a time. Half as many keys in the floors, or half as many pegs at the heads of the walls, changed almost nothing. With half as many ears between the tall wall strips, a house of two storeys was a third too weak. So upright seams and feet deserve the strongest joints, and the others can be quick to open.
+
+## F13 It matters where the loose joints are
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone, sets/coral
+
+With one millimeter of play in every joint, one room of the cuttlebone and one of the coral both move too much. But if the cuttlebone is tight at its feet, floors and wall heads, its upright seams may be loose. Then a wedge is only needed where a hand can reach it.
+
+## F14 A light box is stiff only while it is closed
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/coral
+
+A small room laid from closed boxes passes. With one side of every box open it moved 92 mm, and we allow 20. With only the walls open it moved 23 mm, but the narrow frame around each opening was loaded far too much. So a roof must be closed, and a shelf that also carries the house needs a strong frame.

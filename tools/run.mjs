@@ -1,7 +1,7 @@
 // Runs every form through every kind of weather and writes tests/runs.json, with a mark of what made it. Only forms that changed, or all if the engine did. node tools/run.mjs (two at a time; all of them take about nine minutes)
 import { existsSync, readFileSync as R, writeFileSync } from 'node:fs'; import { isMainThread, parentPort, Worker } from 'node:worker_threads'; import { load, mark, wasm as fast, FORMS, HANDS } from './mark.mjs'; import { Look, LOADS } from '../engine/look.js';
 const at = f => new URL('../' + f, import.meta.url);
-if (!isMainThread) { const wasm = fast(); let name, look; parentPort.on('message', async ([f, l]) => { if (f !== name) { look = new Look(await load(f), { wasm }); name = f; } const r = look.run(l); parentPort.postMessage({ load: l, rest: r.rest, share: +r.share.toFixed(4), mm: +r.moves.toFixed(2) }); }); }
+if (!isMainThread) { const wasm = fast(); let name, look; parentPort.on('message', async ([f, l]) => { if (f !== name) { const form = await load(f); look = new Look(form, { wasm, fine: form.fine }); name = f; } const r = look.run(l); parentPort.postMessage({ load: l, rest: r.rest, share: +r.share.toFixed(4), mm: +r.moves.toFixed(2) }); }); }
 else {
   const file = at('tests/runs.json'), old = existsSync(file) ? JSON.parse(R(file)).forms : [], keep = f => old.find(o => o.form === f && o.mark === mark(f)), got = new Map(), todo = FORMS.filter(f => !keep(f)).flatMap(f => LOADS.map((l, i) => [f, l, i]));
   // each worker stays with its part of the weather, so it builds a form only once

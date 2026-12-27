@@ -1,6 +1,6 @@
 // Is everything still true and in its place? node tools/check.mjs (about fifteen seconds). It must pass before anything is published
 import { createHash } from 'node:crypto'; import { Worker } from 'node:worker_threads'; import { readdirSync, readFileSync, existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
-import { mark, wasm as fast, FORMS } from './mark.mjs'; import { notes, quick, set, said } from '../site/notes.js'; import * as Engine from '../engine/look.js';
+import { mark, wasm as fast, FORMS } from './mark.mjs'; import { notes, quicks, set, said } from '../site/notes.js'; import * as Engine from '../engine/look.js';
 const root = fileURLToPath(new URL('../', import.meta.url)), R = f => readFileSync(root + f, 'utf8'), J = f => JSON.parse(R(f)), wrong = [], ok = (c, t) => { if (!c) wrong.push(t); return c; }, say = t => console.log(t);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => (f.parentPath + '/' + f.name).replace(/\/+/g, '/').slice(root.length)).filter(f => !/^(\.git|out)\//.test(f));
 
@@ -13,7 +13,7 @@ for (const f of files.filter(f => /\.(md|js|mjs|json|html|css|c)$/.test(f) && f 
   for (const w of new Set(t.toLowerCase().match(/[a-z][a-z-]{4,}/g))) ok(!SECRET.includes(hash(w)), f + ': a private word');
 }
 // ---- memory: form, ids, links, numbers
-const STATUS = /^(holds|open|dropped|replaced by [A-Z]\d+|answered by [A-Z]\d+|worth a closer look|tested, does not work yet|maybe|not now)$/, runs = { hive: J('sets/hive/runs.json'), cuttlebone: quick(J('tests/runs.json'), 'cuttlebone') }, ids = new Map(), all = [];
+const STATUS = /^(holds|open|dropped|replaced by [A-Z]\d+|answered by [A-Z]\d+|worth a closer look|tested, does not work yet|maybe|not now)$/, runs = { hive: J('sets/hive/runs.json'), ...quicks(J('tests/runs.json')) }, ids = new Map(), all = [];
 const MEMORY = ['findings', 'questions', 'constraints', 'decisions', 'dropped', 'ideas', 'sources', 'numbers', 'trust'];
 for (const f of MEMORY) for (const e of notes(R(`memory/${f}.md`)).entries) { all.push([f, e]); ok(e.id, `${f}: no id: ${e.title}`); ok(!ids.has(e.id), `${f}: ${e.id} twice`); ids.set(e.id, e); if (!['sources', 'trust'].includes(f)) ok(STATUS.test(e.meta.status ?? ''), `${f} ${e.id}: status "${e.meta.status}"`); if (f === 'findings') ok(/^(calculated|seen|read|judgment|guess)$/.test(e.meta.how), `${e.id}: how "${e.meta.how}"`); ok(e.body, `${e.id}: empty`); }
 for (const [f, e] of all) { const to = e.meta.status?.match(/by ([A-Z]\d+)/)?.[1]; if (to) ok(ids.has(to), `${e.id}: replaced by ${to}, which does not exist`); }

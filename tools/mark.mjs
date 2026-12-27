@@ -1,7 +1,7 @@
 // A short mark of everything that decides a result: the engine and the form. If one of them changes, results made before are out of date
 import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs';
 // a form is a file, or a name in a file that describes several: sets/cuttlebone/form.js#room
-export const FORMS = ['sets/hive/room.json', 'forms/box.json', 'forms/shed.json', ...['room', 'apart', 'three', 'up', 'big', 'balcony', 'loose'].map(n => 'sets/cuttlebone/form.js#' + n)], ENGINE = ['look.js', 'wood.js', 'delaunay.js', 'rest.js', 'chol.js', 'plan.js', 'numbers.c', 'numbers.js', 'numbers.wasm', 'numbers-fused.wasm'].map(f => 'engine/' + f);
+export const FORMS = ['sets/hive/room.json', 'forms/box.json', 'forms/shed.json', ...['room', 'apart', 'three', 'up', 'big', 'balcony', 'loose', 'ears'].map(n => 'sets/cuttlebone/form.js#' + n), ...['room', 'up', 'wide', 'loose'].map(n => 'sets/coral/form.js#' + n)], ENGINE = ['look.js', 'wood.js', 'delaunay.js', 'rest.js', 'chol.js', 'plan.js', 'numbers.c', 'numbers.js', 'numbers.wasm', 'numbers-fused.wasm'].map(f => 'engine/' + f);
 // the fast part of the engine, for the tools: the fused one where this node knows it
 export const wasm = () => { const [fast, plain] = ['-fused', ''].map(f => readFileSync(new URL(`../engine/numbers${f}.wasm`, import.meta.url))); return WebAssembly.validate(fast) ? fast : plain; };
 // how many calculate at once: two, so that a laptop stays cool. More: AT_ONCE=4 node tools/run.mjs

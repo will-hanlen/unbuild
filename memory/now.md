@@ -6,11 +6,12 @@ Rewrite this file at the end of every session. Keep it under a page.
 - This folder is the project. The old one is an archive: read it when something is missing here, do not work in it.
 - Both programs run here: the quick look, and the detailed test of the hive with its cards, keys, lever and floors. Both give the same numbers as the Python programs they replace.
 - The hive's 20 tests were calculated again with the lever as drawn.
-- `tools/change.mjs` repeats the cuttlebone's tests with one plate gone and of changes step by step. The numbers are those of the old project.
+- `tools/change.mjs` repeats the cuttlebone's tests with one plate gone and of changes step by step. The numbers are those of the old project. `edge` adds up single edges.
 
 ## Next
 Two sets are always in work ([[N05]]): the hive goes deep, the cuttlebone is the new one.
-1. **Cuttlebone.** Only a quick look so far. Next: tongues with slanted sides, so that the key also takes up the play sideways, then the form `loose` again. Then half as many tongues and ears (one room passed so in the old program, two storeys did not), the corner where four strips meet on a pin, and feet for the high room. After that a detailed test with holes in the tile, and somebody who tries to prove it wrong.
+1. **Cuttlebone.** Only quick looks so far. Upright seams and feet do the work ([[F12]]), every second key and peg went, the foot has a first drawing. Next: draw keys and pegs that pull tight and can be driven in again (tongues with slanted sides); only the ears may stay loose ([[F13]]). Then the corner where four strips meet on a pin, now the most loaded joint, and the 6.2 m room, a millimeter too soft. After that a detailed test with holes in the tile, and somebody who tries to prove it wrong.
+   **Coral** is a third set, tried once: simple, but heavy. Next only if somebody finds a lighter box, a wide roof, or a wall box with an open front ([[F14]]).
 2. **Hive.** Draw and weigh stronger hidden cards: 3.24 kN a meter in place of 2.43 brought wind into an open side from 108% to 95% ([[Q01]], [[Q02]]). Two open walls side by side are a little too soft.
 3. **Order of building.** A program that puts up a room piece by piece and checks that it stands after each ([[Q01]]). The quick look is fast enough for that.
 4. Calculate the six real experiments with the programs used now ([[Q09]]).

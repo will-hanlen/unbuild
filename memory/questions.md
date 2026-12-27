@@ -48,7 +48,7 @@ So far we have drawn them for one set only.
 status: open
 day: 2026-12-27
 
-This is what we are looking for, but we have no fair way to measure it yet.
+This is what we are looking for, but we have no fair way to measure it yet. One proposal is to ask three things of every set: can each piece leave alone, do the same few pieces make many kinds of building, and does it still stand firm when its joints are loose?
 
 ## Q09 Do our two programs agree with real experiments?
 status: open

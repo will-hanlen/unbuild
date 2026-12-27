@@ -21,6 +21,8 @@ export function set(text) {
 export const bullets = t => (t ?? '').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));
 // the quick looks at one set, from tests/runs.json, in the form of its own runs.json
 export const quick = (J, id) => ({ quick: true, groups: [{ name: 'Quick look', note: `The worst of ${J.loads} kinds of storm and snow.`, runs: J.forms.filter(f => f.form.startsWith(`sets/${id}/form.js#`)).map(f => ({ id: f.form.split('#')[1], what: f.name.replace(/^[^,]*, (.)/, (_, c) => c.toUpperCase()), share: f.worst.share, mm: f.moves, most: f.most, rest: f.runs.every(r => r.rest) })) }] });
+// { set: its quick looks } for every set that has some
+export const quicks = J => Object.fromEntries([...new Set(J.forms.map(f => f.form.match(/^sets\/([\w-]+)\/form\.js#/)?.[1]).filter(Boolean))].map(id => [id, quick(J, id)]));
 // { hive/into over } -> the number of that run
 export const said = (t, runs) => t.replace(/\{([\w-]+)\/([\w-]+) (\w+)\}/g, (_, s, id, what) => {
   const r = runs[s]?.groups.flatMap(g => g.runs).find(r => r.id === id), f = r && { share: () => `${Math.round(r.share * 100)}%`, over: () => `${Math.round(r.share * 100) - 100}%`, mm: () => `${r.mm.toFixed(1)} mm`, extra: () => `${Math.round(r.mm - r.most)} mm` }[what]; if (!f) throw new Error(`no run ${s}/${id} ${what}`); return f(); });
