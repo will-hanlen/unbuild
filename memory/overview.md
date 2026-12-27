@@ -1,6 +1,6 @@
 # Overview
 
-The text of the front page, for somebody who hears of this for the first time: normal prose, exact and simple, no details. The goal and the constraints stand above it. Each part has one drawing. {sets} is counted by the page.
+The text of the front page, for somebody who hears of this for the first time: normal prose, exact and simple, no details. The goal and the constraints stand above it. Each part has one drawing. {drawn} and {dropped} are counted by the page.
 
 ## The search
 
@@ -11,7 +11,7 @@ The goal is to find the right set of pieces: a few simple kinds that meet all of
 3. We [simulate the buildings](#simulator), in storms and under heavy snow.
 4. We keep what works, drop what doesn't, and begin the next round with what we learned.
 
-So far we have drawn [{sets} sets](#sets). None of them meets every constraint yet, and nothing has been built with real wood.
+So far we have drawn {drawn} [sets](#sets) and [dropped](#research/dropped) {dropped} of them. None meets every constraint yet, and nothing has been built with real wood.
 
 drawing: pinecone/house
 

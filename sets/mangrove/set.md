@@ -15,7 +15,7 @@ A frame on its own posts in front of the house, for a balcony, earth, shade, bea
 | On the arms | boards for a balcony, or troughs of earth |
 | Roof and winter front | old windows in wooden frames |
 | Beans | climb on straight sticks through the holes |
-| Holes | every 8 cm. Boards, pins and keys as in the [shelf fungus](#set/fungus), so a shelf can move outside if its wood stands the rain |
+| Holes | every 8 cm. Boards, pins and keys as in the [fungus](#set/fungus), so a shelf can move outside if its wood stands the rain |
 | Spring and autumn | the windows move between balcony and garden beds. No board, plank or window is left over |
 
 ## Does it work?
@@ -56,7 +56,7 @@ None has the slits for the ties yet. We have not calculated how much they weaken
 
 | [Barnacle](#set/barnacle) | fits best. Two strips are as wide as one bay and slide outward. A storey of 2.4 m and a floor of 40 cm match the drawings |
 | [Coral](#set/coral) | fits in the same way. Its boxes are 40 cm wide |
-| [The hive](#set/hive) | its plates come out into the room, so the frame is not in the way. It touches only some corners of the six-sided rooms and needs corners of its own |
+| [Hive](#set/hive) | its plates come out into the room, so the frame is not in the way. It touches only some corners of the six-sided rooms and needs corners of its own |
 | [Cuttlebone](#set/cuttlebone) | its strips come out into the room. The gap behind the frame changes from fold to fold, and the floors are 80 cm deep, so the heights have to be drawn again |
 
 ### Materials
@@ -102,5 +102,5 @@ Planks in seven lengths, two boards, window, trough, mat, stick, two pins, key, 
 - How the foot stones are made level
 
 ## Where it comes from
-- [Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam), by way of the shelf fungus: the spacing of the holes
+- [Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam), by way of the fungus: the spacing of the holes
 - Balconies on their own posts, common when old houses are renewed, because the old wall does not have to carry them

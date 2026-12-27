@@ -1,6 +1,6 @@
 ---
-name: Hang, then wedge
-state: most promising
+name: Scaffold
+state: passes some tests
 shape: Stick
 holds by: wedge
 top: tower

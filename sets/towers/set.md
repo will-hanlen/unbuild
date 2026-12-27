@@ -1,5 +1,5 @@
 ---
-name: Towers with laths
+name: Towers
 state: passes some tests
 shape: Ring or drum
 holds by: band

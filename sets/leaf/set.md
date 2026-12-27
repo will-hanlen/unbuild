@@ -1,5 +1,5 @@
 ---
-name: Palm leaf
+name: Leaf
 state: fails some tests
 shape: Panel
 holds by: pin

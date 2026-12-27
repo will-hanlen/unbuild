@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Nine sets are [dropped](#research/dropped), because they answered what we asked of them. Every set now has a name of one word.
 - step: The captions under the drawings are shorter. The first set of every layer stands in the menu.
 - step: Zero kelvin is shorter and stands at the end of [Prior art](#prior-art).
 - mistake: We said that each scale of the [pine cone](#set/pinecone) can be replaced alone. It cannot: the one above covers it, so a bay opens only from the top down. A new program found this. It follows every slider of our drawings and looks for pieces that go through each other, and 42 of 97 did.

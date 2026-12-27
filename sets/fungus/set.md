@@ -1,5 +1,5 @@
 ---
-name: Shelf fungus
+name: Fungus
 part: interior
 state: only sketched
 shape: Board on edge
@@ -57,7 +57,7 @@ So the furniture has a frame of its own on the floor. One pin at the top of each
 ### With other sets
 | [Barnacle](#set/barnacle) | fits best. Two strips of 40 cm are as wide as one step of the frame, and slide outward while the shelves stay full |
 | [Coral](#set/coral) | fits. Its boxes are 40 cm wide and slide outward |
-| [The hive](#set/hive) | the frame can stand before it, but has to go before a wall plate can come out into the room. The levers must stay in reach |
+| [Hive](#set/hive) | the frame can stand before it, but has to go before a wall plate can come out into the room. The levers must stay in reach |
 | [Cuttlebone](#set/cuttlebone) | fits badly. The frame touches only the folds of its zigzag walls, and the wall strips come out into the room |
 
 ### Wood

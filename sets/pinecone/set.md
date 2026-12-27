@@ -1,5 +1,5 @@
 ---
-name: Pine cone
+name: Pinecone
 part: weathering
 state: only sketched
 shape: Panel
@@ -93,7 +93,7 @@ Every second strip lies behind a rib. It needs two bays.
 ### With other sets
 | [Barnacle](#set/barnacle) | fits. Two strips are as wide as one bay and slide outward |
 | [Coral](#set/coral) | should fit in the same way. Not drawn |
-| [The hive](#set/hive) | its plates come out into the room, so the skin is not in the way. Six-sided rooms need other corners |
+| [Hive](#set/hive) | its plates come out into the room, so the skin is not in the way. Six-sided rooms need other corners |
 | [Cuttlebone](#set/cuttlebone) | straight ribs stand before its folded walls, with more insulation in the hollows. Its spacing and heights differ, so the ties have to be drawn again |
 | [Mangrove](#set/mangrove) | has to stand 52 cm from the wall, further than drawn. Its longer ties pass between notched scales. They are not calculated |
 

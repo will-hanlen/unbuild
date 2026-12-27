@@ -1,5 +1,5 @@
 ---
-name: The hive
+name: Hive
 state: fails some tests
 shape: Panel
 holds by: spring

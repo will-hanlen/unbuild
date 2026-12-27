@@ -87,7 +87,7 @@ cropped: yes
 
 The leaf of a fan palm is very thin and can be as wide as an umbrella. Its folds keep it stiff.
 
-We took: One deep fold stiffens a thin sheet: [palm leaf](#set/leaf).
+We took: One deep fold stiffens a thin sheet: [leaf](#set/leaf).
 
 Read more: [fan palms](https://en.wikipedia.org/wiki/Licuala), [how folded palm leaves stay stiff](https://www.ntu.edu.sg/research/research-hub/news/detail/taking-a-leaf-from-nature)
 
@@ -101,7 +101,7 @@ cropped: yes
 
 Some fungi grow out of tree trunks like shelves. A few live for more than 80 years.
 
-We took: Arms on a post carry boards as bed, seat or desk: [shelf fungus](#set/fungus).
+We took: Arms on a post carry boards as bed, seat or desk: [fungus](#set/fungus).
 
 Read more: [shelf fungi](https://en.wikipedia.org/wiki/Bracket_fungus)
 
@@ -114,7 +114,7 @@ from: https://commons.wikimedia.org/wiki/File:20170108Pinus_sylvestris3.jpg
 
 The scales of a pine cone open in dry air and close in damp air, even long after it has fallen, because the wood swells.
 
-We took: Overlapping scales, each held only at its upper end, come off without tools, from the top down: [pine cone](#set/pinecone).
+We took: Overlapping scales, each held only at its upper end, come off without tools, from the top down: [pinecone](#set/pinecone).
 
 We do not copy: Our scales must stay flat when wet, to keep rain out.
 
@@ -147,7 +147,7 @@ cropped: yes
 
 A yurt has a folding lattice for a wall and can be put up in about two hours. In Kazakh families the roof ring often passed from father to son, while other parts were replaced.
 
-We took: The roof pushes the wall outward, and a band holds it together: [ring and band](#set/belt).
+We took: The roof pushes the wall outward, and a band holds it together: [yurt](#research/dropped).
 
 Comes apart again? Yes. The wall folds up, the roof poles come out of the ring.
 
@@ -164,7 +164,7 @@ cropped: yes
 
 Short wooden arms are stacked under the roof, each layer reaching further out. The weight of the roof presses them together, and the stack can move a little in an earthquake.
 
-We took: Weight alone can hold a joint: [tree of brackets](#set/brackets).
+We took: Weight alone can hold a joint: [brackets](#research/dropped).
 
 Comes apart again? Yes, one layer at a time.
 
@@ -175,7 +175,7 @@ drawing: boards
 
 After the tsunami of 2011, some families lived in houses of thick boards that slide into grooved posts, without nails. After a flood in 2018, some of these houses were moved across Japan and built again.
 
-We took: Boards in grooves need no other joint, and leaving some out makes a window: [boards in grooves](#set/grooves).
+We took: Boards in grooves need no other joint, and leaving some out makes a window: [grooves](#research/dropped).
 
 Comes apart again? Yes, and it has been done. In Japanese it is called itakura.
 
@@ -243,7 +243,7 @@ drawing: circle, lamella
 
 Sticks in a ring, each resting on the next, carry a roof without a post. In the 1920s Friedrich Zollinger roofed whole halls with equal planks, each about 2 m long.
 
-We took: Short pieces can make a large roof: [weave](#set/weave), [close ribs](#set/ribs).
+We took: Short pieces can make a large roof: [weave](#set/weave), [ribs](#research/dropped).
 
 We do not copy: In a simple ring, one broken stick can bring down all. We test with one piece missing.
 
@@ -281,7 +281,7 @@ cropped: yes
 
 Frei Otto built light structures from very little material. This hall in Mannheim, designed with Carlfried Mutschler in 1975, is made of thin laths laid out flat and bent into shape. It was meant to be temporary and is now a protected monument.
 
-We took: Thin wood becomes stiffer when bent: [bent laths](#set/laths). Otto’s tents led to our [shade for courtyards](#research/dropped).
+We took: Thin wood becomes stiffer when bent: [laths](#research/dropped). Otto’s tents led to our [shade for courtyards](#research/dropped).
 
 We do not copy: Bent wood slowly loses its spring. We use it only for light structures, not to hold up a house.
 
@@ -296,7 +296,7 @@ drawing: segal
 
 In the 1960s Walter Segal put up a small house in the garden in two weeks, for £800. Later, people in London with no building experience used the method for their own homes.
 
-We took: A simple frame, standard sheets and few tools let people build for themselves: [close ribs](#set/ribs).
+We took: A simple frame, standard sheets and few tools let people build for themselves: [ribs](#research/dropped).
 
 We do not copy: Segal’s long beams take several people to lift. Ours should take one or two.
 
@@ -309,7 +309,7 @@ drawing: isaacs
 
 In the 1950s Ken Isaacs joined bed, desk and shelves in one frame, like a room inside a room. This led to Grid Beam: sticks with evenly spaced holes, bolted together.
 
-We took: Equal spacing of holes lets parts combine freely: [shelf fungus](#set/fungus), [mangrove](#set/mangrove). Furniture can help to hold up the house: [library](#set/library).
+We took: Equal spacing of holes lets parts combine freely: [fungus](#set/fungus), [mangrove](#set/mangrove). Furniture can help to hold up the house: [library](#set/library).
 
 We do not copy: We [tried a whole house](#research/dropped) of sticks and bolts. The joints bent too easily, and one layer was 74 times too weak.
 
@@ -433,7 +433,7 @@ from: https://commons.wikimedia.org/wiki/File:Meccano1922.jpg
 
 Metal strips with holes half an inch apart, joined with nuts and bolts. Meccano came from Liverpool in 1901, Erector from New Haven in 1913. Both make models that move.
 
-We took: One spacing of holes fits every piece to every other: [shelf fungus](#set/fungus), [mangrove](#set/mangrove).
+We took: One spacing of holes fits every piece to every other: [fungus](#set/fungus), [mangrove](#set/mangrove).
 
 We do not copy: A strip on one bolt turns, and every joint needs small loose parts and a tool. We want few loose parts.
 
@@ -476,7 +476,7 @@ drawing: chidori
 
 Three notched sticks lock when the last one is turned. In 2010 this Japanese toy became a museum building in Kasugai, with sticks 6 cm thick and no nails.
 
-We took: A simple turn can lock a joint: [star of three sticks](#set/star).
+We took: A simple turn can lock a joint: [chidori](#research/dropped).
 
 Comes apart again? The toy can. We found nothing about the building.
 
@@ -493,7 +493,7 @@ cropped: yes
 
 A beam hooks onto a plate on the post and stays there by itself. A wedge then makes the joint tight. One plate takes beams from eight directions.
 
-We took: Hang first, then tighten: [hang, then wedge](#set/hang), with wood in place of steel.
+We took: Hang first, then tighten: [scaffold](#set/hang), with wood in place of steel.
 
 We do not copy: Scaffolding is steel. We still have to show how much a wooden plate can hold.
 
@@ -528,7 +528,7 @@ cropped: yes
 
 A ship buried beside the Great Pyramid about 4,500 years ago lay in 1,224 pieces. Its planks were once tied together with rope made of grass. The photograph shows a copy of an old boat found in Norway.
 
-We took: Planks can be tied, and untied from inside the room: [sewn plates](#set/sewn).
+We took: Planks can be tied, and untied from inside the room: [lace](#set/sewn).
 
 Read more: [the ship of Khufu](https://en.wikipedia.org/wiki/Khufu_ship), [sewn boats](https://en.wikipedia.org/wiki/Sewn_boat)
 
@@ -538,7 +538,7 @@ drawing: plates
 
 This pavilion of 376 hollow wooden plates spans 30 m without posts. It was taken down after a garden show in 2019 and built again at another in 2023.
 
-We took: A shell is stiff without a frame if three plates meet at each corner: [shell of plates](#set/plates), [sewn plates](#set/sewn).
+We took: A shell is stiff without a frame if three plates meet at each corner: [shell](#research/dropped), [lace](#set/sewn).
 
 We do not copy: Each of its plates has its own shape, and steel bolts hold them. Ours should be equal, so that any one can replace another.
 
