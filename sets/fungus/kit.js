@@ -18,6 +18,8 @@ export class Kit {
   // a new row of lines, with its own place and direction. The pins of the row before are put in first
   wall(at) { this.close(); this.W = at; this.held = new Set(); this.pins = new Map(); this.mid = new Map(); return this; }
   put(name, at, x, y, z) { const [n, color] = HOUSE[name] ?? [name, by[name].color]; this.list.push({ shape: name, name: n, color, base: this.W.clone().multiply(at.clone().setPosition(x, y, z)), move: this.go }); return this; }
+  // a way in steps, seen from the wall that is being built: x along it, y up, z out into the open. [from, to, [x, y, z]] on the slider, one after the other or together
+  way(...steps) { const L = steps.map(([a, b, d]) => [a, b, V(...d).transformDirection(this.W).multiplyScalar(Math.hypot(...d))]); return e => L.reduce((v, [a, b, d]) => { const t = Math.min(1, Math.max(0, (e - a) / (b - a))); return v.addScaledVector(d, t * t * (3 - 2 * t)); }, V(0, 0, 0)); }
   // slot: -2 foot of the board on the left, -1 arm, 0 upright or leg, 1 arm, 2 foot on the right
   pin(i, y, z) { this.pins.set([i, y, z].join(), [i, y, z, this.go]); return this; }
   close() { if (!this.pins) return; for (const m of this.mid.values()) this.#stand(...m); const last = this.go; for (const [i, y, z, go] of this.pins.values()) this.#pin(i, y, z, go); this.go = last; this.pins = null; }
