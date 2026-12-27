@@ -3,13 +3,14 @@ import { T, G, UNIT, from, ground, line } from '../draw/base.js';
 import { edges } from '../draw/edges.js';
 import { Picture } from '../draw/stage.js';
 import { turnable } from '../draw/turn.js';
-import { bytes, json, worker } from './files.js';
-export const FORMS = ['sets/hive/room.json', 'forms/box.json', 'forms/shed.json'], LEAN = 20;
+import { bytes, json, module, worker } from './files.js';
+export const FORMS = ['sets/hive/room.json', 'sets/cuttlebone/form.js#room', 'forms/box.json', 'forms/shed.json'], LEAN = 20;
+const load1 = async f => { const [u, n] = f.split('#'); return n ? (await module(u)).forms[n]() : json(u); };
 const KINDS = [['presses', 'Storm that presses'], ['lifts', 'Storm that lifts'], ['snow', 'Snow all over'], ['half', 'Snow on one half']];
 const PLACE = { seam: 'The seam between two plates', foot: 'A foot on the ground', skin: 'The face of a plate', joint: 'A joint between two sticks', 'joint turns': 'A joint that turns', stick: 'A stick', buckles: 'A stick that bows out' };
 // light: hardly used. dark: close to breaking. Nearly black: broken
 const STOPS = [[0, 0xf4e8cf], [0.35, 0xeda64c], [0.7, 0xc94f2e], [1, 0x7a1d10], [1.001, 0x240606]], shade = s => { let k = 1; while (k < STOPS.length - 1 && s > STOPS[k][0]) k++; const [a, c] = STOPS[k - 1], [b, d] = STOPS[k]; return new T.Color(c).lerp(new T.Color(d), Math.min(1, Math.max(0, (s - a) / (b - a)))); };
-const V = p => new T.Vector3(...p).divideScalar(UNIT), WORDS = { strip: 'Strip', triangle: 'Triangle', bar: 'Side of a folded bar', wall: 'Wall plate', deck: 'Roof plate', post: 'Post', beam: 'Beam', brace: 'Slanted stick', cover: 'Cloth' };
+const V = p => new T.Vector3(...p).divideScalar(UNIT), WORDS = { strip: 'Strip', triangle: 'Triangle', bar: 'Side of a folded bar', wall: 'Wall plate', deck: 'Roof plate', ceiling: 'Ceiling tile', floor: 'Floor tile', roof: 'Roof tile', web: 'Short strip', edge: 'Short strip', post: 'Post', beam: 'Beam', brace: 'Slanted stick', cover: 'Cloth' };
 function drawn(form) {
   const at = Object.values({ ...form.plates, ...form.sticks }).flatMap(p => p.at), size = Math.max(...at.map(p => Math.hypot(p[0], p[2]))), mid = [0, 2].map(k => (Math.min(...at.map(p => p[k])) + Math.max(...at.map(p => p[k]))) / 2), piece = new Map(), arrow = new T.Group();
   const put = (g, name, kind) => { const m = new T.Mesh(g, new T.MeshLambertMaterial({ color: 0xf4e8cf, side: T.DoubleSide })), l = new T.LineSegments(edges(g, 25), line); m.add(l); m.userData = { name, kind }; piece.set(name, m); G.add(m); };
@@ -23,7 +24,7 @@ function drawn(form) {
   return view;
 }
 export async function test(el) {
-  const forms = await Promise.all(FORMS.map(json)), wasm = await bytes('engine/numbers.wasm'); let w = worker('engine/worker.js'), n = 0, busy = false, again = false, view, p, form, name, gone = [], kind = 'presses', deg = 30, first;
+  const forms = await Promise.all(FORMS.map(load1)), wasm = await bytes('engine/numbers.wasm'); let w = worker('engine/worker.js'), n = 0, busy = false, again = false, view, p, form, name, gone = [], kind = 'presses', deg = 30, first;
   el.innerHTML = `<div class="test"><div><div class="picture"><canvas aria-label="The building, colored by load"></canvas></div><div class="ramp" style="background:linear-gradient(90deg,${STOPS.slice(0, 4).map(([s, c]) => `#${c.toString(16)} ${s * 100}%`)})"></div><div class="ends"><span>Hardly used</span><span>About to break</span></div></div><div><h3 style="margin-top:0">Building</h3><select aria-label="Building">${forms.map((f, i) => `<option value="${i}">${f.name}</option>`).join('')}</select><h3>Weather</h3><div class="choices">${KINDS.map(([k, t]) => `<button data-kind="${k}">${t}</button>`).join('')}</div><label class="slide"><span>Comes from</span><input type="range" min="0" max="350" step="10" value="${deg}"></label><div class="verdict" aria-live="polite"></div><div class="filter gone"></div><p class="soft">Click a piece to take it out.</p></div></div>`;
   const $ = q => el.querySelector(q), say = $('.verdict'), canvas = $('canvas'), word = i => `${WORDS[(form.plates?.[i] ?? form.sticks?.[i] ?? { kind: 'cover' }).kind] ?? i}`;
   const paint = r => { for (const [i, m] of view.piece) { m.visible = !gone.includes(i); m.material.color.copy(shade(r?.pieces?.[i] ?? 0)); } view.point(deg, kind !== 'snow'); p.draw(); };

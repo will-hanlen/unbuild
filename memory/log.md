@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A second set is in work: [Cuttlebone](#set/cuttlebone), with zigzag walls between deep floors. One room and two storeys pass a quick look. A wide room moves a little too much, and a high room pulls too hard on its feet.
+- dead end: Three other ideas from nature. A net of sticks like a glass sponge is too soft. Cups like the bones of a bird's skull did not hold together. Rooms stacked like garnet crystals lose too much height.
 - step: The detailed test of the hive now runs in the browser. It gives the same numbers as before, to less than a millionth of a millimeter.
 - mistake: A list of hive tests said the lever pulls with 4.7 kN, but 4.0 was calculated. With 4.7 the numbers change little, and nothing that passed now fails, or the other way round.
 - mistake: Rounding decided some joints in the old quick look, so the same room came out at 93% or 95%. Now a fixed rule decides.

@@ -71,3 +71,11 @@ how: judgment
 day: 2026-12-27
 
 Rain and light reach the ground and the terraces, not the floors in between.
+
+## F11 A high wall needs a floor to hold it, or at least a balcony
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone
+
+Zigzag walls two storeys high swayed about 20 cm in a storm. With a balcony all round, halfway up, a wider room of the same height moved about 3 cm.

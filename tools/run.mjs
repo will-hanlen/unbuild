@@ -1,9 +1,11 @@
-// Runs every form through every kind of weather and writes tests/runs.json, with a mark of what made it. node tools/run.mjs (two at a time, a quarter of a minute)
-import { readFileSync as R, writeFileSync } from 'node:fs'; import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'; import { mark, FORMS } from './mark.mjs'; import { Look, LOADS } from '../engine/look.js';
-const at = f => new URL('../' + f, import.meta.url), read = f => JSON.parse(R(at(f)));
-if (!isMainThread) { const wasm = R(at('engine/numbers.wasm')); parentPort.postMessage(FORMS.map(f => { const L = new Look(read(f), { wasm }); return LOADS.map((l, i) => { if (i % 2 !== workerData) return null; const r = L.run(l); return { load: l, rest: r.rest, share: +r.share.toFixed(4), mm: +r.moves.toFixed(2) }; }); })); }
+// Runs every form through every kind of weather and writes tests/runs.json, with a mark of what made it. Only forms that changed, or all if the engine did. node tools/run.mjs (two at a time; all of them take about ten minutes)
+import { existsSync, readFileSync as R, writeFileSync } from 'node:fs'; import { isMainThread, parentPort, Worker } from 'node:worker_threads'; import { load, mark, FORMS } from './mark.mjs'; import { Look, LOADS } from '../engine/look.js';
+const at = f => new URL('../' + f, import.meta.url);
+if (!isMainThread) { const wasm = R(at('engine/numbers.wasm')); let name, look; parentPort.on('message', async ([f, l]) => { if (f !== name) { look = new Look(await load(f), { wasm }); name = f; } const r = look.run(l); parentPort.postMessage({ load: l, rest: r.rest, share: +r.share.toFixed(4), mm: +r.moves.toFixed(2) }); }); }
 else {
-  const [a, b] = await Promise.all([0, 1].map(k => new Promise((ok, no) => new Worker(new URL(import.meta.url), { workerData: k }).on('message', ok).on('error', no))));
-  const forms = FORMS.map((f, k) => { const runs = LOADS.map((_, i) => a[k][i] ?? b[k][i]), worst = runs.reduce((p, q) => (q.share > p.share ? q : p)); return { form: f, name: read(f).name, mark: mark(f), worst, moves: Math.max(...runs.map(r => r.mm)), runs }; });
-  writeFileSync(at('tests/runs.json'), JSON.stringify({ by: 'node tools/run.mjs', loads: LOADS.length, forms }, null, 1).replace(/\{\s+("load"[^{}]*?)\s+\}/g, (_, x) => `{ ${x.replace(/\s*\n\s*/g, ' ')} }`) + '\n'); for (const f of forms) console.log(f.name, f.worst);
+  const file = at('tests/runs.json'), old = existsSync(file) ? JSON.parse(R(file)).forms : [], keep = f => old.find(o => o.form === f && o.mark === mark(f)), got = new Map(), todo = FORMS.filter(f => !keep(f)).flatMap(f => LOADS.map((l, i) => [f, l, i]));
+  // each worker stays with one half of the weather, so it builds a form only once
+  await Promise.all([0, 1].map(k => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url)), mine = todo.filter(t => t[2] % 2 === k); let n = 0; const next = () => (n < mine.length ? w.postMessage(mine[n]) : (w.terminate(), ok())); w.on('error', no).on('message', r => { const [f, , i] = mine[n++]; (got.get(f) ?? got.set(f, []).get(f))[i] = r; next(); }); next(); })));
+  const forms = []; for (const f of FORMS) { if (!got.has(f)) { forms.push(keep(f)); continue; } const runs = got.get(f), { name, most } = await load(f); forms.push({ form: f, name, most, mark: mark(f), worst: runs.reduce((p, q) => (q.share > p.share ? q : p)), moves: Math.max(...runs.map(r => r.mm)), runs }); console.log(name, forms.at(-1).worst, forms.at(-1).moves); }
+  writeFileSync(file, JSON.stringify({ by: 'node tools/run.mjs', loads: LOADS.length, forms }, null, 1).replace(/\{\s+("load"[^{}]*?)\s+\}/g, (_, x) => `{ ${x.replace(/\s*\n\s*/g, ' ')} }`) + '\n');
 }
