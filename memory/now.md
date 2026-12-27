@@ -10,7 +10,7 @@ Rewrite this file at the end of every session. Keep it under a page.
 ## Next
 1. Bring the detailed hive model over: its net of triangles, then its joints. Python stays the referee until one storm agrees. The solver is ready for its size.
 2. The hive: wind blowing into an open side is too much for the hidden cards ([[Q01]], [[Q02]]).
-3. A second set, starting from an idea in nature ([[N05]]).
+3. A second set, starting from an idea in nature ([[N05]]). The Palm leaf was begun in the old project and is not here yet.
 
 ## Do not
 - Trust a quick look as proof. It is for finding out what is worth more work.
