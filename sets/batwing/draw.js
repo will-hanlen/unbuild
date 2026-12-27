@@ -88,5 +88,5 @@ export const views = [
   view('leave', 'One sheet is changed', 'The two neighbors stay stretched on their own wedges. The sticks and cords of the flaps are not drawn.', rooms.leave, { slide: 'Change the middle sheet', look: [24, 16], built: [0, 1] }),
   view('behind', 'A strip of the wall behind it', 'Three spreaders and two stacks of wool come out, then the strip. The neighbors must be loosened first, because the spreaders hold against their pull.', rooms.behind, { slide: 'Take a strip of the wall out', look: [28, 18] }),
   view('row', 'A high room between two low ones', 'Rooms of the barnacle. Under the low roofs the space is up to 2 m high. With clear sheets it can be a greenhouse.', rooms.row, { look: [24, 16] }),
-  view('cuttlebone', 'The same sheets on another set', 'Two storeys, with floors 80 cm deep and a row of half sheets for the height. The wool between is not drawn.', rooms.cuttlebone, { slide: 'Take the skin off', look: [34, 14] }),
+  view('cuttlebone', 'The same sheets on another set', 'Two storeys of Cuttlebone, with floors 80 cm deep and a row of half sheets for the height. The wool between is not drawn.', rooms.cuttlebone, { slide: 'Take the skin off', look: [34, 14] }),
 ];

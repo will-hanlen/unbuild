@@ -4,6 +4,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: The street of the [mangrove](#set/mangrove) builds itself up too. That showed mistakes in its pieces: the feet of a board missed their holes, some pins sat in each other or held nothing, and at the back a key had no room above the ties. All corrected.
+- step: The room of [Fungus](#set/fungus) builds itself up, with every pin and key in an order that works.
 - step: New [constraint](#overview): pieces can be made almost anywhere, from common wood with common machines.
 - step: Ten drawings that only lifted their storeys now build themselves up.
 - step: Three new [constraints](#overview) for the whole system: furniture that fits, water, power and food designed in, and one way of thinking from a room to a city.
