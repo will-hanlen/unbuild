@@ -19,7 +19,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Ideas we tried, Sets we dropped |
 | `prior-art.md` | animals, buildings, people and toys that shaped our pieces, and mistakes of others that we do not copy, A.., L.. and P-.. | Prior art |
 | `moodboard.md` | the pictures of the moodboard, in the order in which they hang: where each comes from, that it is free to use, and what it shows, for people who cannot see it. The files are in `site/moodboard/` | Moodboard |
-| `numbers.md` | every number the engine uses, and where it comes from, E.. | How we test |
+| `numbers.md` | every number the simulator uses, and where it comes from, E.. | How we test |
 | `trust.md` | experiments by others that we calculated, T.. | How we test |
 
 ## An entry

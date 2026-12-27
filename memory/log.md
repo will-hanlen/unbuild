@@ -8,9 +8,9 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - step: The texts say more with tables and lists and less with sentences. A page of a set shows one table of results first, with the failures bold, and folds the details. Some parts that no page had shown, such as the comparison of cloth and scales, can be read now.
 - step: [Prior art](#prior-art) begins with Zero kelvin: the search for pieces so simple that they never need to change again.
 - step: Every page of the published site is now loaded as a page of its own, so a new page starts at the top and back returns to where one was. On a phone there is one bar in place of two: the way to the page, and a button for the menu.
-- step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#engine).
+- step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#simulator).
 - step: An eighth wall of the [moodboard](#moodboard/pulled-tight), Pulled tight: tents, webs, sails, soap films and other shapes that pulling makes, in the spirit of Frei Otto. We calculated six of its pictures ourselves.
-- step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#engine).
+- step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#simulator).
 - mistake: We said that three rooms of [cuttlebone](#set/cuttlebone) pieces pass every test. That was with wind from eight directions. With 36 directions they move too much in 16 of 109 kinds of weather, by up to 22.6 mm in place of 20.
 - step: The front page shows a live simulation of these three rooms, and drawings that can be turned.
 - step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.

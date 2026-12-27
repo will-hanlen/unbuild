@@ -8,7 +8,7 @@ The goal is to find the right set of pieces: a few simple kinds that meet all of
 
 1. We start with an idea. Many come from nature or from old ways of building, such as a honeycomb, a pine cone or a temple roof.
 2. We turn the idea into pieces, with joints that lock and open again, and draw buildings made from them.
-3. We [test the buildings on a computer](#engine), in storms and under heavy snow.
+3. We [simulate the buildings](#simulator), in storms and under heavy snow.
 4. We keep what works, drop what doesn't, and begin the next round with what we learned.
 
 So far we have drawn [{sets} sets](#sets). None of them meets every constraint yet, and nothing has been built with real wood.

@@ -1,6 +1,6 @@
 # Numbers
 
-Every number the engine starts from. `value` is compared with `engine/look.js` by the check, so the two cannot drift apart.
+Every number the simulator starts from. `value` is compared with `engine/look.js` by the check, so the two cannot drift apart.
 
 ## E01 Wood
 status: holds

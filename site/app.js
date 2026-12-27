@@ -1,7 +1,7 @@
 // The published site has a page for each address, set/hive/, made by tools/addresses.mjs with all its words in it. Browsers load, scroll and go back by themselves, and what stands here only brings the page to life.
 // The project itself and the single packed file have one page. There the address after # says what is on the screen, #set/hive, and the page is made here
 import { module } from './files.js';
-const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), button = $('fold'), HOME = document.documentElement.dataset.home, MOVED = { research: 'prior-art', next: 'roadmap', 'organismic-architecture': 'vision', constraints: 'overview' }; // old addresses
+const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), button = $('fold'), HOME = document.documentElement.dataset.home, MOVED = { research: 'prior-art', next: 'roadmap', 'organismic-architecture': 'vision', engine: 'simulator', constraints: 'overview' }; // old addresses
 const hash = () => { const at = decodeURIComponent(location.hash.slice(1)); return MOVED[at] ?? at; }, address = at => (HOME ? new URL(at === 'overview' ? HOME : HOME + at + '/', location.href).href : '#' + at);
 // the menu on a phone. While it is open, the page behind it can be neither reached nor scrolled
 const open = () => document.body.classList.contains('menu'), fold = (on, back = true) => { if (on === open()) return; document.body.classList.toggle('menu', on); button.setAttribute('aria-expanded', on); button.setAttribute('aria-label', on ? 'Close menu' : 'Menu'); page.inert = on; if (on) { reveal(); nav.focus({ preventScroll: true }); } else if (back) button.focus({ preventScroll: true }); };
