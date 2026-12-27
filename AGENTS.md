@@ -12,13 +12,13 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 ## Where things are
 | | |
 |---|---|
-| `memory/` | what we know: goals, constraints, decisions, findings, plan, questions, log, ideas, sources, numbers |
+| `memory/` | what we know: goals, constraints, decisions, findings, plan, questions, log, ideas, prior art, numbers |
 | `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order in the menu |
 | `forms/`, `sets/*/room.json` | buildings the engine can calculate. The site draws the same file |
 | `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part, built twice: `numbers.wasm` for every browser, `numbers-fused.wasm` for the tools |
 | `draw/` | how drawings are made and put on the screen |
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
-| `research/` | drawings of what others built |
+| `research/` | drawings of what others built, for the page Prior art. Its photographs are in `site/prior-art/` |
 | `tests/` | `python.json`: answers of the older Python program, the engine must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
 | `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs`, `dream.mjs` (makes the imagined picture `site/dream.jpg` from `tools/dream/`) |
 

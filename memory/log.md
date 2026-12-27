@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The page about what others built is called [Prior art](#prior-art) now. It also tells which animals, crafts, people and toys shaped our pieces, and says what we do not copy.
 - dead end: Turning every second pair of boxes in the lid of the [barnacle](#set/barnacle), and pressing its walls down. Neither makes the room stiff enough.
 - step: The sets are sorted by layers now, like those of a body: weathering, structure, interior, gardening. We have no set for the skin yet.
 - step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.

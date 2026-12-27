@@ -1,13 +1,15 @@
 // Live drawings in a page: each is drawn when it comes near the screen, one at a time, the nearest first
 import { Picture } from '../draw/stage.js';
 import { turnable } from '../draw/turn.js';
-import { drawings, touch } from './files.js';
+import { drawings, picture, touch } from './files.js';
 const icon = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, OPEN = icon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // a drawing with its name. at: set/view
 export const figure = (at, v, { wide, text = v.text, more = '' } = {}) => `<figure${wide ? ' class="wide"' : ''}><div class="picture" data-view="${at}"><canvas aria-label="Drawing: ${esc(v.name)}"></canvas><a class="full" href="#view/${at}" aria-label="Full screen: ${esc(v.name)}">${OPEN}</a></div>${v.slide ? `<label class="slide">${v.slide[0]}<input type="range" min="0" max="1" step="0.01" value="${v.slide[1] ?? 0}"></label>` : ''}<figcaption><b>${v.name}</b>${text ?? ''}${more}</figcaption></figure>`;
 // a picture that does not move, 2000 × 1250 like all of them: the page keeps its place free before it has come (tools/check.mjs looks at the size)
 export const still = (src, shows, words) => `<figure class="wide"><img src="${esc(src)}" alt="${esc(shows)}" width="2000" height="1250" loading="lazy" decoding="async"><figcaption>${esc(words).replace(/</g, '&lt;')}</figcaption></figure>`;
+// a photograph by somebody else, with who made it, under which license, and where it comes from. m: the lines of an entry in memory/prior-art.md
+export const photo = m => { const [f, w, , h] = m.picture.split(' '), at = m.license.indexOf(' http'), lic = at < 0 ? m.license : `<a href="${esc(m.license.slice(at + 1))}" target="_blank" rel="noreferrer">${m.license.slice(0, at)}</a>`; return `<img src="${esc(picture(f))}" alt="${esc(m.shows)}" width="${w}" height="${h}" loading="lazy" decoding="async"><p class="credit">Picture: <a href="${esc(m.from)}" target="_blank" rel="noreferrer">${m.by}</a>, ${lic}${m.cropped ? ', cropped' : ''}</p>`; };
 // a drawing that leads to a page. It cannot be turned
 export const tile = (at, href, name, more = '') => `<a class="tile" href="${href}"><div class="picture" data-view="${at}"><canvas></canvas></div><figcaption><b>${name}</b>${more}</figcaption></a>`;
 let all = [], busy = false; const size = el => `${el.clientWidth} ${el.clientHeight}`, off = el => { const b = el.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };

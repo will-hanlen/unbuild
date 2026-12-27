@@ -16,7 +16,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `questions.md` | what we do not know, Q.. | What we try next |
 | `log.md` | steps, dead ends, mistakes, by day | Log |
 | `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Ideas we tried, Sets we dropped |
-| `sources.md` | what others built, L.. and P-.. | What others built |
+| `prior-art.md` | animals, buildings, people and toys that shaped our pieces, and mistakes of others that we do not copy, A.., L.. and P-.. | Prior art |
 | `numbers.md` | every number the engine uses, and where it comes from, E.. | How we test |
 | `trust.md` | experiments by others that we calculated, T.. | How we test |
 
@@ -38,3 +38,28 @@ One to three sentences. What it means and where it stops being true.
 - **Numbers from a test are not typed.** Write `{hive/into over}`: the run `into` of `sets/hive/runs.json`. Words: `share`, `over`, `mm`, `extra`.
 - **Plain words.** Somebody who has never heard of the project must understand it.
 - **No names of people in the project, no email addresses, no private notes.** `node tools/check.mjs` looks for them.
+
+## An entry in `prior-art.md`
+
+```
+## A02 A lively heading, one idea
+size: large
+picture: site/prior-art/cuttlebone.webp 1000 × 750
+shows: What is to be seen, for people who cannot see it
+by: Who made the picture
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+from: https://commons.wikimedia.org/wiki/File:...
+cropped: yes
+
+The story, two to four sentences, the surprising thing first.
+
+We took: One or two sentences, with a link to the set where it can be seen.
+
+We do not copy: What went wrong, and what we do instead.
+
+Comes apart again? Only where there is a drawing.
+
+Read more: [links](https://...) that somebody has opened
+```
+
+`size` is `large`, `half` or `broad`. Without it three stand in a row. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.

@@ -18,4 +18,6 @@ for (const at of all) {
   t = put(t, '<nav id="menu" aria-label="Pages"></nav>', `<nav id="menu" aria-label="Pages">${real(nav).replace(`href="${up + path(nav.includes(`"#${at}"`) ? at : 'sets')}"`, m => m + ' aria-current="page"')}</nav>`); t = put(t, '<main id="page" tabindex="-1"></main>', `<main id="page" tabindex="-1"><article>${real(words)}</article></main>`);
   mkdirSync(root + path(at), { recursive: true }); writeFileSync(root + path(at) + 'index.html', t);
 }
+// a page that has moved: its old address leads to the new one, and is not in the list
+for (const [old, at] of [['research', 'prior-art']]) { mkdirSync(root + old, { recursive: true }); writeFileSync(`${root}${old}/index.html`, `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>This page has moved</title>\n<meta http-equiv="refresh" content="0; url=../${at}/">\n<link rel="canonical" href="${AT}${at}/">\n<p><a href="../${at}/">This page has moved</a></p>\n</html>\n`); }
 writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(at => `<url><loc>${AT + path(at)}</loc></url>`).join('\n')}\n</urlset>\n`); console.log(`addresses: ${all.length}`);
