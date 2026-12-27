@@ -43,7 +43,7 @@ One to three sentences. What it means and where it stops being true.
 ## An entry in `prior-art.md`
 
 ```
-## A02 A lively heading, one idea
+## A02 The plain name of the thing
 size: large
 picture: site/prior-art/cuttlebone.webp 1000 × 750
 shows: What is to be seen, for people who cannot see it
@@ -52,15 +52,17 @@ license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
 from: https://commons.wikimedia.org/wiki/File:...
 cropped: yes
 
-The story, two to four sentences, the surprising thing first.
+What it is and what is interesting about it, three to five normal sentences.
 
-We took: One or two sentences, with a link to the set where it can be seen.
+We took: What we learned, in full sentences, with a link to the set where it can be seen.
 
-We do not copy: What went wrong, and what we do instead.
+We do not copy: What we do differently, and why.
 
 Comes apart again? Only where there is a drawing.
 
 Read more: [links](https://...) that somebody has opened
 ```
+
+Write as you would explain it to a friend: whole sentences that connect, no riddles in headings, no punchlines, no clipped fragments.
 
 `size` is `large`, `half` or `broad`. Without it three stand in a row. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.

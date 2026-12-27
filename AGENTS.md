@@ -13,7 +13,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | | |
 |---|---|
 | `memory/` | what we know: goals, constraints, decisions, findings, plan, questions, log, ideas, prior art, numbers |
-| `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order in the menu |
+| `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order on the page Piece sets |
 | `forms/`, `sets/*/room.json` | buildings the engine can calculate. The site draws the same file |
 | `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part, built twice: `numbers.wasm` for every browser, `numbers-fused.wasm` for the tools |
 | `draw/` | how drawings are made and put on the screen |
@@ -23,7 +23,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `addresses.mjs` (gives every page its own address in the published copy), `mark.mjs`, `dream.mjs` (makes the imagined picture `site/dream.jpg` from `tools/dream/`) |
 
 ## Common jobs
-- **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more. A set for one part of a building, not for the frame, gets a line `part: weathering`, `part: interior` or `part: gardening`: the site sorts the sets by these layers.
+- **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`, one sentence for search engines to `site/about.json`, and make its picture for shared links with `node tools/share.mjs <id>`. State: `only sketched`, until a calculation says more. A set for one part of a building, not for the frame, gets a line `part: weathering`, `part: interior` or `part: gardening`: the site sorts the sets by these layers.
 - **Is an idea any good?** Write a form like `forms/shed.json` and look at it: `new Look(form, { wasm }).run('presses 0')`. The head of `engine/look.js` lists what is counted and what is not. Add the form to `tools/mark.mjs` and `site/test.js` when it is worth keeping.
 - **A detailed test:** `sets/hive/strength.js` turns a building into plates, joints and loads, `engine/detail.js` calculates it. What is tested stands in `sets/hive/runs.json`. Try one: `node tools/hive.mjs into`. For another set, copy the pattern.
 - **Many buildings from one set?** Describe them in code, like `sets/cuttlebone/form.js`: the same description is tested and drawn. In `tools/mark.mjs` such a form is called `sets/cuttlebone/form.js#room`. Try a finer net too (`fine`): thin sheets can look too good.

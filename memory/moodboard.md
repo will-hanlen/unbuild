@@ -1,12 +1,9 @@
 # Moodboard
 Pictures for the page Moodboard: like prior art, but looser, and also of things that were never real. They stand here in the order in which they hang. The page shows only the pictures. The texts under them are read aloud to people who cannot see them, so each one says what there is to see.
 
-Shown by search engines: Seven walls of pictures from art, science, design, architecture and science fiction, about a living world in which everything is connected and buildings are part of it.
-
 Every picture is in the public domain or CC0, the work and the photograph of it. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
 
 # Roots and rivers | roots-and-rivers
-Rivers, roots, nerves and branches side by side: pictures from eight centuries of things that spread out in the same way and hold on to each other.
 
 ## Ancient Courses of the Mississippi River, plate 22, sheet 7
 file: site/moodboard/mississippi.webp 563 × 818 #c2b398
@@ -202,7 +199,6 @@ license: CC0
 A river landscape in soft gray ink. Mist hangs between pointed hills, bare and leafy trees lean over the water, and a boat with a straw roof is tied up at the right.
 
 # The walled garden | walled-garden
-Gardens with a wall, a fence or a frame of trees around them, from a tomb in Egypt to a river valley inside a space colony.
 
 ## Garden pool, from the tomb of Nebamun
 file: site/moodboard/nebamun.webp 818 × 715 #95968e
@@ -375,7 +371,6 @@ license: CC0
 A small brown bird on the edge of a painted marble wall, with long green leaves behind it and red flowers to the right. The plaster is cracked, and the bird still seems about to jump down.
 
 # Woven | woven
-Carpets, nests, towns, tiles and coral: things made of many small parts, each of which has its place because of its neighbors.
 
 ## Kantha, a quilt for ceremonies
 file: site/moodboard/kantha.webp 720 × 452 #ab927f
@@ -597,7 +592,6 @@ cropped: edges of the photograph or scan
 A wide cloth divided into four fields, two yellow and two blue. The color comes from thousands of small macaw feathers, each tied on by hand, and the plain surface shimmers a little unevenly.
 
 # A town like a hill | a-town-like-a-hill
-Towns, villages and houses that seem to have grown where they stand, from Aleppo in 1537 to a town imagined inside a wheel in space.
 
 ## Aleppo
 file: site/moodboard/aleppo.webp 570 × 818 #817c70
@@ -793,7 +787,6 @@ cropped: edges of the photograph or scan
 A hot day in a field of ripe wheat. Some people still cut, others sit under a pear tree and eat, and a path leads down through the yellow field to a village, a church and the sea.
 
 # Not built yet | not-built-yet
-Buildings and cities that people drew, painted and dreamed of but did not finish: towers, crystal mountains, balloon hotels and gardens in space.
 
 ## The Tower of Babel
 file: site/moodboard/babel.webp 1056 × 773 #978964
@@ -914,7 +907,6 @@ license: Public domain
 A sphere in black space, cut open. A ring of green land with rivers, fields and houses runs around the inside, lit by a sun that enters through a round window.
 
 # Worlds in a wheel | worlds-in-a-wheel
-The whole world drawn as a circle: mandalas, maps, flowers, planets and the wheels in space that NASA had painted in the 1970s.
 
 ## Inside a space colony with a garden party
 file: site/moodboard/garden-in-a-sphere.webp 818 × 594 #50523b
@@ -1132,7 +1124,6 @@ cropped: edges of the photograph or scan
 Large and small circles in blue, yellow, black and white overlap on a blue ground. Some are filled with fine rings like the wood of a tree, and a white cross joins them in the middle.
 
 # The quiet center | the-quiet-center
-Empty rooms, still water, moonlight and one white jar: pictures with little in them, in which everything has its place.
 
 ## Moon jar
 file: site/moodboard/moon-jar.webp 900 × 1200 #8a877d

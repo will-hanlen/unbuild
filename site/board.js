@@ -3,10 +3,10 @@ import { picture, text } from './files.js';
 import { notes } from './notes.js';
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), icon = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const BACK = icon('M15 5l-7 7 7 7'), ON = icon('M9 5l7 7-7 7'), SHUT = icon('M5 5l14 14M19 5L5 19'), bars = n => icon(Array.from({ length: n }, (_, i) => { const w = (18 - 3 * (n - 1)) / n, x = 3 + i * (w + 3); return `M${x} 5h${w}v14h${-w}z`; }).join(''));
-// a heading of the first order is a wall: `Its name | its address`, under it what a search engine shows. `file: address width × height color`
+// a heading of the first order is a wall: `Its name | its address`. `file: address width × height color`
 export async function walls() {
   const { parts, entries } = notes(await text('memory/moodboard.md'));
-  return Object.entries(parts).map(([head, about]) => { const [name, id] = head.split(' | '); return { name, id, about, pictures: entries.filter(e => e.part === head).map(e => { const [f, w, , h, tone] = e.meta.file.split(' '); return { ...e.meta, file: f, w: +w, h: +h, tone, title: e.title, alt: `${e.body} ${e.title}, ${e.meta.who ? e.meta.who + ', ' : ''}${e.meta.when}.` }; }) }; });
+  return Object.keys(parts).map(head => { const [name, id] = head.split(' | '); return { name, id, pictures: entries.filter(e => e.part === head).map(e => { const [f, w, , h, tone] = e.meta.file.split(' '); return { ...e.meta, file: f, w: +w, h: +h, tone, title: e.title, alt: `${e.body} ${e.title}, ${e.meta.who ? e.meta.who + ', ' : ''}${e.meta.when}.` }; }) }; });
 }
 const img = (p, alt = p.alt) => `<img src="${esc(picture(p.file))}" alt="${esc(alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">`, shape = p => `style="--r:${(p.w / p.h).toFixed(4)};--tone:${p.tone}"`;
 export async function board(id) {

@@ -186,4 +186,4 @@ Inside and outside share this spacing. It goes five times into 40 cm and thirty 
 status: holds
 day: 2026-12-27
 
-Weathering is the skin, structure the bones, interior the organs, gardening the leaves. `part:` in a set.md names the layer, a set without it is structure. The layers are worked on at the same time and joined later.
+Structure is the bones, weathering the skin, interior the organs, gardening the leaves. `part:` in a set.md names the layer, a set without it is structure. The layers are worked on at the same time and joined later.
