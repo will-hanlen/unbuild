@@ -7,10 +7,10 @@ const hash = () => { const at = decodeURIComponent(location.hash.slice(1)); retu
 const open = () => document.body.classList.contains('menu'), fold = (on, back = true) => { if (on === open()) return; document.body.classList.toggle('menu', on); button.setAttribute('aria-expanded', on); button.setAttribute('aria-label', on ? 'Close menu' : 'Menu'); page.inert = on; if (on) { reveal(); nav.focus({ preventScroll: true }); } else if (back) button.focus({ preventScroll: true }); };
 const reveal = () => { const a = nav.querySelector('[aria-current]'); if (a && a.offsetTop + a.offsetHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.clientHeight / 2; };
 button.onclick = () => fold(!open()); nav.onclick = e => fold(false, !e.target.closest('a')); addEventListener('keydown', e => e.key === 'Escape' && fold(false)); addEventListener('resize', () => button.offsetWidth || fold(false, false));
-// what moves on a page: where it is, which file knows how, and how to begin. Some give back how to end
+// what moves on a page: where it is, which file knows how, and how to begin. Some give back how to end. On the published site the moodboard is laid by a script inside its page
 let ends = []; const PARTS = [['[data-view]', 'embed', (m, el) => m.wire(el)], ['.board', 'board', (m, el) => m.hang(el)], ['#test', 'test', (m, el) => m.test(el.querySelector('#test'))], ['[data-run]', 'again', (m, el) => m.again(el)]];
 function live(el) {
-  for (const [q, f, begin] of PARTS) if (el.querySelector(q)) module(`site/${f}.js`).then(async m => { const end = el.isConnected && (await begin(m, el)); if (end) el.isConnected ? ends.push(end) : end(); });
+  for (const [q, f, begin] of PARTS) if (el.querySelector(q) && !(HOME && f === 'board')) module(`site/${f}.js`).then(async m => { const end = el.isConnected && (await begin(m, el)); if (end) el.isConnected ? ends.push(end) : end(); });
   el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
 }
 // one drawing on the whole screen, #view/hive/hill. It lies over the page, which stays as it is. inside: it was opened from this page, so closing it is going back

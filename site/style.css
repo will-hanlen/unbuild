@@ -90,6 +90,8 @@ button[aria-pressed=true] { background: var(--ink); color: #fff }
 .close { float: right; margin: 0 0 8px 12px }
 .test { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; margin-top: 20px } .test .picture { aspect-ratio: 5 / 4 }
 .musts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; max-width: 900px; margin: 34px 0 } .musts h2 { font-size: 19px; margin: 0 0 8px } .musts ul { margin: 0; padding-left: 20px } .musts li { margin: 5px 0 }
+/* keeps the place free until the test is there */
+#test:empty { margin-top: 20px; min-height: max(511px, (min(1240px, 100vw - 308px) - 344px) * .8 + 53px) }
 .hero { margin: 30px 0 40px } .hero .picture { aspect-ratio: 16 / 9 }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 14px }
 select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); padding: 4px 8px; margin: 4px 0 14px }
@@ -119,11 +121,11 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   header, header:has(#way li:only-child), body:has(.board) header { display: flex; background: var(--orange); border: 0; padding: 0 env(safe-area-inset-right) 0 var(--left) } #way a { color: inherit } #way li:only-child { font-size: 18px; font-weight: 700 }
   #fold { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; background: none; border-radius: 0 } #fold:focus-visible { outline-offset: -4px } #fold svg { width: 24px; height: 24px } #fold[aria-expanded=false] .open, #fold[aria-expanded=true] .shut { display: none }
   /* the menu lies over the page, which is dark beside it, and a tap there closes it */
-  nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 5; height: auto; --wide: 360px; padding: 6px env(safe-area-inset-right) calc(var(--end) + env(safe-area-inset-bottom)) max(0px, 100% - var(--wide)); background: linear-gradient(90deg, #16252c80 calc(100% - var(--wide)), var(--orange) 0); overscroll-behavior: contain; outline: 0 } nav a { font-size: 18px } nav a.sub { font-size: 17px }
+  nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 5; height: auto; --wide: 360px; padding: 6px env(safe-area-inset-right) calc(var(--end) + env(safe-area-inset-bottom)) max(0px, 100% - var(--wide)); background: linear-gradient(90deg, #16252c80 calc(100% - var(--wide)), var(--orange) 0); overscroll-behavior: contain } #menu:focus { outline: 0 } nav a { font-size: 18px } nav a.sub { font-size: 17px }
   body.menu nav { display: block } body.menu .board-bar { visibility: hidden }
   main { padding: 20px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left) } body:has(#way li:only-child) main { padding-top: 20px } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
   .picture { width: 100%; max-height: calc(100vh - 130px); max-height: calc(100svh - 110px) } .wide .picture { aspect-ratio: 4 / 3 }
-  .in { padding-left: 0 }
+  #test:empty { min-height: calc((100vw - 36px) * 2 / 3 + 576px) } .in { padding-left: 0 }
   dialog.stage { overflow-y: auto } .stage-grid, .test { grid-template-columns: 1fr; height: auto } .stage-grid { position: relative }
   .stage-grid .picture { height: 62vh; height: 62svh; max-height: none } .side { overflow: visible; padding: 20px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left) }
   .close { position: absolute; top: 8px; right: max(8px, env(safe-area-inset-right)); z-index: 1; float: none; margin: 0; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); text-decoration: none }
@@ -139,6 +141,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   .table tr:has(> th) { border: 0; padding: 22px 0 8px } .table th h3 { margin: 0 } td[data-t]::before { content: attr(data-t) ': '; color: var(--soft); font-size: 15px } td.long[data-t]::before { content: attr(data-t); display: block; font-weight: 600 }
 }
 @media (min-width: 641px) and (max-height: 500px) and (pointer: coarse) {
+  #test:empty { min-height: 511px }
   .stage-grid { grid-template-columns: minmax(0, 1fr) 280px; align-items: start } .stage-grid .picture { position: sticky; top: 0; height: 100vh; height: 100svh } .stage-grid .side { padding-left: 18px; padding-top: 64px } .tools { left: max(12px, env(safe-area-inset-left)) }
   .test { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px } .test > :first-child { padding-top: 8px } .test .picture { max-height: calc(100vh - 150px); max-height: calc(100svh - 110px) }
 }
@@ -158,6 +161,7 @@ body:has(.board-bar) #way { padding-right: 150px }
 /* a long way on a small phone is shortened from the front, the open page keeps its name. */
 @media (max-width: 480px) {
   nav { --wide: 100% !important }
-  #way li:nth-last-child(3):first-child a, body:has(.board-bar) #way li:nth-child(2) a { font-size: 0; min-width: 28px } #way li:nth-last-child(3):first-child a::before, body:has(.board-bar) #way li:nth-child(2) a::before { content: '…'; font-size: 20px } body:has(.board-bar) #way li:first-child { display: none } body:has(.board-bar) #way li:nth-child(2)::before { display: none }
+  body:has(.board-bar) #way li:nth-child(2) a { font-size: 0; min-width: 28px } body:has(.board-bar) #way li:nth-child(2) a::before { content: '…'; font-size: 20px } body:has(.board-bar) #way li:first-child { display: none } body:has(.board-bar) #way li:nth-child(2)::before { display: none }
 }
+@media (max-width: 374px) { #way li:nth-last-child(3):first-child a { font-size: 0; min-width: 28px } #way li:nth-last-child(3):first-child a::before { content: '…'; font-size: 20px } }
 @media (max-width: 360px) { body:has(.board-bar) #way li:nth-child(2) { display: none } body:has(.board-bar) #way li:last-child::before { display: none } }
