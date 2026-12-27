@@ -32,6 +32,14 @@ Only the anchors in the ground may be steel.
 
 How: Checked when we define a set.
 
+## C20 Pieces can be made almost anywhere, from common wood with common machines
+status: holds
+tested: not yet
+
+The material is plentiful and grows back. A saw, a drill and a CNC router are enough: no special factory, and no part that only one maker sells.
+
+How: Not checked set by set. Most sets need plywood, which comes from a mill and is glued. [Leaf](#set/leaf) needs a press.
+
 # Building
 
 ## C04 One or two people can do most of the work by hand
