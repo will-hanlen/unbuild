@@ -92,6 +92,12 @@ drawing: hive/mountain
 
 Alexander asked how small steps can add up to something whole, and his answer was that each step should mend the place around it. In repair, he wrote, "we use the defects of the present state as the starting point for the definition of the new state." He is also the source of the most serious objection to our work. He distrusted ready-made parts, because in nature each part takes its shape from its place. Our answer is only partial. If the pieces are small enough, the place can still shape how they are put together, much as ordinary bricks allow very different houses. But a brick can be cut to fit and our pieces cannot, so he may turn out to be right about some of what gets lost.
 
+## Found, not invented
+
+Nobody invented the hexagon. Only three regular shapes can cover a floor on their own, the triangle, the square and the hexagon, and that was true long before the first bee. Bees came upon one of them, and people came upon the same one later. We think of our own work in this way. All the sets of pieces that could ever be made already exist as possibilities, in a space whose rules are geometry and mechanics. Most of them are clumsy, or fall down. A few must be simple, strong and useful at the same time, and we are not inventing those so much as uncovering them.
+
+There is a way to say how far such a search has come. The software project Urbit numbers its versions like a temperature that can only fall. Each change should leave less to change, and at [zero kelvin](#prior-art) the design is finished and stays as it is. The buildings themselves would never be finished in that sense, as this essay has argued. But the pieces could be. If they settled into a form that nobody needs to improve, a board made today would still fit a building in two hundred years, and people would be free to change everything else.
+
 ## Where the comparison ends
 
 The parts of a building do not renew themselves. In the rain forests of Meghalaya in India, people lead the roots of living fig trees across rivers until they form [a bridge](https://www.nature.com/articles/s41598-019-48652-w), which then goes on growing stronger, in some cases for hundreds of years. Our wood is cut and cannot do that. A building made from it decays if it is left alone, so somebody has to notice when a piece is worn and replace it.

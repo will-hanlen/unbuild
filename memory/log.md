@@ -4,6 +4,10 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: No slider of our drawings moves a piece through another any more. A program follows each one from end to end, and every check runs it. Some drawings now show the real order of work: in the [mangrove](#set/mangrove) the pins come first, then troughs, blocks and arms, windows, and the mats last.
+- step: The [Vision](#vision) has a new part, "Found, not invented": we uncover what is possible in a space, down to zero kelvin.
+- step: The whole project is public on GitHub. A new page, [Collaborate](#collaborate), says where to find it and us.
+- step: In [Prior art](#prior-art) every idea now looks the same, one below the other.
+- step: [Zero kelvin](#prior-art) now explains the search: one space of all possible pieces, and three signs of a timeless answer.
 - step: Nine sets are [dropped](#research/dropped), because they answered what we asked of them. Every set now has a name of one word.
 - step: The captions under the drawings are shorter. The first set of every layer stands in the menu.
 - step: Zero kelvin is shorter and stands at the end of [Prior art](#prior-art).

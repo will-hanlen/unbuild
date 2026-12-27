@@ -7,3 +7,4 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; git archive HEAD | tar x -C "$T"; chmod
 node "$T/tools/check.mjs" > "$T.txt" || { cat "$T.txt"; rm -f "$T.txt"; echo "NOT published: the check fails"; exit 1; }; rm -f "$T.txt"
 AT="$(git config unbuild.at || true)"; [ -z "$AT" ] || node "$T/tools/addresses.mjs" "$AT" "$PWD"; chmod -R u=rwX,go=rX "$T"
 rsync -rlptz --delete -e 'ssh -o BatchMode=yes -o ConnectTimeout=15' "$T/" "$TO/"; echo "published: $(git rev-parse --short HEAD)"
+[ -z "$(git config unbuild.github || true)" ] || sh tools/github.sh || echo "NOT on GitHub"

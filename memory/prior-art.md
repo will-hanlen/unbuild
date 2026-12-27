@@ -5,7 +5,6 @@ Plants, animals, buildings, people and toys we learned from. What they did is re
 # Animals and plants
 
 ## A01 Honeycomb
-size: large
 picture: site/prior-art/bees.webp 1000 × 664
 shows: Two bees on a honeycomb, one of them head first in a cell
 by: Peter Shanks
@@ -64,7 +63,6 @@ We took: One small box, repeated, makes walls, floors and roofs: [coral](#set/co
 Read more: [corals](https://en.wikipedia.org/wiki/Coral)
 
 ## A05 Mangroves
-size: large
 picture: site/prior-art/mangrove.webp 1000 × 667
 shows: A mangrove at the edge of the water, standing on dozens of thin arched roots
 by: Jonathan Wilkins
@@ -123,7 +121,6 @@ Read more: [how a pine cone opens and closes](https://pmc.ncbi.nlm.nih.gov/artic
 # Traditional building
 
 ## A08 Tatami mats
-size: large
 picture: site/prior-art/tatami.webp 1000 × 750
 shows: The floor of a small Japanese room in lamplight, four long straw mats around a half one
 by: Immanuel Giel
@@ -182,7 +179,6 @@ Comes apart again? Yes, and it has been done. In Japanese it is called itakura.
 Read more: [Japan Times](https://japantimes.co.jp/news/2018/08/24/national/wooden-housing-sheltered-fukushima-displaced-now-relocated-use-rain-hit-western-japan), [study of the reuse](https://www.jstage.jst.go.jp/article/aijt/24/57/24_775/_article/-char/en)
 
 ## P-weave Woven bridges
-size: broad
 drawing: weave
 picture: site/prior-art/bridge.webp 1000 × 476
 shows: Part of an old Chinese scroll painting on brown silk: a high arched wooden bridge full of people, with a boat passing under it
@@ -200,7 +196,6 @@ Comes apart again? Single beams can be replaced. We do not know of a whole bridg
 Read more: [the woven bridges of today](https://ich.unesco.org/en/RL/traditional-design-and-practices-for-building-chinese-wooden-arch-bridges-02156), [Fujian](https://www.fujian.gov.cn/english/cultureandtravel/cultureandarts/202501/t20250107_6619380.htm), [how the painting was read](https://nagasaki-u.repo.nii.ac.jp/record/1872/files/KOO3_Yang.pdf)
 
 ## P-pagoda The pagoda of Yingxian
-size: half
 drawing: pagoda
 picture: site/prior-art/pagoda.webp 1000 × 667
 shows: Looking up inside a wooden pagoda: an eight-sided ceiling of fine lattice, and the golden head of a Buddha below it
@@ -220,7 +215,6 @@ Comes apart again? In principle. Nobody has wanted to take the risk.
 Read more: [Sixth Tone](https://www.sixthtone.com/news/1017643), [why the repair is so hard](https://news.cgtn.com/news/2021-05-03/World-s-tallest-wooden-pagoda-faces-repair-difficulty-ZXWygRFN72/index.html)
 
 ## A09 Ise Shrine
-size: half
 picture: site/prior-art/ise.webp 984 × 656
 shows: Two shrine compounds side by side in a dark forest, seen from the air
 by: 本田照夫
@@ -237,7 +231,6 @@ We do not copy: Ise replaces the whole building at once. We want to replace one 
 Read more: [the forest behind the shrine](https://www.mlit.go.jp/tagengo-db/en/R2-00749.html), [Ise](https://en.wikipedia.org/wiki/Ise_Grand_Shrine)
 
 ## P-circle Roofs of interlocking sticks
-size: large
 also: P-lamella
 drawing: circle, lamella
 
@@ -254,7 +247,6 @@ Read more: [sticks that carry each other](https://www.structuremag.org/article/r
 # Architects and designers
 
 ## A10 Christopher Alexander
-size: large
 picture: site/prior-art/alexander.webp 754 × 660
 shows: Christopher Alexander sitting in a sunny garden in a blue shirt, looking to one side with a slight smile
 by: Michaelmehaffy
@@ -270,7 +262,6 @@ We do not copy: Alexander was critical of ready-made parts. We design them, and 
 Read more: [Christopher Alexander](https://en.wikipedia.org/wiki/Christopher_Alexander), [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language), [The Oregon Experiment](https://en.wikipedia.org/wiki/The_Oregon_Experiment)
 
 ## P-bent Frei Otto
-size: half
 drawing: bent
 picture: site/prior-art/multihalle.webp 1000 × 667
 shows: A low white shell in the snow with a wide arched entrance, and inside it a net of thin crossed laths
@@ -290,7 +281,6 @@ Comes apart again? It could, but this is rarely done.
 Read more: [the hall in Mannheim](https://www.saai.kit.edu/forschung/frei-otto-carlfried-mutschler-multihalle.php), [Frei Otto](https://en.wikipedia.org/wiki/Frei_Otto), [timber grid shells](https://shura.shu.ac.uk/9288/7/tang_-_timber_gridshells.pdf)
 
 ## P-segal Walter Segal
-size: half
 also: L05
 drawing: segal
 
@@ -350,7 +340,6 @@ Read more: [Earthships](https://en.wikipedia.org/wiki/Earthship), [how warm they
 # Toys, boats and scaffolding
 
 ## A12 Lego
-size: large
 picture: site/prior-art/lego.webp 1000 × 669
 shows: A heap of Lego bricks in many colors
 by: Alan Chia
@@ -364,18 +353,6 @@ We took: Few parts make many things if they keep fitting over time. We allow [40
 We do not copy: A tight fit comes apart when pulled. Our joints are locked against wind with pins, wedges or levers.
 
 Read more: [Lego](https://en.wikipedia.org/wiki/Lego)
-
-## A22 Bionicle
-size: broad
-no picture: the figures are protected as sculptures, so a photograph of them is not free either
-
-Lego figures from 2001 with arms and legs on ball joints. The idea was a box of spare parts from which a living thing is built.
-
-We took: One kind of joint lets a limb be moved, exchanged or passed on to another body: [organismic architecture](#vision).
-
-We do not copy: A ball joint turns freely. In a house, joints must hold still, or it sways.
-
-Read more: [Bionicle](https://en.wikipedia.org/wiki/Bionicle)
 
 ## A16 Froebel’s gifts and unit blocks
 picture: site/prior-art/unit-blocks.webp 1000 × 750
@@ -518,7 +495,6 @@ We do not copy: A puzzle piece has one correct place. Ours should fit in many.
 Read more: [maps in pieces](https://blogs.bodleian.ox.ac.uk/maps/2025/04/11/piecing-the-map-together/), [jigsaw puzzles](https://en.wikipedia.org/wiki/Jigsaw_puzzle)
 
 ## A14 Sewn boats
-size: half
 picture: site/prior-art/sewn.webp 1000 × 667
 shows: The inside of a wooden boat, its planks tied to each other and to a curved branch with cord
 by: Aliocha Durozier
@@ -533,7 +509,6 @@ We took: Planks can be tied, and untied from inside the room: [lace](#set/sewn).
 Read more: [the ship of Khufu](https://en.wikipedia.org/wiki/Khufu_ship), [sewn boats](https://en.wikipedia.org/wiki/Sewn_boat)
 
 ## P-plates The wood pavilion in Heilbronn
-size: half
 drawing: plates
 
 This pavilion of 376 hollow wooden plates spans 30 m without posts. It was taken down after a garden show in 2019 and built again at another in 2023.
@@ -549,7 +524,6 @@ Read more: [the pavilion in 2019](https://www.icd.uni-stuttgart.de/projects/buga
 # Projects with problems
 
 ## P-pods Nakagin Capsule Tower
-size: large
 also: L02
 drawing: pods
 picture: site/prior-art/pods.webp 1000 × 750
@@ -569,7 +543,6 @@ Comes apart again? Only in theory. The 30 cm above each capsule were too little 
 Read more: [why it was never changed](https://docomomojournal.com/index.php/journal/article/download/5/40/40), [the tower](https://en.wikipedia.org/wiki/Nakagin_Capsule_Tower)
 
 ## P-dome Geodesic domes
-size: half
 also: L01
 drawing: dome
 picture: site/prior-art/dome.webp 960 × 640
@@ -590,7 +563,6 @@ Comes apart again? Yes, but few people wanted to live in one for long.
 Read more: [Refried Domes, by Lloyd Kahn](https://blog.shelterpub.com/shelter/_shelter/refried_domes.html), [mending Fuller's house](https://collaborate.asce.org/blogs/chad-morrison1/2023/05/22/fullerdomehome)
 
 ## P-habitat Habitat 67
-size: half
 drawing: habitat
 picture: site/prior-art/habitat.webp 1000 × 672
 shows: Concrete boxes stacked at odd angles, with windows, terraces and small gardens on the roofs
@@ -609,7 +581,6 @@ Comes apart again? No. The concrete boxes cannot be removed by hand.
 Read more: [Canadian Encyclopedia](https://thecanadianencyclopedia.ca/en/article/habitat-67), [the Lego models](https://en.wikipedia.org/wiki/Habitat_67)
 
 ## P-walled Kowloon Walled City
-size: broad
 also: L03
 drawing: walled
 picture: site/prior-art/kowloon.webp 1000 × 527
@@ -619,18 +590,17 @@ license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 from: https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_-_1989_Aerial.jpg
 cropped: yes
 
-About 33,000 people lived here on 2.6 hectares, in buildings up to 14 floors high that grew without an overall plan. Most lived peacefully, but there were only eight city water pipes and very little daylight.
+About 33,000 people lived here on 2.6 hectares, in buildings up to 14 floors high that grew without an overall plan. Most lived peacefully, but there were only eight city water pipes and very little daylight. In 1987 the British and Chinese governments decided to tear it down, because living conditions, above all hygiene, were so poor. The people were moved out, some by force, and today it is a park.
 
 We took: A neighborhood can grow room by room without a master plan.
 
 We do not copy: Growth needs rules for light, air and water. Our taller buildings should also get wider, with gardens on each level.
 
-Comes apart again? No. The state began to clear it in 1993.
+Comes apart again? No. It was torn down in 1993 and 1994.
 
 Read more: [Kowloon Walled City](https://en.wikipedia.org/wiki/Kowloon_Walled_City)
 
 ## P-half Quinta Monroy
-size: large
 drawing: half
 
 In 2004 there was money for only half a house for each family. The builders made the most difficult half and left space beside it. Of 93 families, 92 built more.

@@ -48,7 +48,6 @@ What it means and where it stops being true: a small table, or one to three shor
 
 ```
 ## A02 The plain name of the thing
-size: large
 picture: site/prior-art/cuttlebone.webp 1000 × 750
 shows: What is to be seen, for people who cannot see it
 by: Who made the picture
@@ -69,4 +68,4 @@ Read more: [links](https://...) that somebody has opened
 
 As few words as possible, in short normal sentences: no riddles in headings, no punchlines. The structure does the work.
 
-`size` is `large`, `half` or `broad`. Without it three stand in a row. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. Where no free picture exists, `no picture:` says why, and the page shows the words alone. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.
+Every entry looks the same: picture left, words right. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. Where no free picture exists, `no picture:` says why, and the page shows the words alone. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.
