@@ -9,14 +9,16 @@ export async function walls() {
   return Object.keys(parts).map(head => { const [name, id] = head.split(' | '); return { name, id, pictures: entries.filter(e => e.part === head).map(e => { const [f, w, , h, tone] = e.meta.file.split(' '); return { ...e.meta, file: f, w: +w, h: +h, tone, title: e.title, alt: `${e.body} ${e.title}, ${e.meta.who ? e.meta.who + ', ' : ''}${e.meta.when}.` }; }) }; });
 }
 const img = (p, alt = p.alt) => `<img src="${esc(picture(p.file))}" alt="${esc(alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">`, shape = p => `style="--r:${(p.w / p.h).toFixed(4)};--tone:${p.tone}"`;
+// a picture whose license asks for it says in the large view who made it, under which license, and where it comes from. The others need no such line
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(t)}</a>`, credit = p => { const [, name, url] = p.license.match(/^(CC BY\S* \S+) (https:\S+)$/) ?? []; return name ? `${esc(p.who)} · ${link(url, name)} · ${link(p.from, 'Source')}${p.cropped ? ' · Cropped' : ''}` : ''; };
 export async function board(id) {
   const W = await walls(), at = W.findIndex(w => w.id === id), wall = W[at], next = W[(at + 1) % W.length]; if (id && !wall) return null;
   if (globalThis.PACKED && !PACKED.picture(W[0].pictures[0].file)) return '<h1>Moodboard</h1><p class="lead">The pictures of the moodboard are too heavy for this single file. They hang on the published site.</p>';
   if (!id) return `<h1 class="unseen">Moodboard</h1><div class="board doors-of" data-door>${W.map(w => `<a class="hang" href="#moodboard/${w.id}" ${shape(w.pictures[0])}>${img(w.pictures[0])}<b>${w.name}</b></a>`).join('')}</div>`;
   return `<h1 class="unseen">${wall.name}</h1><div class="board-bar"><div role="group" aria-label="How many pictures in a row">${['Few', 'Some', 'Many'].map((t, i) => `<button data-many="${i}" aria-label="${t} in a row" aria-pressed="${i === 1}">${bars(i + 1)}</button>`).join('')}</div></div>
-  <div class="board">${wall.pictures.map(p => `<button class="hang" ${shape(p)}>${img(p)}</button>`).join('')}</div>
+  <div class="board">${wall.pictures.map(p => `<button class="hang" ${shape(p)}${credit(p) && ` data-credit="${esc(credit(p))}"`}>${img(p)}</button>`).join('')}</div>
   <a class="hang onward" href="#moodboard/${next.id}" data-top="moodboard/${next.id}" ${shape(next.pictures[0])} aria-label="The next wall: ${next.name}. ${esc(next.pictures[0].alt)}">${img(next.pictures[0])}<i>${ON}</i></a>
-  <dialog class="alone" aria-label="One picture"><img alt=""><button data-go="-1" aria-label="The picture before">${BACK}</button><button data-go="1" aria-label="The next picture">${ON}</button><button data-go="0" aria-label="Close">${SHUT}</button></dialog>`;
+  <dialog class="alone" aria-label="One picture"><img alt=""><p hidden><span></span></p><button data-go="-1" aria-label="The picture before">${BACK}</button><button data-go="1" aria-label="The next picture">${ON}</button><button data-go="0" aria-label="Close">${SHUT}</button></dialog>`;
 }
 // Rows of equal height that fill the width exactly. The breaks are chosen for the whole wall at once, so that every row comes as near as possible to the same height and the last one is no exception. Without this the style sheet makes rows that are nearly as good
 export function rows(R, width, gap, height) {
@@ -35,8 +37,8 @@ export function hang(el) {
   // the picture in the middle of the screen stays there when the rows change
   for (const b of buttons) b.onclick = () => { const mid = innerHeight / 2, k = H.map(h => h.getBoundingClientRect()).reduce((a, r, i, l) => (Math.abs(r.top + r.bottom - 2 * mid) < Math.abs(l[a].top + l[a].bottom - 2 * mid) ? i : a), 0), top = B.getBoundingClientRect().top >= 0; many = +b.dataset.many; try { localStorage.setItem(KEY, many); } catch {} show(); lay(true); if (!top) H[k].scrollIntoView({ block: 'center' }); };
   const D = el.querySelector('dialog'); if (!D) return () => seen.disconnect();
-  const big = D.querySelector('img'); let k = 0;
-  const go = i => { k = (i + H.length) % H.length; const s = H[k].querySelector('img'); big.removeAttribute('src'); big.width = s.getAttribute('width'); big.height = s.getAttribute('height'); big.alt = s.alt; big.style.setProperty('--r', R[k]); big.style.background = H[k].style.getPropertyValue('--tone'); big.src = s.src; for (const d of [1, -1]) new Image().src = H[(k + d + H.length) % H.length].querySelector('img').src; };
+  const big = D.querySelector('img'), who = D.querySelector('p'), line = who.firstChild; let k = 0;
+  const go = i => { k = (i + H.length) % H.length; const s = H[k].querySelector('img'); big.removeAttribute('src'); big.width = s.getAttribute('width'); big.height = s.getAttribute('height'); big.alt = s.alt; line.innerHTML = H[k].dataset.credit ?? ''; who.hidden = !line.innerHTML; big.style.setProperty('--r', R[k]); big.style.background = H[k].style.getPropertyValue('--tone'); big.src = s.src; for (const d of [1, -1]) new Image().src = H[(k + d + H.length) % H.length].querySelector('img').src; };
   H.forEach((h, i) => (h.onclick = () => { go(i); D.showModal(); })); D.onclose = () => { H[k].scrollIntoView({ block: 'nearest' }); H[k].focus({ preventScroll: true }); };
   D.onclick = e => { const d = e.target.closest('button')?.dataset.go; if (d === undefined ? e.target === D : d === '0') D.close(); else if (d) go(k + +d); };
   D.onkeydown = e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(k + d); } };
