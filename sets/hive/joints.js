@@ -49,13 +49,13 @@ function beam() {
   const geo = { plate: all.corner.clone(), wedge: all.wedge.clone(), latch: all.latch.clone(), beam: join([side(near(S.chords.find(r => r[0][0][1] > -100)[0]), 60), side(near(S.slopes[0][0]), 45), side(near(S.blades[0][0]), 18), slab([clip(S.hand[0][0], ([x]) => 620 - x)], -20, 20)]) };
   const base = UP.clone().multiply(turn), at = f => e => { const v = f(e); return lift(v[0], v[2], -v[1]); };
   put(list, 'plate', DEEP.corner, () => lift(0, 0, 0), base); put(list, 'beam', DEEP.beam, at(e => [0, 0, 330 * (1 - ease(e, 0, 0.4))]), base);
-  put(list, 'wedge', DEEP.wedge, at(e => [0, 0, 420 * (1 - ease(e, 0.4, 0.7))]), base); put(list, 'latch', DEEP.latch, at(e => [0, 230 * (1 - ease(e, 0.7, 1)), 0]), base);
+  put(list, 'wedge', DEEP.wedge, at(e => [0, 0, 420 * (1 - ease(e, 0.4, 0.7))]), base); put(list, 'latch', DEEP.latch, at(e => [0, 230 * (1 - ease(e, 0.7, 0.88)), 230 * (1 - ease(e, 0.85, 1))]), base);
   return { geo, list };
 }
-const o = (slide, look, more) => ({ slide, look, floor: false, near: 0.95, start: 0.3, ...more });
+const o = (slide, look, more) => ({ slide, look, floor: false, near: 0.95, start: 0.3, built: [1], ...more });
 export const joints = {
   tongues: view('tongues', 'Tongues go into pockets', 'A plate slides straight in from the room. Its flared tongues fit the pockets of the next plate, so the two cannot be pulled apart sideways.', tongues, o('Push the plate in', [38, 20])),
   cards: view('cards', 'Hidden cards keep it from falling out', 'Inside each plate, thin cards sit on a rod. Push the rod 10 cm and the cards slip in behind the tongues of the next plate. Drawn with the upper skins off.', cards, o('Plate in, then push the rod', [20, 48])),
   key: view('key', 'A key ties the corners', 'Two folded bars meet at a corner. The two halves of the key go in close together, then a wedge spreads them until they grip both bars.', corner, o('Key in, then the wedge', [-28, 30])),
-  beam: view('beam', 'Beams drop into the floor plates', 'The head of the beam drops into its pocket from above. A wedge behind it takes up the play, and a flat latch slides over both.', beam, o('Beam, wedge, latch', [-35, 38])),
+  beam: view('beam', 'Beams drop into the floor plates', 'The head of the beam drops into its pocket from above. A wedge behind it takes up the play, and a flat latch is laid over both.', beam, o('Beam, wedge, latch', [-35, 38])),
 };
