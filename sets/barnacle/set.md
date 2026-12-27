@@ -32,11 +32,14 @@ Plain pins cannot do this, so we drew three joints that can. The numbers are sum
 
 No joint stays tight by itself. In a dry winter the wood shrinks by more than the joint can spring back, and the cones become 0.2 to 0.3 mm loose until somebody taps the keys again. The blocks around the pin have their fibers along the pin, because wood hardly shrinks that way. They go through the sides of the boxes and touch each other. With the two sides squeezed between them the joint would become twice as loose, for plywood shrinks most through its thickness.
 
-What it costs: 330 joints for the lid of one room, only along the lower edges, and about half a kilo more for each long box, 9.6 kg in all.
+The same pin, ring and key also hold a box down on a wall strip, two for each strip. The head of the pin is in the box, and the key is driven from the room, through a small window near the top of the strip. One joint holds about 2.9 kN upward. When the key is out, the pin goes up into the box and the strip can leave. For this the strips have to stand 4 cm further in than we calculated, and the windows take away half of the inner sheet at that height. We have not calculated what that does.
+
+What it costs: 330 joints for the lid of one room, only along the lower edges, and about half a kilo more for each long box, 9.6 kg in all. The wall tops need 82 more, and make each strip 8.7 kg.
 
 ## Open questions
 - Will a key stay tight for a year? Our sum assumes that it keeps 40% of its tension. We found no test that lasted a year. In one test, tight wooden joints lost a third to a half in [three hours](https://bioresources.cnr.ncsu.edu/wp-content/uploads/2018/06/BioRes_13_3_5608_Hu_Guan_Study_Contact_Force_Relax_Behav_Mortise_Tenon_Joints_13349.pdf).
 - Hitting a key inside a box. There are about 20 cm of room to swing. A clamp that squeezes may be better.
+- What keeps the upright pins from dropping back down while a strip is changed.
 - The upper edges of the boxes. A storm that lifts the lid pulls there, and joints there too would bring a long box to 9.8 kg.
 - Joints that stay tight everywhere else. When every joint is one millimeter loose, the room moves too much.
 - A lid for wide rooms.

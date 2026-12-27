@@ -19,6 +19,11 @@ export const wholeBlock = s => { const h = r => k => (k ? [[-HALF, FLOOR], [0, F
 const cap = (r, s) => { const a = Math.asin(5 / r); return arc(r, UP, s > 0 ? a : Math.PI + a, s > 0 ? Math.PI - a : 2 * Math.PI - a, 14); };
 export const conePin = () => join([loft('x', [[-54, circle(22, UP)], [-48, circle(22, UP)], [-30, circle(13, UP)], [46, circle(13, UP)]]), ...[1, -1].map(s => loft('x', [[46, cap(13, s)], [74, cap(13, s)]])), loft('x', [[74, circle(13, UP)], [98, circle(13, UP)], [104, circle(10, UP)]])]);
 export const coneRing = () => { const o = (r, k) => { const [a, b] = k ? [-Math.PI / 2, Math.PI / 2] : [Math.PI / 2, 1.5 * Math.PI]; return [...arc(r, UP, a, b, 12), ...arc(13.4, UP, b, a, 12)]; }; return join([0, 1].map(k => loft('x', [[31, o(13.9, k)], [48, o(22, k)], [51, o(22, k)]]))); };
+// the same joint standing up, between a box and the top of a wall strip: the head is in the box, ring and key are in the strip. x runs along the strip, the seam lies at y = 0, the outside of the wall at z = 0 and the room beyond z = 80
+export const MID = 40, REST = 49.5; // the pin stands in the middle of the strip; how deep its block is there: the key goes in 15 mm less far, so it is thinner where the pin is
+export const upright = g => g.translate(0, -UP, 0).rotateZ(-Math.PI / 2).translate(0, 0, MID);
+// half a block with half a hole, cut through the pin. up: true in the box, false in the strip
+export const standing = up => { const [z0, z1] = up ? [8, 72] : [4, 76], o = r => [[0, z0], [-HALF, z0], [-HALF, z1], [0, z1], ...arc(r, 0, Math.PI / 2, 1.5 * Math.PI, 12).map(([x, z]) => [x, z + MID])]; return loft('y', up ? [[0, o(13.5)], [30, o(13.5)], [48, o(22.5)]] : [[0, o(13.5)], [18 - REST, o(13.5)], [-REST, o(22.5)]]); };
 // how far from the corner of a box a joint sits: nearer, and the keys of two seams that meet would touch
 export const PLACES = [123, 277];
 export const slimKey = () => { const o = w => [[51, UP - 4.8], [51 + w, UP - 4.8], [51 + w, UP + 4.8], [51, UP + 4.8]]; return loft('z', [[-45, o(17.5)], [45, o(26)]]); };

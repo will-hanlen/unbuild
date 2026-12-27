@@ -2,7 +2,7 @@
 import { L, S, box, locks, many, part, prism } from '../../draw/lock.js';
 import { T } from '../../draw/base.js';
 import { join, view } from '../../draw/cut.js';
-import { box as block, coneRing, conePin, DEEP, FLOOR, halfBlock, loft, slimKey, UP } from './joint.js';
+import { box as block, coneRing, conePin, DEEP, FLOOR, halfBlock, loft, REST, slimKey, standing, UP, upright } from './joint.js';
 import pieces from './pieces.json' with { type: 'json' };
 const round = r => Array.from({ length: 16 }, (_, i) => [r * Math.cos(i * Math.PI / 8), r * Math.sin(i * Math.PI / 8)]), AT = [-110, 110], H = 16;
 // a board between y0 and y1 with a hole for each pin. z: from, to; the pins stand at c
@@ -27,6 +27,11 @@ export const views = [...plain,
     ['a', 'Long box', LEFT, () => sheets(-1, hole)], ['b', 'Long box', RIGHT, () => sheets(1, hole), [[0.7, 1, AWAY]]], ['p', 'Block', BLOCK, () => halfBlock(-1)], ['q', 'Block', BLOCK, () => halfBlock(1), [[0.7, 1, AWAY]]],
     ['pin', 'Cone pin', RED, conePin, [[0.42, 0.7, [-118, 0, 0]]]], ['ring', 'Cone ring', RING, coneRing, [[0.22, 0.42, [75, 0, 0]], [0.7, 1, AWAY]]], ['key', 'Key', KEY, slimKey, [[0, 0.25, [0, 0, 105]], [0.25, 0.42, [70, 0, 0]], [0.7, 1, AWAY]]],
   ], { look: [150, 24], own: 'Our choice of three. Cut through the middle of one joint. The blocks are glued into the corner and go through the sides, so that they touch. Their fibers run along the pin, because wood hardly shrinks along its fibers. Strength and stiffness are worked out by hand.' }),
+  pull('top', 'The same joint on a wall strip', 'The same pin, ring and key, standing up. The head of the pin is in the box. The ring and the key sit in a small window in the strip, so you drive the key from the room, with space to swing, and you see at once when one is missing. To open: pull the key out into the room, take the ring, and push the pin up into the box. Then the strip slides out, and the box stays.', [
+    ['box', 'Long box', LEFT, () => join([block(-150, 0, 0, 8, 72, 240), block(-150, -30, 0, 8, 0, 72), block(-150, 0, 8, 150, 0, 8), block(-30, 0, 0, 8, 0, 8)])], ['p', 'Block', BLOCK, () => standing(true)],
+    ['strip', 'Wall strip', 0xe0a04c, () => join([block(-150, 0, -300, 0, 0, 4), block(-150, -50, -300, 0, 76, 80), block(-50, 0, -REST, 0, 76, 80), block(-50, 0, -300, -112, 76, 80), block(-150, -138, -300, 0, 4, 76)]), [[0.7, 1, [0, 0, -190]]]], ['q', 'Block', BLOCK, () => standing(false), [[0.7, 1, [0, 0, -190]]]],
+    ['pin', 'Cone pin', RED, () => upright(conePin()), [[0.42, 0.7, [0, 112, 0]]]], ['ring', 'Cone ring', RING, () => upright(coneRing()).translate(0, -1.4, 0), [[0.25, 0.32, [0, -30, 0]], [0.3, 0.5, [0, 0, 90]]]], ['key', 'Key', KEY, () => upright(slimKey()).translate(0, -1.4, 15), [[0, 0.25, [0, 0, 130]]]],
+  ], { look: [62, 14], lift: 320, own: 'Cut through the middle of one joint. Each strip has two. Pin, ring and key are the same pieces as between two boxes. The strip has to stand 4 cm further in than we calculated so far, with its outside flush with the box. Strength is worked out by hand.' }),
   pull('tie', 'A bow tie from below', 'A bow tie with sloping sides is driven up from the room into both boxes. The further it goes, the more it pulls them together. It is the strongest of the three, but only friction keeps it from falling out, and it cannot reach the upper edge of the boxes.', [
     ['a', 'Long box', LEFT, () => join([pocket(-1, 0, 8, 90, 190), block(-8, 0, 32, 150, -90, 90), ...[-1, 1].map(s => block(-8, 0, 8, 32, ...(s < 0 ? [-90, -45] : [45, 90])))])], ['b', 'Long box', RIGHT, () => join([pocket(1, 0, 8, 90, 190), block(0, 8, 32, 150, -90, 90), ...[-1, 1].map(s => block(0, 8, 8, 32, ...(s < 0 ? [-90, -45] : [45, 90])))]), [[0.6, 1, [110, 0, 0]]]],
     ['p', 'Block', BLOCK, () => pocket(-1, 8, 24, 45, 60)], ['q', 'Block', BLOCK, () => pocket(1, 8, 24, 45, 60), [[0.6, 1, [110, 0, 0]]]], ['tie', 'Bow tie', RED, () => loft('y', [[-3, tie(2)], [23, tie(0)]]), [[0, 0.55, [0, -110, 0]]]],
