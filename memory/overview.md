@@ -13,7 +13,7 @@ The goal is to find the right set of pieces: a few simple kinds that meet all of
 
 So far we have drawn {drawn} [sets](#sets) and [dropped](#research/dropped) {dropped} of them. None meets every constraint yet, and nothing has been built with real wood.
 
-drawing: pinecone/house
+drawing: fungus/evening
 
 ## Current findings
 
@@ -30,4 +30,4 @@ Not solved yet: a structure that is both strong and easy to change. In one of ou
 
 More: [all findings](#findings), [roadmap](#roadmap)
 
-drawing: cuttlebone/balcony
+drawing: mangrove/street
