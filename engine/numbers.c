@@ -1,5 +1,5 @@
 // The part that takes the time: L L' = K, block by block (left-looking, supernodal), and the solve. No library, no memory of its own: the caller says where everything lies.
-// zig cc -target wasm32-freestanding -mcpu=generic+simd128 -O3 -ffast-math ... see build.sh
+// tools/numbers.sh makes two files from it: numbers.wasm runs in every browser, numbers-fused.wasm multiplies and adds in one go, faster, for the tools
 typedef double v2 __attribute__((vector_size(16), aligned(8)));
 #ifndef OUT
 #define OUT(name) __attribute__((export_name(#name)))
@@ -20,17 +20,26 @@ static inline void four(int k, const double *a, const double *b, double *c) {
     s = (v2){b[2], b[2]}; c4 = MA(c4, x, s); c5 = MA(c5, y, s); s = (v2){b[3], b[3]}; c6 = MA(c6, x, s); c7 = MA(c7, y, s); }
   v2 *o = (v2 *)c; o[0] = c0; o[1] = c1; o[2] = c2; o[3] = c3; o[4] = c4; o[5] = c5; o[6] = c6; o[7] = c7;
 }
+// c (8x4, by columns) = a b', a: two strips of four rows one after the other. Sixteen sums at once keep the processor busy
+static inline void eight(int k, const double *a, const double *b, double *c) {
+  const double *d = a + 4L * k; v2 s0[4] = {{0}}, s1[4] = {{0}}, s2[4] = {{0}}, s3[4] = {{0}};
+  for (int l = 0; l < k; l++, a += 4, d += 4, b += 4) { v2 x = *(v2 *)a, y = *(v2 *)(a + 2), z = *(v2 *)d, w = *(v2 *)(d + 2), s;
+#define COL(t, q) s = (v2){b[q], b[q]}; t[0] = MA(t[0], x, s); t[1] = MA(t[1], y, s); t[2] = MA(t[2], z, s); t[3] = MA(t[3], w, s);
+    COL(s0, 0) COL(s1, 1) COL(s2, 2) COL(s3, 3) }
+  v2 *o = (v2 *)c; for (int r = 0; r < 4; r++) { o[r] = s0[r]; o[4 + r] = s1[r]; o[8 + r] = s2[r]; o[12 + r] = s3[r]; }
+}
 static void pack(int m, int k, const double *a, int lda, double *o) {
   for (int i = 0; i < m; i += 4) for (int l = 0; l < k; l++) { const double *q = a + i + (long)l * lda; int e = m - i < 4 ? m - i : 4; for (int r = 0; r < 4; r++) *o++ = r < e ? q[r] : 0; }
 }
 // P[ri[i], ri[j]] -= (a a')[i, j] for j < q, i >= j (in strips of four)
 static void less(int M, int q, int k, const double *a, int lda, double *P, int h, const int *ri, double *work) {
-  double c[16];
+  double c[32];
   for (int k0 = 0; k0 < k; k0 += KC) { int kk = k - k0 < KC ? k - k0 : KC; pack(M, kk, a + (long)k0 * lda, lda, work);
     for (int j = 0; j < q; j += 4) { int je = q - j < 4 ? q - j : 4; const double *bj = work + (long)j * kk;
-      for (int i = j; i < M; i += 4) { int ie = M - i < 4 ? M - i : 4; four(kk, work + (long)i * kk, bj, c);
-        if (ie == 4 && ri[i + 3] == ri[i] + 3) for (int g = 0; g < je; g++) { v2 *t = (v2 *)(P + ri[i] + (long)ri[j + g] * h); t[0] -= *(v2 *)(c + 4 * g); t[1] -= *(v2 *)(c + 4 * g + 2); }
-        else for (int g = 0; g < je; g++) { double *t = P + (long)ri[j + g] * h; for (int r = 0; r < ie; r++) t[ri[i + r]] -= c[4 * g + r]; } } } }
+      for (int i = j; i < M;) { int two = i + 8 <= M, st = two ? 8 : 4; if (two) eight(kk, work + (long)i * kk, bj, c); else four(kk, work + (long)i * kk, bj, c);
+        for (int o = 0; o < st; o += 4, i += 4) { int ie = M - i < 4 ? M - i : 4;
+          if (ie == 4 && ri[i + 3] == ri[i] + 3) for (int g = 0; g < je; g++) { v2 *t = (v2 *)(P + ri[i] + (long)ri[j + g] * h); t[0] -= *(v2 *)(c + st * g + o); t[1] -= *(v2 *)(c + st * g + o + 2); }
+          else for (int g = 0; g < je; g++) { double *t = P + (long)ri[j + g] * h; for (int r = 0; r < ie; r++) t[ri[i + r]] -= c[st * g + o + r]; } } } } }
 }
 // gives 0, or 1 + the column where the matrix stops being positive
 OUT(factor) int factor(int m, int b, const int *sn, const int *rp, const int *rows, const int *lp, const int *up, const int *u, double *L, double *work, int *rel, int *ri) {

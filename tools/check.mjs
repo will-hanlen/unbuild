@@ -1,6 +1,6 @@
 // Is everything still true and in its place? node tools/check.mjs (about fifteen seconds). It must pass before anything is published
 import { createHash } from 'node:crypto'; import { Worker } from 'node:worker_threads'; import { readdirSync, readFileSync, existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
-import { mark, FORMS } from './mark.mjs'; import { notes, quick, set, said } from '../site/notes.js'; import * as Engine from '../engine/look.js';
+import { mark, wasm as fast, FORMS } from './mark.mjs'; import { notes, quick, set, said } from '../site/notes.js'; import * as Engine from '../engine/look.js';
 const root = fileURLToPath(new URL('../', import.meta.url)), R = f => readFileSync(root + f, 'utf8'), J = f => JSON.parse(R(f)), wrong = [], ok = (c, t) => { if (!c) wrong.push(t); return c; }, say = t => console.log(t);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => (f.parentPath + '/' + f.name).replace(/\/+/g, '/').slice(root.length)).filter(f => !/^(\.git|out)\//.test(f));
 
@@ -34,8 +34,8 @@ for (const id of order) { const s = set(R(`sets/${id}/set.md`)), at = `sets/${id
 for (const v of (await import('../research/prior.js')).views) build('others ' + v.id, v); for (const e of notes(R('memory/sources.md')).entries) if (e.meta.drawing) ok((await import('../research/prior.js')).views.some(v => v.id === e.meta.drawing), `${e.id}: no drawing`);
 say(`drawings: ${drawn} built`);
 // ---- the engine: the same answers as the Python program it came from, and results that are not older than what made them
-const wasm = readFileSync(root + 'engine/numbers.wasm'); let far = 0, storms = 0;
-for (const [f, c] of Object.entries(J('tests/python.json'))) { const L = new Engine.Look(J(f), { nets: c.nets, wasm }); for (const q of c.runs) { const r = L.run(q.load); storms++; far = Math.max(far, Math.abs(r.share - q.share), Math.abs(r.moves - q.moves) / 10); ok(r.rest === q.rest, `${f} ${q.load}: rest`); } }
+let far = 0, storms = 0;
+for (const wasm of [readFileSync(root + 'engine/numbers.wasm'), fast()]) for (const [f, c] of Object.entries(J('tests/python.json'))) { const L = new Engine.Look(J(f), { nets: c.nets, wasm }); for (const q of c.runs) { const r = L.run(q.load); storms++; far = Math.max(far, Math.abs(r.share - q.share), Math.abs(r.moves - q.moves) / 10); ok(r.rest === q.rest, `${f} ${q.load}: rest`); } }
 { const at = x => [[x, 0, 0], [x + 400, 0, 0], [x + 400, 1000, 0], [x, 1000, 0]], k = { skin: 4, deep: 60 }, f = locks => new Engine.Look({ kinds: { a: k, b: k }, plates: { p: { at: at(0), kind: 'b' }, q: { at: at(400), kind: 'a' } }, locks }).rows.filter(r => r.key[0] === 'seam')[1].lim, a = f({ 'a|b': { slide: [2, 5] }, 'a|a': { slide: [1, 1] } }), b = f({}); ok(Math.abs(a[1] / b[1] - 2 / 15) + Math.abs(a[2] / b[2] - 5 / 9) < 1e-9 && a[0] === b[0], 'engine: a lock of its own for two kinds'); }
 ok(far < 1e-9, `engine: ${far.toExponential(1)} away from Python`); say(`engine: ${storms} storms, at most ${far.toExponential(0)} away from Python`);
 for (const { form, mark: m } of J('tests/runs.json').forms) ok(m === mark(form), `tests/runs.json: ${form} or the engine has changed since. Run node tools/run.mjs`); ok(J('tests/runs.json').forms.length === FORMS.length, 'tests/runs.json: a form is missing');

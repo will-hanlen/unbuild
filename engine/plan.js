@@ -27,11 +27,31 @@ export function order(n, ptr, adj) {
   const perm = [], walk = v => { perm.push(v); if (kids[v]) kids[v].forEach(walk); }; out.forEach(walk); return Int32Array.from(perm);
 }
 
-export function plan(n, p, i, b = 6, given) {
+// For large buildings: cut the building in two with a flat cut, as few nodes on it as possible, each half again, and so on. The nodes on the cuts come last. Often needs less arithmetic than the way above, for the largest building half. X: where each node is
+export function cuts(n, ptr, adj, X, leaf = 80) {
+  const side = new Int8Array(n).fill(-1), id = new Int32Array(n), few = l => { const q = [0], a = []; l.forEach((v, k) => { id[v] = k; side[v] = 2; }); for (const v of l) { for (let e = ptr[v]; e < ptr[v + 1]; e++) if (side[adj[e]] === 2) a.push(id[adj[e]]); q.push(a.length); } for (const v of l) side[v] = -1; return Array.from(order(l.length, Int32Array.from(q), Int32Array.from(a)), k => l[k]); };
+  // the fewest nodes that touch every line from side 0 to side 1 (Konig: as many as there are pairs)
+  const between = l => {
+    const of = new Map(), to = new Map(), A = l.filter(v => { if (side[v] === 0) for (let e = ptr[v]; e < ptr[v + 1]; e++) if (side[adj[e]] === 1) return true; return false; });
+    const pair = (v, seen) => { for (let e = ptr[v]; e < ptr[v + 1]; e++) { const u = adj[e]; if (side[u] !== 1 || seen.has(u)) continue; seen.add(u); if (!of.has(u) || pair(of.get(u), seen)) { of.set(u, v); to.set(v, u); return true; } } return false; }; for (const v of A) pair(v, new Set());
+    const a = new Set(A.filter(v => !to.has(v))), b = new Set(), todo = [...a]; while (todo.length) { const v = todo.pop(); for (let e = ptr[v]; e < ptr[v + 1]; e++) { const u = adj[e]; if (side[u] === 1 && !b.has(u)) { b.add(u); const w = of.get(u); if (!a.has(w)) { a.add(w); todo.push(w); } } } } return [...A.filter(v => !a.has(v)), ...b];
+  };
+  const go = l => {
+    if (l.length <= leaf) return few(l); let best = null;
+    for (const w of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 0, -1]]) { const far = new Map(l.map(v => [v, X[v][0] * w[0] + X[v][1] * w[1] + X[v][2] * w[2]])), o = Float64Array.from(far.values()).sort();
+      for (const t of [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7]) { const c = o[Math.floor(l.length * t)] - 1e-6; let a = 0; for (const v of l) a += side[v] = far.get(v) < c ? 0 : 1; if (a < l.length / 4 || a > l.length * 3 / 4) continue; const cut = between(l); for (const v of cut) a -= side[v]; const cost = cut.length * (1 + 0.3 * Math.abs(l.length - cut.length - 2 * a) / l.length); if (!best || cost < best.cost) best = { cost, cut, far, c }; } }
+    for (const v of l) side[v] = -1; if (!best) return few(l); const { cut, far, c } = best, on = new Set(cut), half = s => l.filter(v => !on.has(v) && far.get(v) < c === s); return [...go(half(true)), ...go(half(false)), ...few(cut)];
+  };
+  return Int32Array.from(go(Array.from({ length: n }, (_, v) => v)));
+}
+
+// X: where the nodes are, if known: then both orders are counted and the one with less arithmetic is taken
+export function plan(n, p, i, b = 6, X) { const a = layout(n, p, i, b); if (!X || a.N < 1000) return a; const c = layout(n, p, i, b, X); return c.flops < a.flops ? c : a; }
+function layout(n, p, i, b, X) {
   const N = n / b, t0 = performance.now(), last = new Int32Array(N).fill(-1), cnt = new Int32Array(N + 1), pairs = [];
   for (let c = 0; c < N; c++) for (let k = p[c * b]; k < p[c * b + b]; k++) { const r = i[k] / b | 0; if (r !== c && last[r] !== c) { last[r] = c; pairs.push(r, c); cnt[r + 1]++; cnt[c + 1]++; } }
   for (let c = 0; c < N; c++) cnt[c + 1] += cnt[c]; const ptr = cnt.slice(), adj = new Int32Array(pairs.length); { const at = cnt.slice(); for (let k = 0; k < pairs.length; k += 2) { adj[at[pairs[k]]++] = pairs[k + 1]; adj[at[pairs[k + 1]]++] = pairs[k]; } }
-  let perm = given ?? order(N, ptr, adj), inv = new Int32Array(N); const t1 = performance.now(), invert = () => perm.forEach((v, k) => inv[v] = k); invert();
+  let perm = X ? cuts(N, ptr, adj, X) : order(N, ptr, adj), inv = new Int32Array(N); const t1 = performance.now(), invert = () => perm.forEach((v, k) => inv[v] = k); invert();
   // the tree: who must wait for whom. Then an order in which every branch stands together
   const parent = new Int32Array(N).fill(-1), anc = new Int32Array(N).fill(-1); for (let k = 0; k < N; k++) for (let q = ptr[perm[k]]; q < ptr[perm[k] + 1]; q++) for (let r = inv[adj[q]]; r < k && r !== -1;) { const nx = anc[r]; anc[r] = k; if (nx === -1) { parent[r] = k; break; } if (nx === k) break; r = nx; }
   const first = new Int32Array(N).fill(-1), sib = new Int32Array(N).fill(-1), post = []; for (let v = N - 1; v >= 0; v--) if (parent[v] >= 0) { sib[v] = first[parent[v]]; first[parent[v]] = v; }

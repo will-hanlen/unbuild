@@ -1,7 +1,7 @@
 {
  "about": "The detailed test. share: of the strength we allow. mm: how far it moves, most: how far it may. room and floor: what is tested, as in strength.js and floor.js",
  "by": "node tools/hive.mjs",
- "mark": "434b6325e102",
+ "mark": "828bbd94edd2",
  "groups": [
   {
    "name": "Rooms in storm and snow",
@@ -18,7 +18,7 @@
   {
    "name": "Floors between storeys",
    "note": "Loaded with people and furniture.",
-   "runs": [ { "what": "One room", "most": 14, "floor": {}, "rest": true, "share": 0.4786, "mm": 12.89, "weakest": "head: spoke 0 0" }, { "what": "No floor in one room, for a high ceiling", "most": 14, "floor": { "rooms": [ 1, 2, 3, 4, 5, 6 ] }, "rest": true, "share": 0.515, "mm": 12.3, "weakest": "star on neck: room 3, corner 5" }, { "id": "below", "what": "No room below, one storey above", "most": 14, "floor": { "rooms": [ 0, 1, 2, 3, 4, 5, 6 ], "nopost": [ 0 ], "above": [ 0, 1, 2 ] }, "rest": true, "share": 0.8352, "mm": 16.76, "weakest": "star on neck: room 6, corner 2" }, { "id": "below-two", "what": "No room below, two storeys above", "most": 14, "floor": { "rooms": [ 0, 1, 2, 3, 4, 5, 6 ], "nopost": [ 0 ], "above": [ 0, 1, 2 ], "P": 28 }, "rest": true, "share": 1.0853, "mm": 18.35, "weakest": "star on neck: room 3, corner 0" }, { "what": "Three rooms joined into one, 8.3 m wide", "most": 33, "floor": { "rooms": [ 0, 1, 2 ], "nopost": [ "0 1", "1 3", "2 5" ], "turnedOver": [ "0 1", "1 3", "2 5" ] }, "rest": true, "share": 0.9952, "mm": 21.42, "weakest": "latch: spoke 1 3" }, { "what": "An opening for a stair", "most": 14, "floor": { "without": [ "spoke 0 0" ] }, "rest": true, "share": 0.7333, "mm": 17.17, "weakest": "head: spoke 0 1" }, { "what": "A balcony", "most": 14, "floor": { "sectors": [ 0, 1, 2 ] }, "rest": true, "share": 0.7548, "mm": 20.89, "weakest": "head: spoke 0 3" }
+   "runs": [ { "what": "One room", "most": 14, "floor": {}, "rest": true, "share": 0.4786, "mm": 12.89, "weakest": "head: spoke 0 0" }, { "what": "No floor in one room, for a high ceiling", "most": 14, "floor": { "rooms": [ 1, 2, 3, 4, 5, 6 ] }, "rest": true, "share": 0.515, "mm": 12.3, "weakest": "star on neck: room 4, corner 1" }, { "id": "below", "what": "No room below, one storey above", "most": 14, "floor": { "rooms": [ 0, 1, 2, 3, 4, 5, 6 ], "nopost": [ 0 ], "above": [ 0, 1, 2 ] }, "rest": true, "share": 0.8352, "mm": 16.76, "weakest": "star on neck: room 6, corner 2" }, { "id": "below-two", "what": "No room below, two storeys above", "most": 14, "floor": { "rooms": [ 0, 1, 2, 3, 4, 5, 6 ], "nopost": [ 0 ], "above": [ 0, 1, 2 ], "P": 28 }, "rest": true, "share": 1.0853, "mm": 18.35, "weakest": "star on neck: room 3, corner 0" }, { "what": "Three rooms joined into one, 8.3 m wide", "most": 33, "floor": { "rooms": [ 0, 1, 2 ], "nopost": [ "0 1", "1 3", "2 5" ], "turnedOver": [ "0 1", "1 3", "2 5" ] }, "rest": true, "share": 0.9952, "mm": 21.42, "weakest": "latch: spoke 1 3" }, { "what": "An opening for a stair", "most": 14, "floor": { "without": [ "spoke 0 0" ] }, "rest": true, "share": 0.7333, "mm": 17.17, "weakest": "head: spoke 0 1" }, { "what": "A balcony", "most": 14, "floor": { "sectors": [ 0, 1, 2 ] }, "rest": true, "share": 0.7548, "mm": 20.89, "weakest": "head: spoke 0 3" }
    ]
   }
  ]
