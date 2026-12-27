@@ -74,9 +74,13 @@ So think of a wall that takes things on both sides. Inside, a shelf grows out of
 
 drawing: fungus/evening | A wall that is furniture | A first sketch. Seat, desk, shelves and low table are the same planks and boards, held by wooden pins. A frame just in front of the wall carries them.
 
-The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. We have a first sketch for the inside, [the shelf fungus](#set/fungus). It taught us that our walls are too thin to hold a shelf themselves, so the furniture stands on a frame of its own, just in front of them. Its shelves and seats can be plain boards from a sawmill. The planks with the holes are still plywood. The outside is still to be worked out.
+The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. We have a first sketch for the inside, [the shelf fungus](#set/fungus). It taught us that our walls are too thin to hold a shelf themselves, so the furniture stands on a frame of its own, just in front of them. Its shelves and seats can be plain boards from a sawmill. The planks with the holes are still plywood.
+
+Outside it is the same. Our second sketch, [the mangrove](#set/mangrove), is a frame on its own posts in front of the house. It carries the balcony, the earth and the glass, and the house only keeps it from tipping. Between the posts a piece of the wall can still come out.
 
 drawing: fungus/weekend | A shop becomes a classroom | Move the slider. Six shelves turn into two benches and a wall to pin things on, and no board is left over.
+
+drawing: mangrove/seasons | A balcony in summer, a greenhouse in winter | Move the slider. The windows leave the garden beds and close the balcony, and the troughs of earth come inside. No window or board is left over.
 
 ## The way of the rain
 
@@ -144,6 +148,6 @@ drawing: cuttlebone/house
 
 ## What exists today
 
-Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Furniture that grows from the walls is a first sketch. Greenhouses and tanks are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
+Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Furniture that grows from the walls, and a balcony that becomes a greenhouse, are first sketches with sums by hand. Large tanks are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
 
 Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [How warm an Earthship stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872): best in dry air and strong sun, less so under gray skies.
