@@ -130,7 +130,9 @@ function ball(a, b, A, B, ca, cb, move, built, enough) {
   for (let i = 0, step = max(...size) / 4; i < 40; i++, step *= 0.86) { let m = Infinity, w = null; for (const n of cb.N) { const v = n[3] - n[0] * c[0] - n[1] * c[1] - n[2] * c[2]; if (v < m) { m = v; w = n; } } const q = back(move, c); for (const n of ca.N) { const v = n[3] - n[0] * q[0] - n[1] * q[1] - n[2] * q[2]; if (v < m) { m = v; w = move[0] ? go([move[0], [0, 0, 0]], n) : n; } } c = [c[0] - w[0] * step, c[1] - w[1] * step, c[2] - w[2] * step]; if (plane(c) > 0) tries.push(c); }
   if (tries.length > 6) tries.splice(0, tries.length - 6); for (let i = 0; i < 40; i++) { const p = lo.map((v, k) => v + dice() * size[k]); if (plane(p) > 0) tries.push(p); }
   let best = -1e9, at = null; for (const p of tries) { const f = worth(p, best); if (f > best) { best = f; at = p; } } if (!at) return null;
-  for (let r = max(4, min(60, max(...size) / 3)), n = 0; n < 60 && r > 0.1; n++) { const p = at.map(v => v + (dice() - 0.5) * 2 * r), f = worth(p, best); if (f > best) { best = f; at = p; } else r *= 0.9; if (best * 2 > enough) break; } return [best * 2, at];
+  for (let r = max(4, min(60, max(...size) / 3)), n = 0; n < 60 && r > 0.1; n++) { const p = at.map(v => v + (dice() - 0.5) * 2 * r), f = worth(p, best); if (f > best) { best = f; at = p; } else r *= 0.9; if (best * 2 > enough) break; }
+  // once more with small steps: a thin slanted sliver is missed by the large ones
+  if (best > -4 && best * 2 <= enough) for (let r = max(3, best * 2), n = 0; n < 80 && r > 0.1; n++) { const p = at.map(v => v + (dice() - 0.5) * 2 * r), f = worth(p, best); if (f > best) { best = f; at = p; } else r *= 0.94; if (best * 2 > enough) break; } return [best * 2, at];
 }
 
 // boxes in a tree, to find quickly what a moving box can touch
@@ -162,10 +164,10 @@ function pairs(look_, all, S, soft, Tm, D, turns, built) {
   const test = (a, b, ways, made, key) => { // ways: [[move at the beginning, shift along the stretch, part of the stretch -> place of the slider]]
     const limit = limitOf(a, b); let worst = null, begins = 1; const list = [];
     for (const [move, way, when] of ways) for (const ca of a.solid.cells) { const A = move[0] ? turned(ca, move[0]) : ca, w = shifted(A.box, [0, 1, 2].map(i => move[1][i] + min(0, way[i])).concat([0, 1, 2].map(i => move[1][i] + max(0, way[i])))); if (apart(w, b.solid.box)) continue; for (const cb of b.solid.cells) { if (apart(w, cb.box)) continue; const r = meet(A, cb, move[1], way); if (r && r[3] > limit * 0.5) list.push([ca, cb, move, way, r, when]); } }
-    list.sort((p, q) => q[4][3] - p[4][3]); const full = min(thin(a), thin(b)) * 0.9; let left = 400, was = null;
-    const first = () => { let d = 0; for (const m of made) for (const x of a.all) for (const y of b.all) for (const ca of x.solid.cells) for (const cb of y.solid.cells) { const r = meet(m[0] ? turned(ca, m[0]) : ca, cb, m[1], [0, 0, 0]); if (!r || r[3] <= d) continue; const w = ball(x.solid, y.solid, [], [], ca, cb, m, [], Infinity); if (w) d = max(d, w[0]); } return d; };
+    list.sort((p, q) => q[4][3] - p[4][3]); const full = min(thin(a), thin(b)) * 0.9; let left = 400, was = null, sat = 0; // was: the largest ball in the overlap of the built state. sat: its depth, which needs no search
+    const first = () => { let d = 0; for (const m of made) for (const x of a.all) for (const y of b.all) for (const ca of x.solid.cells) for (const cb of y.solid.cells) { const r = meet(m[0] ? turned(ca, m[0]) : ca, cb, m[1], [0, 0, 0]); if (!r || r[3] <= d) continue; sat = max(sat, r[3]); const w = ball(x.solid, y.solid, [], [], ca, cb, m, [], Infinity); if (w) d = max(d, w[0]); } return d; };
     for (const [ca, cb, move, way, [lo, hi, mid, d], when] of list) { if (left-- < 0) break; const some = way[0] || way[1] || way[2] ? [mid, lo + (hi - lo) * 0.02, lo + (hi - lo) * 0.25, lo + (hi - lo) * 0.5, lo + (hi - lo) * 0.75, hi - (hi - lo) * 0.02] : [0]; for (const s of some) { const m = [move[0], move[1].map((v, i) => v + way[i] * s)], t = when(s); let r = ball(a.solid, b.solid, a.all.map(x => x.solid), b.all.map(x => x.solid), ca, cb, m, made, full);
-      if (!(r?.[0] > limit) && d > limit) { was ??= first(); if (d > was * 1.05 + limit) { r = ball(a.solid, b.solid, [], [], ca, cb, m, [], Infinity); if (r) r = [r[0] - was * 1.05, r[1]]; } }
+      if (!(r?.[0] > limit) && d > limit) { was ??= first(); if (d > was * 1.05 + limit && d > sat * 1.05 + limit) { r = ball(a.solid, b.solid, [], [], ca, cb, m, [], Infinity); if (r) r = [r[0] - was * 1.05, r[1]]; } }
       if (r && r[0] > limit) { begins = min(begins, t); if (!worst || r[0] > worst[0]) worst = [r[0], t, r[1]]; } } if (worst && worst[0] > full) break; }
     return worst && { deep: worst[0], at: worst[1], from: begins, limit, p: worst[2] };
   };

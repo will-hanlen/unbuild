@@ -16,11 +16,11 @@ function wave(P, W, out, shift = 0, slim = 0, top) {
 // all pieces of a house: { name, parts, go }. storeys, tunnels side by side, strips along each, a wall across after every `cross` strips. doors: (e, m, f) => is there a door in that wall
 export function house({ storeys = 1, tunnels = 1, strips = 6, cross = 6, at = [0, 0], turn = 0, doors = (e, m, f) => !f && e === 0, part = 0 } = {}) {
   const out = [], buttons = [], X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], N = 2 * storeys - 1, Y0 = 0.1, eave = Y0 + N * LEAF + ARM, rise = tan(PI / 6), T = (tunnels - 1) * PITCH + SPAN, walls = [...new Set([0, ...Array.from({ length: strips }, (_, s) => s).filter(s => s && s % cross === 0), strips])];
-  const zOf = s => (s + 0.5) * WIDE + walls.filter(w => w > 0 && w <= s).length * END, put = (name, parts, way, far = 0.5) => out.push({ name, parts, go: part ? way.map(v => v * far * part) : undefined, way });
+  const zOf = s => (s + 0.5) * WIDE + walls.filter(w => w > 0 && w <= s).length * END, put = (name, parts, way, far = 0.5, [a, b] = [0, 1]) => out.push({ name, parts, go: part ? way.map(v => v * far * part) : undefined, way, when: [a, b] });
   const long = zOf(strips - 1) + WIDE / 2, mid = [T / 2, long / 2], c = cos(turn), s_ = sin(turn), floors = Array.from({ length: storeys - 1 }, (_, k) => FIRST + k * 2 * LEAF);
   for (let s = 0; s < strips; s++) {
     const z = zOf(s), p = (x, y) => [x, y, z];
-    for (let w = 0; w < 2 * tunnels; w++) { const x = (w >> 1) * PITCH + (w % 2) * SPAN, o = w % 2 ? X : [-1, 0, 0]; for (let j = 0; j < N; j++) { const odd = j % 2, y = Y0 + j * LEAF; put('Wall leaf', wave([p(x, j ? y - LAP / 2 : y), p(x, y + LEAF + LAP / 2)], Z, [o], odd ? 0 : OVER, odd ? NARROW : 0), odd ? o.map(v => -v) : o); } }
+    for (let w = 0; w < 2 * tunnels; w++) { const x = (w >> 1) * PITCH + (w % 2) * SPAN, o = w % 2 ? X : [-1, 0, 0]; for (let j = 0; j < N; j++) { const odd = j % 2, y = Y0 + j * LEAF; put('Wall leaf', wave([p(x, j ? y - LAP / 2 : y), p(x, y + LEAF + LAP / 2)], Z, [o], odd ? 0 : OVER, odd ? NARROW : 0), o, odd ? 0.28 : 0.56, odd ? [0.35, 1] : [0, 0.7]); } }
     for (let m = 0; m < tunnels; m++) {
       const x0 = m * PITCH, x1 = x0 + SPAN, n = [-0.5, cos(PI / 6), 0], n2 = [0.5, cos(PI / 6), 0];
       put('Knee', wave([p(x0, eave - ARM - LAP / 2), p(x0, eave), p(x0 + (ARM + LAP / 2) * cos(PI / 6), eave + (ARM + LAP / 2) / 2)], Z, [[-1, 0, 0], n], 0, NARROW), un([0.87, -0.5, 0]));
@@ -31,12 +31,12 @@ export function house({ storeys = 1, tunnels = 1, strips = 6, cross = 6, at = [0
   }
   walls.forEach(e => { const first = e === 0, last = e === strips, z = first ? -END / 2 : last ? zOf(strips - 1) + WIDE / 2 + END / 2 : zOf(e) - WIDE / 2 - END / 2, O = first ? [0, 0, -1] : Z;
     for (let m = 0; m < tunnels; m++) for (let g = 0; g < 6; g++) { const x = m * PITCH + (g + 0.5) * WIDE, rel = X_ => min(X_ - m * PITCH, m * PITCH + SPAN - X_), roof = X_ => eave + rel(X_) * rise - 0.16;
-      for (let f = 0; f < storeys; f++) { if ((g === 2 || g === 3) && doors(e, m, f)) continue; const lo = Y0 + (f ? floors[f - 1] + 0.13 : 0), hi = Y0 + (floors[f] ?? 0) - 0.17, seam = lo + LEAF; put('Wall leaf', wave([[x, lo, z], [x, seam + LAP / 2, z]], X, [O], 0, NARROW), O.map(v => -v)); put('End leaf', f === storeys - 1 ? wave([[x, seam - LAP / 2, z], [x, roof(x), z]], X, [O], OVER, 0, q => roof(q[0])) : wave([[x, seam - LAP / 2, z], [x, hi, z]], X, [O], OVER), O); } } });
+      for (let f = 0; f < storeys; f++) { if ((g === 2 || g === 3) && doors(e, m, f)) continue; const lo = Y0 + (f ? floors[f - 1] + 0.13 : 0), hi = Y0 + (floors[f] ?? 0) - 0.17, seam = lo + LEAF; put('Wall leaf', wave([[x, lo, z], [x, seam + LAP / 2, z]], X, [O], 0, NARROW), O, 0.28, [0.35, 1]); put('End leaf', f === storeys - 1 ? wave([[x, seam - LAP / 2, z], [x, roof(x), z]], X, [O], OVER, 0, q => roof(q[0])) : wave([[x, seam - LAP / 2, z], [x, hi, z]], X, [O], OVER), O, 0.56, [0, 0.7]); } } });
   const place = q => { const x = q[0] - mid[0], z = q[2] - mid[1]; return [at[0] + x * c + z * s_, q[1], at[1] - x * s_ + z * c]; }, dirn = v => v && [v[0] * c + v[2] * s_, v[1], -v[0] * s_ + v[2] * c];
   return out.map(o => ({ ...o, parts: o.parts.map(P => P.map(place)), go: dirn(o.go), way: dirn(o.way) }));
 }
 const COLOR = { 'Wall leaf': WOOD, Knee: DARK, 'End leaf': 0xe9d3a3, 'Floor knee': LOCK, 'Floor leaf': WOOL };
-export const show = o => { for (const q of house(o)) sheet(q.name, COLOR[q.name], q.parts, THIN, { go: q.go }); };
+export const show = o => { for (const q of house(o)) sheet(q.name, COLOR[q.name], q.parts, THIN, { go: q.go, when: q.when }); };
 export const views = [
   sketch('room', 'One room, one door', 'Thirteen square meters. Six arches of five pieces, and two end walls. The corner is inside the knee, and the same knee makes eave and ridge.', () => { show({ part: 1 }); people([0, 0.6], [0.2, -3.2]); }, { kind: 'test', slide: 'Pull the leaves apart', look: [148, 16] }),
   sketch('two', 'Two storeys', 'The same leaves once more, and two pieces for a floor.', () => { show({ storeys: 2, part: 1 }); people([0, -3.2]); }, { slide: 'Pull the leaves apart', look: [148, 12] }),
