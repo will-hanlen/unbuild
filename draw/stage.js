@@ -32,16 +32,23 @@ function stand(P, to, right, up, tan, a) {
   let size = 0; for (const q of Q) size = Math.max(size, Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]));
   return { far, size, mid: new T.Vector3().addScaledVector(right, c[0]).addScaledVector(up, c[1]).addScaledVector(to, c[2]) };
 }
-// A picture of a view on a canvas, that can be turned
+// the same for a building that turns: wide enough for every side of it. The point to look at lies on the line it turns around
+function around(P, to, right, up, tan, a) {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (const p of P) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+  const N = 48, x = (lo[0] + hi[0]) / 2, z = (lo[2] + hi[2]) / 2, step = (hi[1] - lo[1]) / N || 1, far = new Float64Array(N); for (const p of P) { const i = Math.min(N - 1, Math.floor((p[1] - lo[1]) / step)); far[i] = Math.max(far[i], Math.hypot(p[0] - x, p[2] - z)); }
+  const Q = []; far.forEach((r, i) => { if (r) for (let t = 0; t < 24; t++) for (const y of [i, i + 1]) Q.push([x + r * Math.cos((t * Math.PI) / 12), lo[1] + y * step, z + r * Math.sin((t * Math.PI) / 12)]); });
+  const s = stand(Q, to, right, up, tan, a), flat = Math.hypot(to.x, to.z), k = ((s.mid.x - x) * to.x + (s.mid.z - z) * to.z) / flat / flat; s.mid.addScaledVector(to, -k); s.far += k; return s;
+}
+// A picture of a view on a canvas, that can be turned. wide: 0 fits the side it is seen from first, 1 fits all sides
 export class Picture {
-  constructor(view, canvas) { Object.assign(this, { view, canvas, e: view.slide?.[1] ?? 0, labels: !!view.labels }); this.home(); }
+  constructor(view, canvas) { Object.assign(this, { view, canvas, e: view.slide?.[1] ?? 0, wide: 0, labels: !!view.labels }); this.home(); }
   home() { Object.assign(this, { round: 0, over: 0, zoom: 1, move: [0, 0], names: null }); }
   // where the camera stands: far enough away to see all of it. The frame grows with the slider
   look(w, h) {
     const { view } = this, q = shapes(view);
     const s = new T.Spherical().setFromVector3(v.set(...view.cam).normalize()), first = v.clone(), tan = Math.tan((cam.fov * Math.PI) / 360), right = new T.Vector3(first.z, 0, -first.x).normalize(), up = new T.Vector3().crossVectors(first, right);
-    if (q.shape !== w / h) { q.shape = w / h; q.fit = (view.slide ? [0, 1] : [0]).map(e => { q.tick(e); q.e = e; return stand(corners(q.G), first, right, up, tan, w / h); }); }
-    const [A, B = A] = q.fit, t = this.e, mid = A.mid.clone().lerp(B.mid, t), size = A.size + (B.size - A.size) * t, far = ((A.far + (B.far - A.far) * t) * (this.labels ? 1.35 : 1.12)) / this.zoom; s.theta += this.round; s.phi = Math.max(0.05, Math.min(1.55, s.phi + this.over));
+    if (q.shape !== w / h) { q.shape = w / h; q.fit = (view.frame === 'end' ? [1] : view.slide ? [0, 1] : [0]).map(e => { q.tick(e); q.e = e; const P = corners(q.G); return [stand, around].map(f => f(P, first, right, up, tan, w / h)); }); }
+    const mix = (a, b, t) => ({ mid: a.mid.clone().lerp(b.mid, t), size: a.size + (b.size - a.size) * t, far: a.far + (b.far - a.far) * t }), [A, B = A] = q.fit.map(([a, b]) => mix(a, b, this.wide)), { mid, size, far: near } = mix(A, B, this.e), far = (near * (this.labels ? 1.35 : 1.12)) / this.zoom; s.theta += this.round; s.phi = Math.max(0.05, Math.min(1.55, s.phi + this.over));
     const to = v.setFromSpherical(s).clone(); right.set(to.z, 0, -to.x).normalize(); up.crossVectors(to, right);
     mid.addScaledVector(right, this.move[0] * far * tan * 2).addScaledVector(up, this.move[1] * far * tan * 2);
     cam.aspect = w / h; cam.near = Math.max(0.2, Math.min(4, size / 10)); cam.updateProjectionMatrix(); cam.position.copy(mid).addScaledVector(to, far); cam.lookAt(mid);
@@ -49,9 +56,10 @@ export class Picture {
     return q;
   }
   // settled: names are chosen again, which takes a moment, so not while turning
-  draw(settled = true) {
-    if (!r) start(); const { canvas } = this, w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; if (r.getContext().isContextLost()) { MISSED.add(this); return later(); }
-    const k = Math.min(devicePixelRatio, w < 500 ? 2 : 1.5), // a small picture on a phone may be sharper
+  // size: [width, height] in pixels, for a picture that is not on the page
+  draw(settled = true, size) {
+    if (!r) start(); const { canvas } = this, w = size?.[0] ?? canvas.clientWidth, h = size?.[1] ?? canvas.clientHeight; if (!w || !h) return; if (r.getContext().isContextLost()) { MISSED.add(this); return later(); }
+    const k = size ? 1 : Math.min(devicePixelRatio, w < 500 ? 2 : 1.5), // a small picture on a phone may be sharper
       W = Math.round(w * k), H = Math.round(h * k);
     const q = this.look(w, h), S = r.domElement; if (S.width < W || S.height < H) r.setSize(Math.max(S.width, W), Math.max(S.height, H), false);
     if (q.e !== this.e) { q.tick(this.e); q.e = this.e; }

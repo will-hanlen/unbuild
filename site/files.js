@@ -14,6 +14,7 @@ export const sets = () => get('sets', async () => Promise.all((await json('sets/
 // the drawings of one set, by the word in their address
 export const drawings = id => get('views ' + id, async () => {
   if (id === 'others') { const { views } = await module('research/prior.js'); return { draw: views, locks: [], pieces: [], all: new Map(views.map(v => [v.id, v])) }; }
+  if (id === 'built') { const { views } = await module('site/built.js'); return { draw: views, locks: [], pieces: [], all: new Map(views.map(v => [v.id, v])) }; }
   const { pieceView } = await module('draw/piece.js'), own = (await sets()).find(s => s.id === id), { views } = await module(`sets/${id}/draw.js`), locks = own.locks === 'none' ? [] : (await module(`sets/${id}/locks.js`)).views;
   const list = id === 'hive' ? (await module('sets/hive/pieces.js')).CARDS : await json(`sets/${id}/pieces.json`), pieces = list.map(p => ({ ...p, view: p.draw && Object.assign(pieceView(p), { id: 'piece-' + p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }), get size() { return p.size; } }));
   return { draw: views, locks, pieces, all: new Map([...views, ...locks, ...pieces.map(p => p.view).filter(Boolean)].map(v => [v.id, v])) };
