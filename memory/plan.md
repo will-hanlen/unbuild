@@ -99,7 +99,7 @@ Enough when: the lid moves at least a tenth less than today. Otherwise we drop i
 status: open
 day: 2026-12-27
 
-Rooms that only just pass our quick look can fail when the wind comes from a direction in between ([[F30]]). We calculate the single cuttlebone room and the two rooms side by side with wind from 36 directions, and add this to the test of every set that passes the first one.
+Rooms that only just pass our quick look can fail when the wind comes from a direction in between ([[F30]]). We calculate the single cuttlebone room and the two rooms side by side with wind from 36 directions, and add this to the test of every set that passes the first one. `tools/turns.mjs` does it.
 
 Enough when: every building that we call passing has been calculated with wind every ten degrees.
 

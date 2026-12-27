@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#engine).
 - mistake: We said that three rooms of [cuttlebone](#set/cuttlebone) pieces pass every test. That was with wind from eight directions. With 36 directions they move too much in 16 of 109 kinds of weather, by up to 22.6 mm in place of 20.
 - step: The front page shows a live simulation of these three rooms, and drawings that can be turned.
 - step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.

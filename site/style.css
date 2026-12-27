@@ -86,7 +86,7 @@ button[aria-pressed=true] { background: var(--ink); color: #fff }
 .side button, .test button { border: 2px solid var(--ink) }
 .close { float: right; margin: 0 0 8px 12px }
 .test { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; margin-top: 20px } .test .picture { aspect-ratio: 5 / 4 }
-#test:empty { min-height: 560px } .best { margin: 34px 0 44px } .best h2 { margin-top: 0 } .best p { max-width: 700px }
+.hero { margin: 30px 0 40px } .hero .picture { aspect-ratio: 16 / 9 }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 14px }
 select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); padding: 4px 8px; margin: 4px 0 14px }
 .verdict { padding: 12px 14px; border-radius: 6px; background: #eef1f2; min-height: 118px } .verdict b { font-size: 21px; display: block } .verdict.ok { background: #dcebcd; color: var(--ink) } .verdict.bad { background: #f6d3c8; color: var(--ink) }
