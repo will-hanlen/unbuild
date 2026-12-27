@@ -9,10 +9,7 @@ status: holds
 how: calculated
 day: 2026-12-27
 
-Wood shrinks and swells, so no joint stays tight. With a gap of one millimeter:
-
-| Roof of our first frame, gap at each bolt | moved 13 to 18 mm |
-| Many wooden joints we tried | lost about three quarters of their grip |
+Wood shrinks and swells, so no joint stays tight. With a gap of one millimeter at each bolt, the roof of our first frame moved 13 to 18 mm. Many wooden joints we tried lost about three quarters of their grip.
 
 ## F23 Each set has its own joint that must stay tight
 status: holds
@@ -20,9 +17,11 @@ how: calculated
 day: 2026-12-27
 see: sets/barnacle, sets/cuttlebone
 
-One kind of joint tightened at a time, all others loose:
+One kind of joint tightened at a time, in a room where all others were loose.
 
-| Barnacle | the joints between the boxes of the lid: 54 mm down to 28. The others change little |
+| Set | What has to be tight |
+|---|---|
+| Barnacle | joints between the boxes of the lid: 54 mm of movement down to 28. The others change little |
 | Cuttlebone | feet, floors and wall tops, together |
 
 Wedges and other joints that take work belong only there.
@@ -33,13 +32,16 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone, sets/coral, sets/barnacle
 
-One room, one millimeter of play:
+One room, joints with one millimeter of play.
 
-| Cuttlebone and coral, every joint loose | move too much |
-| Cuttlebone, tight at feet, floors and wall tops | upright seams may be loose |
-| Barnacle | upright seams hardly matter, but the lid is too soft |
+| Loose joints | Movement |
+|---|---|
+| Cuttlebone, all | too much |
+| Cuttlebone, only the upright seams | within the limit |
+| Coral, all | too much |
+| Barnacle, all | too much, because of the lid. The upright seams hardly matter |
 
-A wedge is only needed where a hand can reach it.
+So in the cuttlebone a wedge is only needed where a hand can reach it: at the feet, the floors and the wall tops.
 
 ## F12 In a wall of strips, a few joints do most of the work
 status: holds
@@ -47,10 +49,13 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone
 
-Cuttlebone, one kind of joint halved at a time:
+Cuttlebone, half of one kind of joint left out at a time.
 
-| Keys in the floors, or pegs at the wall tops | almost no change |
-| Ears between tall wall strips, two storeys | a third too weak |
+| Left out | Effect |
+|---|---|
+| Keys in the floors | almost none |
+| Pegs at the wall tops | almost none |
+| Ears between tall wall strips | a house of two storeys is a third too weak |
 
 Upright seams and feet need the strongest joints. The others can be quick to open.
 
@@ -75,13 +80,15 @@ how: calculated
 day: 2026-12-27
 see: sets/barnacle
 
-A barnacle room with plain pins, limit 20 mm:
+A barnacle room with plain pins.
 
-| As it was | 32 mm |
-| Every second pair of boxes turned | 36 mm, with less of the lid's strength used |
-| Walls pressed down between lid and foot | 31 mm, 28 in the worst storm |
+| Change | Movement, limit 20 mm |
+|---|---|
+| None | 32 mm |
+| Every second pair of boxes turned | 36 mm |
+| Walls pressed down between lid and foot | 31 mm, in the worst storm 28 |
 
-Only tight joints between the boxes have helped so far.
+Turning the boxes used less of the lid's strength. Only tight joints between the boxes have helped so far.
 
 # Shape
 
@@ -90,20 +97,14 @@ status: holds
 how: calculated
 day: 2026-12-27
 
-Plates of the [hive](#set/hive) hold each other by the shape of their edges.
-
-| One room, and three joined into one | within our limits in most storms and snow |
-| Wind into an open side | {hive/into over} too much |
+Plates of the [hive](#set/hive) hold each other by the shape of their edges. One room, and three rooms joined into one, stay within our limits in most storms and snow. Wind blowing into an open side is {hive/into over} too much.
 
 ## F03 Plates forgive mistakes, sticks do not
 status: holds
 how: calculated
 day: 2026-12-27
 
-One joint in five left out:
-
-| Plate buildings we tried | strength to spare, but joints beside the gaps pushed hard |
-| Stick frames we tried | all loaded to more than three times their limit |
+With one joint in five left out, the plate buildings we tried had strength to spare, though the joints beside the gaps were pushed hard. Every stick frame we tried was loaded to more than three times its limit.
 
 ## F14 A light box is stiff only while it is closed
 status: holds
@@ -111,12 +112,14 @@ how: calculated
 day: 2026-12-27
 see: sets/coral
 
-| One side of every box open | 92 mm, limit 20 |
-| Only the walls open | 23 mm, and the narrow frame around each opening loaded far too much |
+| Boxes | Movement, limit 20 mm |
+|---|---|
+| One side of every box open | 92 mm |
+| Only those in the walls open | 23 mm, with the narrow frame around each opening loaded far too much |
 
 A roof must be closed. A shelf that also carries the house needs a strong frame.
 
-Calculated with joints between boxes that were too strong, so the real numbers are worse. The difference between open and closed is what counts.
+The calculation made all joints between boxes too strong, so the real numbers are worse. What counts is the difference between open and closed.
 
 ## F11 A high wall needs a floor to hold it, or at least a balcony
 status: holds
@@ -124,20 +127,20 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone
 
-Zigzag walls, two storeys high, in a storm:
-
-| Free | sway about 20 cm |
-| Balcony all round halfway up, in a wider room | about 3 cm |
+| Zigzag walls, two storeys high, in a storm | Movement |
+|---|---|
+| Without a floor between | about 20 cm |
+| With a balcony all round halfway up, in a wider room | about 3 cm |
 
 ## F06 Round shapes waste floor
 status: holds
 how: calculated
 day: 2026-12-27
 
-Floor on which you can stand up:
-
+| Room of similar size | Floor on which you can stand up |
+|---|---|
 | Dome | 4 m² |
-| Square room of similar size | 14 m² |
+| Square | 14 m² |
 
 Domes side by side also leave gaps.
 
@@ -149,13 +152,12 @@ how: calculated
 day: 2026-12-27
 see: sets/barnacle
 
-One barnacle room, put up piece by piece on the computer, on a calm day:
+We put up one barnacle room on the computer, piece by piece, on a calm day.
 
-| Walls, begun at a corner | stand by themselves nearly all the time. A strip that starts a new side may need a hand |
-| Lid, before it is complete | single boxes drop, the rest sags too much |
-| Lid laid in rings from the walls inward | sags less than row by row |
+- **Walls:** begun at a corner, they stand by themselves nearly all the time. Only a strip that starts a new side may need a hand.
+- **Lid:** before it is complete, single boxes drop and the rest sags too much. It sags less in rings from the walls inward than row by row.
 
-The lid needs props, or a joint that carries a box from one side.
+So the lid needs props, or a joint that carries a box from one side.
 
 ## F15 A building can stand without a piece that you cannot get out
 status: holds
@@ -163,10 +165,12 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone, sets/coral, sets/barnacle
 
-| Cuttlebone, one room | stands without any one of its 151 plates, but only 61 come out without moving others |
-| Coral and barnacle | every piece comes out alone, because pieces touch only with flat sides |
+| Set, one room | Pieces that come out without moving others |
+|---|---|
+| Cuttlebone | 61 of 151 plates |
+| Coral, barnacle | all, because pieces touch only with flat sides |
 
-Every set has to answer both questions.
+The cuttlebone still stands when any one of its plates is missing. So every set has to answer two questions: does it stand without the piece, and can the piece get out?
 
 ## F08 Support first, then change
 status: holds
@@ -180,12 +184,7 @@ status: holds
 how: calculated
 day: 2026-12-27
 
-Our first frame without its slanted braces:
-
-| Normal day | moved only 4 mm |
-| Storm | would have carried six times too much |
-
-An open lock has to be easy to see.
+Without its slanted braces, our first frame moved only 4 mm on a normal day. In a storm it would have carried six times too much. So an open lock has to be easy to see.
 
 ## F09 Homes only change if the neighbors are left alone
 status: holds
@@ -205,55 +204,60 @@ Without anchors, our first room had about half of what it needs to stay upright.
 
 ## F21 The wind can lift a light glass roof
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/mangrove
 
-Glass roof over a balcony. Lift in our storm, as a share of what the frame weighs, less a tenth to be careful:
+Lift of our storm on a glass roof over a balcony, as a share of the weight of the frame. A tenth of the weight is left out, to be careful.
 
-| Empty troughs | 123%, so they need stones |
-| Dry earth in the troughs | 97%, just enough |
+| Troughs | Lift |
+|---|---|
+| Empty | 123%, too much |
+| Full of dry earth | 97%, just enough |
 
-Worked out by hand.
+Empty troughs need stones.
 
 ## F26 A flat lid needs a real roof above it
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/pinecone
 
-A storm can hold water up about 7 cm. Wooden scales on a slope:
+A storm can hold water up about 7 cm. Between wooden scales:
 
-| 5 on 12 | overlap 8 cm high, just enough |
-| 4 on 12 | fails |
+| Slope | Overlap |
+|---|---|
+| 5 on 12 | 8 cm high, just enough |
+| 4 on 12 | too low |
 
-So a flat lid of boxes needs posts, rafters and a ridge. Roof and insulation weigh about 35 kg/m², all that we counted for the rooms. A garden on top does not fit in as well. Worked out by hand.
+So a flat lid of boxes needs posts, rafters and a ridge above it. This roof and its insulation weigh about 35 kg/m², all that we counted for the rooms. A garden on the roof does not fit in as well.
 
 ## F27 Cloth can cover a house in small overlaps if its seams lie on raised ribs
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/batwing
 
-The overlap lies on the rib, about 10 cm above the cloth. Rain runs down the middle of the sheet, away from the seam. Cloth, times the outside it covers:
+The overlap lies on top of the rib, about 10 cm above the cloth. Rain runs down the middle of the sheet, away from the seam.
 
+| Building | Cloth, times the outside it covers |
+|---|---|
 | One room | 1.37 |
 | Rooms of different heights | up to 1.48 |
 | An older tent of ours | 2.6 |
 
-Worked out by hand.
-
 ## F28 Stretched cloth pulls ribs together, so the ribs must hold each other apart
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/batwing
 
-| Pull at each loop in our storm, one every 40 cm | up to 2.6 kN, almost what one oak pin holds |
-| Between two sheets | the pulls cancel out |
-| At a corner | boards between the ribs have to take them |
+In our storm a sheet pulls with up to 2.6 kN at every loop, one loop every 40 cm. That is almost what one oak pin holds.
 
-Nothing has to be tied to the ground, and the house feels only the wind itself. The boards may come out only when the sheets beside them are loose. Worked out by hand.
+- Between two sheets the pulls cancel out.
+- At a corner, boards between the ribs have to take them.
+
+Then nothing has to be tied to the ground, and the house feels only the wind itself. The boards may come out only when the sheets beside them are loose.
 
 ## F29 Cloth suits the roof and wooden scales suit the walls
 status: holds
@@ -261,8 +265,14 @@ how: judgment
 day: 2026-12-27
 see: sets/batwing, sets/pinecone
 
-| Cloth | about 19 kg/m² on a roof with insulation, far fewer seams |
-| Scales | about 35 kg/m², easier to change, last longer by most accounts, grow nearby, no care every autumn |
+| | Cloth | Scales |
+|---|---|---|
+| Roof with insulation | about 19 kg/m² | about 35 kg/m² |
+| Seams | far fewer | more |
+| Changing one | harder | easier |
+| Years, by most accounts | fewer | more |
+| Material | from far away | grows nearby |
+| Care | every autumn | none |
 
 Not drawn: how the two meet at the eave. A light roof also needs a house that holds on to the ground more firmly.
 
@@ -272,68 +282,65 @@ how: calculated
 day: 2026-12-27
 see: sets/cuttlebone
 
-Three rooms of [cuttlebone](#set/cuttlebone) pieces, limit 20 mm:
+Three rooms of [cuttlebone](#set/cuttlebone) pieces.
 
-| Wind from 8 directions, our quick look | 19.8 mm |
-| Wind from 36 | up to 22.6 mm, too much in 16 of 109 kinds of weather. Still stands, at most 60% of its strength used |
+| Wind | Movement, limit 20 mm |
+|---|---|
+| From 8 directions, our quick look | 19.8 mm |
+| From 36 directions | up to 22.6 mm, too much in 16 of 109 kinds of weather |
 
-A result close to the limit is not a pass until the directions in between are calculated.
+They still stand, with at most 60% of their strength used. A result close to the limit is not a pass until the directions in between are calculated.
 
 # Furniture and balconies
 
 ## F17 Furniture should not hang from a thin wall
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/fungus
 
-In most of our sets a wall is two sheets of about 4 mm with a hollow between.
+In most of our sets a wall is two sheets of about 4 mm with a hollow between. When somebody steps on a shelf pinned into them, the wood around the holes is pressed about two and a half times too hard.
 
-| Shelf pinned into the sheets, somebody stepping on it | wood around the holes pressed about two and a half times too hard |
-| Shelf on its own frame, an upright every 80 cm | carries it easily |
-
-The frame leaves the wall free: a wall piece that slides outward can be changed while the shelves are full. Worked out by hand.
+A frame of its own, one upright every 80 cm, carries the same shelf easily. It leaves the wall free: a wall piece that slides outward can be changed while the shelves are full.
 
 ## F18 A deep shelf needs a leg
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/fungus
 
-Oak pins in a square of 8 cm:
+Oak pins in a square of 8 cm.
 
-| Arm of 32 cm | carries books, even a person |
-| Desk 80 cm deep, held only at the wall | does not carry somebody leaning on its edge |
-| The same desk with a leg in front | far from its limit |
-
-Worked out by hand.
+| Furniture | Carries |
+|---|---|
+| Arm of 32 cm | books, even a person |
+| Desk 80 cm deep, held only at the wall | not somebody who leans on its edge |
+| The same desk with a leg in front | somebody who leans on it, far from the limit |
 
 ## F19 What hangs outside needs its own posts, and the front row should carry it
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/mangrove
 
-Walls of thin sheets cannot hold a balcony ([[F17]]). Two rows of posts can.
+A trough of wet soil 76 cm long weighs about 75 kg, a full balcony far more. Walls of thin sheets cannot hold that ([[F17]]). Two rows of posts can.
 
-| Trough of wet soil, 76 cm long | about 75 kg. A full balcony is far heavier |
-| Front post, three planks pinned to work as one | about 450 kg with half its strength |
-| The same planks sliding on each other | half the strength it needs |
+| Front post, about 450 kg | Strength used |
+|---|---|
+| Three planks pinned to work as one | about half |
+| Planks sliding on each other | twice what it has |
 
-The edge of the house's floor keeps the frame from tipping. With everything heavy on the front row, a wall piece still comes out between the posts. Worked out by hand.
+The edge of the house's floor keeps the frame from tipping. With everything heavy on the front row, a wall piece can still come out between the posts.
 
 ## F20 An arm should lie on wood, not hang on pins
 status: holds
-how: calculated
+how: by hand
 day: 2026-12-27
 see: sets/mangrove
 
-Planks of plain sawn wood:
+If the arm lies on the end of a plank in the post, the wood carries the weight and the pins only stop it from tipping. Then plain sawn wood is strong enough: splitting uses 61% at most. Where the arm hangs on its pins, as in the furniture inside, the same wood is at its limit.
 
-| Arm lies on the end of a plank in the post | strong enough, splitting uses 61% at most. The pins only stop it from tipping |
-| Arm hangs on its pins, as in the furniture inside | at the limit |
-
-The last holes are still closer to the end than the building rule allows. Worked out by hand.
+Not solved: the last holes are closer to the end than the building rule allows.
 
 # Water, light and food
 
@@ -351,7 +358,9 @@ day: 2026-12-25
 
 A wide hill of four storeys, 30 people, one meter of rain a year, most of it in winter. Rough sums that nobody has checked.
 
-| 98 liters a day for each person | no tank is large enough |
-| 40 liters, dry toilets | a tank of about 300 m³. It weighs 300 tons, so it stands on the ground |
-| 330 m² of beds | about a quarter of the fruit and vegetables, but 1 to 3% of all food energy |
-| Wet soil for vegetables | about 340 kg/m², more than a room full of people. Not tested with any set |
+| Water for each person | Tank |
+|---|---|
+| 98 liters a day | none is large enough |
+| 40 liters a day, dry toilets | about 300 m³. It weighs 300 tons, so it stands on the ground |
+
+330 m² of beds give about a quarter of the fruit and vegetables, but only 1 to 3% of all food energy. Wet soil for them weighs about 340 kg/m², more than a room full of people. No set has been tested with that yet.

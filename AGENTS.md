@@ -13,7 +13,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | | |
 |---|---|
 | `memory/` | what we know: goals, constraints, decisions, findings, plan, questions, log, ideas, prior art, numbers |
-| `sets/<id>/` | one folder for each set. `set.md` its text, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order on the page Piece sets |
+| `sets/<id>/` | one folder for each set. `set.md` its text: under "Does it work?" first one table, then each `### part` is folded, `draw.js` its buildings, `locks.js` how it locks, `pieces.json` its pieces. `sets/order.json` is the order on the page Piece sets |
 | `forms/`, `sets/*/room.json` | buildings the engine can calculate. The site draws the same file |
 | `engine/` | the strength test. `look.js` is the quick look, `detail.js` is the detailed test, joint by joint, `rest.js` finds where a building with loose joints comes to rest, `plan.js` and `chol.js` solve the equations, `numbers.c` is the small fast part, built twice: `numbers.wasm` for every browser, `numbers-fused.wasm` for the tools |
 | `draw/` | how drawings are made and put on the screen |
@@ -38,7 +38,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 
 ## Rules
 - Each fact stands in one place. Numbers from a run are never typed into a text: `{hive/into over}`.
-- Words on the site: short, everyday, understood by somebody who has never heard of this. No slogans, no jargon.
+- Words: normal prose on the front page and in the essay. Everywhere else few words and much structure, see `memory/README.md`. Always understood by somebody who has never heard of this. No slogans, no jargon.
 - Drawings: only pieces, each kind in one color. No scenery. The one exception is `site/dream.jpg`, a picture of the whole aim, imagined and not calculated.
 - No names, email addresses, private notes or paths of your computer in any file. The folder is made to be public.
 - Say what is calculated, read or guessed. A quick look never shows that a building is safe.

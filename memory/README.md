@@ -30,13 +30,16 @@ how: calculated
 day: 2026-12-27
 see: [[C06]], sets/hive
 
-One to three sentences. What it means and where it stops being true.
+What it means and where it stops being true: a small table, or one to three short sentences.
 ```
 
 - **Ids are never used twice.** Link with `[[F11]]`.
 - **Nothing is quietly rewritten.** If a fact turns out wrong, set `status: replaced by F12`, and F12 says why. The site shows only what holds.
-- **how** is one of `calculated`, `seen` (in real buildings), `read`, `judgment`, `guess`.
+- **how** is one of `calculated`, `by hand` (sums on paper), `seen` (in real buildings), `read`, `judgment`, `guess`.
 - **Numbers from a test are not typed.** Write `{hive/into over}`: the run `into` of `sets/hive/runs.json`. Words: `share`, `over`, `mm`, `extra`.
+- **Few words, much structure** ([[N32]]). A label with a value, a list, a small table: `| label | value |`, with `|---|---|` under a first line that is a head. No introductions, nothing said twice.
+- **Each line is clear alone.** Not a riddle, not a telegram. Where a sentence is needed, it is short and normal. The measure stands in the label or the head, below it only numbers. A failure is bold.
+- **Nothing true is left out to sound better:** failures, limits, guesses, sources.
 - **Plain words.** Somebody who has never heard of the project must understand it.
 - **No names of people in the project, no email addresses, no private notes.** `node tools/check.mjs` looks for them.
 

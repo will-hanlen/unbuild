@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The texts say more with tables and lists and less with sentences. A page of a set shows one table of results first, with the failures bold, and folds the details. Some parts that no page had shown, such as the comparison of cloth and scales, can be read now.
 - step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#engine).
 - step: An eighth wall of the [moodboard](#moodboard/pulled-tight), Pulled tight: tents, webs, sails, soap films and other shapes that pulling makes, in the spirit of Frei Otto. We calculated six of its pictures ourselves.
 - step: The front page is shorter and opens with the [hive](#set/hive). The live simulation is on the page [How we test](#engine).
