@@ -6,6 +6,7 @@ Rewrite this file at the end of every session. Keep it under a page.
 - This folder is the project. The old one is an archive: read it when something is missing here, do not work in it.
 - Both programs run here: the quick look, and the detailed test of the hive with its cards, keys, lever and floors. Both give the same numbers as the Python programs they replace.
 - The hive's 20 tests were calculated again with the lever as drawn.
+- `tools/change.mjs` repeats the cuttlebone's tests with one plate gone and of changes step by step. The numbers are those of the old project.
 
 ## Next
 Two sets are always in work ([[N05]]): the hive goes deep, the cuttlebone is the new one.
