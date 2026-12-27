@@ -1,6 +1,6 @@
 # A better simulator for evolving a set
 
-A plan, 27 December 2026. No code is changed yet. **Measured** means small trials in a throwaway copy, on a computer that was also doing other work: times are rough. **Guess** is marked.
+A plan, 27 December 2026. **Step 1 is done** (`engine/once.js`): better than the trial below, it reaches 1 N on every case tried, hills with loose joints too, in 5 to 19 s a storm. **Measured** means small trials in a throwaway copy, on a computer that was also doing other work: times are rough. **Guess** is marked.
 
 **In short:** describe a set once, change one measure at a time, drop losers by cheap tests, and solve a whole building with one factorization. (Factorization: the slow part of solving the equations. After it, one *solve* is about 17 times cheaper.)
 
