@@ -25,7 +25,28 @@ more(pieces, { 1120: 'Tall post', 400: 'Tie', 720: 'Table leg' }, {
   ...Object.fromEntries(['Sheet', 'Clear sheet', 'Cotton sheet'].flatMap(n => [[n + ' eave', [n, color[n], () => eave(profile.sheet)]], [n + ' high', [n, color[n], () => join(profile.sheet.map((q, i) => rise([q], 0, i === 2 ? 2800 : 2650)))]], [n + ' end', [null, color[n], () => rise(plain, 0, 160)]]])),
   rolled: [null, color.Sheet, () => roll(1340)], low: ['Half sheet', color['Half sheet'], () => join(profile.sheet.map((q, i) => rise([q], i === 2 ? 0 : 105, 800)))], top: ['Sheet', color.Sheet, () => join([rise(profile.sheet.slice(0, 6), 0, 580), rise([profile.sheet[6]], 0, 390)])], flat: [null, color.Sheet, () => rise(plain, -2380, 0)],
 });
+// cloth that is folded open: the same outlines, but in parts that turn on each other. [points of the line, which parts of the outline]
+const some = (name, tone, id, R, L) => more([], {}, { [id]: [name, color[tone], () => rise(R, 0, L)] });
+for (const n of ['Sheet', 'Clear sheet', 'Cotton sheet']) for (const [id, R, name] of [['body', [2], n], ['left', [0, 1], null], ['right', [3], null], ['flap', [4, 5, 6], null]]) some(name, n, `${n} ${id}`, R.map(i => profile.sheet[i]), LONG);
+// a strip further up lies over the one below it, on both flanks
+const OVER = { corner: 0, 'corner high': 6, shortCorner: 12, 'corner short': 0 };
+for (const [n, L] of [['corner', LONG], ['corner high', LONG], ['shortCorner', 1440], ['corner short', 640]]) { const R = ribbon(lines.strip.map(([x, z], i) => [i < 2 ? x - OVER[n] : x, i > 3 ? z - OVER[n] : z])); some('Strip', 'Strip', n + ' main', R.slice(0, 4), L); some(null, 'Strip', n + ' end', R.slice(4), L); }
 export class Wing extends Skin {
+  // a part of a cloth that turns around upright lines, one after the other, [x, z, how far in radians at e], and then goes along with the whole
+  turning(name, at, lines, go = () => V(0, 0, 0)) {
+    this.put(name, I, ...at); const q = this.list.at(-1), B = q.base.clone(), back = B.clone().invert(); q.move = e => { const M = new T.Matrix4(); for (const [x, z, a] of lines) M.premultiply(new T.Matrix4().makeTranslation(-x, 0, -z)).premultiply(new T.Matrix4().makeRotationY(-a(e))).premultiply(new T.Matrix4().makeTranslation(x, 0, z)); return M.premultiply(B).multiply(back).premultiply(new T.Matrix4().setPosition(go(e))); }; return this;
+  }
+  // a sheet whose edges can be folded back over itself. left, right: how far, 0 to 1
+  folding(b, y, kind, { left = () => 0, right = () => 0, go } = {}) {
+    const at = [b * BAY, y, 0], back = [BAY - HOLD, Z, e => ease(right(e), 0.45, 1)]; this.turning(kind + ' body', at, [], go).turning(kind + ' left', at, [[HOLD, Z, e => -1.2 * left(e)]], go);
+    return this.turning(kind + ' right', at, [back], go).turning(kind + ' flap', at, [[BAY - 34, TOP + 15, e => 2.5 * ease(right(e), 0, 0.55)], back], go);
+  }
+  // the strip of a corner. Its last edge holds behind the rib of the next wall, so it is folded open first, and then the strip goes straight out
+  peel(i, y, out, name, open, go) { const at = [i * BAY + out, y, out]; return this.turning(name + ' main', at, [], go).turning(name + ' end', at, [[325, 84 - OVER[name], e => 1.7 * open(e)]], go); }
+  // a wedge is tipped out at its upper end, drawn out along itself, and then goes where go takes it. s: 1 right of line i, -1 left of it. q: how far, 0 to 1
+  pry(i, s, y, q, go = () => V(0, 0, 0)) {
+    this.put('Wedge', s > 0 ? I : BACK, i * BAY + s * 24, y, Z - 8 - s * 20); this.list.at(-1).move = e => { const a = 0.6 * ease(q(e), 0, 0.35), d = 280 * ease(q(e), 0.3, 0.75); return new T.Matrix4().makeTranslation(0, -y, -Z - 12).premultiply(new T.Matrix4().makeRotationX(a)).premultiply(new T.Matrix4().makeTranslation(0, y + d * Math.cos(a), Z + 12 + d * Math.sin(a) + 350 * ease(q(e), 0.7, 1))).premultiply(new T.Matrix4().setPosition(go(e))); }; return this;
+  }
   low = 0;
   done() { const r = super.done(); if (this.low) for (const q of r.list) q.base = new T.Matrix4().makeTranslation(0, this.low, 0).multiply(q.base); return r; }
   // the four walls of a house w wide and d deep, whose near left corner stands at 0, 0
@@ -37,7 +58,7 @@ export class Wing extends Skin {
   stone(i, y) { return this.put('Foot stone', I, i * BAY - 160, y - 60, 180); }
   spread(b, ys) { for (const y of ys) this.put('Spreader', I, b * BAY + 24, y, 180); return this; }
   // the wedges of one sheet whose lower end is at y. Its loops sit 100 and 180 above that end, then every 400: its right side holds on line b + 1, its left side on line b
-  wedges(b, y, n = 7, from = 0) { for (let k = from; k < n; k++) this.put('Wedge', I, (b + 1) * BAY + 24, y + STEP * k, Z - 20).put('Wedge', BACK, b * BAY - 24, y + 80 + STEP * k, Z + 20); return this; }
+  wedges(b, y, n = 7, from = 0) { for (let k = from; k < n; k++) this.put('Wedge', I, (b + 1) * BAY + 24, y + STEP * k, Z - 24).put('Wedge', BACK, b * BAY - 24, y + 80 + STEP * k, Z + 16); return this; }
   // out: a sheet further up lies outside the one below it
   sheet(b, y, kind = 'Sheet', out = 0, from = 0) { this.put(kind, I, b * BAY, y, out); return this.wedges(b, y, kind === 'Half sheet' ? 3 : 7, from); }
   corner(i, y, out = 0, name = 'corner') { return this.put(name, I, i * BAY + out, y, out); }
