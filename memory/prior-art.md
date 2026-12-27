@@ -365,6 +365,112 @@ We do not copy: A tight fit comes apart when pulled. Our joints are locked again
 
 Read more: [Lego](https://en.wikipedia.org/wiki/Lego)
 
+## A22 Bionicle
+size: broad
+no picture: the figures are protected as sculptures, so a photograph of them is not free either
+
+Lego figures from 2001 with arms and legs on ball joints. The idea was a box of spare parts from which a living thing is built.
+
+We took: One kind of joint lets a limb be moved, exchanged or passed on to another body: [organismic architecture](#vision).
+
+We do not copy: A ball joint turns freely. In a house, joints must hold still, or it sways.
+
+Read more: [Bionicle](https://en.wikipedia.org/wiki/Bionicle)
+
+## A16 Froebel’s gifts and unit blocks
+picture: site/prior-art/unit-blocks.webp 1000 × 750
+shows: Plain wooden blocks of a few sizes, some spread on a carpet, others packed in a wooden box
+by: Ragesoss
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+from: https://commons.wikimedia.org/wiki/File:Two_sets_of_wooden_unit_blocks.jpeg
+cropped: yes
+
+Around 1840 Friedrich Fröbel gave children a cube that comes apart into eight equal blocks. Unit blocks in kindergartens, twice as wide as thick and twice as long as wide, still follow this idea.
+
+We took: If each size is double the next, pieces replace each other and rows always meet.
+
+We do not copy: Nothing joins the blocks but weight. A house also has to resist wind that pulls and lifts.
+
+Read more: [Froebel gifts](https://en.wikipedia.org/wiki/Froebel_gifts), [unit blocks](https://en.wikipedia.org/wiki/Unit_block)
+
+## A17 Anchor stone blocks
+picture: site/prior-art/anchor-blocks.webp 1000 × 670
+shows: An open wooden box, filled without a gap by red, yellow and blue stone blocks, some of them arches
+by: Gryffindor
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+from: https://commons.wikimedia.org/wiki/File:Anker_Steinbaukasten_4_001.JPG
+cropped: yes
+
+These small blocks are pressed from sand, chalk and linseed oil. The brothers Otto and Gustav Lilienthal, later known for flying, invented them in 1878. More than 1,000 shapes were made.
+
+We took: Pieces must be made precisely, or a tall stack will not stand straight.
+
+We do not copy: Each new shape does one more job. We want fewer shapes that do more.
+
+Read more: [Anchor stone blocks](https://en.wikipedia.org/wiki/Anchor_Stone_Blocks)
+
+## A18 Lincoln Logs
+picture: site/prior-art/lincoln-logs.webp 1000 × 744
+shows: A drawing from the patent: a small log cabin whose round logs cross at the corners, with numbers beside its parts
+by: John Lloyd Wright, 1920
+license: Public domain
+from: https://commons.wikimedia.org/wiki/File:US1351086-Figure_1.png
+
+Notched wooden logs that cross at the corners like those of a log cabin. John Lloyd Wright invented them around 1916. The model was the foundation of a hotel in Tokyo by Frank Lloyd Wright, the inventor’s father.
+
+We took: One notch, cut into every piece, makes a corner without any other part.
+
+We do not copy: To take out a low log, all logs above it must go first. Our pieces should come out alone.
+
+Read more: [Lincoln Logs](https://en.wikipedia.org/wiki/Lincoln_Logs)
+
+## A19 Meccano and Erector Set
+picture: site/prior-art/meccano.webp 810 × 604
+shows: A French newspaper advertisement with drawings of cranes, a car and a cart made of metal strips full of holes
+by: unknown, 1922
+license: Public domain
+from: https://commons.wikimedia.org/wiki/File:Meccano1922.jpg
+
+Metal strips with holes half an inch apart, joined with nuts and bolts. Meccano came from Liverpool in 1901, Erector from New Haven in 1913. Both make models that move.
+
+We took: One spacing of holes fits every piece to every other: [shelf fungus](#set/fungus), [mangrove](#set/mangrove).
+
+We do not copy: A strip on one bolt turns, and every joint needs small loose parts and a tool. We want few loose parts.
+
+Read more: [Meccano](https://en.wikipedia.org/wiki/Meccano), [Erector Set](https://en.wikipedia.org/wiki/Erector_Set)
+
+## A20 Tinkertoy
+picture: site/prior-art/tinkertoy.webp 998 × 734
+shows: Hands around a table full of wooden spools and colored sticks, and in the middle a wheel built from them
+by: Blue Plover
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+from: https://commons.wikimedia.org/wiki/File:Tinkertoys_in_Laos.jpg
+cropped: yes
+
+Sticks and round wooden spools with a hole every 45 degrees. Charles Pajeau designed it in 1914 after seeing children play with sticks and empty spools of thread.
+
+We took: One joint can serve eight directions. The sticks can then stay simple.
+
+We do not copy: Friction alone holds the sticks. Our joints are locked.
+
+Read more: [Tinkertoy](https://en.wikipedia.org/wiki/Tinkertoy)
+
+## A21 Zometool
+picture: site/prior-art/zometool.webp 900 × 766
+shows: A small cube inside a large one, made of blue and orange struts that meet in white balls full of holes
+by: Carsten Steger
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+from: https://commons.wikimedia.org/wiki/File:Zometool_8-cell_model,_cell-first_projection.jpg
+cropped: yes
+
+Balls and struts for building crystals and domes. Each kind of strut has its own shape of end, which fits only the holes in its directions. All parts made since 1992 fit each other.
+
+We took: The shape of a joint can show where a piece belongs, without a plan.
+
+We do not copy: All forces meet in one small ball. In a house we spread them along whole edges.
+
+Read more: [Zometool](https://en.wikipedia.org/wiki/Zometool), [Zome houses](https://en.wikipedia.org/wiki/Zome)
+
 ## P-chidori Chidori
 drawing: chidori
 
