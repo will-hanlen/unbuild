@@ -366,6 +366,21 @@ We do not copy: One tire packed with earth can weigh 140 kg. Our limit for a pie
 
 Read more: [Earthships](https://en.wikipedia.org/wiki/Earthship), [how warm they stay](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872)
 
+## A23 FarmBot
+picture: site/prior-art/farmbot.webp 900 × 600
+shows: A FarmBot indoors. A yellow tool hangs from a black beam on rails, above a box of young green plants
+by: FarmBot
+license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+from: https://commons.wikimedia.org/wiki/File:FarmBot_Genesis_indoors.jpg
+
+A robot that gardens. It rolls on rails along a bed of soil, and an arm above the bed sows, waters and weeds, one plant at a time. Many kinds of plants can grow side by side. Rory Aronson began it in 2011. The plans are open, and it is made to be built with common tools.
+
+We took: Growing food can be part of the building. A terrace with straight edges on a fixed grid could carry such rails.
+
+We do not copy: It needs motors, electronics and power. Our gardens must also work by hand. It also leaves the harvest to people.
+
+Read more: [FarmBot](https://farm.bot/), [its history and parts](https://en.wikipedia.org/wiki/FarmBot)
+
 # Toys, boats, nets and scaffolding
 
 ## A12 Lego
