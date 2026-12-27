@@ -9,7 +9,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `goals.md` | what people should be able to do | no |
 | `kelvin.md` | how close a design is to never changing again | Prior art |
 | `constraints.md` | what every set must do, C.. | Overview, How we test |
-| `organism.md` | the long aim: a building that is renewed like a body. A line `drawing: set/view` puts that drawing there, a line `picture: site/dream.jpg \| what it shows, for people who cannot see it \| caption` an image of 2000 × 1250 points | Organismic architecture |
+| `organism.md` | the long aim: a building that is renewed like a body. A line `drawing: set/view` puts that drawing there, a line `picture: site/dream.jpg \| what it shows, for people who cannot see it \| caption` an image of 2000 × 1250 points | Vision |
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
 | `findings.md` | what we learned, F.. | Findings |
 | `plan.md` | what we try next and when it is done, W.. | Roadmap |

@@ -16,12 +16,11 @@ const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], 
 // the drawings at the end of the front page
 const SHOWN = ['sewn/court', 'fungus/evening', 'weave/hall', 'pinecone/house', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street'];
 async function overview() {
-  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, v, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); };
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); };
   const S = await sets(), musts = (await memory('constraints')).entries.filter(holds), words = (await text('memory/overview.md')).trim().split(/\n{2,}/).slice(2).join('\n\n').replace('{sets}', S.length);
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
   <div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h2>${part}</h2><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`).join('')}</div>
-  <p>Vision: <a href="#organismic-architecture">organismic architecture</a></p>
   <div class="hero">${await show('hive/hill', true)}</div>
   <div class="abstract">${html(words)}</div>
   <h2>More drawings</h2><div class="pair">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
@@ -73,7 +72,7 @@ async function findings() {
 // the plan, and the open questions, each with the part of the plan that works on it
 async function next() {
   const [W, Q, S, runs] = await Promise.all([memory('plan'), memory('questions'), sets(), RUNS()]), to = await linker('F', 'Q', 'C'), E = W.entries.filter(holds);
-  return `<h1>Roadmap</h1><p>"Done when" is set before we start.</p>
+  return `<h1>Roadmap</h1>
   ${Object.entries(W.parts).map(([p, about]) => `<h2>${p}</h2>${html(about, to)}<div class="table"><table>${E.filter(e => e.part === p).map(e => { const [what, done] = said(e.body, runs).split('\n\nEnough when: '); return `<tr><td><h3>${e.title}</h3>${html(what, to)}<div class="soft">${html('**Done when** ' + done, to)}</div></td></tr>`; }).join('')}</table></div>`).join('')}
   <h2>Open questions</h2><div class="hands">${Q.entries.filter(holds).map(q => { const by = E.filter(e => e.meta.answers?.split(', ').includes(q.id)); return `<div><h3>${q.title}</h3>${html(q.body, to)}${by.length ? `<p class="soft">Roadmap: ${by.map(e => e.title).join('; ')}.</p>` : ''}</div>`; }).join('')}</div><p style="margin-top:20px">Questions of each set: ${S.filter(s => s.parts['Open questions']).map(s => `<a href="#set/${s.id}">${s.name}</a>`).join(', ')}.</p>`;
 }
@@ -102,15 +101,15 @@ async function prior() {
   };
   return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${await kelvin()}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
 }
-export const PAGES = { overview, 'organismic-architecture': essay, sets: all, set: one, engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board };
+export const PAGES = { overview, vision: essay, sets: all, set: one, engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board };
 // what stands on the tab, and in a list of search results
 // the name of a page in the browser, in search results and beside shared links
-const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', 'Organismic architecture': 'Organismic architecture: an essay' };
+const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', Vision: 'Vision: organismic architecture' };
 export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on radically modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name}${kind === 'moodboard' && !LONG[name] ? ', a wall of the moodboard' : ''} | Unbuild`);
 // the way to a page, shown above it: Unbuild / Piece sets / The hive. The menu stays the same on every page
 const ABOVE = { set: ['sets', 'Piece sets'], engine: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'], moodboard: ['moodboard', 'Moodboard'] };
 export const way = at => [['overview', 'Unbuild'], ...[ABOVE[at.split('/')[0]]].filter(u => u && u[0] !== at)];
 export const crumbs = (at, name) => `<ol>${at === 'overview' ? '' : way(at).map(([u, t]) => `<li><a href="#${u}">${t}</a></li>`).join('')}<li aria-current="page">${at === 'overview' ? 'Unbuild' : name}</li></ol>`;
 // the pages, and those that belong to the one above them. at: the page that is open. A set counts as part of Piece sets, a wall as part of the moodboard
-const MENU = [['overview', 'Overview'], ['organismic-architecture', 'Organismic architecture', 'sub'], ['sets', 'Piece sets'], ['findings', 'Findings'], ['engine', 'How we test', 'sub'], ['research/ideas', 'Ideas we tried', 'sub'], ['research/dropped', 'Sets we dropped', 'sub'], ['log', 'Log', 'sub'], ['roadmap', 'Roadmap'], ['prior-art', 'Prior art'], ['moodboard', 'Moodboard']];
+const MENU = [['overview', 'Overview'], ['vision', 'Vision'], ['sets', 'Piece sets'], ['findings', 'Findings'], ['engine', 'How we test', 'sub'], ['research/ideas', 'Ideas we tried', 'sub'], ['research/dropped', 'Sets we dropped', 'sub'], ['log', 'Log', 'sub'], ['roadmap', 'Roadmap'], ['prior-art', 'Prior art'], ['moodboard', 'Moodboard']];
 export const menu = (at = '') => { const on = MENU.some(([u]) => u === at) ? at : { set: 'sets', moodboard: 'moodboard' }[at.split('/')[0]]; return MENU.map(([u, t, c]) => `<a href="#${u}"${c ? ` class="${c}"` : ''}${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join(''); };
