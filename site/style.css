@@ -21,6 +21,7 @@ p { margin: 0 0 14px }
 .lead { font-size: 23px; line-height: 1.38; margin-bottom: 18px }
 .soft { color: var(--soft); font-size: 15px }
 main a { color: var(--link); font-weight: 600 }
+.crumbs { margin: -18px 0 22px; font-size: 15px; color: var(--soft, #5b6b70) } .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; max-width: none } .crumbs li { margin: 0 } .crumbs li + li::before { content: '/'; margin: 0 9px; opacity: .6 }
 ul, ol { padding-left: 1.2em } li { margin: 6px 0 }
 code { font: 0.9em ui-monospace, Menlo, monospace }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
@@ -100,6 +101,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   #fold { display: block; position: sticky; top: 0; z-index: 3; width: 100%; border-radius: 0; background: var(--orange); min-height: var(--bar); text-align: left; padding: 0 var(--right) 0 var(--left); font-size: 17px }
   nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 3; overscroll-behavior: contain; padding: 4px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) calc(var(--left) - 14px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start }
   body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub) { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
+  .crumbs { margin: -6px 0 18px }
   main { padding: 26px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
   button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
   select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
