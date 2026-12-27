@@ -66,4 +66,4 @@ Planks in five lengths, one board, a head, two pins, a key, a ring, a pad, a lam
 - How wires are fastened to the frame.
 
 ## Where it comes from
-[Grid Beam](https://p2pfoundation.net/Grid_Beam), a kit of sticks with evenly spaced holes and steel bolts. We use planks instead of sticks, because a thick wooden pin near the edge of a stick would split it, and pins with keys instead of bolts.
+[Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam), a kit of sticks with evenly spaced holes and steel bolts. We use planks instead of sticks, because a thick wooden pin near the edge of a stick would split it, and pins with keys instead of bolts.

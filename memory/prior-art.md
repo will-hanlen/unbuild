@@ -328,7 +328,7 @@ drawing: support
 
 John Habraken wanted builders to make only the frame, and everybody to make their own home inside. In a Dutch block of 1974 the neighbors drew their own plans, and no two are alike. In NEXT21 in Osaka whole flats were rebuilt as a test. But in Lunetten, made for change as well, people changed little.
 
-We took: A frame that stays and homes that change. It is why we sort our sets into [layers](#sets).
+We took: A frame that stays and homes that change. Our sets are sorted into [layers](#sets) that can change one by one, too.
 
 We do not copy: Hoping that people will rebuild. The house has to be good on the first day, even if nobody ever moves a wall.
 

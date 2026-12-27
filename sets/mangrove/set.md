@@ -74,4 +74,4 @@ Planks in seven lengths, two boards, a window, a trough, a mat, a stick, two pin
 - How the foot stones are made level.
 
 ## Where it comes from
-The hole spacing comes from [Grid Beam](https://p2pfoundation.net/Grid_Beam) by way of the shelf fungus. Balconies on their own posts in front of a house are common when old houses are renewed, because the old wall does not have to carry them.
+The hole spacing comes from [Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam) by way of the shelf fungus. Balconies on their own posts in front of a house are common when old houses are renewed, because the old wall does not have to carry them.
