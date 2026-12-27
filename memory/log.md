@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Everything we made has the MIT license.
 - step: The [Vision](#vision) has a new part, "Found, not invented": we uncover what is possible in a space, down to zero kelvin.
 - step: The whole project is public on GitHub. A new page, [Collaborate](#collaborate), says where to find it and us.
 - step: In [Prior art](#prior-art) every idea now looks the same, one below the other.
