@@ -20,7 +20,7 @@ async function overview() {
   const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, title: `Set: <a href="#set/${id}">${S.find(s => s.id === id).name}</a>`, text: '' }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at)}</section>`;
   const musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{drawn}', S.length + gone.length).replace('{dropped}', gone.length));
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
-  <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
+  <p class="lead">Like Lego for real buildings.</p>
   ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title.replace(/(\d) /g, '$1&nbsp;')}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
   ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
   <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
@@ -106,7 +106,7 @@ export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: 
 // the name of a page in the browser, in search results and beside shared links
 const LONG = { 'Piece sets': 'Piece sets for modular wooden buildings', Findings: 'Findings on modular wooden buildings', 'How we test': 'How we test: simulating a wooden building', Roadmap: 'Roadmap: what we will try next', 'Prior art': 'Prior art: what influenced our building pieces', 'Ideas we tried': 'Ideas we tried for modular wooden buildings', 'Sets we dropped': 'Sets of building pieces we dropped', Log: 'Research log', Moodboard: 'Moodboard: pictures of a living world', Vision: 'Vision: organismic architecture' };
 export const titled = (kind, name) => (kind === 'overview' ? 'Unbuild: research on radically modular building systems' : kind === 'set' ? `${name}: a set of wooden building pieces | Unbuild` : `${LONG[name] ?? name}${kind === 'moodboard' && !LONG[name] ? ', a wall of the moodboard' : ''} | Unbuild`);
-// the way to a page, shown above it: Unbuild / Piece sets / The hive. The menu stays the same on every page
+// the way to a page, shown above it: Unbuild / Piece sets / Hive. The menu stays the same on every page
 const ABOVE = { set: ['sets', 'Piece sets'], simulator: ['findings', 'Findings'], research: ['findings', 'Findings'], log: ['findings', 'Findings'], moodboard: ['moodboard', 'Moodboard'] };
 export const way = at => [['overview', 'Unbuild'], ...[ABOVE[at.split('/')[0]]].filter(u => u && u[0] !== at)];
 export const crumbs = (at, name) => `<ol>${at === 'overview' ? '' : way(at).map(([u, t]) => `<li><a href="#${u}">${t}</a></li>`).join('')}<li aria-current="page">${at === 'overview' ? 'Unbuild' : name}</li></ol>`;

@@ -50,7 +50,7 @@ Most people already rearrange their furniture. At present, though, the building 
 
 drawing: fungus/evening | A wall that is furniture | A first sketch. Seat, desk, shelves and low table are the same planks and boards, held by wooden pins. A frame just in front of the wall carries them.
 
-[Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam) shows how simple the principle can be. It consists of sticks with holes along their whole length, always the same distance apart, so that any two can be bolted together. We have made a first sketch for the inside, [the shelf fungus](#set/fungus), and learned from it that our walls are too thin to hold a shelf themselves. The furniture therefore stands on a frame of its own, just in front of the wall.
+[Grid Beam](https://wiki.p2pfoundation.net/Grid_Beam) shows how simple the principle can be. It consists of sticks with holes along their whole length, always the same distance apart, so that any two can be bolted together. We have made a first sketch for the inside, [Fungus](#set/fungus), and learned from it that our walls are too thin to hold a shelf themselves. The furniture therefore stands on a frame of its own, just in front of the wall.
 
 drawing: fungus/weekend | A shop becomes a classroom | Move the slider. Six shelves turn into two benches and a wall to pin things on, and no board is left over.
 
