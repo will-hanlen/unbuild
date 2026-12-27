@@ -1,4 +1,4 @@
-# Vision
+# Vision | Living organ(ism/ization) architecture
 
 A building made of small pieces that come apart can behave like something living, because its parts can be renewed, moved and added to while the whole goes on. We call this organismic architecture. This essay is about what it makes possible, and what it asks of the people inside.
 
