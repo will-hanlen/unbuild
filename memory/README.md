@@ -56,17 +56,17 @@ license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
 from: https://commons.wikimedia.org/wiki/File:...
 cropped: yes
 
-What it is and what is interesting about it, three to five normal sentences.
+What it is and what is interesting about it, one or two short sentences.
 
-We took: What we learned, in full sentences, with a link to the set where it can be seen.
+We took: What we learned, in a few words, with a link to the set where it can be seen.
 
-We do not copy: What we do differently, and why.
+We do not copy: What we do differently, in a few words.
 
 Comes apart again? Only where there is a drawing.
 
 Read more: [links](https://...) that somebody has opened
 ```
 
-Write as you would explain it to a friend: whole sentences that connect, no riddles in headings, no punchlines, no clipped fragments.
+As few words as possible, in short normal sentences: no riddles in headings, no punchlines. The structure does the work.
 
-`size` is `large`, `half` or `broad`. Without it three stand in a row. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.
+`size` is `large`, `half` or `broad`. Without it three stand in a row. `drawing: yurt` shows a drawing from `research/prior.js`, beside a photograph it waits in a fold. Where no free picture exists, `no picture:` says why, and the page shows the words alone. `also: L02` is a second id for the same entry. Photographs come from Wikimedia Commons, at most 1000 points wide and 150 KB, only public domain, CC0, CC BY or CC BY-SA. The check looks at all of this.

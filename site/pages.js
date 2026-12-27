@@ -16,14 +16,13 @@ const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], 
 // the drawings at the end of the front page
 const SHOWN = ['sewn/court', 'fungus/evening', 'weave/hall', 'necklace/shell', 'batwing/row', 'library/cave', 'plates/caves', 'settle/maze', 'mangrove/street', 'leaf/room'];
 async function overview() {
-  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); }, hero = async at => `<div class="hero">${await show(at, true)}</div>`;
+  const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); return figure(at, { ...v, slide: null }, { wide, text: '', more: `<a href="#set/${id}">See the pieces</a>` }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at)}</section>`;
   const S = await sets(), musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{sets}', S.length));
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular building systems</p>
   <p class="lead">We are searching for a small set of wooden pieces that can become almost any building.</p><p class="lead">Like Lego for real buildings.</p>
-  <h2>The constraints</h2><div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title}</li>`).join('')}</ul></section>`).join('')}</div>
-  ${await hero('hive/hill')}
-  ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return `<h2>${h}</h2><div class="abstract">${html(l.join('\n\n'))}</div>${await hero(at)}`; }))).join('')}
-  <h2>Examples</h2><div class="pair">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
+  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title.replace(/(\d) /g, '$1&nbsp;')}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
+  ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
+  <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a large drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
 async function essay() {
@@ -96,10 +95,10 @@ async function prior() {
   const { about, entries, parts } = await memory('prior-art'), O = await drawings('others'), to = await linker('F', 'Q', 'D'), [lead, ...rest] = about.split('\n\n');
   const one = e => {
     const say = { story: [] }; for (const p of e.body.split('\n\n')) { const k = Object.keys(TELLS).find(k => p.startsWith(TELLS[k])); if (k) say[k] = html(p.slice(TELLS[k].length), to); else say.story.push(p); }
-    const m = e.meta, drawn = (m.drawing?.split(', ') ?? []).map(d => figure(`others/${d}`, { ...O.all.get(d), name: '' }, { text: '' })).join(''), fold = (m.picture ? drawn : '') + (say.again ? `<p><b>Can it be taken apart?</b> ${say.again.slice(3)}` : '');
-    return `<section class="prior ${m.size ?? ''}"><div class="see">${m.picture ? photo(m) : drawn}</div><div class="tell"><h3>${e.title}</h3>${html(say.story.join('\n\n'), to)}${say.took ? `<div class="took"><b>What we learned</b>${say.took}</div>` : ''}${say.not ? `<div class="not"><b>What we do differently</b>${say.not}</div>` : ''}${fold ? `<details><summary><b>${m.picture && drawn ? 'See how it is made' : 'Can it be taken apart?'}</b></summary><div class="in">${m.picture ? fold : say.again}</div></details>` : ''}<div class="soft">Read more: ${say.more.slice(3)}</div></div></section>`;
+    const m = e.meta, drawn = (m.drawing?.split(', ') ?? []).map(d => figure(`others/${d}`, { ...O.all.get(d), name: '' }, { text: '' })).join(''), fold = (m.picture ? drawn : '') + (say.again ? `<p><b>Comes apart again?</b> ${say.again.slice(3)}` : '');
+    return `<section class="prior ${m.size ?? ''}">${m.picture || drawn ? `<div class="see">${m.picture ? photo(m) : drawn}</div>` : ''}<div class="tell"><h3>${e.title}</h3>${html(say.story.join('\n\n'), to)}${say.took ? `<div class="took"><b>Learned</b>${say.took}</div>` : ''}${say.not ? `<div class="not"><b>Different</b>${say.not}</div>` : ''}${fold ? `<details><summary><b>${m.picture && drawn ? 'How it is made' : 'Comes apart again?'}</b></summary><div class="in">${m.picture ? fold : say.again}</div></details>` : ''}<div class="soft">Read: ${say.more.slice(3)}</div></div></section>`;
   };
-  return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${await kelvin()}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
+  return `<h1>Prior art</h1><p class="lead">${lead}</p>${html(rest.join('\n\n'))}${await kelvin()}${Object.entries(parts).map(([g, words]) => `<h2>${g}</h2>${words && html(words)}<div class="priors">${entries.filter(e => e.part === g).map(one).join('')}</div>`).join('')}`;
 }
 export const PAGES = { overview, vision: essay, sets: all, set: one, simulator: engine, findings, roadmap: next, log, research, 'prior-art': prior, moodboard: board };
 // what stands on the tab, and in a list of search results

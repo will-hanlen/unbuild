@@ -1,7 +1,7 @@
 # Moodboard
 Pictures for the page Moodboard: like prior art, but looser, and also of things that were never real. They stand here in the order in which they hang. The page shows only the pictures. The texts under them are read aloud to people who cannot see them, so each one says what there is to see.
 
-Every picture is in the public domain or CC0, the work and the photograph of it, or was made by this project, which `who` then says. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
+Every picture is in the public domain, CC0, CC BY or CC BY-SA, the work and the photograph of it, or was made by this project, which `who` then says. For CC BY and CC BY-SA the address of the license stands behind it, and the large view shows who made the picture, the license and the source. The first picture of a wall is also its cover, which has no room for that, so it has to be one of the others. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
 
 # Roots and rivers | roots-and-rivers
 
@@ -602,6 +602,15 @@ A wide cloth divided into four fields, two yellow and two blue. The color comes 
 
 # Pulled tight | pulled-tight
 
+## Otto Lilienthal before a flight
+file: site/moodboard/lilienthal.webp 1100 × 564 #c0c0c0
+who: Ottomar Anschütz
+when: 1894
+from: https://commons.wikimedia.org/wiki/File:Otto_is_going_to_fly.jpg
+license: Public domain
+
+A man stands on the edge of a hill and wears a pair of wide wings. They are made of cloth over thin bent ribs, much like the wings of a bat, and wires from above hold them up.
+
 ## Abu Zayd in his tent, from the Maqamat of al-Hariri
 file: site/moodboard/tent-with-stars.webp 960 × 752 #988775
 who: a painter in Egypt or Syria
@@ -640,15 +649,6 @@ license: CC0
 cropped: edges of the photograph or scan
 
 A large bat with a brown, furry body, painted with one wing open and the other folded. The dark skin of the open wing is stretched between long, thin finger bones, and its edge hangs in curves from tip to tip.
-
-## Otto Lilienthal before a flight
-file: site/moodboard/lilienthal.webp 1100 × 564 #c0c0c0
-who: Ottomar Anschütz
-when: 1894
-from: https://commons.wikimedia.org/wiki/File:Otto_is_going_to_fly.jpg
-license: Public domain
-
-A man stands on the edge of a hill and wears a pair of wide wings. They are made of cloth over thin bent ribs, much like the wings of a bat, and wires from above hold them up.
 
 ## Parasol
 file: site/moodboard/parasol.webp 800 × 793 #c4bdb5
@@ -729,6 +729,15 @@ cropped: edges of the photograph or scan
 
 A racing yacht leans in the wind under sails so large that its crew can hardly be seen. The white cloth is stretched almost flat between the mast, the booms and many thin wires.
 
+## The Olympic Stadium in Munich, seen across the lake
+file: site/moodboard/olympic-masts.webp 1200 × 676 #939696
+who: Amrei-Marie
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:Blick_auf_das_Oympiastadion_-_vom_Willy_Gebhard-Ufer_aus.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+Tall masts lean over a park in winter. Cables run from their tips to a large, pale roof, which hangs between them in peaks and hollows like a tent. Bare trees and a dark lake lie in front.
+
 ## Wet wool threads
 file: site/moodboard/wet-threads.webp 1000 × 943 #b8a089
 who: this project, which calculated the shape and made the picture
@@ -795,6 +804,15 @@ license: Our own
 
 A white net with small weights at its knots hangs from the four corners of a wooden frame. Below it stands a vault of wooden rods with exactly the same calculated shape, turned upside down, so that what was pulled above is pressed below.
 
+## The Multihalle in Mannheim
+file: site/moodboard/mannheim-hall.webp 1080 × 810 #4c5c59
+who: Immanuel Giel
+when: 2010
+from: https://commons.wikimedia.org/wiki/File:Herzogenriedpark_087.jpg
+license: Public domain
+
+A wide white dome swells up between green trees under a blue sky. In front of it the edge of the roof lifts into a pointed entrance, held up by slanted posts.
+
 ## Fishing net in Kochi
 file: site/moodboard/fishing-net.webp 1100 × 619 #a5b1c8
 who: Shyamal
@@ -814,6 +832,15 @@ license: CC0
 cropped: edges of the photograph or scan
 
 A round tent with a pointed red roof and walls covered with embroidered flowers in arches. Two ropes at the sides pull it outward, and the roof curves inward as it rises to a single point.
+
+## The roofs of the Olympic Park in Munich, seen from a hill
+file: site/moodboard/olympic-tents.webp 1300 × 732 #868a83
+who: Amrei-Marie
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:Blick_vom_Olympiaberg_auf_das_Olympiastadion.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+A stadium lies in a green park. Along one side of its seats runs a chain of clear tents, pulled up by a row of masts and down at the edges, and it goes on in waves to the next building.
 
 ## A hanging roof of steel by Vladimir Shukhov
 file: site/moodboard/shukhov-rotunda.webp 960 × 692 #838383
@@ -852,6 +879,230 @@ from: tools/tension/
 license: Our own
 
 A white net stands on a dark table like a great tent. Three wooden masts lift it and pegs hold it down at the edge, and between them every knot lies where the pull of its cords is in balance.
+
+# Nature home | nature-home
+
+## Living root bridge at Umkar
+file: site/moodboard/umkar-bridge.webp 729 × 1028 #574c3b
+who: Wann Majaw
+when: 2023
+from: https://commons.wikimedia.org/wiki/File:Umkar_Living_Root_Bridge.jpg
+license: CC0
+cropped: edges of the photograph or scan
+
+A path made of living roots. Thick brown roots from both sides grow into each other like fingers and lead into a dark forest, and rays of morning light fall through the mist above.
+
+## Rama, Sita, and Lakshmana at the Hermitage of Bharadvaja
+file: site/moodboard/hermitage-kangra.webp 1200 × 832 #8c8369
+who: a painter in Kangra, India
+when: around 1780
+from: https://www.metmuseum.org/art/collection/search/37955
+license: CC0
+cropped: edges of the photograph or scan
+
+A hut of straw leans against a bent tree on a round green hill, and an old man sits in its door. Guests with crowns of leaves sit before him on the grass, among soft pink rocks, dense trees and a river with a boat.
+
+## Round terraces at Moray, Peru
+file: site/moodboard/moray.webp 875 × 584 #7f735b
+who: PsamatheM
+when: 2018
+from: https://commons.wikimedia.org/wiki/File:01-Moray-nX-2.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+Rings of stone steps go down into a hollow in the hills, each one smaller than the last, down to a round patch of grass. Other terraces join them at the side. A few visitors look as small as ants.
+
+## Tiger in a Tropical Storm, or Surprised!
+file: site/moodboard/rousseau-tiger.webp 1200 × 960 #525434
+who: Henri Rousseau
+when: 1891
+from: https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Surprise!.jpg
+license: Public domain
+
+A tiger crouches in tall grass with wide eyes and bare teeth. Around it a storm bends large leaves and dark branches, and thin lines of rain cross the whole picture.
+
+## Batad, a village in rice terraces
+file: site/moodboard/batad.webp 590 × 788 #9d852e
+who: Vinnie Cartabiano
+when: 2018
+from: https://commons.wikimedia.org/wiki/File:Batad_houses.jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+Seen from straight above, a small cluster of colored roofs lies in the middle of golden rice terraces. The edges of the fields run around it like the lines on a map.
+
+## A tree on the temple of Ta Prohm
+file: site/moodboard/ta-prohm.webp 972 × 648 #827c77
+who: No(0)GoodNamesLeft
+when: 2019
+from: https://commons.wikimedia.org/wiki/File:02f-Ta_Prohm_(NgnL)-06395.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+The roots of a huge pale tree flow down over the roof of an old stone temple like wax from a candle. Between them a dark doorway is still open.
+
+## Figure pendant
+file: site/moodboard/tairona-gold.webp 1000 × 932 #b8a996
+who: a Tairona artist
+when: 900 to 1600
+from: https://www.metmuseum.org/art/collection/search/316691
+license: CC0
+cropped: edges of the photograph or scan
+
+A small standing figure of gold with its hands on its hips. Its headdress spreads far to both sides, with two bird heads, wide wings and spirals of fine wire.
+
+## Living root bridge in Meghalaya
+file: site/moodboard/root-bridges-meghalaya.webp 875 × 512 #4b483d
+who: Joydeep Chakraborty
+when: 2026
+from: https://commons.wikimedia.org/wiki/File:Living_root_bridge,_Maghalaya,_India1.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+Hundreds of living roots, woven together, cross a clear green stream in one flat arch. They come from trees on both banks, and more roots hang down like ropes.
+
+## Ciudad Perdida in the Sierra Nevada de Santa Marta
+file: site/moodboard/ciudad-perdida.webp 729 × 1100 #6b6d58
+who: Giancarlos1234
+when: 2017
+from: https://commons.wikimedia.org/wiki/File:CIUDAD_PERDIDA_2.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+Round terraces covered with grass climb a narrow ridge in the forest, one above the other, joined by a path of stone steps. Tall palms stand at the top, with mountains and clouds behind them.
+
+## A house of the Kogui
+file: site/moodboard/kogui-house.webp 972 × 650 #7a6755
+who: ROCHY HERNÁNDEZ
+when: 2023
+from: https://commons.wikimedia.org/wiki/File:HOGAR_DE_LOS_KOGUIS.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+A round house with a wall of clay and thin sticks. Its thick roof of dry leaves rises to a point and hangs so low that it shades the wall. A palm and green mountains stand behind it.
+
+## The Tree House at Pratolino
+file: site/moodboard/tree-house.webp 940 × 636 #928775
+who: Stefano della Bella
+when: around 1653
+from: https://www.metmuseum.org/art/collection/search/359756
+license: CC0
+cropped: edges of the photograph or scan
+
+A huge old tree in a park with a stair that winds around its trunk and up into the leaves, where people stand on a platform. Others walk and rest on the terrace around the tree.
+
+## Stone pillars of Zhangjiajie
+file: site/moodboard/stone-pillars.webp 1200 × 632 #8ca298
+who: Carlos Adampol Galindo
+when: 2014
+from: https://commons.wikimedia.org/wiki/File:Un_lugar_que_invita_a_volar._%E2%80%94_at_Zhangjiajie_National_Forest_Park._(17406374465).jpg
+license: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+
+Tall, thin pillars of rock stand close together in white mist, with trees growing on their tops and in every crack. The ones at the back are only pale shadows.
+
+## Paro Taktsang, a monastery in Bhutan
+file: site/moodboard/taktsang.webp 972 × 648 #555e53
+who: Han Minh Chu
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:Bhutan_mountains.jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+White houses with red bands and golden roofs cling to a ledge high on a dark cliff. A path of steps climbs to them along the rock, and forest fills the valley far below.
+
+## Kaa's Hunting, from The Second Jungle Book
+file: site/moodboard/kaa.webp 1200 × 674 #b8b2a3
+who: John Lockwood Kipling
+when: 1895
+from: https://commons.wikimedia.org/wiki/File:T2JB045_-_Kaa%27s_Hunting_title_illustration.JPG
+license: Public domain
+
+A drawing of a carved panel. A boy sits at his ease in the coils of a great snake, with a black panther on one side and a bear on the other, and leaves all around the edge.
+
+## Blue tears, a sea that glows
+file: site/moodboard/glowing-sea.webp 1080 × 664 #374968
+who: ynes95
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:%E7%99%BC%E5%85%89%E7%9A%84%E8%97%8D%E7%9C%BC%E6%B7%9A.jpg
+license: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+
+The sea at night, smooth as fog. Wherever a wave touches one of the many dark blocks of stone in the water, it shines bright blue.
+
+## Rice terraces at Longji
+file: site/moodboard/longji.webp 875 × 656 #97915b
+who: Kurinurm
+when: 2023
+from: https://commons.wikimedia.org/wiki/File:Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg
+license: CC0
+
+Terraces of ripe yellow rice follow the curves of the hills, step after step, up to the edge of the forest. A single wooden hut stands in the middle of them.
+
+## Turf houses at Glaumbær
+file: site/moodboard/glaumbaer.webp 1053 × 592 #5e5e3e
+who: Bernd Thaller
+when: 2018
+from: https://commons.wikimedia.org/wiki/File:Glaumbaer_(32640938047).jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+Houses with walls of stacked turf and long yellow grass on their roofs look like a row of small hills. Storm clouds hang above them, and the red point of a church tower shows behind.
+
+## Chand Baori, a stepwell in Abhaneri
+file: site/moodboard/chand-baori.webp 875 × 876 #937a68
+who: Daniel Villafruela
+when: 2013
+from: https://commons.wikimedia.org/wiki/File:Abaneri-Chand_Baori_PN-20131018.jpg
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+A deep square well whose walls are made of hundreds of small stairs in a pattern of zigzags. On the far side stand balconies and arches of red stone, and green water lies at the bottom.
+
+## Rama and Lakshmana Search in Vain for Sita
+file: site/moodboard/forest-mewar.webp 1200 × 626 #888777
+who: a painter in Mewar, India
+when: around 1680 to 1690
+from: https://www.metmuseum.org/art/collection/search/37910
+license: CC0
+cropped: edges of the photograph or scan
+
+Two young men with bows, one of them blue, appear three times as they walk through a forest. Every tree has another shape and color, two white birds stand at a pond, and on the right a cave opens in a rock.
+
+## Cliff Palace at Mesa Verde
+file: site/moodboard/cliff-palace.webp 1080 × 720 #836648
+who: Mark Byzewski
+when: 2019
+from: https://commons.wikimedia.org/wiki/File:2019-08-31_Mesa_Verde_National_Park_-_080.jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+A village of yellow stone, with towers, square houses and small dark windows, fills a long hollow in a cliff. The rock hangs over all of it like a roof.
+
+## Mycena chlorophos, mushrooms that glow
+file: site/moodboard/glowing-mushrooms.webp 1200 × 750 #10572a
+who: Steve Axford
+when: 2010
+from: https://commons.wikimedia.org/wiki/File:Mycena_chlorophos_(Berk._%26_M.A._Curtis)_Sacc_77081.jpg
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+Four round mushrooms seen from above in complete darkness. They shine bright green, and fine ribs run from the middle of each cap to its edge.
+
+## A terrace of Ciudad Perdida
+file: site/moodboard/ciudad-perdida-terrace.webp 972 × 648 #5f5e4c
+who: William Neuheisel
+when: 2011
+from: https://commons.wikimedia.org/wiki/File:Ciudad_Perdida_(5480584262).jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+A round platform of stacked stones, covered with moss, with a stair that curves up its side. Large paving stones lead to it under the trees, and forest rises into the mist behind.
+
+## Kailasa Temple at Ellora
+file: site/moodboard/kailasa.webp 875 × 584 #6e6b67
+who: Torchtelangana
+when: 2019
+from: https://commons.wikimedia.org/wiki/File:Ellora_cave_Maharashtra_14.jpg
+license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+
+A temple with towers, bridges and a tall pillar stands in a deep pit, all of it cut from the same dark rock as the walls around it. Visitors at the edge look tiny.
+
+## The upper terrace of Borobudur
+file: site/moodboard/borobudur.webp 1200 × 690 #696f6b
+who: Aditya Prabaswara
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:Borobudur_in_the_Afternoon.jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+cropped: edges of the photograph or scan
+
+Two large bells of stone, with openings in the shape of diamonds, stand on a terrace. Smaller ones follow behind them, then palms, and blue mountains under bright clouds.
 
 # A town like a hill | a-town-like-a-hill
 
