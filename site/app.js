@@ -6,6 +6,8 @@ import { phone, sets } from './files.js';
 import { test } from './test.js';
 import { again } from './again.js';
 const fold = on => { document.body.classList.toggle('menu', on); $('fold').setAttribute('aria-expanded', on); $('fold').textContent = on ? 'Close menu' : 'Menu'; };
+// marks the page in the menu; a set that is not named there counts as part of Piece sets
+const current = at => { const l = [...nav.children].filter(a => a.href), is = u => l.find(a => a.getAttribute('href') === address(u)), on = is(at) ?? (at.startsWith('set/') ? is('sets') : null); for (const a of l) a === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); };
 const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), kept = new Map(), scroller = () => (phone() ? document.scrollingElement : page); history.scrollRestoration = 'manual'; let here = null, stop = null, turn = 0;
 const HOME = document.documentElement.dataset.home && new URL(document.documentElement.dataset.home, location.href), address = (at = 'overview') => (HOME && !at.startsWith('view/') ? new URL(at === 'overview' ? '' : at + '/', HOME).pathname : '#' + at);
 const where = () => decodeURIComponent(location.hash.slice(1)) || (HOME && location.pathname.slice(HOME.pathname.length).replace(/(index\.html)?\/*$/, '')) || 'overview', real = el => { if (HOME) for (const a of el.querySelectorAll('a[href^="#"]')) a.setAttribute('href', address(a.getAttribute('href').slice(1) || 'overview')); };
@@ -23,11 +25,11 @@ async function go() {
     const t = el.querySelector('#test'); if (t) stop = await test(t); else if (el.querySelector('[data-run]')) stop = again(el);
     el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
   }
-  document.title = titled(kind, title); const mark = kind === 'view' ? here ?? (rest[0] === 'others' ? 'research' : `set/${rest[0]}`) : at; for (const a of nav.children) a.getAttribute('href') === address(mark) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); nav.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); window.ready = at;
+  document.title = titled(kind, title); const mark = kind === 'view' ? here ?? (rest[0] === 'others' ? 'research' : `set/${rest[0]}`) : at; current(mark); nav.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); window.ready = at;
 }
 $('fold').onclick = () => fold(!document.body.classList.contains('menu')); nav.onclick = e => e.target.closest('a') && fold(false);
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.body.classList.contains('menu')) fold(false); else page.querySelector('.close')?.click(); });
 addEventListener('hashchange', moved); addEventListener('popstate', moved);
 // a link to another page of the published site changes only what is on the screen
 if (HOME) addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== HOME.origin || !a.pathname.startsWith(HOME.pathname) || a.hash) return; e.preventDefault(); if (a.href !== location.href) history.pushState(null, '', a.href); go(); });
-sets(); go(); nav.innerHTML = await menu(); real(nav); for (const a of nav.children) if (a.getAttribute('href') === address(where())) a.setAttribute('aria-current', 'page');
+sets(); go(); nav.innerHTML = await menu(); real(nav); current(where());
