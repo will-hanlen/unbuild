@@ -1,7 +1,7 @@
 # Moodboard
-Pictures for the page Moodboard: like prior art, but looser, and also of things that were never real. They stand here in the order in which they hang. The page shows only the pictures. The texts under them are read aloud to people who cannot see them, so each one says what there is to see.
+Pictures for the page Moodboard: like prior art, but looser, and also of things that were never real. They stand here in the order in which they hang. The walls show only the pictures. The texts under them are read aloud to people who cannot see them, so each one says what there is to see. The large view shows the text and the name of the file.
 
-Every picture is in the public domain, CC0, CC BY or CC BY-SA, the work and the photograph of it, or was made by this project, which `who` then says. For CC BY and CC BY-SA the address of the license stands behind it, and the large view shows who made the picture, the license and the source. The first picture of a wall is also its cover, which has no room for that, so it has to be one of the others. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
+Every picture is in the public domain, CC0, CC BY or CC BY-SA, the work and the photograph of it, or was made by this project, which `who` then says. For CC BY and CC BY-SA the address of the license stands behind it, and the large view also shows the license and the source. The first picture of a wall is also its cover, which has no room for that, so it has to be one of the others. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
 
 # Roots and rivers | roots-and-rivers
 
