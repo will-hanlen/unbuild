@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The texts say more with tables and lists and less with sentences. A page of a set shows one table of results first, with the failures bold, and folds the details. Some parts that no page had shown, such as the comparison of cloth and scales, can be read now.
 - step: [Prior art](#prior-art) begins with Zero kelvin: the search for pieces so simple that they never need to change again.
 - step: Every page of the published site is now loaded as a page of its own, so a new page starts at the top and back returns to where one was. On a phone there is one bar in place of two: the way to the page, and a button for the menu.
 - step: The constraints are twelve short sentences on the [front page](#overview). Their own page is gone. What a program tests of them is on [How we test](#engine).

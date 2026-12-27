@@ -167,3 +167,6 @@ body:has(.board-bar) #way { padding-right: 150px }
 }
 @media (max-width: 374px) { #way li:nth-last-child(3):first-child a { font-size: 0; min-width: 28px } #way li:nth-last-child(3):first-child a::before { content: '…'; font-size: 20px } }
 @media (max-width: 360px) { body:has(.board-bar) #way li:nth-child(2) { display: none } body:has(.board-bar) #way li:last-child::before { display: none } }
+/* tables written in the texts, notes.js. Label and value stay side by side, also on a phone */
+.said { margin: 4px 0 20px } td .said { margin-bottom: 8px } .said.two td:first-child { width: 36% } td h3 { margin: 0 0 6px }
+@media (max-width: 640px) { .table.two tr, .table.two tr.head { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 0 12px; padding: 7px 0 } .table.two td { margin: 0 } .table.two tr.head th + th { display: block } }

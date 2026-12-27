@@ -123,7 +123,7 @@ day: 2026-12-27
 Pieces in fixed colors on a blue ground. The same piece has the same color everywhere. No trees, props or pretty light. The one exception is `site/dream.jpg`, the picture of the whole aim.
 
 ## N21 The site uses few and simple words
-status: holds
+status: replaced by N32
 day: 2026-12-27
 
 An outsider must understand every sentence. No slogans, no jargon, no stories from our own work.
@@ -135,7 +135,7 @@ day: 2026-12-27
 Drawn only when it is on the screen, so the first page loads fast.
 
 ## N23 Order of a set page
-status: holds
+status: replaced by N33
 day: 2026-12-27
 
 Name, what it could build, how it locks, the pieces, closed sections, and at the end only the drawings that have not been shown above.
@@ -187,3 +187,19 @@ status: holds
 day: 2026-12-27
 
 Structure is the bones, weathering the skin, interior the organs, gardening the leaves. `part:` in a set.md names the layer, a set without it is structure. The layers are worked on at the same time and joined later.
+
+## N32 Few words, much structure
+status: holds
+day: 2026-12-27
+
+The front page and the essay on organismic architecture are written in normal prose. Everything else is said with headings, labels and values, lists, small tables and pictures with names. Each fact once. Simple words, no slogans, no riddles, no telegram style. Failures, limits, guesses and sources always stay.
+
+## N33 A set page shows first what matters first
+status: holds
+day: 2026-12-27
+
+1. Name, one sentence
+2. Drawings, how it locks, the pieces
+3. "Does it work?": one table, the worst result for each question, failures bold
+4. Folded: the details, open questions, the idea
+5. Drawings not shown above

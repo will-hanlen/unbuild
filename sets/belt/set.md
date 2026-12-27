@@ -8,27 +8,33 @@ top: village
 Round rooms of crossed slats, with two belts around the top.
 
 ## The idea
-This is the yurt, turned into a village. The roof poles push outwards and the belts hold them in. Rooms touch only through short passages, so one can be taken away without opening the next.
+A yurt, turned into a village. The roof poles push outward, the belts hold them in. Rooms touch only through short passages, so one can go without opening the next.
 
 ## Does it work?
-Not tested yet. Rough calculations look good for small rooms. Large rooms need poles too long to carry.
+| Building | Result |
+|---|---|
+| Small rooms | look good in rough calculations |
+| Large rooms | **need poles too long to carry** |
+
+Not tested yet.
 
 ## Open questions
-- Strength in side wind. The pegs between the slats look too thin.
-- How to make a wide opening between two rooms.
+- Side wind: the pegs between the slats look too thin
+- A wide opening between two rooms
 
 ## Pieces
 Slat, sill, pole, crown part, belt, neck frame, quilt, skin. Heaviest 8 kg.
 
 ## To lock
-1. Set the poles into their notches. They just rest there.
-2. Lay two belts around the top. A wedge pair goes through both loops of each. One blow.
+1. Set the poles into their notches, where they rest.
+2. Lay two belts around the top. Push a pair of wedges through both loops of each. One blow.
 
 ## To unlock
-1. Put a prop under the crown first. Then lift out the poles in opposite pairs.
+1. Put a prop under the crown.
+2. Lift out the poles in opposite pairs.
 
 ## Not decided yet
-- The crown ring has no size yet.
+- The size of the crown ring
 
 ## Where it comes from
 - [[P-yurt]]
