@@ -23,9 +23,12 @@ We also asked which small parts are really needed. Most of the force goes throug
 
 We also took out each of the 151 plates of one room, one at a time, in weaker weather. The room always stood, used at most 52% of its strength and moved at most 13 mm. Adding a room and opening a wall worked at every step on a calm day, without a prop. While the new floor hangs out over the new room, it sinks 17 mm.
 
+But standing without a plate is not the same as getting it out. Of the 151 plates of one room, 61 can leave alone: all wall strips, all roof tiles, and the ceiling tiles in the middle. A ceiling tile that lies on a wall comes out only after the wall strips under it, up to four. A short strip comes out only after the tiles above it.
+
 ## Open questions
 - Keys and pegs that pull a joint tight, and can be driven in again when the wood has dried. Tongues with slanted sides may do it.
 - Fewer small parts. One room still needs about 1,570 keys, pegs and ears. Before we left some out, it was 2,160.
+- Tiles and short strips that can leave without taking out others first.
 - The corner where up to four wall strips meet on one pin.
 - The feet are a first proposal. Nobody has checked the screws in different kinds of ground.
 - The floors are 80 cm deep. That is quiet and leaves room for pipes, but it costs a lot of wood.
@@ -42,7 +45,7 @@ Tile, wall strip, three short strips, foot, key, peg, ear, corner pin. Heaviest 
 4. Push a wall strip over the long tongues from inside the room, and peg it.
 
 ## To unlock
-1. A tile: pull its five or ten keys, then lift it off, or let it down if it is a ceiling.
+1. A tile: pull its five or ten keys, then lift it off, or let it down if it is a ceiling. If it lies on a wall, first take out the wall strips under it.
 2. A wall strip: pull its pegs and take it straight into the room.
 
 ## Not decided yet

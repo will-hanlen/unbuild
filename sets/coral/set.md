@@ -13,6 +13,8 @@ Corals grow as many small cups, each complete, standing side by side. Here the c
 ## Does it work?
 Partly. These are quick looks. One room uses {coral/room share} of its strength and moves {coral/room mm}, and we allow 20. Two storeys use {coral/up share}. A room 6 m wide sags too much under snow, {coral/wide mm}. With loose joints, one millimeter instead of a third, even the single room moves {coral/loose mm}.
 
+Once its pins are pulled, every box can slide out without moving another one, in one room and in two storeys.
+
 We first used longer boxes from thinner sheets. They looked fine until we calculated them more finely: the sheets themselves bend too much.
 
 We also hoped the boxes could be open shelves, so that a wall would be furniture too. In the roof that does not work at all. In the walls it nearly does, but the frame around the opening would have to be much stronger.

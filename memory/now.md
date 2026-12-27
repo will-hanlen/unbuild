@@ -10,14 +10,14 @@ Rewrite this file at the end of every session. Keep it under a page.
 
 ## Next
 Two sets are always in work ([[N05]]): the hive goes deep, the cuttlebone is the new one.
-1. **Cuttlebone.** Only quick looks so far. Upright seams and feet do the work ([[F12]]), every second key and peg went, the foot has a first drawing. Next: draw keys and pegs that pull tight and can be driven in again (tongues with slanted sides); only the ears may stay loose ([[F13]]). Then the corner where four strips meet on a pin, now the most loaded joint, and the 6.2 m room, a millimeter too soft. After that a detailed test with holes in the tile, and somebody who tries to prove it wrong.
+1. **Cuttlebone.** Only quick looks so far. Upright seams and feet do the work ([[F12]]), every second key and peg went, the foot has a first drawing. Only 61 of 151 plates can leave alone ([[F15]]): the short strips and the tiles over walls are caught. Next: a joint that lets them go; draw keys and pegs that pull tight and can be driven in again (tongues with slanted sides); only the ears may stay loose ([[F13]]). Then the corner where four strips meet on a pin, now the most loaded joint, and the 6.2 m room, a millimeter too soft. After that a detailed test with holes in the tile, and somebody who tries to prove it wrong.
    **Coral** is a third set, tried once: simple, but heavy. Next only if somebody finds a lighter box, a wide roof, or a wall box with an open front ([[F14]]).
 2. **Hive.** Draw and weigh stronger hidden cards: 3.24 kN a meter in place of 2.43 brought wind into an open side from 108% to 95% ([[Q01]], [[Q02]]). Two open walls side by side are a little too soft.
 3. **Order of building.** A program that puts up a room piece by piece and checks that it stands after each ([[Q01]]). The quick look is fast enough for that.
 4. Calculate the six real experiments with the programs used now ([[Q09]]).
 
 ## Left in the old project
-- A check that a piece can really slide out past its neighbors, with exact definitions of 16 sets (`web/engine/rules.js`, `leave.js`, `web/sets/define`). Here, the moving lock drawings show the way out, but nothing checks it.
+- Exact definitions of 16 sets, with rules for their buildings (`web/engine/rules.js`, `web/sets/define`). The check that a piece can slide out is now here, `tools/leave.mjs`, for the cuttlebone and the coral. The hive is still to come.
 - The Tree kit with its interiors, water and power, and the sails ([[D09]], [[D08]]).
 - The model of the Palm leaf, and the hive bar made of two flanges on a spine.
 - Searches for loose pieces, prices, warmth, handling times.

@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A check whether each piece can really slide out past its neighbors. In the [coral](#set/coral) every box can, in the [cuttlebone](#set/cuttlebone) only 61 of 151 plates.
 - step: A new set, [Coral](#set/coral): one closed box, laid like bricks, for walls, floors and roofs. One small room and two storeys pass a quick look. It is heavy, and a wide room sags too much.
 - step: The [cuttlebone](#set/cuttlebone) needs about a quarter fewer small parts, and has a first drawing of its feet. With the feet as drawn, the high room with a balcony just passes a quick look. Before, we had guessed how much a foot holds sideways.
 - dead end: A roof of open boxes. Without the closed side it is far too soft. In walls, open boxes come close.

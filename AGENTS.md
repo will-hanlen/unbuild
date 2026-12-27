@@ -20,7 +20,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 | `site/` | the pages. `pages.js` says what stands where. Words come from `memory/` and `sets/`, not from here |
 | `research/` | drawings of what others built |
 | `tests/` | `python.json`: answers of the older Python program, the engine must match them. `python-hive.json`: the same for the detailed test. `runs.json`: results shown on the site |
-| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
+| `tools/` | `check.mjs`, `run.mjs` (makes `tests/runs.json`), `hive.mjs` (makes `sets/hive/runs.json`), `change.mjs` (pieces that go or come), `leave.mjs` (can a piece slide out), `pack.mjs` (one file to send, opens with a double click), `publish.sh`, `mark.mjs` |
 
 ## Common jobs
 - **A new set:** copy a small folder such as `sets/hang`, change `set.md` first, add the id to `sets/order.json`. State: `only sketched`, until a calculation says more.
@@ -30,6 +30,7 @@ This folder is everything: the site, the memory, the engine and the tools. Nothi
 - **You changed the engine or a form:** `node tools/run.mjs` (only what is out of date; after a change of the engine about nine minutes). `AT_ONCE=4` in front uses four threads instead of two: only when nobody else calculates and the computer stays cool. `engine/` or the hive's test: also `node tools/hive.mjs` (three minutes). Then the check. It fails while results are older than what made them.
 - **You changed `engine/numbers.c`:** `sh tools/numbers.sh`, needs zig. Without zig, the engine also runs on `numbers.js`, three times slower.
 - **What if a piece goes?** `node tools/change.mjs gone room` takes out each plate alone, `node tools/change.mjs edge cuttlebone#up` adds up what single edges carry: the quick look counts a joint twice where many plates meet. `add` and `open` add a room and open a wall step by step, for the cuttlebone only.
+- **Can a piece get out?** `node tools/leave.mjs coral#room` moves each piece straight away past the others and names what is in the way. It takes a second.
 - **You learned something:** one entry in `memory/findings.md`, one line in `memory/log.md`. Dead ends too. Nothing is quietly rewritten: mark the old entry `replaced by`.
 - **Publish:** where `git config unbuild.to` is set, every commit on `main` is checked and published by itself (`tools/hooks`). Look for "published". If the check fails, the old site stays. Work on a branch as long as something is half done.
 - **Several at once:** each session works in its own worktree and branch, `git worktree add ../unbuild-name -b name`, and merges into `main` in small steps.

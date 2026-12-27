@@ -103,3 +103,11 @@ day: 2026-12-27
 see: sets/coral
 
 A small room laid from closed boxes passes. With one side of every box open it moved 92 mm, and we allow 20. With only the walls open it moved 23 mm, but the narrow frame around each opening was loaded far too much. So a roof must be closed, and a shelf that also carries the house needs a strong frame.
+
+## F15 A building can stand without a piece that you cannot get out
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone, sets/coral
+
+One room of the cuttlebone still stands when any one of its 151 plates is missing, but only 61 of them can be taken out alone. The others are caught between their neighbors. In the coral every box can leave alone, because it touches its neighbors only with flat sides. So both questions have to be asked of every set.
