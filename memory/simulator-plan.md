@@ -85,6 +85,7 @@ Starting a variant from its parent's answer: 5 steps in place of 17 for a thicke
 - **Today's method stays as the judge.** `tests/python.json` holds it to the Python program within 0.000000001, the hive test does the same.
 - **New test:** the fast way against the judge on Cuttlebone, Coral, Barnacle and a small Banyan block, tight and loose. Limits, set now: 0.01 of strength, 0.1 mm of the largest movement. Seen so far: 0.0015 and 0.04.
 - **Close to a limit** (within 5%), or when the fast way does not settle: the judge decides.
+- **10 N is not 1 N.** Today a building is at rest when no node has more than 1 N left over. The fast way, stopped at 10 N, may drop a loser. It never says that something passes: for that it goes on to 1 N, or the judge decides.
 - **A missing piece:** the old factorization against a building made without it, same limits.
 
 Speed does not make the model true. Still missing: plates that buckle, real joints ([[Q04]]), real experiments ([[Q09]]).
