@@ -1,7 +1,7 @@
 # Moodboard
 Pictures for the page Moodboard: like prior art, but looser, and also of things that were never real. They stand here in the order in which they hang. The page shows only the pictures. The texts under them are read aloud to people who cannot see them, so each one says what there is to see.
 
-Every picture is in the public domain or CC0, the work and the photograph of it. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
+Every picture is in the public domain or CC0, the work and the photograph of it, or was made by this project, which `who` then says. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
 
 # Roots and rivers | roots-and-rivers
 
@@ -599,6 +599,269 @@ license: CC0
 cropped: edges of the photograph or scan
 
 A wide cloth divided into four fields, two yellow and two blue. The color comes from thousands of small macaw feathers, each tied on by hand, and the plain surface shimmers a little unevenly.
+
+# Pulled tight | pulled-tight
+
+## Abu Zayd in his tent, from the Maqamat of al-Hariri
+file: site/moodboard/tent-with-stars.webp 960 × 752 #988775
+who: a painter in Egypt or Syria
+when: 1334
+from: https://commons.wikimedia.org/wiki/File:Arabischer_Maler_um_1335_003.jpg
+license: Public domain
+
+An old man in red sits in the opening of a blue tent. Its cloth falls in folds from one high point to the ground and is covered with small stars, and a strip of night sky with a moon hangs above the visitors who stand beside it.
+
+## Dew on a Spider Web
+file: site/moodboard/dew-on-a-web.webp 900 × 673 #362c2b
+who: Wilson Bentley
+when: around 1910
+from: https://www.metmuseum.org/art/collection/search/669363
+license: CC0
+cropped: edges of the photograph or scan
+
+Part of a spider's web, white on black. Drops of dew sit on every thread like beads on a string, and their weight pulls each thread into a small, even curve.
+
+## Sail Boats
+file: site/moodboard/sails-at-arai.webp 920 × 686 #8f7456
+who: Utagawa Hiroshige II
+when: 1839 to 1864
+from: https://clevelandart.org/art/1916.938
+license: CC0
+cropped: edges of the photograph or scan
+
+Boats with tall sails on a green bay at sunset. The wind fills each sail into one long curve between the mast and the ropes, and the seams of the cloth show how it bends.
+
+## Great Indian Fruit Bat
+file: site/moodboard/fruit-bat.webp 1000 × 723 #b0ada5
+who: Bhawani Das
+when: around 1777 to 1782
+from: https://www.metmuseum.org/art/collection/search/456949
+license: CC0
+cropped: edges of the photograph or scan
+
+A large bat with a brown, furry body, painted with one wing open and the other folded. The dark skin of the open wing is stretched between long, thin finger bones, and its edge hangs in curves from tip to tip.
+
+## Otto Lilienthal before a flight
+file: site/moodboard/lilienthal.webp 1100 × 564 #c0c0c0
+who: Ottomar Anschütz
+when: 1894
+from: https://commons.wikimedia.org/wiki/File:Otto_is_going_to_fly.jpg
+license: Public domain
+
+A man stands on the edge of a hill and wears a pair of wide wings. They are made of cloth over thin bent ribs, much like the wings of a bat, and wires from above hold them up.
+
+## Parasol
+file: site/moodboard/parasol.webp 800 × 793 #c4bdb5
+who: a maker in the United States
+when: 1850 to 1875
+from: https://www.metmuseum.org/art/collection/search/155985
+license: CC0
+cropped: edges of the photograph or scan
+
+A small parasol of cream silk with a long fringe, tilted on a folding wooden handle. Thin ribs push outward and the silk pulls them back, and together they make a shallow dome.
+
+## Blowing Soap Bubbles Under the Plum Blossom
+file: site/moodboard/soap-bubbles.webp 660 × 899 #bbb59e
+who: Suzuki Harunobu
+when: 1760s
+from: https://www.metmuseum.org/art/collection/search/55590
+license: CC0
+cropped: edges of the photograph or scan
+
+A woman in a dark robe blows soap bubbles beneath a flowering plum tree. A small child dances beside her with raised hands, and one round bubble already floats above them.
+
+## A soap film in a bent wire
+file: site/moodboard/soap-film-in-a-wire.webp 1000 × 893 #402c1d
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+A loop of brass wire that goes up and down three times, on a small wooden foot. The soap film inside it is calculated to be as small as the wire allows, so it curves like a saddle, and a window is mirrored in its colors.
+
+## Echo, a balloon to send into space
+file: site/moodboard/echo-balloon.webp 900 × 683 #404040
+who: NASA
+when: 1960
+from: https://commons.wikimedia.org/wiki/File:Echo_-_A_Passive_Communications_Satellite_-_GPN-2002-000122.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+A huge, shining balloon fills a dark hangar, and the people and the car below it look like toys. Its skin is a very thin film, pulled smooth by nothing but the air inside.
+
+## Bridge of ropes near Penipe
+file: site/moodboard/rope-bridge.webp 1100 × 632 #aba27f
+who: after Alexander von Humboldt
+when: 1814
+from: https://commons.wikimedia.org/wiki/File:Researches_concerning_the_institutions_and_monuments_of_the_ancient_inhabitants_of_America_(Plate_13)_(8113271832).jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+A bridge of ropes over a river in the Andes. It hangs in one long, low curve between wooden posts on both banks, and the path across it follows the ropes.
+
+## Painters on the cables of the Brooklyn Bridge
+file: site/moodboard/bridge-painters.webp 900 × 816 #cecece
+who: Eugene de Salignac
+when: 1914
+from: https://commons.wikimedia.org/wiki/File:Painters_suspended_on_cables_of_the_Brooklyn_Bridge,_on_07_October_1914.png
+license: Public domain
+cropped: edges of the photograph or scan
+
+Ten or so men in caps and jackets stand and sit in the steel cables of a bridge, high above the city. The crossing cables look like a giant web, and the men are spread over it like notes of music.
+
+## Young Women Playing Cat’s Cradle, detail
+file: site/moodboard/cats-cradle.webp 800 × 707 #918167
+who: Suzuki Harunobu
+when: around 1765
+from: https://www.metmuseum.org/art/collection/search/54540
+license: CC0
+cropped: to the two players
+
+Two young women bend over a loop of string that they hold stretched between their fingers. They share a green blanket, and its folds and those of their robes spread around them on the floor.
+
+## Arched harp
+file: site/moodboard/arched-harp.webp 620 × 1023 #221f1c
+who: a harp maker in Egypt
+when: around 1386 to 1300 BC
+from: https://www.metmuseum.org/art/collection/search/546194
+license: CC0
+cropped: edges of the photograph or scan
+
+A slender wooden harp stands alone in the dark. Its neck is bent like a bow, and the strings run from its pegs down to a narrow, hollow body.
+
+## The sloop Reliance
+file: site/moodboard/reliance.webp 960 × 726 #c8c8c8
+who: Detroit Publishing Company
+when: 1903
+from: https://commons.wikimedia.org/wiki/File:Sloop_Reliance-5.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+A racing yacht leans in the wind under sails so large that its crew can hardly be seen. The white cloth is stretched almost flat between the mast, the booms and many thin wires.
+
+## Wet wool threads
+file: site/moodboard/wet-threads.webp 1000 × 943 #b8a089
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+Red wool threads tied across a wooden ring, seen from above. Water has drawn them together where they came close, so that many separate paths have become a few thick ones that fork toward the edge. The way they bundle is simulated thread by thread.
+
+## The inside of a thigh bone, from Gray's Anatomy
+file: site/moodboard/inside-a-bone.webp 417 × 588 #6d6f73
+who: Henry Vandyke Carter
+when: 1858
+from: https://commons.wikimedia.org/wiki/File:Gray247.png
+license: Public domain
+cropped: edges of the photograph or scan
+
+The upper end of a thigh bone, cut open lengthwise. Inside the thick wall a fine mesh of bone runs in curves from the round head to the shaft, along the lines in which the bone is pressed and pulled.
+
+## Branching columns
+file: site/moodboard/branching-columns.webp 1100 × 640 #c1b6a5
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+Four wooden columns that branch like trees and hold up a flat roof of laths. The place of each fork is calculated from the weight that rests on it, so that every stem is only pressed and never bent.
+
+## The airship Akron under construction
+file: site/moodboard/airship-ribs.webp 960 × 738 #3a3c3a
+who: US Navy
+when: 1930
+from: https://commons.wikimedia.org/wiki/File:USS_Akron_under_construction,_nov_1930.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+The bare frame of an airship in a dark hall, with a person at the bottom who is smaller than one of its windows of light. Rings and long ribs of thin metal make a shape like a whale, and one end is still open.
+
+## Bead net for a burial
+file: site/moodboard/bead-net.webp 760 × 886 #272b2d
+who: a maker in Egypt
+when: 664 to 525 BC
+from: https://www.artic.edu/artworks/128013
+license: CC0
+cropped: edges of the photograph or scan
+
+A net of blue beads that was laid over a mummy. A face looks out at the top, a winged figure lies below it, and the open meshes spread toward a wide border at the hem.
+
+## A hanging chain and the dome of Saint Peter's
+file: site/moodboard/hanging-chain.webp 738 × 425 #f4f4f4
+who: Giovanni Poleni
+when: 1748
+from: https://commons.wikimedia.org/wiki/File:Analogy_between_an_arch_and_a_hanging_chain_and_comparison_to_the_dome_of_St_Peter's_Cathedral_in_Rome.png
+license: Public domain
+
+Two line drawings side by side. On the left a chain hangs in a deep curve, and an arch of the same shape stands above it. On the right the curve of a hanging chain is compared in the same way with the dome of a church.
+
+## A hanging net, and the same net turned over
+file: site/moodboard/net-and-vault.webp 900 × 1000 #aa9375
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+A white net with small weights at its knots hangs from the four corners of a wooden frame. Below it stands a vault of wooden rods with exactly the same calculated shape, turned upside down, so that what was pulled above is pressed below.
+
+## Fishing net in Kochi
+file: site/moodboard/fishing-net.webp 1100 × 619 #a5b1c8
+who: Shyamal
+when: 2026
+from: https://commons.wikimedia.org/wiki/File:Kochi_fishing_net.jpg
+license: CC0
+cropped: edges of the photograph or scan
+
+A large net hangs from four bent poles above calm, pale water, at the end of a narrow wooden pier. Its own weight pulls it into a soft bowl, and the water mirrors it.
+
+## Royal tent made for Muhammad Shah
+file: site/moodboard/royal-tent.webp 960 × 691 #7c7369
+who: tentmakers in Rasht, Iran
+when: 1834 to 1848
+from: https://clevelandart.org/art/2014.388
+license: CC0
+cropped: edges of the photograph or scan
+
+A round tent with a pointed red roof and walls covered with embroidered flowers in arches. Two ropes at the sides pull it outward, and the roof curves inward as it rises to a single point.
+
+## A hanging roof of steel by Vladimir Shukhov
+file: site/moodboard/shukhov-rotunda.webp 960 × 692 #838383
+who: Andrei Karelin
+when: 1895
+from: https://commons.wikimedia.org/wiki/File:Membrane_Roof_and_Tensile_Lattice_Shell_of_Shukhov_Rotunda_1895.jpg
+license: Public domain
+cropped: edges of the photograph or scan
+
+A round hall of steel, so large that the people at its door are tiny. Thin sheets of metal hang like a shallow bowl inside a ring on slender columns, and around it a net of steel strips slopes down to the outer wall.
+
+## A soap film between two rings
+file: site/moodboard/soap-film-between-rings.webp 900 × 866 #634d36
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+Two brass rings, one above the other, with a clear soap film stretched between them. It is calculated to be as small as possible, and that is why it draws in to a narrow waist, with two bright windows shining in it.
+
+## The roof of the Olympic Stadium in Munich
+file: site/moodboard/olympic-roof.webp 1100 × 591 #7984a4
+who: Flo Sorg
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:OLYWP07.JPG
+license: CC0
+cropped: the street and a sign below the roof
+
+A great clear roof, seen from the street through bare branches. It hangs from masts and cables and sweeps down and up again like a cloth in the wind, and the lines of the net that carries it can be seen all over it. Frei Otto helped to find its shape.
+
+## A net with high and low points
+file: site/moodboard/cable-net.webp 1200 × 698 #412e20
+who: this project, which calculated the shape and made the picture
+when: 2026
+from: tools/tension/
+license: Our own
+
+A white net stands on a dark table like a great tent. Three wooden masts lift it and pegs hold it down at the edge, and between them every knot lies where the pull of its cords is in balance.
 
 # A town like a hill | a-town-like-a-hill
 
