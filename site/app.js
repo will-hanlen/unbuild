@@ -11,7 +11,7 @@ const fold = on => { document.body.classList.toggle('menu', on); $('fold').setAt
 const current = at => { const l = [...nav.children], is = u => l.find(a => a.getAttribute('href') === address(u)), on = is(at) ?? (at.startsWith('set/') ? is('sets') : at.startsWith('moodboard/') ? is('moodboard') : null); for (const a of l) a === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); on?.scrollIntoView({ block: 'nearest' }); };
 const $ = id => document.getElementById(id), page = $('page'), nav = $('menu'), kept = new Map(), scroller = () => (phone() ? document.scrollingElement : page); history.scrollRestoration = 'manual'; let here = null, stop = null, turn = 0, marked;
 const HOME = document.documentElement.dataset.home && new URL(document.documentElement.dataset.home, location.href), address = (at = 'overview') => (HOME && !at.startsWith('view/') ? new URL(at === 'overview' ? '' : at + '/', HOME).pathname : '#' + at);
-const MOVED = { research: 'prior-art', next: 'roadmap' }; // old addresses
+const MOVED = { research: 'prior-art', next: 'roadmap', constraints: 'overview' }; // old addresses
 const where = () => (at => MOVED[at] ?? at)(decodeURIComponent(location.hash.slice(1)) || (HOME && location.pathname.slice(HOME.pathname.length).replace(/(index\.html)?\/*$/, '')) || 'overview'), real = el => { if (HOME) for (const a of el.querySelectorAll('a[href^="#"]')) a.setAttribute('href', address(a.getAttribute('href').slice(1) || 'overview')); };
 let seen; const moved = () => { if (seen !== location.href) go(); };
 async function go() {
