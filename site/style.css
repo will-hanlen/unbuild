@@ -4,14 +4,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 [hidden] { display: none !important }
 body { margin: 0; height: 100dvh; display: grid; grid-template: minmax(0, 1fr) / 200px minmax(0, 1fr); color: var(--ink); background: #fff; font: 17px/1.55 'Avenir Next', 'Segoe UI', Ubuntu, sans-serif }
 /* room to scroll past the last thing, in every part that scrolls */
-:root { --end: 40vh }
+:root { --end: 40vh; --crumb: 46px }
 nav { background: var(--orange); overflow-y: auto; padding: 18px 0 var(--end) }
 nav a { display: block; color: var(--ink); text-decoration: none; padding: 6px 14px; border-left: 4px solid transparent; font-weight: 600; line-height: 1.35 }
 nav a.sub { font-weight: 500; font-size: 16px; padding: 4px 10px 4px 30px }
 nav a.first { margin-top: 8px }
 nav a[aria-current] { border-color: var(--ink); background: #fff8 }
 #fold { display: none }
-main { overflow-y: auto; padding: 44px 36px var(--end); outline: 0 }
+main { overflow-y: auto; padding: 0 36px var(--end); scroll-padding-top: 60px; outline: 0 }
 article { max-width: 1240px; margin: 0 auto }
 article > p, article > ul, article > ol, .text { max-width: 700px }
 h1 { font-size: 44px; line-height: 1.1; margin: 0 0 18px; text-wrap: balance }
@@ -21,7 +21,8 @@ p { margin: 0 0 14px }
 .lead { font-size: 23px; line-height: 1.38; margin-bottom: 18px }
 .soft { color: var(--soft); font-size: 15px }
 main a { color: var(--link); font-weight: 600 }
-.crumbs { margin: -18px 0 22px; font-size: 15px; color: var(--soft, #5b6b70) } .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; max-width: none } .crumbs li { margin: 0 } .crumbs li + li::before { content: '/'; margin: 0 9px; opacity: .6 }
+.crumbs { position: sticky; top: var(--top, 0px); z-index: 2; height: var(--crumb); margin: 0 0 24px; font-size: 15px; color: var(--soft); background: var(--paper, #fff); border-bottom: 1px solid var(--rule); box-shadow: 0 0 0 100vmax var(--paper, #fff); clip-path: inset(0 -100vmax) }
+.crumbs ol { list-style: none; display: flex; align-items: center; height: 100%; margin: 0; padding: 0; max-width: none; white-space: nowrap } .crumbs li { margin: 0 } .crumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis } .crumbs li + li::before { content: '/'; margin: 0 9px; opacity: .6 } article:not(:has(.crumbs)) { padding-top: 44px }
 ul, ol { padding-left: 1.2em } li { margin: 6px 0 }
 code { font: 0.9em ui-monospace, Menlo, monospace }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
@@ -102,8 +103,8 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   #fold { display: block; position: sticky; top: 0; z-index: 3; width: 100%; border-radius: 0; background: var(--orange); min-height: var(--bar); text-align: left; padding: 0 var(--right) 0 var(--left); font-size: 17px }
   nav { display: none; position: fixed; inset: var(--bar) 0 0; z-index: 3; overscroll-behavior: contain; padding: 4px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) calc(var(--left) - 14px); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start }
   body.menu nav { display: grid } nav a, nav a.sub { padding: 10px 6px 10px 10px; min-height: 44px } nav a:not(.sub) { grid-column: 1 / -1 } nav a.first { margin-top: 4px }
-  .crumbs { margin: -6px 0 18px }
-  main { padding: 26px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
+  :root { --top: var(--bar); --crumb: 42px } .crumbs { margin-bottom: 18px } article:not(:has(.crumbs)) { padding-top: 26px }
+  main { padding: 0 var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left); overflow: visible } h1 { font-size: 34px } .lead { font-size: 20px } h2 { margin-top: 44px }
   button, select, .again { min-height: 44px } .tools button { min-width: 44px } .again { padding: 2px 12px; font-size: 15px }
   select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316252c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px }
   /* the sign for the whole screen stays small on a small drawing, the place to press does not */
@@ -118,7 +119,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   .stage-grid .picture { height: 62vh; height: 62svh; max-height: none } .side { overflow: visible; padding: 20px var(--right) calc(var(--end) + env(safe-area-inset-bottom)) var(--left) }
   .close { position: absolute; top: 8px; right: max(8px, env(safe-area-inset-right)); z-index: 1; float: none; margin: 0; padding: 0 14px; line-height: 40px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); text-decoration: none }
   /* the building stays in sight while the weather is chosen */
-  .test > :first-child { position: sticky; top: var(--bar); z-index: 1; background: #fff; padding-bottom: 6px } .test .picture { aspect-ratio: 3 / 2 } .test .ramp { margin-top: 8px } .test { gap: 14px } .verdict { min-height: 150px }
+  article:has(.crumbs) .test > :first-child { top: calc(var(--bar) + var(--crumb)) } .test > :first-child { position: sticky; top: var(--bar); z-index: 1; background: #fff; padding-bottom: 6px } .test .picture { aspect-ratio: 3 / 2 } .test .ramp { margin-top: 8px } .test { gap: 14px } .verdict { min-height: 150px }
 }
 @media (max-width: 1080px) { .prior { grid-column: span 3 } }
 @media (max-width: 640px) {
@@ -132,3 +133,16 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   .stage-grid { grid-template-columns: minmax(0, 1fr) 280px; align-items: start } .stage-grid .picture { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)) } .stage-grid .side { padding-left: 18px; padding-top: 64px } .tools { left: max(12px, env(safe-area-inset-left)) }
   .test { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px } .test > :first-child { padding-top: 8px } .test .picture { max-height: calc(100vh - 150px); max-height: calc(100svh - 110px) }
 }
+/* the moodboard: rows of pictures over the whole page. site/board.js finds the best breaks, what stands here is enough without it */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+main:has(.board) { --paper: #f4efe6; padding: 0 10px var(--end); background: var(--paper) } article:has(.board) { max-width: none }
+.board { display: flex; flex-wrap: wrap; gap: 10px }
+.hang { display: block; padding: 0; min-height: 0; border-radius: 0; background: none; cursor: pointer; flex: calc(var(--r) * 100) 1 calc(var(--r) * 270px) }
+.hang img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); background: var(--tone) } button.hang { cursor: zoom-in } button.hang:not([aria-pressed]):hover { background: none }
+main a.hang { color: var(--ink); text-decoration: none } .doors-of { row-gap: 26px } .hang b { display: block; font-size: 21px; line-height: 1.3; padding: 8px 2px 0 }
+main:has(.board) { --crumb: 50px } main:has(.board) .crumbs { margin: 0 0 10px; border: 0 } article:has(.board-bar) .crumbs { padding-right: 150px }
+.board-bar { position: sticky; top: calc(var(--top, 0px) + var(--crumb) + 10px); z-index: 3; height: 0 } .board-bar > div { position: absolute; right: 0; bottom: 13px; display: flex; gap: 4px } .board-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border-radius: 6px } .board-bar button svg { stroke-width: 1.8 } .board-bar button[aria-pressed=true] { background: var(--ink) } .board-bar button[aria-pressed=true] svg { stroke: #f4efe6 }
+.onward { position: relative; margin: 60px auto 0; max-width: calc(82vh * var(--r)) } .onward i { position: absolute; right: 16px; bottom: 16px; width: 52px; height: 52px; display: grid; place-items: center; background: #f4efe6; border-radius: 50% }
+.alone { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #f4efe6; touch-action: pinch-zoom; overflow: hidden } .alone[open] { display: grid; place-items: center }
+.alone img { width: min(100vw, 100vh * var(--r)); width: min(100vw, 100dvh * var(--r)); height: auto; aspect-ratio: var(--r); display: block } .alone button { position: absolute; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; background: #f4efe6d9; border-radius: 50%; top: calc(50% - 24px) } .alone [data-go='-1'] { left: 10px } .alone [data-go='1'] { right: 10px } .alone [data-go='0'] { top: 10px; right: 10px }
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) { main:has(.board) { padding: 0 6px calc(var(--end) + env(safe-area-inset-bottom)) } .board { gap: 6px } .doors-of { row-gap: 20px } }

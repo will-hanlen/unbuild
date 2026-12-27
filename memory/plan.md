@@ -1,4 +1,4 @@
-# What we try next
+# Roadmap
 
 The plan, W... The site shows it. An entry that is done gets `status: answered by F..` and goes from the page. `answers` names the open questions it works on.
 
@@ -94,6 +94,14 @@ day: 2026-12-27
 In our lids all long boxes lie the same way, so across them only the pins carry. If they lie in turn like a woven mat, each seam ends against the side of another box. A [thesis from Eindhoven](https://pure.tue.nl/ws/files/350868549/EMBARGO_Pieloor_0904769_ABP_Moonen_MSc_thesis.pdf) calculated such a floor for 5.4 m.
 
 Enough when: the lid moves at least a tenth less than today. Otherwise we drop it.
+
+## W18 Let the wind come from more directions
+status: open
+day: 2026-12-27
+
+Rooms that only just pass our quick look can fail when the wind comes from a direction in between ([[F30]]). We calculate the single cuttlebone room and the two rooms side by side with wind from 36 directions, and add this to the test of every set that passes the first one.
+
+Enough when: every building that we call passing has been calculated with wind every ten degrees.
 
 ## W06 Stronger hidden cards for the hive
 status: open

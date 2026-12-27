@@ -13,7 +13,7 @@ A cuttlebone is the light shell inside a cuttlefish: thin level floors, held apa
 Here every floor, ceiling and roof is made of the same tile. All its sides are equally long, so a wall strip fits under any seam. A room is any group of tiles with walls around it.
 
 ## Does it work?
-Partly. These are quick looks, which are rougher than the tests of the hive. One room uses {cuttlebone/room share} of its strength and moves {cuttlebone/room mm}. A second storey stands too. Three rooms open to each other only just pass, with {cuttlebone/three mm}.
+Partly. These are quick looks, which are rougher than the tests of the hive. One room uses {cuttlebone/room share} of its strength and moves {cuttlebone/room mm}. A second storey stands too. Three rooms open to each other only just pass, with {cuttlebone/three mm}. When we let the wind come from 36 directions and not only from eight, they moved too much in 16 of 109 kinds of weather, by up to 22.6 mm.
 
 A room 6.2 m wide moves slightly too much, {cuttlebone/big mm}, and we allow 20. The high room with a balcony uses {cuttlebone/balcony share} of its strength, at the feet. It was over 100% as long as we only guessed how much a foot holds sideways. Now we use the foot as it is drawn.
 

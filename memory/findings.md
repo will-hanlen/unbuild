@@ -189,6 +189,14 @@ see: sets/batwing, sets/pinecone
 
 With insulation a roof of cloth weighs about 19 kg on each square meter, one of wooden scales 35. Cloth has far fewer seams. Scales are easier to change, last longer by most accounts, grow nearby and need no care every autumn. So we would combine them. How the two meet at the eave is not drawn. A light roof also needs a house that holds on to the ground more firmly.
 
+## F30 Eight wind directions are not enough for a building that only just passes
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/cuttlebone
+
+Our quick look lets the wind come from eight directions. Three rooms of [cuttlebone](#set/cuttlebone) pieces pass it with 19.8 mm of movement, where 20 are allowed. With wind from 36 directions they move up to 22.6 mm, and too much in 16 of 109 kinds of weather. They still stand, with at most 60% of their strength used. So a result close to the limit is not a pass until the directions in between are calculated too.
+
 # Furniture and balconies
 What people hang on a building needs a frame of its own.
 

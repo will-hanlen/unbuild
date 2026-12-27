@@ -11,12 +11,13 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `organism.md` | the long aim: a building that is renewed like a body. A line `drawing: set/view` puts that drawing there, a line `picture: site/dream.jpg \| what it shows, for people who cannot see it \| caption` an image of 2000 × 1250 points | Organismic architecture |
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
 | `findings.md` | what we learned, F.. | Findings |
-| `plan.md` | what we try next and when it is done, W.. | What we try next |
+| `plan.md` | what we try next and when it is done, W.. | Roadmap |
 | `try.md` | ideas from reading, with sources and what to change in which file. The best ones go into `plan.md` | no |
-| `questions.md` | what we do not know, Q.. | What we try next |
+| `questions.md` | what we do not know, Q.. | Roadmap |
 | `log.md` | steps, dead ends, mistakes, by day | Log |
 | `ideas.md`, `dropped.md` | ideas tried once, I.. and sets given up, D.. | Ideas we tried, Sets we dropped |
 | `prior-art.md` | animals, buildings, people and toys that shaped our pieces, and mistakes of others that we do not copy, A.., L.. and P-.. | Prior art |
+| `moodboard.md` | the pictures of the moodboard, in the order in which they hang: where each comes from, that it is free to use, and what it shows, for people who cannot see it. The files are in `site/moodboard/` | Moodboard |
 | `numbers.md` | every number the engine uses, and where it comes from, E.. | How we test |
 | `trust.md` | experiments by others that we calculated, T.. | How we test |
 

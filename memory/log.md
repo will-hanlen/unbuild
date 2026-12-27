@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- mistake: We said that three rooms of [cuttlebone](#set/cuttlebone) pieces pass every test. That was with wind from eight directions. With 36 directions they move too much in 16 of 109 kinds of weather, by up to 22.6 mm in place of 20.
+- step: The front page shows a live simulation of these three rooms, and drawings that can be turned.
+- step: A new page, [Moodboard](#moodboard): seven walls of old and new pictures from art, science, architecture and science fiction, about a living world with buildings in it. It shows only pictures, and each one is described for people who cannot see it.
 - mistake: The insulation of the [pine cone](#set/pinecone) was drawn as a thin reed mat for a few hours, because two different pieces had the same name. The program now stops when that happens.
 - step: A second set for the skin, [Bat wing](#set/batwing): sheets of cloth, stretched between ribs with wooden wedges. Sums by hand. It is lighter than the pine cone and has fewer seams, but it does not last as long.
 - mistake: In the first drawing of the [bat wing](#set/batwing) the ends of the rafters stood in the cloth of the wall, and the eave was open to rain above every rib. A check for overlaps that includes slanted pieces found it.
@@ -14,7 +17,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - step: The sets are sorted by layers now, like those of a body: weathering, structure, interior, gardening. We have no set for the skin yet.
 - step: All rooms of the [barnacle](#set/barnacle) and the [coral](#set/coral) calculated again, with each joint counted once. With plain pins none of them passes.
 - step: A new wooden joint for the [barnacle](#set/barnacle): a pin with two cones and a key. Freshly tightened, it brings one room back under the limits in the three storms and snows we tried. After a dry winter it does not.
-- step: We read what others measured about wooden pins, wedges and floors of small boxes, and put the best ideas into [the plan](#next).
+- step: We read what others measured about wooden pins, wedges and floors of small boxes, and put the best ideas into [the plan](#roadmap).
 - step: One imagined [picture](#organismic-architecture) of the whole aim: a place for about a hundred people that grows at one end and is taken down at the other.
 - mistake: In the [barnacle](#set/barnacle) and the [coral](#set/coral) each joint between two boxes counted four times, because two sheets of each box end along the same line. Both rooms were called better than they are.
 - step: A program that puts up a building piece by piece. The walls of the [barnacle](#set/barnacle) stand while they are built. Its lid drops boxes and sags until it is complete.
