@@ -72,6 +72,8 @@ summary b { flex: 1 } summary span { font-weight: 400; font-size: 15.5px; color:
 table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums }
 td, th { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-top: 1px solid var(--rule) } th { border: 0; font-size: 15px }
 td p { margin: 0 0 4px } td:last-child, th:last-child { padding-right: 0 }
+/* tables written in the texts: a label and its value stay side by side, also on a phone */
+.said { margin: 4px 0 20px } td .said { margin-bottom: 8px } .said.two td:first-child { width: 36% } td h3 { margin: 0 0 6px }
 .mark { font-weight: 600; white-space: nowrap } .ok { color: #2a6b43 } .bad { color: var(--link) } .open { color: var(--soft) }
 .hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 44px; max-width: 960px }
 /* one drawing on the whole screen, and the strength test */
@@ -128,6 +130,7 @@ select { font: inherit; font-size: 16px; width: 100%; min-height: 40px; border: 
   /* a row of a table becomes a small block, and each number says what it is */
   .table table, .table tbody, .table tr, .table td, .table th { display: block; width: auto !important; padding: 0 } .table tr { border-top: 1px solid var(--rule); padding: 12px 0 } .table td { border: 0; white-space: normal !important; margin-bottom: 4px } .table .again { margin-left: -12px } .table td:empty, .table th + th, .table tr.head { display: none }
   .table tr:has(> th) { border: 0; padding: 22px 0 8px } .table th h3 { margin: 0 } td[data-t]::before { content: attr(data-t) ': '; color: var(--soft); font-size: 15px } td.long[data-t]::before { content: attr(data-t); display: block; font-weight: 600 }
+  .table.two tr { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 0 12px; padding: 7px 0 } .table.two td { margin: 0 }
 }
 @media (min-width: 641px) and (max-height: 500px) and (pointer: coarse) {
   .stage-grid { grid-template-columns: minmax(0, 1fr) 280px; align-items: start } .stage-grid .picture { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)) } .stage-grid .side { padding-left: 18px; padding-top: 64px } .tools { left: max(12px, env(safe-area-inset-left)) }

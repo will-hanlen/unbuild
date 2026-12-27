@@ -5,31 +5,38 @@ shape: Panel
 holds by: spring
 top: hill, cut, three
 ---
-Six-sided rooms that join side by side and stack on top of each other.
+Six-sided rooms that join side by side and stack.
 
 ## The idea
-Every plate has edges like a jigsaw puzzle, so the plates hold each other without screws. A wooden lever in each wall squeezes the seams tight. Each room has its own frame. Leave out the walls between rooms and they become one large room.
+| Plates | edges like a jigsaw puzzle, no screws |
+| Seams | squeezed tight by a wooden lever in each wall |
+| Rooms | a frame each. Without walls between them, one large room |
 
 ## Does it work?
-Partly. One room with an open wall passes our storm test, except when the wind blows straight into the opening. That is {hive/into over} too much for the hidden cards. With two walls open side by side it moves slightly too much. Three rooms joined into one pass it too, even if nobody has tightened the levers for a year. If a third room next to two open ones is removed, those two move slightly too much. A ground-floor room can be left out under one storey if we accept a floor that sags {hive/below extra} too much, but not under two.
+| One open wall | passes, except when wind blows straight in: hidden cards {hive/into over} over |
+| Two open walls, side by side | moves slightly too much |
+| Three rooms joined | pass, also with levers not tightened for a year |
+| Two open rooms, a third beside them removed | move slightly too much |
+| No ground-floor room, one storey above | floor sags {hive/below extra} too much |
+| No ground-floor room, two storeys above | fails |
 
 ## Open questions
-- Testing the rooms, the lever and the floors together. So far they were tested separately.
-- Stronger hidden cards, for wind that blows into an open side. They would bring it to {hive/cards share}, but they are not drawn and their weight is not checked.
-- Which pieces need a prop before they come out. Some roof bars do.
-- One room with two open walls side by side is a little too soft.
-- The largest plate weighs 10.07 kg, just over our limit of 10.
-- How the floor between storeys connects to the walls.
-- The feet, and how the building holds on to the ground.
-- Rain: how it drains between the roofs.
+- Rooms, lever and floors, tested together
+- Stronger hidden cards: {hive/cards share} when wind blows in. Not drawn, not weighed
+- Which pieces need a prop. Some roof bars do
+- Two open walls side by side: too soft
+- Largest plate: 10.07 kg, limit 10
+- Joint between floors and walls
+- Feet, and the hold on the ground
+- Rain between the roofs
 
 ## Pieces
-Two strips, a triangle, folded bar, corner key, lever latch, and a deep floor of twelve equal beams.
+Two strips, triangle, folded bar, corner key, lever latch, deep floor of twelve equal beams.
 
 ## To lock
-1. Push the plate into its opening from the room. Its tongues fit the pockets around it.
-2. Push the rods inside it by 10 cm. Hidden cards slip behind the tongues of the next plate.
-3. Swing the levers of the last plate in the wall. All its seams are pressed tight.
+1. Push the plate into its opening from the room. Its tongues fit the pockets.
+2. Push its rods in by 10 cm. Hidden cards slip behind the tongues of the next plate.
+3. Swing the levers of the last plate. All its seams are tight.
 
 ## To unlock
 1. Swing the levers back.
@@ -37,7 +44,7 @@ Two strips, a triangle, folded bar, corner key, lever latch, and a deep floor of
 3. Lift the plate into the room.
 
 ## Where it comes from
-Honeycombs, jigsaw puzzles and the dovetail. The lever works like the clip on a preserving jar.
-
+- Honeycombs, jigsaw puzzles, the dovetail
+- The clip on a preserving jar: the lever
 - [[P-plates]]
 - [[P-dome]]
