@@ -13,6 +13,8 @@ say('Somebody sits on the front board only, 130 kg', board(SAFE * 1300) / W(160,
 say('Desk 80 cm deep without legs, 100 kg leaning on its edge, at one end, four pins', group(SAFE * 1000, 780, four)); say('the same, in the middle of a bay', group(SAFE * 500, 780, four));
 say('Desk with legs, the same load, bending of one arm', (SAFE * 1000 * 640) / 4 / plank / BEND); say('Bench for one, 130 kg at one end, two cuts of a leg', (SAFE * 1300) / 2 / PIN);
 say('Upright, bent by a shelf that is stepped on', (SAFE * 1000 * 220) / plank / BEND); const books = 6 * 400 * 0.8; say('Head pin, bookcase of six full shelves and somebody on it, 1 kN in the ceiling', (SAFE * (books * 80 + 1000 * 220)) / 2300 / 1000);
+// the same arm sawn from a plain board of spruce, 24 mm: does it split along the grain at the pins? EN 1995-1-1, 8.1.4, farthest pin 120 mm from the edge
+const split = (14 * 24 * Math.sqrt(120 / (1 - 120 / 160)) * 0.9) / 1.3, column = F => (F * 220) / 80 + F / 2; say('An arm of plain spruce, stepped on in the middle of a bay: splitting', column(SAFE * 500) / split); say('the same, at one end', column(SAFE * 1000) / split); say('wood between its last hole and its end, needed: 4 times the pin, there: 40 mm', (4 * 24) / 40);
 // the wall of the house itself: an arm on pins through both 4 mm sheets of a strip 8 cm deep
 const press = 12, sheet = 24 * 4 * press; say('An arm pinned straight into a wall strip, 4 mm sheets, stepped on: press in the holes', (SAFE * 1000 * 300) / 76 / 2 / sheet); say('wood the holes take from a sheet 40 cm wide', (5 * 26) / 400);
 const w = Math.max(...out.map(o => o[0].length)); console.log(out.map(([a, b]) => a.padEnd(w + 2) + b).join('\n'));

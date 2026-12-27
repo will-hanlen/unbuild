@@ -60,7 +60,11 @@ A joint that opens can hold more than the building. Today a building stops at th
 
 So think of a wall that takes things on both sides. Inside, a shelf grows out of it, then a seat, a bed, a workbench, a lamp, a sink. Outside, the same wall carries a balcony, a planter, a shade, a frame for climbing beans, a small tank. A shop turns its shelves into school desks over a weekend.
 
-The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. How our own walls can take hold of things in this way, and how much they may carry, is still to be worked out.
+drawing: fungus/evening | A wall that is furniture | A first sketch. Seat, desk, shelves and low table are the same planks and boards, held by wooden pins. A frame just in front of the wall carries them.
+
+The model is [Grid Beam](https://p2pfoundation.net/Grid_Beam): sticks with holes all along them, always the same distance apart, joined by bolts. The holes always meet, so any two sticks can be joined. We have a first sketch for the inside, [the shelf fungus](#set/fungus). It taught us that our walls are too thin to hold a shelf themselves, so the furniture stands on a frame of its own, just in front of them. Its shelves and seats can be plain boards from a sawmill. The planks with the holes are still plywood. The outside is still to be worked out.
+
+drawing: fungus/weekend | A shop becomes a classroom | Move the slider. Six shelves turn into two benches and a wall to pin things on, and no board is left over.
 
 ## The way of the rain
 
@@ -120,6 +124,6 @@ drawing: cuttlebone/house
 
 ## What exists today
 
-Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Greenhouses, tanks, and furniture that grows from the walls are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
+Drawings and calculations. Nobody has built any of this. We have tested single rooms and small groups of rooms on a computer, and no set of pieces passes everything yet. Most of the buildings on this page are drawn, not tested. The amounts of water and food are [rough sums](#findings). Wet soil is heavy, and no roof of ours has been tested with a garden on it. Furniture that grows from the walls is a first sketch. Greenhouses and tanks are still only an aim. We began with the bones, because everything else hangs on them. See [what we ask of them](#constraints) and [what we have learned](#findings).
 
 Read more: Alexander's [A Pattern Language](https://en.wikipedia.org/wiki/A_Pattern_Language) and [The Nature of Order](https://en.wikipedia.org/wiki/The_Nature_of_Order). His words above are from The Timeless Way of Building. [How bone is renewed](https://www.ncbi.nlm.nih.gov/books/NBK45504/), and [the heel tendon, which hardly is](https://pmc.ncbi.nlm.nih.gov/articles/PMC3633810). [How bees build](https://pmc.ncbi.nlm.nih.gov/articles/PMC8346884/). [How warm an Earthship stays](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872): best in dry air and strong sun, less so under gray skies.

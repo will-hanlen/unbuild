@@ -34,9 +34,13 @@ This has a second advantage: the frame does not touch the wall, so there is room
 - **[The hive](#set/hive)**: stands in front of it, but is in the way. Wall plates come out into the room, so the furniture before them has to go first. The levers in the walls must stay in reach.
 - **[Cuttlebone](#set/cuttlebone)**: fits badly. Its walls zigzag, so the frame touches only the folds, and its wall strips come out into the room.
 
+**Simple wood, as far as it goes.** The boards that people sit, sleep and write on can be plain boards of spruce or pine, 16 cm wide, from any sawmill. Pins, keys and rings are turned or sawn from oak or another hard wood, and the pads can be filled with wool. The planks with the holes are not there yet. Plain wood splits along the grain, and our last hole is only 4 cm from the end, where a building rule asks for more than twice as much. So they are still birch plywood, which comes from a mill. A small workshop can saw and drill it.
+
 ## Open questions
+- Planks from ordinary boards, with no holes near their ends, or made of two layers that cross.
+- Fastening the feet of a board with wooden pegs in place of glue.
 - Too many small parts. The evening room has 265 pins, each with a key. That is a long evening of work.
-- Wood. The furniture in that room weighs almost half a ton.
+- Wood. The furniture in that room weighs about 390 kg.
 - The hole for the top pin. It has to sit in the ceiling at every upright, and no set has it yet.
 - Two neighboring shelves cannot have every height. If one is 4 cm lower than a pin of the other, its board is in the way of the pin.
 - Stairs. Rows of deep seats make steps, but we have no good stair to the next floor yet.

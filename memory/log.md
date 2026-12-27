@@ -4,6 +4,9 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 
 ## 2026-12-27
 - step: An essay on the long aim, [Organismic architecture](#organismic-architecture): a building as part of the forest, the rain and the garden around it.
+- step: The first set for one part only: [Shelf fungus](#set/fungus), a wall that is furniture. Shelves, seats, beds and desks from the same planks and boards, for homes, shops, workshops and schools. Drawn, with sums by hand.
+- dead end: Shelves pinned straight into the walls of the house. The sheets are too thin, and the holes would weaken them.
+- mistake: In the first drawing of the inside, pins stuck into the shelf of the neighbor. Now there are two lengths of pins, and a check found no other clash.
 - step: Every page of the site has its own address now, with its words already in it. Before, search engines saw one empty page.
 - step: A check whether each piece can really slide out past its neighbors. In the [coral](#set/coral) every box can, in the [cuttlebone](#set/cuttlebone) only 61 of 151 plates.
 - step: A new set, [Coral](#set/coral): one closed box, laid like bricks, for walls, floors and roofs. One small room and two storeys pass a quick look. It is heavy, and a wide room sags too much.

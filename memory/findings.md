@@ -118,3 +118,19 @@ how: calculated
 day: 2026-12-25
 
 Rough sums that nobody has checked, for a wide hill of four storeys with 30 people and one meter of rain a year, most of it in winter. With 98 liters a day for each person no tank is large enough. With 40 liters and dry toilets, a tank of about 300 cubic meters is. It has to stand on the ground, for it weighs 300 tons. 330 square meters of beds give about a quarter of the fruit and vegetables, but only one to three percent of all food energy. Wet soil for vegetables weighs about 340 kilos per square meter, more than a room full of people. No set has been tested with that yet.
+
+## F17 Furniture should not hang on a thin wall
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/fungus
+
+In most of our sets a wall is two sheets of about 4 mm with a hollow between. A shelf pinned straight into them, with somebody stepping on it, presses the wood around the holes about two and a half times too hard. A frame of its own, one upright every 80 cm, carries the same shelf easily. It also leaves the wall free, so a wall piece that goes out to the outside can be changed while the shelves are full. Worked out by hand.
+
+## F18 A deep shelf needs a leg
+status: holds
+how: calculated
+day: 2026-12-27
+see: sets/fungus
+
+With oak pins in a square of 8 cm, an arm of 32 cm carries books and even a person. A desk 80 cm deep, held only at the wall, does not carry somebody who leans on its edge. With a leg in front the same desk is far from its limit. Worked out by hand.
