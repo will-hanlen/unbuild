@@ -206,3 +206,18 @@ To try:
 - a change tried out by laying small cards on a table, before anybody lifts a plate
 
 Enough when: a small model of one room is read by a camera, and the simulator says whether it would stand.
+
+## W20 A hill on hollow trunks
+status: open
+day: 2026-12-27
+
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one post, one key, one foot. In first looks a hill of five storeys stands if the keys are tight ([[F31]], [[F32]]).
+
+To try:
+
+- a key that pulls itself tight and still opens by hand, drawn and added up
+- all directions of the wind, and joints of real stiffness, low and high
+- the order of building, and which plates come out alone
+- a hill with rooms, gardens, and pipes inside the trunks
+
+Enough when: four storeys pass every test with 0.3 mm of play, and a person can take out any plate.

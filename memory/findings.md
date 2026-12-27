@@ -144,6 +144,36 @@ day: 2026-12-27
 
 Domes side by side also leave gaps.
 
+## F31 A big building is short of tight joints, not of wood
+status: holds
+how: calculated
+day: 2026-12-27
+
+A stepped hill on hollow trunks, 1.3 m wide and 4.8 m apart, made of one light plate. Storm from the side, joints counted once. 20 mm a storey are allowed.
+
+| Hill of three storeys, trunks with an opening | Movement a storey |
+|---|---|
+| Perfect joints | 3.4 mm |
+| Tight wooden keys | 12.1 mm |
+| 0.3 mm loose | 17.1 mm |
+| 1 mm loose | 27.5 mm, too much |
+
+Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet.
+
+## F32 Trunks should be closed, and walls should rest on walls
+status: holds
+how: calculated
+day: 2026-12-27
+
+The same hill, larger. When posts lay between the plates of a wall, the wood was crushed across its grain, and four storeys failed at 115% of the strength. With the posts inside the corners, a wall rests on the wall below, and four storeys stood.
+
+| Closed trunks, wind stronger higher up | Tight keys | 0.3 mm loose |
+|---|---|---|
+| Four storeys | 13.0 mm, 71% | 21.0 mm, too much |
+| Five storeys, 2765 m² | 16.6 mm, 74% | 23.6 mm, too much |
+
+At four storeys with tight keys, one plate of a trunk or a girder could be missing. Not looked at: other wind directions at five storeys, plates that buckle, the order of building, and whether a person can get such a plate out.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not
