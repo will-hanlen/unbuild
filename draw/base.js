@@ -13,7 +13,7 @@ export const ground = (y = 0) => { const m = new T.Mesh(new T.CircleGeometry(400
 // a person of 175 cm, for size
 export function person(x, z, y = 0) {
   const body = new T.Mesh(new T.CapsuleGeometry(4.6, 27, 3, 10), mat(0xf2d9c0)), head = new T.Mesh(new T.SphereGeometry(3, 10, 8), mat(0xf2d9c0));
-  body.scale.set(0.8, 1, 0.55); body.position.set(x, y + 18.4, z); head.position.set(x, y + 41.2, z); G.add(body, head);
+  body.scale.set(0.8, 1, 0.55); body.position.set(x, y + 18.4, z); head.position.set(x, y + 41.2, z); body.userData.piece = head.userData.piece = { name: 'a person', piece: `person ${x} ${z} ${y}` }; G.add(body, head);
 }
 // a straight piece between two points, w wide and d deep
 export function bar({ from, to, w, d, color }) {
