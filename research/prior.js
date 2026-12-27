@@ -249,9 +249,26 @@ function pagoda() {
   }
   person(0, 128); person(40, 122);
 }
+// nets knotted between trees: thick ropes from trunk to trunk, thin cord between them like the web of a spider
+function treenet() {
+  const TREES = [[-92, -50], [8, -88], [98, -28], [72, 72], [-52, 78]], N = 80, RINGS = 13, lines = [];
+  for (const [i, [x, z]] of TREES.entries()) { shape(new T.CylinderGeometry(4.6, 7.5, 190, 14), DARK, [x, 95, z]); for (let k = 0; k < 5; k++) { const a = i + k * 1.3, y = 142 + 9 * k; stick([x, y, z], [x + 30 * cos(a), y + 22, z + 30 * sin(a)], 2.4, 2.4, DARK); } }
+  // pick: the trees that hold the net, y: height of its rim at each of them, low: how far its middle hangs down, hole: the open part in the middle
+  const net = (pick, Y, low, hole) => {
+    const P = pick.map((k, i) => [TREES[k][0], Y[i], TREES[k][1]]), mid = P.reduce((s, p) => plus(s, p, 1 / P.length), [0, 0, 0]), at = t => { const u = ((t % 1) + 1) % 1 * P.length, i = Math.floor(u), f = u - i, a = P[i], b = P[(i + 1) % P.length], q = a.map((v, k) => v + (b[k] - v) * f), pull = 0.62 * f * (1 - f); return plus(q, plus(mid, q, -1), pull); };
+    const point = (t, r) => { const e = at(t); return [mid[0] + (e[0] - mid[0]) * r, e[1] * r + mid[1] * (1 - r) - low * (1 - r * r), mid[2] + (e[2] - mid[2]) * r]; }, M = P.length * 10;
+    for (let i = 0; i < M; i++) stick(point(i / M, 1), point((i + 1) / M, 1), 1.1, 1.1, RED); if (hole) for (let i = 0; i < 30; i++) stick(point(i / 30, hole), point((i + 1) / 30, hole), 0.9, 0.9, RED);
+    for (let i = 0; i < N; i++) for (let k = 0; k < RINGS; k++) { const r = hole + (1 - hole) * k / RINGS, s = hole + (1 - hole) * (k + 1) / RINGS; if (k || hole || i % 4 === 0) lines.push(...point(i / N, r), ...point(i / N, s)); if (r) lines.push(...point(i / N, r), ...point((i + 1) / N, r)); }
+    return point;
+  };
+  const deck = net([0, 1, 2, 3, 4], [58, 64, 58, 62, 56], 15, 0.13), high = net([1, 2, 3], [116, 108, 114], 13, 0);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(lines, 3)); G.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: CLOTH })));
+  for (const [t, r] of [[0.08, 0.5], [0.62, 0.55]]) { const [x, y, z] = deck(t, r); person(x, z, y); } { const [x, y, z] = high(0.4, 0.3); person(x, z, y); }
+}
 const view = (id, [x, y, z, a, b, c], build, slide) => ({ id, name: id, cam: [x - a, y - b, z - c], slide: slide && [slide], counts: {}, build() { moving = []; ground(0); build(); const all = moving; return e => all.forEach(([m, o, way]) => { m.position.copy(o); for (const [d, a, b] of way) m.position.addScaledVector(d, cut(e, a, b)); }); } });
 export const views = [
   view('boards', [150, 92, 190, 36, 42, 30], itakura, 'Lift the boards out'),
+  view('treenet', [290, 200, 215, 0, 84, 0], treenet),
   view('yurt', [150, 95, 135, 0, 34, 0], yurt, 'Open the roof'),
   view('plates', [150, 100, 260, 0, 50, 0], plates, 'Pull the plates apart'),
   view('weave', [120, 105, 260, 0, 34, 0], weave),
