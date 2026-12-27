@@ -49,9 +49,10 @@ export function shapeOf(g, k) {
     for (const { from, count, lo, hi } of g.userData.cells ?? []) { done.fill(1, from / 3, (from + count) / 3); const L = lo.map(f => f.map(i => id[i + from])), up = new Map(); lo.forEach((f, i) => f.forEach((v, j) => up.set(id[v + from], id[hi[i][j] + from]))); for (const f of merged(L, r => turnsOneWay(r.map(i => V[i])) && turnsOneWay(r.map(i => V[up.get(i)])))) cells.push(between(f.map(i => V[i]), f.map(i => V[up.get(i)]))); }
     if (g.type === 'TubeGeometry' || g.type === 'TorusGeometry') { const q = g.parameters, [rings, r, step, next] = g.type === 'TubeGeometry' ? [q.tubularSegments, q.radialSegments, q.radialSegments + 1, 1] : [q.tubularSegments, q.radialSegments, 1, q.tubularSegments + 1], P = i => [p[i * 3] * k, p[i * 3 + 1] * k, p[i * 3 + 2] * k]; done.fill(1); for (let i = 0; i < rings; i++) cells.push(between(...[i, i + 1].map(a => Array.from({ length: r }, (_, j) => P(a * step + j * next))))); }
     // the rest: parts that hang together
-    const top = V.map((_, i) => i), of = i => { while (top[i] !== i) i = top[i] = top[top[i]]; return i; }; for (let i = 0; i < n; i += 3) if (!done[i / 3]) { top[of(id[i])] = of(id[i + 1]); top[of(id[i + 1])] = of(id[i + 2]); }
-    const parts = new Map(); for (let i = 0; i < n; i += 3) if (!done[i / 3]) { const t = [id[i], id[i + 1], id[i + 2]]; if (new Set(t).size < 3) continue; const r = of(t[0]); (parts.get(r) ?? parts.set(r, []).get(r)).push(t); }
-    for (const F of parts.values()) solid(F.map(t => t), V, cells, g);
+    const top = V.map((_, i) => i), of = i => { while (top[i] !== i) i = top[i] = top[top[i]]; return i; }; 
+    for (const [from, count] of g.userData.solids ?? [[0, n]]) { top.forEach((_, i) => (top[i] = i)); const to = from + count; for (let i = from; i < to; i += 3) if (!done[i / 3]) { top[of(id[i])] = of(id[i + 1]); top[of(id[i + 1])] = of(id[i + 2]); }
+    const parts = new Map(); for (let i = from; i < to; i += 3) if (!done[i / 3]) { const t = [id[i], id[i + 1], id[i + 2]]; if (new Set(t).size < 3) continue; const r = of(t[0]); (parts.get(r) ?? parts.set(r, []).get(r)).push(t); }
+    for (const F of parts.values()) solid(F, V, cells, g); }
   }
   const wide = c => min(...c.N.map(([x, y, z, d]) => d - min(...c.P.map(q => q[0] * x + q[1] * y + q[2] * z)))), S = { cells, skin, thin: max(...cells.map(wide)), box: boxOf(cells.flatMap(c => c.P)) }; if (!by) MADE.set(g, (by = {})); return (by[k] = S);
 }

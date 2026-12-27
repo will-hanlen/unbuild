@@ -55,7 +55,8 @@ export function sheet(name, color, parts, thick, { go, when = [0, 1] } = {}) {
   const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.add(new T.LineSegments(edges(g, 50), line)); solid(name, m, mid, go, when);
 }
 export function band(name, points, r = 0.02, { go, when, closed = false, color = LOCK } = {}) { color = tint(name, color); note(name, color); solid(name, new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => V(...p).multiplyScalar(M)), closed, 'centripetal'), points.length * 4, r * M, 8, closed), mat(color)), V(), go, when); }
-export const people = (...P) => P.forEach(([x, z, y = 0]) => person(x * M, z * M, y * M));
+// [x, z, height, where the slider takes the floor they stand on]
+export const people = (...P) => P.forEach(([x, z, y = 0, go]) => { for (const m of person(x * M, z * M, y * M)) if (go) things.push({ m, at: m.position.clone().divideScalar(M), go: V(...go), when: [0, 1] }); });
 // a view for the stage. look: [from which side, how high], in degrees. draw: builds the sketch
 export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35, 18], near = 0.93, built } = {}) => {
   const view = { id, name, text, kind, near, built, slide: slide && [slide], counts: {},
