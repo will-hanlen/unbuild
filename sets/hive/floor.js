@@ -41,7 +41,7 @@ export function floor({ rooms = [0], nopost = [], above = [], P = 14, people = 3
     }
   }
   for (const [i, v] of [...f]) load(i, [-v[2] / 200, 0, 0]); // everything leans 1 in 200
-  const B = []; for (const { a, b } of sticks) B.push(a, b); for (const { ends } of springs) if (ends.length > 1) B.push(ends[0][0], ends[1][0]); const S = new System(X.length, B, wasm), ways6 = n => [0, 1, 2, 3, 4, 5].map(q => 6 * n + q);
+  const B = []; for (const { a, b } of sticks) B.push(a, b); for (const { ends } of springs) if (ends.length > 1) B.push(ends[0][0], ends[1][0]); const S = new System(X.length, B, wasm, X), ways6 = n => [0, 1, 2, 3, 4, 5].map(q => 6 * n + q);
   for (const s of sticks) { Object.assign(s, stick(X[s.a], X[s.b], s.kind)); S.add([...ways6(s.a), ...ways6(s.b)], s.world); } for (let c = 0; c < S.n; c++) S.K0[S.p[c]] += 1e-3;
   const m = springs.length, ptr = new Int32Array(m + 1); springs.forEach((s, r) => ptr[r + 1] = ptr[r] + 6 * s.ends.length); const idx = new Int32Array(ptr[m]), val = new Float64Array(ptr[m]), lim = new Float64Array(6 * m); springs.forEach((s, r) => { const one = l => (l ? [l[0], l[1] * 1e3, l[2] ?? 0] : [0, 0, 0]); lim.set([...one(s.up), ...one(s.down)], 6 * r); s.ends.forEach(([n, v], e) => v.forEach((x, q) => { idx[ptr[r] + 6 * e + q] = 6 * n + q; val[ptr[r] + 6 * e + q] = x; })); }); S.springs(ptr, idx, val, lim);
   const force = new Float64Array(S.n); for (const [i, v] of f) v.forEach((x, q) => force[6 * i + q] += x * 1e3); const { U, F, ok, steps, left } = S.rest(force, { tol: 0.1, most: 300 });

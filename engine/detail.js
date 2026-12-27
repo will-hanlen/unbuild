@@ -15,7 +15,7 @@ export class Detail {
     const rows = this.rows = []; for (const l of locks) this.lock(l);
     for (const { a, p, b, q, k, most } of belts) { const u = unit(sub(q, p)), at = (i, v) => this.of[i].reduce((m, n) => (len(sub(this.X[n], v)) < len(sub(this.X[m], v)) ? n : m)); rows.push({ ends: [[at(a, p), -1, [0, 0, 0]], [at(b, q), 1, [0, 0, 0]]], way: u, lim: [0, k * 1e3, most, 0, 0, 0], key: ['belt', a, b, 'x', 0, 0].join('|'), kind: 'belt', a, b, q: 'x' }); }
     const B = []; for (const { n } of parts) for (const a of n) for (const b of n) if (a < b) B.push(a, b); for (const { ends } of rows) for (const [a] of ends) for (const [b] of ends) if (a < b) B.push(a, b);
-    const S = this.sys = new System(this.X.length, B, wasm); for (const { n, K } of parts) S.add(n.flatMap(a => [0, 1, 2, 3, 4, 5].map(q => 6 * a + q)), K); for (let c = 0; c < S.n; c++) S.K0[S.p[c]] += 1e-4;
+    const S = this.sys = new System(this.X.length, B, wasm, this.X); for (const { n, K } of parts) S.add(n.flatMap(a => [0, 1, 2, 3, 4, 5].map(q => 6 * a + q)), K); for (let c = 0; c < S.n; c++) S.K0[S.p[c]] += 1e-4;
     const m = rows.length, ptr = new Int32Array(m + 1); rows.forEach((r, k) => ptr[k + 1] = ptr[k] + 6 * r.ends.length); const idx = new Int32Array(ptr[m]), val = new Float64Array(ptr[m]), lim = new Float64Array(6 * m);
     rows.forEach((r, k) => { lim.set(r.lim, 6 * k); let at = ptr[k]; for (const [n, w, arm] of r.ends) { const v = [...r.way, ...cross(arm, r.way)]; for (let q = 0; q < 6; q++) { idx[at] = 6 * n + q; val[at++] = w * v[q]; } } }); S.springs(ptr, idx, val, lim);
   }

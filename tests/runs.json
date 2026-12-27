@@ -5,7 +5,7 @@
   {
    "form": "sets/hive/room.json",
    "name": "One hive room, one wall open",
-   "mark": "a9903f6b5552",
+   "mark": "d98528d08f23",
    "worst": { "load": "presses 225", "rest": true, "share": 1.2688, "mm": 24.39 },
    "moves": 26.76,
    "runs": [
@@ -33,7 +33,7 @@
   {
    "form": "forms/box.json",
    "name": "A box of plates",
-   "mark": "e592916228ab",
+   "mark": "8b3667d75739",
    "worst": { "load": "snow 0", "rest": true, "share": 0.8334, "mm": 15.81 },
    "moves": 15.83,
    "runs": [
@@ -61,7 +61,7 @@
   {
    "form": "forms/shed.json",
    "name": "A shed of crossed sticks",
-   "mark": "e9f0af05497a",
+   "mark": "e75066764577",
    "worst": { "load": "presses 90", "rest": true, "share": 3.1854, "mm": 202.19 },
    "moves": 202.19,
    "runs": [
@@ -90,7 +90,7 @@
    "form": "sets/cuttlebone/form.js#room",
    "name": "Cuttlebone, one room, 4.2 m wide",
    "most": 20,
-   "mark": "54bd6625a9be",
+   "mark": "98516c756d61",
    "worst": { "load": "lifts 0", "rest": true, "share": 0.5632, "mm": 15.85 },
    "moves": 17.78,
    "runs": [
@@ -119,7 +119,7 @@
    "form": "sets/cuttlebone/form.js#apart",
    "name": "Cuttlebone, two rooms side by side, closed",
    "most": 20,
-   "mark": "43beb89bb919",
+   "mark": "c343ddabd579",
    "worst": { "load": "lifts 270", "rest": true, "share": 0.5991, "mm": 15.07 },
    "moves": 18.65,
    "runs": [
@@ -148,7 +148,7 @@
    "form": "sets/cuttlebone/form.js#three",
    "name": "Cuttlebone, three rooms open to each other",
    "most": 20,
-   "mark": "8f55ff297b5b",
+   "mark": "f43e5cd91f08",
    "worst": { "load": "lifts 0", "rest": true, "share": 0.6047, "mm": 16.53 },
    "moves": 19.75,
    "runs": [
@@ -177,7 +177,7 @@
    "form": "sets/cuttlebone/form.js#up",
    "name": "Cuttlebone, two storeys",
    "most": 40,
-   "mark": "9b18fc73efb7",
+   "mark": "a8b44f882322",
    "worst": { "load": "lifts 225", "rest": true, "share": 0.9538, "mm": 32.68 },
    "moves": 37.16,
    "runs": [
@@ -206,7 +206,7 @@
    "form": "sets/cuttlebone/form.js#big",
    "name": "Cuttlebone, one big room, 6.2 m wide",
    "most": 20,
-   "mark": "9fe762a87440",
+   "mark": "905317b99e65",
    "worst": { "load": "lifts 135", "rest": true, "share": 0.56, "mm": 16.1 },
    "moves": 20.91,
    "runs": [
@@ -235,7 +235,7 @@
    "form": "sets/cuttlebone/form.js#balcony",
    "name": "Cuttlebone, a high room with a balcony all round",
    "most": 40,
-   "mark": "97d471b7bd92",
+   "mark": "6f2561ebd35d",
    "worst": { "load": "lifts 0", "rest": true, "share": 1.0676, "mm": 26.65 },
    "moves": 30.17,
    "runs": [
@@ -264,7 +264,7 @@
    "form": "sets/cuttlebone/form.js#loose",
    "name": "Cuttlebone, one room with loose joints",
    "most": 20,
-   "mark": "ab2b0e0cd688",
+   "mark": "c6d87f69ed1b",
    "worst": { "load": "lifts 0", "rest": true, "share": 0.5978, "mm": 18.38 },
    "moves": 24.39,
    "runs": [
