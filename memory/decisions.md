@@ -138,7 +138,7 @@ Drawn only when it is on the screen, so the first page loads fast.
 status: replaced by N33
 day: 2026-12-27
 
-Name, what it could build, how it locks, the pieces, closed sections, and at the end only the drawings that have not been shown above.
+Name, examples, how it locks, the pieces, closed sections, and at the end only the drawings that have not been shown above.
 
 ## N24 No page that ranks the sets
 status: holds
