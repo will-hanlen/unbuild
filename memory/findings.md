@@ -276,6 +276,41 @@ One result changed sides: two storeys of Cuttlebone move 42 mm where 40 are allo
 
 In Coral and Barnacle, single thin plates twisted away under snow while the building stood. That came from the coarse net: in Coral's small room, calculated with a finer one, no plate did. Whether thin plates really bulge between their joints is not answered yet.
 
+## F39 In a whole wall, joints give way more than one joint alone
+status: holds
+how: calculated
+day: 2026-12-27
+see: tools/wall.mjs, sets/cuttlebone, sets/banyan
+
+In a [real wall of plywood boxes](https://engrxiv.org/preprint/view/2266), the joints acted 0.4 times as stiff as when tested alone. Ours are guesses.
+
+| One meter of seam that slides | Stiffness, kN/mm |
+|---|---|
+| Real wall, joints tested alone | 7.5 |
+| Real wall, as a whole | 3 |
+| Cuttlebone, between wall strips | 2.5 to 4 |
+| Cuttlebone, floors | 8 |
+| Banyan | **31** |
+
+So Cuttlebone's walls are already guessed as soft as the real one. Banyan's keys are guessed ten times stiffer.
+
+One bad storm each, with joints 0.4 times as stiff as we guessed:
+
+| Building | Movement now | With softer joints | Allowed | Strength used |
+|---|---|---|---|---|
+| Cuttlebone, one room | 18.6 mm | **20.5 mm** | 20 | 54 → 56% |
+| Cuttlebone, three rooms | 19.1 mm | **25.4 mm** | 20 | 64 → 71% |
+| Cuttlebone, two storeys | **42 mm** | **52 mm** | 40 | 76 → 77% |
+| Banyan, three storeys, worst storey | 16.5 mm | 19.9 mm | 20 | 87 → 90% |
+| Banyan, four storeys, worst storey | 19.6 mm | **26 mm** | 20 | 95 → **101%** |
+
+- Strength hardly changes. The buildings stand, but lean too far.
+- For Cuttlebone this is the pessimistic side, for Banyan still the hopeful one.
+- With seams as soft as in the real wall, 3 kN/mm, three storeys of Banyan lean 40 mm a storey.
+- So the open question is stiffness: a joint that is tight, and stays tight.
+
+Banyan on a coarser net, with double plates at the foot.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not

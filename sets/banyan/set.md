@@ -30,7 +30,7 @@ Three storeys, in first looks, if the tallest trunks have double plates in their
 
 We had written that single plates are enough for three storeys. That came from two faults of the simulator, now repaired ([[F37]]).
 
-The push of the leaning hill's own weight is not in this table. It adds about 2 points ([[F38]]).
+The push of the leaning hill's own weight is not in this table. It adds about 2 points ([[F38]]). Our keys are also guessed four times stiffer than joints tested for a real plywood wall, and ten times stiffer than they acted in it. As soft as that, three storeys lean 40 mm each, twice what is allowed ([[F39]]).
 
 ### What the hill taught us
 - Tight joints matter more than thick wood ([[F31]]).

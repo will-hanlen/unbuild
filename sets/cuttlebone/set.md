@@ -27,6 +27,7 @@ Partly. Quick looks, rougher than the tests of the hive.
 | One room, only upright seams loose | | {cuttlebone/ears mm} |
 
 - A second storey stands, but leans a little too far: {cuttlebone/up mm}, and 40 mm are allowed for two. Before we counted the push of the lean it was 38 mm ([[F38]]).
+- Its upright seams are guessed about as soft as in a real plywood wall. If all joints were 0.4 times as stiff as guessed, even one room would lean slightly too far: 20.5 mm ([[F39]]).
 - With wind from 36 directions the three rooms move too much in 16 of 109 kinds of weather.
 - The high room was over 100% while we guessed how much a foot holds sideways. Now we use the foot as drawn.
 - The usual play of a joint is a third of a millimeter.

@@ -1,6 +1,6 @@
 # Compared with real experiments
 
-Seven published experiments, the first six calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer. They have been compared with exact answers (`engine/textbook.js`) and with one experiment, the last one here, which they missed. See [[Q09]].
+Eight published experiments, the first six calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer. They have been compared with exact answers (`engine/textbook.js`) and with two experiments, the last two here: they missed the frame, and found the wall a fifth too weak and two to three times too stiff. See [[Q09]].
 
 ## T01 Seven dry stone walls, pushed sideways
 verdict: fair
@@ -57,3 +57,15 @@ read: [Wang and others, 2025](https://doi.org/10.1038/s40494-025-02030-0)
 | Why | we calculated one column between two flat faces. The real one carries layers of brackets, which give way too |
 
 Calculated with today's simulator (`tools/frame.mjs`). A weaker check: we knew the result before we calculated.
+
+## T08 Four walls of plywood boxes, with pegs and keys
+verdict: fair
+read: [Granello and others, 2022](https://engrxiv.org/preprint/view/2266)
+
+| Strength, nothing on top | ours breaks at 43 to 60 kN, the real one at 65 |
+| Strength, weight on top | ours at 57 to 73 kN, the real one held 82 without breaking |
+| Movement | the real walls were two to three times softer |
+| Way it fails | right: the pegs that hold the wall down |
+| Why | the joints were tested one by one. In a whole wall they acted only 0.4 times as stiff, the authors found |
+
+The closest experiment to our sets: 5.4 m long, 3.1 m high, wood held by wood. We calculated the two walls without windows, only with what was measured on single parts (`tools/wall.mjs`). A weaker check: we knew the result before we calculated.

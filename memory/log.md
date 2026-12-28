@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A real wall of plywood boxes, calculated. Strength a fifth too low, stiffness two to three times too high, because joints in a whole wall give way more than one alone. Banyan's keys are guessed ten times stiffer than that: with real ones it leans twice as far as allowed ([[F39]]).
 - step: Two storeys of Cuttlebone are no longer within the limit of movement: 42 mm, and 40 are allowed ([[F38]]).
 - mistake: For an hour we thought two storeys of Barnacle fall in four storms. The calculation threw a plate from side to side, further each time. With smaller steps it comes to rest.
 - mistake: The first recalculation with the push of the lean ran for two hours without a word. Thin plates of Coral twisted away on a coarse net, and the program followed them. Now it notices, names them and goes on, and every building is saved when it is done.

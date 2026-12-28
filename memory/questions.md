@@ -58,4 +58,4 @@ We have no fair way to measure it yet. One proposal is to ask of every set:
 status: open
 day: 2026-12-27
 
-Only the older program was compared with experiments.
+The older program was compared with six experiments, the newer one with two. It missed a frame. A wall came out a fifth too weak and two to three times too stiff ([[F39]]).
