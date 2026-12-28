@@ -160,9 +160,9 @@ status: open
 day: 2026-12-27
 answers: Q09
 
-Our older program was compared with six published experiments. The programs we use today were only compared with exact answers.
+Our older program was compared with six published experiments. The one we use today was compared with exact answers and two others.
 
-Next to them, the frame of [[F36]] and one experiment close to our sets: a wall of wooden plates on anchors, pushed sideways. Its joints are measured one by one, so nothing has to be guessed.
+The two others are the frame of [[F36]] and the wall of [[F39]].
 
 Enough when: all six are calculated again, and the page on how we test says how far off each one is.
 
@@ -191,18 +191,32 @@ A leaning building is pushed further by its own weight. We do not count that. En
 
 Enough when: the simulator counts it, and the hand sum for the wooden frame comes out right.
 
-## W23 Calculate a real wooden frame until it comes out right
+## W23 Calculate a real wooden wall until it comes out right
 status: open
 day: 2026-12-27
 answers: Q09
-see: [[F36]]
+see: [[F36]], [[F39]]
 
-Our first try missed: a quarter too strong, far too stiff. We left out the layers of brackets on the columns and the small gaps between them.
+The wooden frame does not tell how wide its gaps are, so it would be guessing. A wall of plywood boxes tells more: strength a fifth too low, stiffness two to three times too high.
 
-- add the brackets, pressed across the grain, and the gaps
-- if the paper does not give enough measures, take a simpler experiment: one wooden wall on anchors
+- the two walls with windows
+- why joints in a whole wall are softer: calculate one bow tie and one peg finely, with their gaps
 
 Enough when: strength is within 20% and movement within a factor of 1.5, without changing a number to make it fit.
+
+## W24 A joint that is tight and stays tight
+status: open
+day: 2026-12-27
+answers: Q03
+see: [[F39]]
+
+Banyan is strong enough, but leans too far when its keys give way as real joints do. Cuttlebone has nothing to spare. Wedges can pull a seam tight. Nobody has calculated how stiff such a seam is, new and after a dry winter.
+
+- one key or wedge, calculated finely: stiffness for each meter of seam
+- the same after the wood has shrunk
+- then the buildings again, with these numbers instead of guesses
+
+Enough when: Cuttlebone with one room and Banyan with three storeys stay within the limit with a calculated joint, not a guessed one.
 
 # Later
 
