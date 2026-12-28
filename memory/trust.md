@@ -1,6 +1,6 @@
 # Compared with real experiments
 
-Six published experiments, calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer. They have been compared with exact answers (`engine/textbook.js`), but not with any experiment yet, see [[Q09]].
+Seven published experiments, the first six calculated with our older program. The predictions were written down before the results were opened, except where it says otherwise. It treated pieces as stiff blocks and sticks with loose joints. The two programs here are newer. They have been compared with exact answers (`engine/textbook.js`) and with one experiment, the last one here, which they missed. See [[Q09]].
 
 ## T01 Seven dry stone walls, pushed sideways
 verdict: fair
@@ -47,3 +47,13 @@ read: [Sakata and others, 2012](https://www.iitk.ac.in/nicee/wcee/article/WCEE20
 | Way it fails | the wrong piece broke first |
 
 A weaker check: we knew how the real post failed before we calculated.
+
+## T07 A wooden frame without metal, pushed to and fro
+verdict: poor
+read: [Wang and others, 2025](https://doi.org/10.1038/s40494-025-02030-0)
+
+| Strength | about a quarter too high: ours falls between 4.5 and 5 kN, the real one carried about 3.7 |
+| Movement | far too stiff: at 2.5 kN the real frame moved about 30 mm, ours less than 1 mm |
+| Why | we calculated one column between two flat faces. The real one carries layers of brackets, which give way too |
+
+Calculated with today's simulator (`tools/frame.mjs`). A weaker check: we knew the result before we calculated.
