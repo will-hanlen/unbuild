@@ -2,14 +2,14 @@
 import { people, sheet, sketch, stick } from '../../draw/sketch.js';
 import { assemble, storeys } from '../../draw/assembly.js';
 import { build, forms, STOREY } from './form.js';
-const COLOR = { wall: ['Wall strip', 0xe0a04c], edge: ['Short strip', 0x5b8fa8], web: ['Short strip', 0x5b8fa8] }, TILE = 0xefe0c0, m = p => p.map(v => v / 1000);
+const COLOR = { wall: ['Wall strip', 0xe0a04c], brace: ['Wall strip', 0xe0a04c], edge: ['Short strip', 0x5b8fa8], web: ['Short strip', 0x5b8fa8] }, TILE = 0xefe0c0, m = p => p.map(v => v / 1000);
 // far: how high the slider lifts each storey, roof how far it lifts what lies over the walls, wide: how far walls go outward. show: which pieces
 function put(form, { far = 0, roof = 0, wide = 0, show = () => true } = {}) {
   const [cx, , cz] = form.inside, groups = new Map(); let tiles = 0;
   for (const [name, { at, kind }] of Object.entries(form.plates)) {
     const c = [0, 1, 2].map(k => at.reduce((s, p) => s + p[k], 0) / at.length), s = +name.slice(1).split('.')[0]; if (!show(c, kind, s)) continue;
-    const over = { wall: 0, ceiling: 1, edge: 2, web: 2, floor: 3, roof: 3 }[kind], go = [0, s * (far + 3 * roof) + over * roof, 0];
-    if (COLOR[kind]) { const [a, b, u] = at.map(m), d = Math.hypot(c[0] - cx, c[2] - cz) || 1, k = 0.045 / 0.64, x = (i, y) => [a[0] + (b[0] - a[0]) * i, y, a[2] + (b[2] - a[2]) * i], y = [a[1] + 0.03 * (kind !== 'wall' || s > 0), u[1] - 0.03], mid = [x(0.5, y[0]), x(0.5, y[1])]; if (kind === 'wall') { go[0] = (c[0] - cx) / d * wide; go[2] = (c[2] - cz) / d * wide; }
+    const over = { wall: 0, brace: 0, ceiling: 1, edge: 2, web: 2, floor: 3, roof: 3 }[kind], go = [0, s * (far + 3 * roof) + over * roof, 0];
+    if (COLOR[kind]) { const [a, b, u] = at.map(m), d = Math.hypot(c[0] - cx, c[2] - cz) || 1, k = 0.045 / 0.64, x = (i, y) => [a[0] + (b[0] - a[0]) * i, y, a[2] + (b[2] - a[2]) * i], y = [a[1] + 0.03 * (over !== 0 || s > 0), u[1] - 0.03], mid = [x(0.5, y[0]), x(0.5, y[1])]; if (over === 0) { go[0] = (c[0] - cx) / d * wide; go[2] = (c[2] - cz) / d * wide; }
       stick(...COLOR[kind], mid[0], mid[1], 0.05, 0.64 * (1 - 2 * k), { go, up: [b[0] - a[0], 0, b[2] - a[2]] }); continue; }
     tiles++; const g = groups.get(s + kind) ?? groups.set(s + kind, { go, parts: [] }).get(s + kind), q = at.map(p => [(c[0] + (p[0] - c[0]) * 0.975) / 1000, 0, (c[2] + (p[2] - c[2]) * 0.975) / 1000]), y = c[1] / 1000, on = (p, h) => [p[0], y + h, p[2]];
     g.parts.push(q.map(p => on(p, 0.03)), q.map(p => on(p, -0.03)), ...q.map((p, i) => [on(p, -0.03), on(q[(i + 1) % 5], -0.03), on(q[(i + 1) % 5], 0.03), on(p, 0.03)]));

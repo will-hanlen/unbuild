@@ -146,6 +146,32 @@ see: sets/cuttlebone
 | Without a floor between | about 20 cm |
 | With a balcony all round halfway up, in a wider room | about 3 cm |
 
+## F42 A wall strip bows where nothing stands across it
+status: holds
+how: calculated
+day: 2026-12-28
+see: sets/cuttlebone
+
+We thought two storeys of [cuttlebone](#set/cuttlebone) lean too far. Mostly it was single wall strips that bowed, 15 mm more than the others: where two strips stand in one line, or where a wall ends at a door. There one more wall strip now stands across, into the room. No new kind of piece.
+
+| Building, all storms and snows | Movement before | With strips across | Allowed | Strength used |
+|---|---|---|---|---|
+| One room | 18.6 mm | 9.6 mm | 20 | 38% |
+| Two storeys | **42.1 mm** | 27.8 mm | 40 | 80% |
+| Three rooms open to each other | 19.9 mm | 18.3 mm | 20 | 58% |
+
+With all joints only 0.4 times as stiff, as in a real wall ([[F39]]):
+
+| Building | Movement | Allowed |
+|---|---|---|
+| One room | 11.3 mm | 20 |
+| Two storeys | 32.6 mm | 40 |
+| Three rooms | **21.3 mm** | 20 |
+
+- One room needs 7 more strips, 68 kg. Each stands 64 cm into the room, so it could be the side of a shelf.
+- In the three rooms the roof sags. That needs something else.
+- Look first at what moves, then make it stiff.
+
 ## F06 Round shapes waste floor
 status: holds
 how: calculated
@@ -272,7 +298,7 @@ see: engine/look.js, engine/textbook.js
 
 Light buildings that lean little hardly feel it. Heavy ones on loose columns do.
 
-One result changed sides: two storeys of Cuttlebone move 42 mm where 40 are allowed, before 38. A finer net says the same.
+One result changed sides: two storeys of Cuttlebone move 42 mm where 40 are allowed, before 38. A finer net says the same. Strips across its walls have repaired that ([[F42]]).
 
 In Coral and Barnacle, single thin plates twisted away under snow while the building stood. That came from the coarse net: in Coral's small room, calculated with a finer one, no plate did. Whether thin plates really bulge between their joints is not answered yet.
 
@@ -383,7 +409,7 @@ see: sets/cuttlebone, sets/coral, sets/barnacle
 
 | Set, one room | Pieces that come out without moving others |
 |---|---|
-| Cuttlebone | 61 of 151 plates |
+| Cuttlebone | 68 of 158 plates |
 | Coral, barnacle | all, because pieces touch only with flat sides |
 
 The cuttlebone still stands when any one of its plates is missing. So every set has to answer two questions: does it stand without the piece, and can the piece get out?

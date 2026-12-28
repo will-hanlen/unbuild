@@ -6,7 +6,7 @@ import { isMainThread, parentPort, Worker, workerData } from 'node:worker_thread
 const [which = 'barnacle#room', how = 'row', every = 1] = process.argv.slice(2), [set, one] = which.split('#'), { forms } = await import(`../sets/${set}/form.js`);
 const form = forms[one](), P = Object.entries(form.plates), all = P.flatMap(([, v]) => v.at), hi = [0, 1, 2].map(k => Math.max(...all.map(p => p[k])));
 // the plates of one piece belong together
-const pieces = new Map(); for (const [i, v] of P) { const g = i.replace(/\.[xyz][01]$/, ''); const e = pieces.get(g) ?? { name: g, own: [], at: [], wall: v.kind === 'wall' }; e.own.push(i); e.at.push(...v.at); pieces.set(g, e); }
+const pieces = new Map(); for (const [i, v] of P) { const g = i.replace(/\.[xyz][01]$/, ''); const e = pieces.get(g) ?? { name: g, own: [], at: [], wall: ['wall', 'brace'].includes(v.kind) }; e.own.push(i); e.at.push(...v.at); pieces.set(g, e); }
 for (const e of pieces.values()) { e.mid = [0, 1, 2].map(k => (Math.min(...e.at.map(p => p[k])) + Math.max(...e.at.map(p => p[k]))) / 2); e.low = Math.min(...e.at.map(p => p[1])); }
 const from = ([x, , z]) => (x < 1 ? z : z < 1 ? x : z > hi[2] - 1 ? hi[2] + x : hi[0] + z), rim = ([x, , z]) => Math.min(x, z, hi[0] - x, hi[2] - z);
 const order = [...pieces.values()].sort((a, b) => a.low - b.low || (a.wall ? from(a.mid) - from(b.mid) : (how === 'ring' ? Math.round(rim(a.mid) / 200) - Math.round(rim(b.mid) / 200) : 0) || a.mid[0] - b.mid[0] || a.mid[2] - b.mid[2]));

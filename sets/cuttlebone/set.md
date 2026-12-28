@@ -20,15 +20,15 @@ Partly. Quick looks, rougher than the tests of the hive.
 |---|---|---|
 | One room | {cuttlebone/room share} | {cuttlebone/room mm} |
 | Three rooms open to each other, wind from 8 directions | | {cuttlebone/three mm} |
-| The same, wind from 36 directions | | **up to 22.6 mm** |
 | Room 6.2 m wide | | **{cuttlebone/big mm}** |
 | High room with a balcony | {cuttlebone/balcony share}, at the feet | |
 | One room, every joint 1 mm loose | | **{cuttlebone/loose mm}** |
 | One room, only upright seams loose | | {cuttlebone/ears mm} |
 
-- A second storey stands, but leans a little too far: {cuttlebone/up mm}, and 40 mm are allowed for two. Before we counted the push of the lean it was 38 mm ([[F38]]).
-- Its upright seams are guessed about as soft as in a real plywood wall. If all joints were 0.4 times as stiff as guessed, even one room would lean slightly too far: 20.5 mm ([[F39]]).
-- With wind from 36 directions the three rooms move too much in 16 of 109 kinds of weather.
+- Two storeys move {cuttlebone/up mm}, and 40 mm are allowed.
+- Where a wall runs straight on or ends at a door, one more wall strip stands across it ([[F42]]). Without them single strips bowed too far.
+- If all joints were 0.4 times as stiff as guessed, as in a real plywood wall, one room and two storeys still pass. Three rooms move 21.3 mm.
+- Wind from 36 directions was tried before the strips across: then the three rooms moved too much in 16 of 109 kinds of weather.
 - The high room was over 100% while we guessed how much a foot holds sideways. Now we use the foot as drawn.
 - The usual play of a joint is a third of a millimeter.
 
@@ -36,7 +36,7 @@ Partly. Quick looks, rougher than the tests of the hive.
 Most of the force goes through the upright seams between tall wall strips, and through the feet. A small room can do without every second key and peg. Wide rooms need them all.
 
 ### One plate missing
-Each of the 151 plates of one room taken out in turn, in weaker weather. The room always stood.
+Tried before the strips across. Each of the 151 plates of one room taken out in turn, in weaker weather. The room always stood.
 
 | Strength used | 52% at most |
 | Movement | 13 mm at most |
@@ -45,7 +45,7 @@ Each of the 151 plates of one room taken out in turn, in weaker weather. The roo
 Both worked at every step on a calm day, without a prop. The new floor sinks 17 mm while it hangs out over the new room.
 
 ### Taking plates out
-61 of the 151 plates come out without moving others.
+68 of the 158 plates come out without moving others.
 
 | Wall strips, roof tiles, ceiling tiles in the middle | come out alone |
 | Ceiling tile on a wall | after the wall strips under it, up to four |
@@ -55,6 +55,8 @@ Both worked at every step on a calm day, without a prop. The new floor sinks 17 
 - Keys and pegs that pull tight, and can be driven in again when the wood has dried. Perhaps tongues with slanted sides
 - Fewer small parts: about 1,570 keys, pegs and ears for one room, 2,160 before we left some out
 - Tiles and short strips that can leave alone
+- The strips across take room. Shelves, cupboards and beds should use them as their sides
+- The roof of wide rooms sags
 - The corner where up to four wall strips meet on one pin
 - Feet: a first proposal. The screws are not checked in different kinds of ground
 - Floors 80 cm deep: quiet, with room for pipes, but a lot of wood
