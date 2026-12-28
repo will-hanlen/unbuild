@@ -585,10 +585,11 @@ Read more: [the pavilion in 2019](https://www.icd.uni-stuttgart.de/projects/buga
 also: L02
 drawing: pods
 picture: site/prior-art/pods.webp 1000 × 750
-shows: A single white room capsule with one large round window, standing at street level next to a drinks machine
-by: urbzoo
-license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
-from: https://commons.wikimedia.org/wiki/File:Nakagin-capsule-tower7_%283767709800%29.jpg
+shows: A tower of stacked grey room capsules, each with one large round window, under a blue sky
+by: Artyom Svetlov
+license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+from: https://commons.wikimedia.org/wiki/File:Tokyo_Nakagin_Capsule_Tower_2019-04_0812.JPG
+cropped: yes
 
 140 small homes, each a capsule held by four bolts, were to be replaced every 25 years. In 50 years this never happened, and the tower was taken down in 2022.
 

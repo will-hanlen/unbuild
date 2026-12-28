@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Prior art shows the Nakagin Capsule Tower itself, not one capsule on the street.
 - step: A reader could not tell what kind of simulation this is. [How we test](#simulator) now says it, in plain words and for engineers.
 - step: The simulator solved six problems with exact answers. Four are within 5%.
 - mistake: Plates on their edge come out 17 to 18% too stiff, and the quick look forgets 70% of the weight of skin and insulation. Both were there from the start.
