@@ -27,6 +27,11 @@ A new program adds one piece after the other and checks after each that everythi
 
 Enough when: one room of each set we work on has an order in which it stands after every step, and we can say where a prop is needed.
 
+Later, when a design works in theory. Two hints from a reader:
+
+- Props and wedges that stay only for a while are allowed. A building need not carry itself at every step.
+- Look for steps that only balance: four table legs set up on their own, then the top lowered onto them. An exact calculation says they stand, the smallest push says no. So push every half-built state a little from all sides.
+
 ## W03 Learn from people who solved parts of this
 status: open
 day: 2026-12-27
@@ -216,7 +221,23 @@ Banyan is strong enough, but leans too far when its keys give way as real joints
 - the same after the wood has shrunk
 - then the buildings again, with these numbers instead of guesses
 
+Done for Banyan: its key is calculated, and three storeys stay within the limit ([[F40]], [[F41]]). Open for Cuttlebone, whose joints are tongues and flat keys.
+
 Enough when: Cuttlebone with one room and Banyan with three storeys stay within the limit with a calculated joint, not a guessed one.
+
+## W25 A band that survives the loss of one side
+status: open
+day: 2026-12-28
+answers: Q03
+see: [[F41]]
+
+The bands of the [banyan](#set/banyan) are hollow beams with two sides. When a plate of one side is gone, the rest is loaded to three times what it can carry.
+
+- a third side in the middle, or seams that do not lie above each other
+- two keys at each end of a side, without cutting the plate through
+- then draw it, with slots, and check every key again
+
+Enough when: three storeys stand in every storm and snow, and in three of them, without the safety factor, with any one plate gone.
 
 # Later
 

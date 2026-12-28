@@ -2,6 +2,11 @@
 
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
+## 2026-12-28
+- step: One key calculated finely, with friction. The same program comes close to two joints that others measured ([[F40]]).
+- mistake: [Banyan](#set/banyan) as drawn cannot be built. Many keys have no way in, and the double plates at its foot do not fit inside a trunk.
+- step: A changed Banyan, with calculated keys and only as many as fit: three storeys stay within the limits in six storms and snows. If one side of a band goes, it fails ([[F41]]).
+
 ## 2026-12-27
 - step: A real wall of plywood boxes, calculated. Strength a fifth too low, stiffness two to three times too high, because joints in a whole wall give way more than one alone. Banyan's keys are guessed ten times stiffer than that: with real ones it leans twice as far as allowed ([[F39]]).
 - step: Two storeys of Cuttlebone are no longer within the limit of movement: 42 mm, and 40 are allowed ([[F38]]).
