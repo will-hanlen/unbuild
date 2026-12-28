@@ -19,12 +19,10 @@ async function overview() {
   const S = await sets(), gone = (await memory('dropped')).entries;
   const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); const up = wide === 'part' && v.frame === 'end'; return figure(at, v, { bare: !up, plays: up ? 'e' : 't', title: `Set: <a href="#set/${id}">${S.find(s => s.id === id).name}</a>`, text: '' }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at, 'part')}</section>`;
   const musts = (await memory('constraints')).entries.filter(holds), parts = (await text('memory/overview.md')).trim().split(/^## /m).slice(1).map(t => t.replace('{drawn}', S.length + gone.length).replace('{dropped}', gone.length));
-  const [best, ...rest] = parts, [h1, ...l1] = best.trim().split(/\n{2,}/), at1 = l1.pop().match(/^drawing: (\S+)$/)[1], [id1, v1] = at1.split('/'), hill = (await drawings(id1)).all.get(v1);
   return `<h1>Unbuild</h1><p class="lead">Research on radically modular buildings</p>
   <p class="lead">Designing a “lego” for off-grid mega-structures</p>
-  <section class="best">${figure(at1, hill, { wide: true, title: `Set: <a href="#set/${id1}">${S.find(s => s.id === id1).name}</a>`, text: '' })}<h2>${h1}</h2>${html(l1.join('\n\n'))}</section>
-  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title.replace(/(\d) /g, '$1&nbsp;')}</li>`).join('')}</ul></section>`).join('')}</div>`, 'hive/hill')}
-  ${(await Promise.all(rest.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
+  ${await part('The constraints', `<div class="musts">${[...new Set(musts.map(e => e.part))].map(part => `<section><h3>${part}</h3><ul>${musts.filter(e => e.part === part).map(e => `<li>${e.title.replace(/(\d) /g, '$1&nbsp;')}</li>`).join('')}</ul></section>`).join('')}</div>`, 'banyan/village')}
+  ${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/), at = l.pop().match(/^drawing: (\S+)$/)?.[1]; if (!at) throw new Error(`${h}: no drawing at its end`); return part(h, html(l.join('\n\n')), at); }))).join('')}
   <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a small drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move

@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: No trees on buildings: they make the pieces under them hard to change.
+- step: The overview has its old order again. The village stands beside the constraints, in place of the hive.
 - dead end: Thin bands on leaning plates for [Banyan](#set/banyan), for now. More headroom, but bay, court and bridge fail in storms ([[F46]]).
 - step: The overview opens with the best building so far and what could live on it: water, food, waste, power and wood in circles. Drawn, not calculated.
 - step: Four storeys of [Banyan](#set/banyan) stand, 84 rooms. Walls at the back of some niches carry the storm ([[F44]]).

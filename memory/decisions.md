@@ -209,3 +209,9 @@ status: holds
 day: 2026-12-28
 
 It looks best and carries the largest buildings. Cuttlebone rests and stays on the site. New ideas are tried on a banyan first.
+
+## N35 No trees on buildings
+status: holds
+day: 2026-12-28
+
+A tree with its roots cannot be moved, so the pieces under it are too hard to change. Trees stand on the ground. On terraces only plants in beds and crates.

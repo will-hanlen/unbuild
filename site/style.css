@@ -96,7 +96,6 @@ button[aria-pressed=true] { background: var(--ink); color: #fff }
 /* keeps the place free until the test is there */
 #test:empty { margin-top: 20px; min-height: max(511px, (min(1240px, 100vw - 308px) - 344px) * .8 + 53px) }
 .beside { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 0 44px; align-items: start; margin-bottom: 56px } .beside h2 { margin-top: 0 } .beside figure { margin: 6px 0 0 } .beside li { margin: 6px 0 } .lead + .beside { margin-top: 48px }
-.best { margin: 32px 0 64px } .best h2 { margin-top: 28px } .best ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 36px; padding: 0; list-style: none } .best li { margin: 0 }
 .pair.small { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px } .pair.small figcaption b { font-size: 16px }
 @media (max-width: 1080px) { .beside { grid-template-columns: 1fr; gap: 20px } .beside figure { max-width: 480px } } @media (max-width: 1080px) { .pair.small { grid-template-columns: 1fr 1fr; gap: 24px 14px } }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 14px }
