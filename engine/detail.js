@@ -2,14 +2,14 @@
 // sheets: [{ piece, at: 4 corners, or 3, n: way it faces, skin: mm on each side, half: mm from the middle to the skins, bend: [along, across] part of the full stiffness, along: way the webs run, grid: [pieces of the first side, of the second], joined: shares its first side with the sheet before it }]
 // locks: [{ kind, name, a, b, at, axes: [out, up, across], points: [[x, y, z]], lim: { '+x': [play, kN a mm, kN], ... } for the whole lock, how }]. b null: the ground. A way that is missing is free
 // belts: [{ a, p, b, q, k, most }]: rods that only pull
-// SAME STEPS as sim/explore/jigsaw_check/bendy2.py of the old project, which tests/python.json holds it to. Not counted: plates that buckle, holes, friction, creep
+// SAME STEPS as sim/explore/jigsaw_check/bendy2.py of the old project, which tests/python-hive.json holds it to, with old: the stiffer triangles of that program. Not counted: plates that buckle, holes, friction, creep
 import { System } from './rest.js';
 import { dot, sub, plus, mul, cross, len, unit, triangle, turned } from './wood.js';
 export const PLY = { E: 8500, G: 620, NU: 0.1 }; // N/mm2, as WOOD in look.js
 const { E, G, NU } = PLY, { abs, hypot, max, min, sqrt } = Math, AXES = ['x', 'y', 'z'];
 export class Detail {
-  constructor({ sheets, locks, belts = [] }, wasm) {
-    this.X = []; this.of = {}; this.sheets = sheets; this.missed = 0; const parts = this.parts = []; let row;
+  constructor({ sheets, locks, belts = [] }, wasm, old) {
+    this.X = []; this.old = old; this.of = {}; this.sheets = sheets; this.missed = 0; const parts = this.parts = []; let row;
     for (const s of sheets) { const r = this.net(s, s.joined ? row : null); row = r.row; }
     for (const i in this.of) this.of[i] = [...new Set(this.of[i])];
     const rows = this.rows = []; for (const l of locks) this.lock(l);
@@ -28,7 +28,7 @@ export class Detail {
     const [e1, e2] = s.bend, m = sqrt(e1 * e2), w = 1 - NU * NU, f = 2 * s.skin * s.half ** 2 / w, t = 2 * s.skin, D0 = [[e1 * E * f, m * NU * E * f, 0], [m * NU * E * f, e2 * E * f, 0], [0, 0, m * G * w * f]], C0 = [[E / w * t, NU * E / w * t, 0], [NU * E / w * t, E / w * t, 0], [0, 0, G * t]], al = unit(s.along); s.area = new Map();
     for (let t of T) {
       if (dot(cross(sub(X[t[1]], X[t[0]]), sub(X[t[2]], X[t[0]])), s.n) < 0) t = [...t].reverse(); const x = unit(sub(X[t[1]], X[t[0]])), y = cross(s.n, x), c = dot(x, al), d = dot(y, al), h = hypot(c, d), A = c / h, B = d / h, Z = [[A * A, B * B, A * B], [B * B, A * A, -A * B], [-2 * A * B, 2 * A * B, A * A - B * B]], to = M => [0, 1, 2].map(r => [0, 1, 2].map(s => { let v = 0; for (let p = 0; p < 3; p++) for (let u = 0; u < 3; u++) v += Z[p][r] * M[p][u] * Z[u][s]; return v; }));
-      const e = triangle(t.map(n => { const v = sub(X[n], X[t[0]]); return [dot(v, x), dot(v, y)]; }), to(C0), to(D0)); this.parts.push({ n: t, K: turned(e.K, 18, [x, y, s.n]) }); for (const n of t) s.area.set(n, (s.area.get(n) ?? 0) + e.A / 3);
+      const e = triangle(t.map(n => { const v = sub(X[n], X[t[0]]); return [dot(v, x), dot(v, y)]; }), to(C0), to(D0), this.old); this.parts.push({ n: t, K: turned(e.K, 18, [x, y, s.n]) }); for (const n of t) s.area.set(n, (s.area.get(n) ?? 0) + e.A / 3);
     }
     s.whole = [...s.area.values()].reduce((p, q) => p + q); (this.of[s.piece] ??= []).push(...N.flat()); return { row: N.map(r => r[0]) };
   }

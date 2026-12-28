@@ -220,6 +220,22 @@ see: engine/textbook.js
 
 Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass.
 
+## F36 Wooden joints loosen with use, and a calculation without gaps is too stiff
+status: holds
+how: read
+day: 2026-12-27
+see: [Wang and others, 2025](https://doi.org/10.1038/s40494-025-02030-0)
+
+A wooden frame without metal, 2.75 m high, was pushed to and fro in a laboratory, and calculated with a professional program.
+
+| | Compared with the real frame |
+|---|---|
+| Strength in the calculation | 4 to 5% off |
+| Stiffness in the calculation, first small push | 24 to 59% too high. It had no gaps between the pieces |
+| The real frame in the second round of pushing | about a third softer than in the first, read from the curves |
+
+So we are right to calculate with play, and we should also test how much a used building loosens.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not

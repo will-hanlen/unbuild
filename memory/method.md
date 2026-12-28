@@ -5,7 +5,7 @@ It is a finite element calculation: every plate and stick is cut into small part
 ## The building
 | | In plain words | For engineers |
 |---|---|---|
-| Plates | Each plate is a net of flat triangles, about 200 mm wide. They stretch and bend | Shells: constant strain triangle in the plane, discrete Kirchhoff triangle (DKT) for bending. No shear through the thickness |
+| Plates | Each plate is a net of flat triangles, about 200 mm wide. They stretch and bend | Shells: in the plane a triangle with drilling freedoms ([Felippa's OPT](https://doi.org/10.1016/S0045-7825(03)00253-6)), for bending the discrete Kirchhoff triangle (DKT). No shear through the thickness |
 | Sticks | Each stick is a row of straight parts. They stretch, bend and twist | Euler–Bernoulli beams, 12 degrees of freedom |
 | Seams between plates | About every 200 mm, at both faces, a spring in each direction. It does nothing until the play is used up, then it pushes back | Gap springs, linear after contact, different in pull and push. Strength is checked afterwards: root of the sum of squares over pull, slide and out. No yielding |
 | Joints between sticks | A spring in each direction, with play. The sticks can turn against each other, unless the building says otherwise | Pinned, with slip |
@@ -32,7 +32,7 @@ It is a finite element calculation: every plate and stick is cut into small part
 | | In plain words | For engineers |
 |---|---|---|
 | Weight | Every piece pulls down with its own weight | × 1.35, or × 0.9 in a storm that lifts |
-| Skin and insulation | A weight on each square meter of outer wall and roof. **Known fault: the quick look only uses 0.105 kN/m², it should be 0.35.** The finer calculation of the hive is right | With the full weight, strength used changes by up to 16 points, up or down |
+| Skin and insulation | A weight on each square meter of outer wall and roof | 0.35 kN/m² × 1.35, or × 0.9 in a storm that lifts |
 | People and furniture | On floors, except in a storm that lifts | 2 kN/m² × 1.5, in a storm × 0.7 |
 | Snow all over | Presses straight down on the roof, less where it is steep | 1.2 kN/m² of ground plan × 1.5. From 30° to 60° it falls to nothing |
 | Snow on one half | The same snow on one side of the middle, half of it on the other side | Load × 1 and × 0.5, split through the middle of the building |
