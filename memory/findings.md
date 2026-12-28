@@ -311,6 +311,55 @@ One bad storm each, with joints 0.4 times as stiff as we guessed:
 
 Banyan on a coarser net, with double plates at the foot.
 
+## F40 A wedge that only touches is stiff when pulled and soft when it slides
+status: holds
+how: calculated
+day: 2026-12-28
+see: tools/joint.mjs, sets/banyan
+
+One bow tie between two plates, calculated finely, with friction and soft surfaces. First two joints that others measured:
+
+| Joint | Real, kN/mm | Ours, kN/mm |
+|---|---|---|
+| Bow tie of a [real plywood wall](https://engrxiv.org/preprint/view/2266), sizes read from a photo | 2.7 to 3.2 | 1.8 to 4.6 |
+| [X-fix](https://cdn.shopify.com/s/files/1/0770/3373/4490/files/ETA-18-0254_ElectCopy_en.pdf), a sold wedge much like ours, its neck guessed | rated 20 | 14 to 30 |
+
+Then the key of the [banyan](#set/banyan). We had guessed 5 for both ways:
+
+| Key | Pulled, kN/mm | Slides, kN/mm |
+|---|---|---|
+| Clamped with 2 kN | 45 | 23 to 28 |
+| Only touching | 19 to 25 | 3 to 4 |
+| 0.05 mm loose at each side | | moves 0.25 mm before it carries |
+
+- When it slides, the key turns in its slot.
+- The slanted sides make every gap about five times larger.
+- Clamping can fade with the years, so we count on touching, not on clamping.
+- In the direction in which the key is driven, only friction holds.
+
+## F41 The keys of the banyan are stiff enough, but too few fit at the ends of its bands
+status: holds
+how: calculated
+day: 2026-12-28
+see: tools/joint.mjs, sets/banyan
+
+We checked where a hand and a mallet reach, and where two slots would meet. The banyan as drawn cannot be built:
+
+- Many keys at the band ends have no way in. A band side there gets one key or two, not the seven that we calculated with.
+- The double plates at the foot do not fit inside a trunk.
+
+A changed banyan, only calculated, not drawn. Sides of the bands run through the corners of the trunks, two keys hold each side at its end, lids and bottoms only touch the trunk. Skins of 9 mm at the foot in place of double plates. Keys that only touch, and only as many as fit:
+
+| Three storeys, 35 rooms | Lean of a storey, limit 20 mm | Strength used |
+|---|---|---|
+| Six storms and snows | 14.2 mm | 96% |
+| One key at each end, not two, coarser net | 15.2 mm | **108%** |
+| 0.1 mm of play, coarser net | 18.3 mm | 98% |
+| A plate of a trunk gone, full storm, coarser net | 15.2 mm | **109%** |
+| A side plate of a band gone, full storm, coarser net | 19.8 mm | **339%** |
+
+So the joint is good enough. What is missing is a band that survives the loss of one side.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not

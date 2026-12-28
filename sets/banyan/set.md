@@ -1,6 +1,6 @@
 ---
 name: Banyan
-state: passes some tests
+state: fails some tests
 shape: Plate
 holds by: key
 top: hill, room, leave
@@ -16,21 +16,16 @@ Hollow trunks, joined by deep hollow bands. One plate and one key, for very larg
 | Pipes | inside trunks and bands |
 
 ## Does it work?
-Three storeys, in first looks, if the tallest trunks have double plates in their lowest storey. Joints are guesses, and only a few storms and snows were tried. The lean of the worst storey counts, not the average.
+Not as drawn. The drawing here has keys that nobody can drive in, and double plates that do not fit inside a trunk. A changed banyan does better, but is only calculated ([[F41]]):
 
-| Stepped hill, gardens on all terraces, keys 0.1 mm loose | Lean of a storey, limit 20 mm | Strength used |
+| Three storeys, 35 rooms, gardens on all terraces | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| Three storeys, 35 rooms, all plates single | 13.7 mm | **111%** |
-| Double plates in the lowest storey of the tallest trunks | 13.7 mm | 93% |
-| The same, a plate of a middle trunk gone | 11.3 mm, not all storms | 93% |
-| The same, a side plate of a band gone | 11.4 mm, not all storms | **104%** |
-| The same, 0.3 mm loose | **21.5 mm** | 63%, not all storms |
-| Four storeys, 84 rooms, all plates single, coarser net | 19.6 mm | **129%** |
-| Four, double plates in the two lowest storeys, coarser net | 19.4 mm | 93% |
+| Six storms and snows | 14.2 mm | 96% |
+| A side plate of a band gone | 19.8 mm | **339%** |
 
-We had written that single plates are enough for three storeys. That came from two faults of the simulator, now repaired ([[F37]]).
-
-The push of the leaning hill's own weight is not in this table. It adds about 2 points ([[F38]]). Our keys are also guessed four times stiffer than joints tested for a real plywood wall, and ten times stiffer than they acted in it. As soft as that, three storeys lean 40 mm each, twice what is allowed ([[F39]]).
+- **Changed:** the sides of the bands run through the corners of the trunks. Lids and bottoms only touch the trunks. Skins of 9 mm at the foot
+- **Counted:** only as many keys as fit, and only touching, not clamped ([[F40]])
+- **Next:** a band that survives the loss of one side ([[W25]])
 
 ### What the hill taught us
 - Tight joints matter more than thick wood ([[F31]]).
@@ -40,15 +35,18 @@ The push of the leaning hill's own weight is not in this table. It adds about 2 
 
 ### The key
 | It holds, pulled | about 8.5 kN |
+| Gives way, when it only touches | 1 mm for 19 kN pulled, for 3 kN sliding |
 | Driven in with | about 3 kN, a mallet or a lever |
 | Driven out with | 1.2 to 2 kN, from the other side |
 | Wood | plywood. Solid oak would shrink and come loose ([[F33]]) |
 
-By hand sums, `sets/banyan/key.js`.
+By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 
 ## Open questions
 - A band that still holds when one of its sides is missing
-- Corners where a wall, a band and a floor meet: keys must take turns. Is enough wood left?
+- At a corner of a trunk three seams share one short edge with three places for keys
+- Along the key only friction holds. Something small must lock it
+- A key with less slant turns less and has less play, but pulls more softly
 - More wood around the slots makes the plate heavier. It must stay under 10 kg
 - Driving a key out from inside a trunk or a band
 - A band is walked under at 2.16 m on the ground, but at 2.08 m further up
