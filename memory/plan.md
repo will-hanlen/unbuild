@@ -221,7 +221,7 @@ Banyan is strong enough, but leans too far when its keys give way as real joints
 - the same after the wood has shrunk
 - then the buildings again, with these numbers instead of guesses
 
-Done for Banyan: its key is calculated, and three storeys stay within the limit ([[F40]], [[F41]]). Open for Cuttlebone, whose joints are tongues and flat keys.
+Done for Banyan: its key is calculated, and three storeys stay within the limit ([[F40]], [[F41]]). Cuttlebone, one room, also stays within the limit with joints 0.4 times as stiff as guessed ([[F42]]), but its own joints, tongues and flat keys, are not calculated yet.
 
 Enough when: Cuttlebone with one room and Banyan with three storeys stay within the limit with a calculated joint, not a guessed one.
 
