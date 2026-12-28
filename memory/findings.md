@@ -157,7 +157,7 @@ We thought two storeys of [cuttlebone](#set/cuttlebone) lean too far. Mostly it 
 | Building, all storms and snows | Movement before | With strips across | Allowed | Strength used |
 |---|---|---|---|---|
 | One room | 18.6 mm | 9.6 mm | 20 | 38% |
-| Two storeys | **42.1 mm** | 27.8 mm | 40 | 80% |
+| Two storeys | **42.1 mm** | 30.3 mm | 40 | 87% |
 | Three rooms open to each other | 19.9 mm | 18.3 mm | 20 | 58% |
 
 With all joints only 0.4 times as stiff, as in a real wall ([[F39]]):
@@ -228,7 +228,7 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 
 ## F45 Two searches far away: weight and storm should not share one joint
 status: holds
-how: calculated roughly
+how: calculated
 day: 2026-12-28
 see: jumps
 
