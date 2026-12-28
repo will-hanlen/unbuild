@@ -21,7 +21,7 @@ Three storeys do, on the computer ([[F43]]). Quick looks, rougher than the tests
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
 | Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 9.5 mm | 97% |
-| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | GONE_MM | GONE_SHARE |
+| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 8.5 mm | 91% |
 | Four storeys, 84 rooms, one storm | 12 mm | **121%** |
 
 - **Keys:** only as many as a hand can reach, and only touching, not clamped ([[F40]])

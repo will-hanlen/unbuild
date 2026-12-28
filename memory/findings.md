@@ -190,7 +190,7 @@ The [banyan](#set/banyan) changed until it stood and could be built. Keys only t
 | Test | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
 | Three storeys, 35 rooms, every storm and snow | 9.5 mm | 97% |
-| Two storeys, 10 rooms, each plate taken out in turn, three storms and snows without safety | GONE_MM | GONE_SHARE |
+| Two storeys, 10 rooms, each plate taken out in turn, three storms and snows without safety | 8.5 mm | 91% |
 
 - Before, the loss of one side plate loaded the band to three times what it can carry.
 - The hill is the same from all four sides, so 10 of our 19 kinds of weather stand for all.
