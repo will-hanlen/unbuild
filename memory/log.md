@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: A tenth wall on the [moodboard](#moodboard), Vision of a living world, with twenty pictures.
 - step: Prior art shows the Nakagin Capsule Tower itself, not one capsule on the street.
 - step: A reader could not tell what kind of simulation this is. [How we test](#simulator) now says it, in plain words and for engineers.
 - step: The simulator solved six problems with exact answers. Four are within 5%.
