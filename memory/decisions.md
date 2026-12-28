@@ -203,3 +203,9 @@ day: 2026-12-27
 3. "Does it work?": one table, the worst result for each question, failures bold
 4. Folded: the details, open questions, the idea
 5. Drawings not shown above
+
+## N34 Banyan is the main set
+status: holds
+day: 2026-12-28
+
+It looks best and carries the largest buildings. Cuttlebone rests and stays on the site. New ideas are tried on a banyan first.
