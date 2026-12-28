@@ -554,7 +554,7 @@
    "form": "sets/barnacle/form.js#loose",
    "name": "Barnacle, one room with loose joints",
    "most": 20,
-   "mark": "20bd1a6a3fef",
+   "mark": "2e7307780e43",
    "worst": { "load": "snow 0", "rest": true, "share": 1.6587, "mm": 58.83, "bulge": 20 },
    "moves": 58.83,
    "runs": [

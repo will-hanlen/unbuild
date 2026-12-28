@@ -26,7 +26,7 @@ Up to four storeys, on the computer ([[F43]], [[F44]]). Quick looks, rougher tha
 | Four storeys, 84 rooms, every storm and snow | 7.9 mm | 98% |
 | Two hills and a bridge, 29 rooms | 14 mm | 96% |
 | Around a court, 17 rooms | 18 mm | 89% |
-| A bay open to the sun, 37 rooms | BAY_MM | BAY_SHARE |
+| A bay open to the sun, 37 rooms | 14 mm | 100% |
 
 - **Keys:** only as many as a hand can reach, and only touching, not clamped ([[F40]])
 - **Walls:** four storeys, the court and the bay need walls in some niches. They take the storm away from the trunks

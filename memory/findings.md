@@ -221,7 +221,7 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 |---|---|---|
 | Two hills and a bridge, 29 rooms | stands, 96% | |
 | Around a court, 17 rooms | **105%** | stands, 89% |
-| A bay open to the sun, 37 rooms | not tried | BAY_NOW |
+| A bay open to the sun, 37 rooms | not tried | stands, 100% |
 
 - We looked for a simple rule: how many trunks for how much wind. It fits closed hills, but not a court. So every shape needs its own test.
 - Not tested: one wall or plate gone at four storeys.
