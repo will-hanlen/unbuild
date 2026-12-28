@@ -11,6 +11,20 @@ day: 2026-12-27
 
 Wood shrinks and swells, so no joint stays tight. With a gap of one millimeter at each bolt, the roof of our first frame moved 13 to 18 mm. Many wooden joints we tried lost about three quarters of their grip.
 
+## F33 A key should be a wedge, and made of plywood
+status: holds
+how: calculated
+day: 2026-12-27
+
+A key shaped like a bow tie, 1 mm thinner on every 12 mm of its depth, draws two plates together when it is driven in. By hand sums, friction keeps it there, and it can be driven out from the other side.
+
+| Key of | Play in a dry winter |
+|---|---|
+| Solid oak | 0.9 mm |
+| Birch plywood | 0.06 mm |
+
+What a hill with such keys can do stands in [[F34]]. How stiff the key is, and how much it rubs, are guesses.
+
 ## F23 Each set has its own joint that must stay tight
 status: holds
 how: calculated
@@ -143,6 +157,84 @@ day: 2026-12-27
 | Square | 14 m² |
 
 Domes side by side also leave gaps.
+
+## F31 A big building is short of tight joints, not of wood
+status: holds
+how: calculated
+day: 2026-12-27
+
+A stepped hill on hollow trunks, 1.3 m wide and 4.8 m apart, made of one light plate. Storm from the side, joints counted once. 20 mm a storey are allowed.
+
+| Hill of three storeys, trunks with an opening | Movement a storey |
+|---|---|
+| Perfect joints | 3.4 mm |
+| Tight wooden keys | 12.1 mm |
+| 0.3 mm loose | 17.1 mm |
+| 1 mm loose | 27.5 mm, too much |
+
+Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itself tight. These are quick looks with guessed joints, so nothing is proved yet. The plates of this first hill did not quite fit together ([[F32]]). The better one shows the same.
+
+## F32 Trunks should be closed, and walls should rest on walls
+status: holds
+how: calculated
+day: 2026-12-27
+
+When posts lay between the plates of a wall, the wood was crushed across its grain, and four storeys failed at 115% of the strength. With the posts inside the corners a wall rests on the wall below, and that weakness was gone.
+
+Our first numbers for this were too good: the model still left 16 cm for the posts between the plates. The numbers in [[F34]] come from plates that touch.
+
+## F34 The floor bands between the trunks should be as deep as a plate is long
+status: holds
+how: calculated
+day: 2026-12-27
+
+Trunks 1.1 m wide, 3.4 m from one to the next, storeys of 3.36 m, gardens on every terrace. Hollow bands join the trunks. Rooms lie between the bands and are 3.2 m high. One walks through under a band at 2.16 m. Keys as in [[F33]], 0.1 mm loose.
+
+Two storeys of rooms, 16 rooms below and 4 above, in the worst of two storms and one snow:
+
+| Bands | Most movement | Strength used |
+|---|---|---|
+| 56 cm deep | 59 mm | 144%, fails |
+| 112 cm deep | 35 mm | 76% |
+
+Larger hills with deep bands stand on the page of the [banyan](#set/banyan): three storeys stand, four need stronger trunks at their foot. We had written that four and five storeys stand. When we drew the hill we saw that its top storey was a single trunk without a room, so it had been one storey too many.
+
+A few storms and snows, not all. Plates that buckle and the order of building were not looked at.
+
+## F35 A finer net changes the strength used, but hardly the movement
+status: holds
+how: calculated
+day: 2026-12-27
+see: engine/textbook.js
+
+| Building, one storm or snow | Triangles | Movement | Strength used |
+|---|---|---|---|
+| Cuttlebone, one room | 200 mm | 17.7 mm | 49% |
+| | 67 mm | 17.8 mm | 47% |
+| Cuttlebone, two storeys | 200 mm | 28.4 mm | 90% |
+| | 67 mm | 28.2 mm | **105%** |
+| A box of plates | 200 mm | 15.8 mm | 83% |
+| | 67 mm | 16.4 mm | **105%** |
+| Small banyan, two storeys | 400 mm | 11.5 mm | 59% |
+| | 190 mm | 9.8 mm | 45% |
+
+Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass.
+
+## F36 Wooden joints loosen with use, and a calculation without gaps is too stiff
+status: holds
+how: read
+day: 2026-12-27
+see: [Wang and others, 2025](https://doi.org/10.1038/s40494-025-02030-0)
+
+A wooden frame without metal, 2.75 m high, was pushed to and fro in a laboratory, and calculated with a professional program.
+
+| | Compared with the real frame |
+|---|---|
+| Strength in the calculation | 4 to 5% off |
+| Stiffness in the calculation, first small push | 24 to 59% too high. It had no gaps between the pieces |
+| The real frame in the second round of pushing | about a third softer than in the first, read from the curves |
+
+So we are right to calculate with play, and we should also test how much a used building loosens.
 
 # Building and changing
 

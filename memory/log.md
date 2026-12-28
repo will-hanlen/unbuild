@@ -3,6 +3,23 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Prior art shows the Nakagin Capsule Tower itself, not one capsule on the street.
+- step: A reader could not tell what kind of simulation this is. [How we test](#simulator) now says it, in plain words and for engineers.
+- step: The simulator solved six problems with exact answers. Four are within 5%.
+- mistake: Plates on their edge come out 17 to 18% too stiff, and the quick look forgets 70% of the weight of skin and insulation. Both were there from the start.
+- step: A new set, [Banyan](#set/banyan): hollow trunks and deep bands, one plate and one key, for very large hills. Three storeys stand in first looks.
+- mistake: The top storey of our hills was a lone trunk without a room. So four storeys were really three. Only the drawing showed it.
+- step: Pages with drawings load faster: files are fetched together, not one after another, and finding the place of the camera takes far fewer steps. A drawing is a little coarser while it moves and sharp when it rests. Lowering only the resolution did not make loading faster.
+- step: Floor bands as deep as a plate is long save the big hill. Four storeys stand in first looks, with plates that fit.
+- mistake: Five storeys do not stand. When we came to draw the hill, its plates did not fit together: the model had left room for posts where walls should touch. With plates that fit, five storeys use 108% of the plywood. The findings are corrected.
+- step: A key that is also a wedge keeps a hill of five storeys tight enough, but only just. Solid oak would shrink too much for it, plywood does not.
+- step: With the faster simulator we asked a new set, one plate for very large hills, one question after another. Four and five storeys stand in first looks if the joints are tight: [findings](#findings).
+- mistake: The first good results of that hill were flattered. Where four plates meet, six joints had been counted. Counted once, and with every plate pressed as well as pulled, the drawing had to change.
+- step: The simulator has a fast way beside the old one. A storm on a hill of 1566 plates takes about 6 seconds, not 54, by the same strict rule. In 12 comparisons the two were at most 0.0011 of the strength apart. Hills with loose joints now come to rest.
+- step: A plan for a faster and simpler simulator. In a trial, one factorization instead of 95 brought one storm on a hill from 54 to 2.4 seconds, stopped a little earlier than we allow for a pass.
+- step: A shorter [vision](#vision/draft) stands beside the long one, to be read and compared.
+- step: FarmBot, a robot that gardens, is in [Prior art](#prior-art).
+- step: Dynamicland is in [Prior art](#prior-art), and a building that can be read as a program is on the [roadmap](#roadmap).
 - step: The [vision](#vision) explains the connection to name and form in Buddhism, and in what sense a building with its people is a living thing.
 - step: The [vision](#vision) now says that this is a philosophical project: the first choices, forms and names, decide what can grow from them.
 - step: [Prior art](#prior-art) has spider webs and tree nets, two ways to hang a large light surface between a few strong points.

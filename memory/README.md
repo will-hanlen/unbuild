@@ -13,6 +13,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `decisions.md` | choices already made, N.. Do not reopen without a new reason | no |
 | `findings.md` | what we learned, F.. | Findings |
 | `plan.md` | what we try next and when it is done, W.. | Roadmap |
+| `simulator-plan.md` | how the simulator gets faster and simpler, in ten steps | no |
 | `try.md` | ideas from reading, with sources and what to change in which file. The best ones go into `plan.md` | no |
 | `questions.md` | what we do not know, Q.. | Roadmap |
 | `log.md` | steps, dead ends, mistakes, by day | Log |
@@ -20,6 +21,7 @@ Everything the project knows, in plain text. The site shows most of these files,
 | `prior-art.md` | animals, buildings, people and toys that shaped our pieces, and mistakes of others that we do not copy, A.., L.. and P-.. | Prior art |
 | `moodboard.md` | the pictures of the moodboard, in the order in which they hang: where each comes from, that it is free to use, and what it shows, for people who cannot see it. The files are in `site/moodboard/` | Moodboard |
 | `numbers.md` | every number the simulator uses, and where it comes from, E.. | How we test |
+| `method.md` | what kind of calculation the simulator does, in plain words and for engineers. Change it together with `engine/look.js` | How we test |
 | `trust.md` | experiments by others that we calculated, T.. | How we test |
 
 ## An entry

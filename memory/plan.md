@@ -160,9 +160,36 @@ status: open
 day: 2026-12-27
 answers: Q09
 
-Our older program was compared with six published experiments. The programs we use today were not.
+Our older program was compared with six published experiments. The programs we use today were only compared with exact answers.
+
+Next to them, the frame of [[F36]] and one experiment close to our sets: a wall of wooden plates on anchors, pushed sideways. Its joints are measured one by one, so nothing has to be guessed.
 
 Enough when: all six are calculated again, and the page on how we test says how far off each one is.
+
+## W21 Repair two faults of the simulator
+status: answered by F37
+day: 2026-12-27
+
+- plates on their edge come out 17 to 18% too stiff ([[F35]]): a better triangle, or a finer net
+- the quick look forgets 70% of the weight of skin and insulation
+
+Both change every result, so they are repaired together and everything is calculated again.
+
+Enough when: all problems in `engine/textbook.js` are within 5%, and no published result is older than the repair.
+
+## W22 Count the push of weight on a building that leans
+status: open
+day: 2026-12-27
+see: [[F36]]
+
+A leaning building is pushed further by its own weight. We do not count that. Engineers call it P-Δ.
+
+| | Rough sums by hand |
+|---|---|
+| The wooden frame of [[F36]], heavy, on loose columns | a quarter of its strength is lost |
+| Our buildings | probably much less, because they are light and lean little |
+
+Enough when: the simulator counts it, and the hand sum for the wooden frame comes out right.
 
 # Later
 
@@ -192,3 +219,33 @@ answers: Q08
 A set can be strong and dull, or clever and impossible to take apart. We want to ask every set the same few questions and show the answers side by side.
 
 Enough when: one table shows every set we have calculated, and the best set is not only a matter of taste.
+
+## W19 A building that can be read as a program
+status: open
+day: 2026-12-27
+
+In [Dynamicland](#prior-art) a room is the computer, and its programs are things that people move by hand. Our buildings are made of few kinds of pieces on one grid, so their form is already close to a text.
+
+To try:
+
+- a mark on every piece that says what it is, readable by eye and by camera
+- a building that shows its own weak or loose pieces with light
+- a change tried out by laying small cards on a table, before anybody lifts a plate
+
+Enough when: a small model of one room is read by a camera, and the simulator says whether it would stand.
+
+## W20 A hill on hollow trunks
+status: open
+day: 2026-12-27
+
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight ([[F31]], [[F34]]).
+
+To try:
+
+- a band that holds with one side missing
+- see whether a person can reach every key ([[F33]])
+- all directions of the wind, and joints of real stiffness, low and high
+- the order of building, and which plates come out alone
+- a hill with rooms, gardens, and pipes inside the trunks
+
+Enough when: four storeys pass every test with 0.3 mm of play, and a person can take out any plate.

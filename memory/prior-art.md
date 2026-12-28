@@ -336,6 +336,20 @@ Comes apart again? The homes inside can. In Osaka this was tried about every fiv
 
 Read more: [the Dutch block](https://habraken.com/html/molenvliet.htm), [NEXT21](https://data.shinkenchiku.online/en/projects/articles/SK_2025_08_163-2), [Lunetten, a thesis](https://repository.tudelft.nl/record/uuid:d81308c4-a23d-4a50-b42d-a676a1c06cf0)
 
+## P-dynamicland Dynamicland
+drawing: dynamicland
+no picture: We found no photograph of Dynamicland that is free to use
+
+A computer that is a room. Bret Victor and others began it in Oakland. Programs are paper cards and other things on tables and walls. Cameras see them, and projectors answer with light. People change the system by hand, together, and nothing is hidden behind a screen. Even the system itself is made of cards that hang in the room.
+
+We took: The building can store its own program, and be read as one. Our pieces lie on one grid and carry names, so a building could one day tell what it is made of and what it needs. We want to join the two: [roadmap](#roadmap).
+
+We do not copy: Their room needs cameras, projectors and electricity. A building of ours must stand and be understood without any of them.
+
+Comes apart again? The cards do. Moving them is how one writes a program.
+
+Read more: [Dynamicland](https://dynamicland.org/), [how it works, in their own words](https://dynamicland.org/2024/FAQ/)
+
 ## A11 Earthships
 picture: site/prior-art/earthship.webp 1000 × 750
 shows: A low house in the desert with a glass front, a green tower with round holes and old tires stacked beside it
@@ -351,6 +365,21 @@ We took: Rain, plants and sun can be part of how a house works: [gardening layer
 We do not copy: One tire packed with earth can weigh 140 kg. Our limit for a piece is 10 kg.
 
 Read more: [Earthships](https://en.wikipedia.org/wiki/Earthship), [how warm they stay](https://digital.library.adelaide.edu.au/dspace/handle/2440/91872)
+
+## A23 FarmBot
+picture: site/prior-art/farmbot.webp 900 × 600
+shows: A FarmBot indoors. A yellow tool hangs from a black beam on rails, above a box of young green plants
+by: FarmBot
+license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+from: https://commons.wikimedia.org/wiki/File:FarmBot_Genesis_indoors.jpg
+
+A robot that gardens. It rolls on rails along a bed of soil, and an arm above the bed sows, waters and weeds, one plant at a time. Many kinds of plants can grow side by side. Rory Aronson began it in 2011. The plans are open, and it is made to be built with common tools.
+
+We took: Growing food can be part of the building. A terrace with straight edges on a fixed grid could carry such rails.
+
+We do not copy: It needs motors, electronics and power. Our gardens must also work by hand. It also leaves the harvest to people.
+
+Read more: [FarmBot](https://farm.bot/), [its history and parts](https://en.wikipedia.org/wiki/FarmBot)
 
 # Toys, boats, nets and scaffolding
 
@@ -556,10 +585,11 @@ Read more: [the pavilion in 2019](https://www.icd.uni-stuttgart.de/projects/buga
 also: L02
 drawing: pods
 picture: site/prior-art/pods.webp 1000 × 750
-shows: A single white room capsule with one large round window, standing at street level next to a drinks machine
-by: urbzoo
-license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
-from: https://commons.wikimedia.org/wiki/File:Nakagin-capsule-tower7_%283767709800%29.jpg
+shows: A tower of stacked grey room capsules, each with one large round window, under a blue sky
+by: Artyom Svetlov
+license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+from: https://commons.wikimedia.org/wiki/File:Tokyo_Nakagin_Capsule_Tower_2019-04_0812.JPG
+cropped: yes
 
 140 small homes, each a capsule held by four bolts, were to be replaced every 25 years. In 50 years this never happened, and the tower was taken down in 2022.
 
