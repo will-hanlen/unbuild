@@ -3,7 +3,7 @@
 // The cell of one key repeats along the seam. Each body is reduced exactly to its touching nodes; then contact with gap, soft surface and friction is solved on those.
 // o: { half, neck, head, pitch, far: length of plate modelled, h: size of the net, key: {Ex,Eu,G,t}, plate: x => {Ex,Eu,G,t}, kn: stiffness of the touching surfaces N/mm3, mu, gap: at the slanted sides, edge: gap between the plates, hole: [x,u] half sizes of a hole in the middle of the key }
 const NU = 0.05;
-function quad(p, m) { // four corners, plane stress, with two hidden bending shapes
+export function quad(p, m) { // four corners, plane stress, with two hidden bending shapes
   const C = [[m.Ex, NU * Math.sqrt(m.Ex * m.Eu), 0], [NU * Math.sqrt(m.Ex * m.Eu), m.Eu, 0], [0, 0, m.G]].map((r, i) => r.map(v => v * m.t / (i < 2 ? 1 - NU * NU : 1))), K = Array.from({ length: 12 }, () => new Float64Array(12)), g = 1 / Math.sqrt(3), sx = [-1, 1, 1, -1], sy = [-1, -1, 1, 1];
   const jac = (a, b) => { const J = [0, 0, 0, 0]; for (let i = 0; i < 4; i++) { const da = sx[i] * (1 + b * sy[i]) / 4, db = sy[i] * (1 + a * sx[i]) / 4; J[0] += da * p[i][0]; J[1] += da * p[i][1]; J[2] += db * p[i][0]; J[3] += db * p[i][1]; } return J; }, J0 = jac(0, 0), d0 = J0[0] * J0[3] - J0[1] * J0[2];
   for (const a of [-g, g]) for (const b of [-g, g]) { const J = jac(a, b), d = J[0] * J[3] - J[1] * J[2]; if (d <= 0) throw new Error('bad element'); const B = [0, 1, 2].map(() => new Float64Array(12)), put = (k, x, y) => { B[0][2 * k] = x; B[1][2 * k + 1] = y; B[2][2 * k] = y; B[2][2 * k + 1] = x; };

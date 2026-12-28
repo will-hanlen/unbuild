@@ -1,6 +1,7 @@
+// DUMP=forces.json node tools/hill.mjs dump; node tools/slotted.mjs forces.json
 // One plate with all its slots, 1 cm net, in its plane, under the forces the hill puts on it. Against the same plate without slots
-import { readFileSync } from 'node:fs'; import { quad } from './tools/joint.mjs'; const SKIN = 12;
-const h = 10, OUT = {};
+import { readFileSync } from 'node:fs'; import { quad } from './joint.mjs'; const SKIN = 12;
+const h = 10;
 const slotAt = (x, y, A, B) => { const near = (u, L, n) => { const p = 160, k = Math.round(u / p + (n % 2 ? 0 : 0.5)) - (n % 2 ? 0 : 0.5); return Math.abs(k) <= (n - 1) / 2 + 0.01 ? Math.abs(u - k * p) : 1e9; }, n = L => Math.round(L / 160 - 0.01); for (const [u, L, d] of [[x, 2 * A, B - Math.abs(y)], [y, 2 * B, A - Math.abs(x)]]) if (d < 40 && near(u, L, n(L)) < 30 + d / 2) return true; return false; };
 function calc(d, slots) { const A = Math.max(...d.box.map(p => Math.abs(p[0]))), B = Math.max(...d.box.map(p => Math.abs(p[1]))), nx = Math.round(2 * A / h), ny = Math.round(2 * B / h), long = nx >= ny, a = long ? nx : ny, b = long ? ny : nx, id0 = (i, j) => (long ? i * (ny + 1) + j : j * (nx + 1) + i), t = 2 * d.skin;
   const cells = [], used = new Set(); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = -A + (i + 0.5) * h, y = -B + (j + 0.5) * h; if (slots && slotAt(x, y, A, B)) continue; cells.push([i, j, x, y]); for (const [p, q] of [[0, 0], [1, 0], [1, 1], [0, 1]]) used.add(id0(i + p, j + q)); }

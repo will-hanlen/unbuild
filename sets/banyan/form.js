@@ -21,12 +21,13 @@ export function seam(plates, i, j, u) {
 }
 export const block = (nx, nz, n) => Array.from({ length: nx }, () => Array(nz).fill(n));
 // a hill: `edge` storeys at the rim, `step` more with every trunk further in, at most `top`
-export const hill = (nx, nz, top, edge = 1, step = 1) => Array.from({ length: nx }, (_, i) => Array.from({ length: nz }, (_, j) => Math.min(top, edge + step * Math.min(i, j, nx - 1 - i, nz - 1 - j))));
-// other shapes, drawn and calculated: how many storeys each trunk has, seen from above
+export function hill(nx, nz, top, edge = 1, step = 1) { return Array.from({ length: nx }, (_, i) => Array.from({ length: nz }, (_, j) => Math.min(top, edge + step * Math.min(i, j, nx - 1 - i, nz - 1 - j)))); }
+// high: how many storeys each trunk has, seen from above. walls: backs of niches that hold the building against wind, see below
 export const SHAPES = {
-  bay: [[1, 1, 0, 0, 0, 0, 0], [2, 2, 1, 0, 0, 1, 1], [3, 3, 2, 1, 1, 2, 2], [3, 3, 3, 2, 2, 3, 2], [2, 3, 3, 3, 3, 3, 2], [1, 2, 2, 3, 3, 2, 1]],
-  court: [[1, 2, 3, 2, 2, 1], [2, 3, 3, 3, 2, 1], [2, 3, 0, 0, 2, 1], [1, 2, 0, 0, 1, 1], [1, 2, 2, 1, 1, 0], [1, 1, 1, 1, 0, 0]],
-  bridge: [[1, 2, 2, 1, 0, 0, 0, 0], [2, 3, 3, 1, 0, 0, 1, 1], [2, 3, 2, 2, 2, 2, 2, 1], [1, 2, 2, 2, 2, 3, 3, 2], [0, 1, 1, 0, 0, 2, 3, 2], [0, 0, 0, 0, 0, 1, 2, 1]],
+  bridge: { high: [[1, 2, 2, 1, 0, 0, 0, 0], [2, 3, 3, 1, 0, 0, 1, 1], [2, 3, 2, 2, 2, 2, 2, 1], [1, 2, 2, 2, 2, 3, 3, 2], [0, 1, 1, 0, 0, 2, 3, 2], [0, 0, 0, 0, 0, 1, 2, 1]] },
+  bay: { high: [[1, 1, 0, 0, 0, 0, 1], [2, 2, 1, 0, 0, 1, 1], [2, 2, 2, 1, 1, 2, 2], [2, 2, 2, 2, 2, 2, 2], [2, 2, 3, 3, 2, 2, 2], [1, 2, 3, 3, 2, 2, 1]], walls: [['x4.2', -1], ['x4.3', 1], ['z5.2', 1], ['z3.3', -1], ['x2.0', -1], ['x2.5', 1]] },
+  court: { high: [[1, 2, 3, 2, 2, 1], [2, 3, 3, 3, 2, 1], [2, 3, 0, 0, 2, 1], [1, 2, 0, 0, 1, 1], [1, 2, 2, 1, 1, 0], [1, 1, 1, 1, 0, 0]], walls: [['x0.2', 1], ['x1.3', 1], ['x3.4', 1], ['z1.0', -1], ['z1.3', -1], ['z4.1', 1]] },
+  four: { high: hill(8, 8, 4), walls: [['x2.3', -1], ['x4.3', -1], ['x2.4', 1], ['x4.4', 1], ['z3.2', -1], ['z3.4', -1], ['z4.2', 1], ['z4.4', 1]] },
 };
 // high: how many storeys each trunk has. soil: kg/m² on every terrace, floor: kg/m² of all that is plugged in. foot: skin of the plates of a trunk with three storeys on it, mm, others have skin. key: as KEY
 export function build(name, high, { soil = 350, floor = 60, skin = 7.5, foot = 8, key = KEY, walls = [] } = {}) {
