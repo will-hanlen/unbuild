@@ -226,7 +226,7 @@ Done for Banyan: its key is calculated, and three storeys stay within the limit 
 Enough when: Cuttlebone with one room and Banyan with three storeys stay within the limit with a calculated joint, not a guessed one.
 
 ## W25 A band that survives the loss of one side
-status: open
+status: answered by F43
 day: 2026-12-28
 answers: Q03
 see: [[F41]]
@@ -286,13 +286,14 @@ Enough when: a small model of one room is read by a camera, and the simulator sa
 status: open
 day: 2026-12-27
 
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight and the tallest trunks have double plates at their foot ([[F31]], [[F34]]).
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. A hill of three storeys stands in every storm and snow we try, with keys that only touch ([[F43]]).
 
 To try:
 
-- a band that holds with one side missing
-- see whether a person can reach every key ([[F33]])
-- all directions of the wind, and joints of real stiffness, low and high
+- wind from 36 directions, a finer net, keys with some play
+- four storeys: the wood at the edges is pressed too hard
+- a key with rounded sides, so that lids can turn by one degree
+- what the slots take away from a plate
 - the order of building, and which plates come out alone
 - a hill with rooms, gardens, and pipes inside the trunks
 

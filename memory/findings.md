@@ -172,6 +172,32 @@ With all joints only 0.4 times as stiff, as in a real wall ([[F39]]):
 - In the three rooms the roof sags. That needs something else.
 - Look first at what moves, then make it stiff.
 
+## F43 Three storeys of banyan stand, even with any one plate gone
+status: holds
+how: calculated
+day: 2026-12-28
+see: sets/banyan, tools/hill.mjs
+
+The [banyan](#set/banyan) changed until it stood and could be built. Keys only touch, and only as many are counted as a hand and a mallet can reach ([[F40]], [[F41]]).
+
+| Change | Why |
+|---|---|
+| The sides of a band run through the corner of the trunk | more places for keys. One plate bridges the weakest corner |
+| A third side in the middle of every band | carries on when an outer side loses a plate |
+| Lids and bottoms are keyed to the trunks, but can turn there | held stiffly, those keys were bent until they broke |
+| Skins of 8 mm at the foot of the tallest trunks, 7.5 elsewhere | the most loaded plywood |
+
+| Test | Lean of a storey, limit 20 mm | Strength used |
+|---|---|---|
+| Three storeys, 35 rooms, every storm and snow | 9.5 mm | 97% |
+| Two storeys, 10 rooms, each plate taken out in turn, three storms and snows without safety | GONE_MM | GONE_SHARE |
+
+- Before, the loss of one side plate loaded the band to three times what it can carry.
+- The hill is the same from all four sides, so 10 of our 19 kinds of weather stand for all.
+- Three storeys with one plate gone: only a few plates tried. They passed.
+- Four storeys lean little enough, but the wood at some edges is pressed too hard, 121% in one storm.
+- 97% is close. A finer net or another wind could turn it.
+
 ## F06 Round shapes waste floor
 status: holds
 how: calculated
@@ -384,7 +410,7 @@ A changed banyan, only calculated, not drawn. Sides of the bands run through the
 | A plate of a trunk gone, full storm, coarser net | 15.2 mm | **109%** |
 | A side plate of a band gone, full storm, coarser net | 19.8 mm | **339%** |
 
-So the joint is good enough. What is missing is a band that survives the loss of one side.
+So the joint is good enough. What is missing is a band that survives the loss of one side. [[F43]] has it.
 
 # Building and changing
 

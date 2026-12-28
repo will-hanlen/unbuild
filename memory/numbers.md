@@ -45,7 +45,7 @@ how: judgment
 name: WEATHER
 value: {"Q": 0.7, "OWN": 0.35, "SNOW": 1.2}
 
-| Q | a strong storm at 3 m above open land |
+| Q | a strong storm up to 3 m above open land. Higher up it grows with height to the power 0.3: 1.5 times at 12 m |
 | SNOW | snow on the roof, from 1.5 kN/m² on the ground |
 | OWN | insulation and skin on the frame |
 | Unit | kN/m² |

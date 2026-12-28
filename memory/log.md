@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: Three storeys of [Banyan](#set/banyan) stand again, now in a form that can be built, and with any one plate gone on a smaller hill ([[F43]]).
+- dead end: Ribs across the bands of Banyan help, but lids that can turn at the trunk help more and need no piece.
+- step: The storm grows with height in all our tests: 1.5 times at 12 m.
 - step: Two storeys of [Cuttlebone](#set/cuttlebone) pass again, with room to spare. Its walls did not lean too far, single strips bowed. Strips across them stop that ([[F42]]).
 - step: One key calculated finely, with friction. The same program comes close to two joints that others measured ([[F40]]).
 - mistake: [Banyan](#set/banyan) as drawn cannot be built. Many keys have no way in, and the double plates at its foot do not fit inside a trunk.

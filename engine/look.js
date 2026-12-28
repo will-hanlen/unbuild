@@ -4,6 +4,7 @@
 //   kinds  { kind: { skin: mm of plywood on each side, deep: mm over all, web: share of the stiffness across, along: direction of the webs } or { size: [wide, high] }, kg, floor: true for people on it and no wind }
 //   lock: what one meter of seam does, joint: what one stick joint does, foot: what a meter of foot or one stick foot does. Defaults below, each can be changed in part
 //   locks  { 'kind|kind', in the order of the alphabet: what differs in seams between these two }
+//   seam(a, b, way of the line): what differs in this one seam, for example by the number of its keys
 //   apart(a, b): [the ways from plate a to plate b in which nothing holds them when they are pulled straight apart], as with plain pins
 // It finds by itself where edges touch, where sticks meet, and what stands on the ground (y < 1).
 // COUNTED: bending of plates and sticks; joints with play that only then push back; storms from eight sides that press and that lift, snow all over and on one half, with safety on them; a lean of 1 in 200; sticks that buckle.
@@ -93,7 +94,7 @@ export class Look {
     for (const [i, m] of Object.entries(this.kg)) for (const a of this.of[i] ?? []) f[6 * a + 1] -= own * m * 9.81 / this.of[i].length;
     for (const { n, a, nr, g, floor, bare } of this.areas) { let F = [0, 0, 0]; const steep = abs(nr[1]) < 0.5;
       if (floor) F[1] -= (kind === 'lifts' ? 0 : 1.5 * 2 * (storm ? 0.7 : 1)) * a;
-      else if (!bare) { F[1] -= own * OWN * (this.old ? 0.3 : 1) * a; const v = hypot(nr[0], nr[2]) > 0.01 ? nr : sub(g, this.mid), az = hypot(v[0], v[2]) ? atan2(-v[2], v[0]) : 0, rel = cos(az - w), q = 1.5 * 1.11 * Q * a * max(1, g[1] / 3000) ** 0.3; // wind grows with height: 1.5 times at 12 m
+      else if (!bare) { F[1] -= own * OWN * (this.old ? 0.3 : 1) * a; const v = hypot(nr[0], nr[2]) > 0.01 ? nr : sub(g, this.mid), az = hypot(v[0], v[2]) ? atan2(-v[2], v[0]) : 0, rel = cos(az - w), q = 1.5 * 1.11 * Q * a * (this.old ? 1 : max(1, g[1] / 3000) ** 0.3); // wind grows with height: 1.5 times at 12 m
         // skin and insulation hang on it
         if (storm && steep) F = plus(F, nr, -(cp(az - w) + (kind === 'presses' ? 0.3 : -0.2)) * q); else if (kind === 'lifts') F = plus(F, nr, ((rel > 0.7 ? 1.1 : 0.8) + 0.2) * q); else if (kind === 'presses') F = plus(F, nr, -((rel > 1e-9 ? 0.5 : -0.4) + 0.3) * q);
         if (kind !== 'lifts' && nr[1] > 0.1) F[1] -= 1.5 * SNOW * a * nr[1] * min(1, max(0, (60 - Math.acos(min(1, nr[1])) * 180 / PI) / 30)) * (storm ? 0.5 : kind === 'snow' || dot(sub(g, this.mid), to) > 1e-6 ? 1 : 0.5); }
