@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The simulator is repaired and every building was calculated again ([[F37]]). No older set changed from pass to fail or back.
+- mistake: Three storeys of [Banyan](#set/banyan) do not stand with single plates. With double plates at the foot of the tallest trunks they do.
+- step: Read how others calculated a real wooden frame ([[F36]]). Joints loosen with use.
 - step: Prior art shows the Nakagin Capsule Tower itself, not one capsule on the street.
 - step: A reader could not tell what kind of simulation this is. [How we test](#simulator) now says it, in plain words and for engineers.
 - step: The simulator solved six problems with exact answers. Four are within 5%.
