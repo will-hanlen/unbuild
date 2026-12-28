@@ -291,9 +291,10 @@ A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one ke
 To try:
 
 - wind from 36 directions, a finer net, keys with some play
-- four storeys: the wood at the edges is pressed too hard
+- one plate or one wall gone at four storeys
+- thinner bands with leaning plates under them ([[F45]])
 - a key with rounded sides, so that lids can turn by one degree
-- what the slots take away from a plate
+- round corners for the slots
 - the order of building, and which plates come out alone
 - a hill with rooms, gardens, and pipes inside the trunks
 

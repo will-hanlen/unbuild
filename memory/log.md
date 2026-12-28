@@ -3,6 +3,10 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: Four storeys of [Banyan](#set/banyan) stand, 84 rooms. Walls at the back of some niches carry the storm ([[F44]]).
+- step: Niches under every band: walls to live in.
+- step: Two searches far away from Banyan. Both say: weight straight down, storm through something slanted ([[F45]]).
+- dead end: A simple rule for how many trunks a shape needs. It fails for a court.
 - step: Three storeys of [Banyan](#set/banyan) stand again, now in a form that can be built, and with any one plate gone on a smaller hill ([[F43]]).
 - dead end: Ribs across the bands of Banyan help, but lids that can turn at the trunk help more and need no piece.
 - step: The storm grows with height in all our tests: 1.5 times at 12 m.
