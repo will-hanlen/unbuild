@@ -3,7 +3,7 @@ name: Banyan
 state: passes some tests
 shape: Plate
 holds by: key
-top: hill, room, leave
+top: bay, court, hill, room, leave
 ---
 Hollow trunks, joined by deep hollow bands. One plate and one key, for very large buildings.
 

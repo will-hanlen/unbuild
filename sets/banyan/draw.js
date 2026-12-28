@@ -1,7 +1,7 @@
 // Buildings from the banyan set, drawn from the same description that is calculated (form.js). There plates meet in their middle planes. Here the four walls of a trunk run around it like a pinwheel, so every plate keeps its full size
 import { assemble, man } from '../../draw/assembly.js';
 import { box, people, sketch } from '../../draw/sketch.js';
-import { block, build, GRID, hill, LONG, SHORT, STOREY, T, W } from './form.js';
+import { block, build, GRID, hill, LONG, SHAPES, SHORT, STOREY, T, W } from './form.js';
 const m = v => v / 1000, gap = 6, WOOD = 0xb98549, FLOOR = 0xefe6d2, GREEN = 0x7d9b5a, EARTH = 0x8c6a4a;
 // go(name): where the slider takes a plate, and when. floors: how high it lifts them. garden: on every terrace
 function put(high, { go = () => undefined, floors, garden = true } = {}) {
@@ -25,6 +25,9 @@ export const views = [
   assemble(sketch('hill', 'A hill of trunks', 'Three storeys, 35 rooms, a garden on every terrace. All of it is one shape of plate, 4128 times. The sides of the bands run through the corners of the trunks. Floors and gardens are plugged in.', () => { put(hill(6, 6, 3)); people([G * 0.5, G * 5 + 1.6], [G * 2.6, G * 5 + 2.2], [G * 0.5, G * 2.5, H + up], [G * 3.5, G * 4.5, H + up], [G * 2.5, G * 3.5, 2 * H + up], [G * 2.5, G * 2.5, 3 * H + up]); }, { look: [32, 24] }), ({ name, low, mid }) => {
     if (man(name)) return low < 1000 ? null : Math.floor((low - 1000) / STOREY) * 10 + 9; if (name !== 'Plate') return Math.floor((mid.y - 1000) / STOREY) * 10 + (name === 'Floor' ? 7 : 8);
     const y = mid.y - 100, s = Math.floor(y / STOREY), v = y - s * STOREY; return s * 10 + (v < LONG ? 0 : v < 2 * LONG ? 1 : v < STOREY - SHORT ? 2 : v < STOREY - 100 ? 3 : 4); }),
+  sketch('bay', 'A bay open to the sun', 'Terraces step down on three sides around a garden. The same plate and key as the hill.', () => { put(SHAPES.bay); }, { look: [212, 28] }),
+  sketch('court', 'Around a court', 'A ring of rooms and open arches.', () => { put(SHAPES.court); }, { look: [32, 28] }),
+  sketch('bridge', 'Two hills and a bridge', 'Rooms cross from one hill to the other.', () => { put(SHAPES.bridge); }, { look: [70, 26] }),
   sketch('room', 'Under the bands', 'Four trunks, joined by hollow bands. One walks through under a band at 2.16 m. The room between them is 3.3 m high.', () => { put(block(2, 2, 1), { floors: 2.6, garden: false, go: n => (n[0] === 'd' ? { go: [0, 1.4, 0] } : undefined) }); people([G * 0.5, G * 0.5], [G * 0.5, 0.1], [G + 1.3, G * 0.62]); }, { slide: 'Lift the floor', look: [32, 16] }),
   sketch('leave', 'One plate leaves', 'A trunk is a closed tube. Pipes and cables can run up inside, and a person fits in.', () => { put([[2]], { go: n => (n === 't0.0.0.1.1.1' ? { go: [1.1, 0, 0] } : undefined) }); people([1.9, 0.9]); }, { slide: 'Take out a plate', look: [48, 12] }),
 ];

@@ -21,6 +21,12 @@ export function seam(plates, i, j, u) {
 export const block = (nx, nz, n) => Array.from({ length: nx }, () => Array(nz).fill(n));
 // a hill: `edge` storeys at the rim, `step` more with every trunk further in, at most `top`
 export const hill = (nx, nz, top, edge = 1, step = 1) => Array.from({ length: nx }, (_, i) => Array.from({ length: nz }, (_, j) => Math.min(top, edge + step * Math.min(i, j, nx - 1 - i, nz - 1 - j))));
+// other shapes, drawn and calculated: how many storeys each trunk has, seen from above
+export const SHAPES = {
+  bay: [[1, 1, 0, 0, 0, 0, 0], [2, 2, 1, 0, 0, 1, 1], [3, 3, 2, 1, 1, 2, 2], [3, 3, 3, 2, 2, 3, 2], [2, 3, 3, 3, 3, 3, 2], [1, 2, 2, 3, 3, 2, 1]],
+  court: [[1, 2, 3, 2, 2, 1], [2, 3, 3, 3, 2, 1], [2, 3, 0, 0, 2, 1], [1, 2, 0, 0, 1, 1], [1, 2, 2, 1, 1, 0], [1, 1, 1, 1, 0, 0]],
+  bridge: [[1, 2, 2, 1, 0, 0, 0, 0], [2, 3, 3, 1, 0, 0, 1, 1], [2, 3, 2, 2, 2, 2, 2, 1], [1, 2, 2, 2, 2, 3, 3, 2], [0, 1, 1, 0, 0, 2, 3, 2], [0, 0, 0, 0, 0, 1, 2, 1]],
+};
 // high: how many storeys each trunk has. soil: kg/m² on every terrace, floor: kg/m² of all that is plugged in. foot: skin of the plates of a trunk with three storeys on it, mm, others have skin. key: as KEY
 export function build(name, high, { soil = 350, floor = 60, skin = 7.5, foot = 8, key = KEY } = {}) {
   const plates = {}, covers = {}, nx = high.length, nz = high[0].length, x = i => i * GRID, h = W / 2, top = Math.max(...high.flat()), has = (s, i, j) => i >= 0 && j >= 0 && i < nx && j < nz && high[i][j] > s, bay = (s, i, j) => has(s, i, j) && has(s, i + 1, j) && has(s, i, j + 1) && has(s, i + 1, j + 1); let area = 0;

@@ -1,16 +1,17 @@
-// Hills of the banyan, every pair of plates with as many keys as fit: node tools/hill.mjs whole|gone [part/parts]     gone 0/2 and gone 1/2 at the same time: half an hour
+// Hills of the banyan, every pair of plates with as many keys as fit: node tools/hill.mjs whole|gone|bay|court|bridge [part/parts]     gone 0/2 and gone 1/2 at the same time: half an hour
 // whole: three storeys in every storm and snow. gone: two storeys, each plate taken out in turn, three storms and snows without safety. The hill is the same from all sides, so ten kinds of weather, and half of the plates, stand for all
 // keys carry pull, sliding and what goes along the key, with 7.2 kN each; bending of a seam comes on top. Pressing goes through half of the edge: 80 kN on a meter, summed over all plates that press on it
 // Limits, set before the first run: 100%, 20 mm a storey; one plate gone: moves at most 40 mm
-import { Look } from '../engine/look.js'; import { wasm } from './mark.mjs'; import { once } from '../engine/once.js'; import * as F_ from '../sets/banyan/form.js';
+import { Look, LOADS } from '../engine/look.js'; import { wasm } from './mark.mjs'; import { once } from '../engine/once.js'; import * as F_ from '../sets/banyan/form.js';
 const CAP = 7.2, EDGE = 80, W = wasm(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(...a), [what = 'whole', part = '0/1'] = process.argv.slice(2), [k0, n0] = part.split('/').map(Number);
 function jobs() {
+  if (F_.SHAPES[what]) return LOADS.map(l => [l, { map: F_.SHAPES[what], loads: [l] }]); // not the same from all sides: every kind of weather
   if (what === 'whole') return ['presses 0', 'lifts 0', 'presses 45', 'lifts 45', 'presses 90', 'lifts 90', 'snow 0', 'half 0', 'half 90', 'presses 135'].map(l => [l, { hill: [6, 6, 3], loads: [l] }]);
   const P = Object.entries(F_.build('', F_.hill(4, 4, 2)).plates), z = P.flatMap(([, p]) => p.at.map(q => q[2])), middle = (Math.min(...z) + Math.max(...z)) / 2, halves = new Map(), all = []; // a plate that runs through a corner is two halves
   for (const [n, p] of P) if (p.role.startsWith('half')) { const k = p.line + (n.includes('.up') ? 'up' : 'low'); halves.set(k, [...(halves.get(k) ?? []), n]); } else all.push(n); all.push(...[...halves.values()].map(l => l.join('+')));
   const at = Object.fromEntries(P); return all.filter(n => at[n.split('+')[0]].at.reduce((s, q) => s + q[2], 0) / 4 <= middle + 1).map(n => [n, { hill: [4, 4, 2], gone: n, calm: true, loads: ['presses 0', 'lifts 45', 'snow 0'] }]); }
-const J = jobs().filter((_, i) => i % n0 === k0), FINE = what === 'whole' ? 400 : 560;
-for (const [name, o] of J) { const t0 = performance.now(), f = F_.build('', F_.hill(...o.hill), o), gone = [];
+const J = jobs().filter((_, i) => i % n0 === k0), FINE = what === 'gone' ? 560 : 400;
+for (const [name, o] of J) { const t0 = performance.now(), f = F_.build('', o.map ?? F_.hill(...o.hill), o), gone = [];
   for (const q of (o.gone ?? '').split('+').filter(Boolean)) for (const k of Object.keys(f.plates)) if (k === q) { const p = f.plates[k], half = p.role.startsWith('half') ? 0.5 : 1, more = f.kinds[p.kind].kg - f.kinds.plate.kg * half, m = k.match(/^(g.*\.)(-?)(\d+)$/), b = m && +m[3] ? m[1] + (m[2] ? '' : '-') + m[3] : null; delete f.plates[k]; gone.push(k); // its load goes to the side across the band
     if (more > 0.5 && b && f.plates[b]) { const K = f.kinds[f.plates[b].kind]; f.kinds['more' + k] = { ...K, kg: K.kg + more }; f.plates[b] = { ...f.plates[b], kind: 'more' + k }; } }
   if (o.gone && gone.length !== o.gone.split('+').length) throw new Error('not found: ' + o.gone);
