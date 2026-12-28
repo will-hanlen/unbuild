@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- mistake: The first recalculation with the push of the lean ran for two hours without a word. Thin plates of Coral twisted away on a coarse net, and the program followed them. Now it notices, names them and goes on, and every building is saved when it is done.
 - step: The simulator counts that a leaning building is pushed further by its own weight ([[F38]]). Two more problems with exact answers are within 5%.
 - dead end: The first real experiment with today's simulator, a wooden frame, came out a quarter too strong and far too stiff. One column between flat faces is too simple.
 - step: A tenth wall on the [moodboard](#moodboard), Vision of a living world, with twenty pictures.

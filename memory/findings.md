@@ -271,6 +271,8 @@ see: engine/look.js, engine/textbook.js
 
 Light buildings that lean little hardly feel it. Heavy ones on loose columns do.
 
+In Coral and Barnacle, single thin plates twisted away under snow while the building stood. That came from the coarse net: in Coral's small room, calculated with a finer one, no plate did. Whether thin plates really bulge between their joints is not answered yet.
+
 # Building and changing
 
 ## F22 Walls stand while you build them, a lid of boxes does not

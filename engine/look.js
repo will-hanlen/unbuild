@@ -107,17 +107,17 @@ export class Look {
     for (const v of Object.values(this.S)) for (const { n: [a, b], R: [x], L, local } of v.beams) { let e = 0; for (let k = 0; k < 3; k++) e += x[k] * (U[6 * b + k] - U[6 * a + k]); const N = local[0] * e / L; for (let k = 0; k < 3; k++) { const d = N * (U[6 * b + k] - U[6 * a + k] - x[k] * e); f[6 * a + k] += d; f[6 * b + k] -= d; } }
     return f;
   }
-  // rest, and again with the push of the lean, until that no longer changes. Three times larger in a row: it runs away.
+  // rest, and again with the push of the lean, until that no longer changes. If the change grows, it takes half the step: a plate in tension would else be thrown from side to side. If it grows with the smallest step too: it runs away.
   // Then once more with plates that tilt as wholes: thin plates held at few points of a coarse net twist away on their own, while the building stands. Those are named (bulge). If it still runs away, the building falls
   settle(f, o) {
     const first = this.sys.rest(f, o); if (this.old) return first; const tol = 5 * (o.tol ?? 1); let steps = first.steps, bulge = [], r = first;
     for (const whole of [false, true]) {
-      r = first; let was = null, last = Infinity, up = 0;
+      r = first; let was = null, last = Infinity, up = 0, step = 1;
       for (let k = 0; k < 100 && r.ok; k++) {
         const g = this.lean(r.U, whole), d = n => { let m = 0; for (let q = 0; q < 3; q++) m = max(m, abs(g[6 * n + q] - (was ? was[6 * n + q] : 0))); return m; }; let most = 0; for (let n = 0; n < this.X.length; n++) most = max(most, d(n));
         if (most < tol) return { ...r, steps, rounds: k, bulge };
-        up = most > last ? up + 1 : 0; last = most; if (up === 3) { if (!whole) bulge = Object.keys(this.P).filter(i => this.of[i].some(n => d(n) > most / 10)); break; }
-        was = g; const F = f.map((v, i) => v + g[i]); let next = this.sys.rest(F, { ...o, from: r.U }); if (!next.ok) next = this.sys.rest(F, o); r = next; steps += r.steps;
+        if (most > last) { step = max(step / 2, 1 / 16); up = step > 1 / 16 ? 0 : up + 1; } last = most; if (up > 5) { if (!whole) bulge = Object.keys(this.P).filter(i => this.of[i].some(n => d(n) > most / 10)); break; }
+        was = was ? was.map((v, i) => v + step * (g[i] - v)) : g; const F = f.map((v, i) => v + was[i]); let next = this.sys.rest(F, { ...o, from: r.U }); if (!next.ok) next = this.sys.rest(F, o); r = next; steps += r.steps;
       }
       if (!bulge.length) break;
     }
