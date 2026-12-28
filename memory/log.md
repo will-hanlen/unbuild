@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: The simulator counts that a leaning building is pushed further by its own weight ([[F38]]). Two more problems with exact answers are within 5%.
+- dead end: The first real experiment with today's simulator, a wooden frame, came out a quarter too strong and far too stiff. One column between flat faces is too simple.
 - step: A tenth wall on the [moodboard](#moodboard), Vision of a living world, with twenty pictures.
 - step: The simulator is repaired and every building was calculated again ([[F37]]). No older set changed from pass to fail or back.
 - mistake: Three storeys of [Banyan](#set/banyan) do not stand with single plates. With double plates at the foot of the tallest trunks they do.
