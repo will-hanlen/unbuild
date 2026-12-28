@@ -9,7 +9,7 @@ It is a finite element calculation: every plate and stick is cut into small part
 | Sticks | Each stick is a row of straight parts. They stretch, bend and twist | Euler–Bernoulli beams, 12 degrees of freedom |
 | Seams between plates | About every 200 mm, at both faces, a spring in each direction. It does nothing until the play is used up, then it pushes back | Gap springs, linear after contact, different in pull and push. Strength is checked afterwards: root of the sum of squares over pull, slide and out. No yielding |
 | Joints between sticks | A spring in each direction, with play. The sticks can turn against each other, unless the building says otherwise | Pinned, with slip |
-| Coming to rest | The program tries, sees which joints touch, and tries again, until less than 1 N is out of balance | Newton's method with line search on the total energy. Small displacements, balance on the undeformed shape: no P-Δ |
+| Coming to rest | The program tries, sees which joints touch, and tries again, until less than 1 N is out of balance | Newton's method with line search on the total energy. Then repeated with the forces that the moved shape adds (P-Δ, from the geometric stiffness of every triangle and stick), until they stop changing. Small rotations. The finer calculation of the hive does not do this yet |
 
 ## The wood
 | | In plain words | For engineers |

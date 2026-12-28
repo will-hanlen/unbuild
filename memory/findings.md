@@ -194,10 +194,10 @@ Two storeys of rooms, 16 rooms below and 4 above, in the worst of two storms and
 
 | Bands | Most movement | Strength used |
 |---|---|---|
-| 56 cm deep | 59 mm | 144%, fails |
-| 112 cm deep | 35 mm | 76% |
+| 56 cm deep | 42 mm | **136%** |
+| 112 cm deep | 25 mm | 89% |
 
-Larger hills with deep bands stand on the page of the [banyan](#set/banyan): three storeys stand, four need stronger trunks at their foot. We had written that four and five storeys stand. When we drew the hill we saw that its top storey was a single trunk without a room, so it had been one storey too many.
+Larger hills with deep bands stand on the page of the [banyan](#set/banyan): three storeys and four stand only with double plates at the foot of the tallest trunks. We had written that four and five storeys stand. When we drew the hill we saw that its top storey was a single trunk without a room, so it had been one storey too many.
 
 A few storms and snows, not all. Plates that buckle and the order of building were not looked at.
 
@@ -209,14 +209,14 @@ see: engine/textbook.js
 
 | Building, one storm or snow | Triangles | Movement | Strength used |
 |---|---|---|---|
-| Cuttlebone, one room | 200 mm | 17.7 mm | 49% |
-| | 67 mm | 17.8 mm | 47% |
-| Cuttlebone, two storeys | 200 mm | 28.4 mm | 90% |
-| | 67 mm | 28.2 mm | **105%** |
-| A box of plates | 200 mm | 15.8 mm | 83% |
-| | 67 mm | 16.4 mm | **105%** |
-| Small banyan, two storeys | 400 mm | 11.5 mm | 59% |
-| | 190 mm | 9.8 mm | 45% |
+| Cuttlebone, one room | 200 mm | 17.6 mm | 48% |
+| | 67 mm | 17.7 mm | 45% |
+| Cuttlebone, two storeys | 200 mm | 28.1 mm | 75% |
+| | 67 mm | 27.9 mm | 88% |
+| A box of plates | 200 mm | 15.8 mm | 82% |
+| | 67 mm | 16.4 mm | **104%** |
+| Small banyan, two storeys | 400 mm | 11.7 mm | 80% |
+| | 190 mm | 10.2 mm | 68% |
 
 Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass.
 
@@ -235,6 +235,26 @@ A wooden frame without metal, 2.75 m high, was pushed to and fro in a laboratory
 | The real frame in the second round of pushing | about a third softer than in the first, read from the curves |
 
 So we are right to calculate with play, and we should also test how much a used building loosens.
+
+## F37 Two faults of the simulator are repaired, and no older set changed sides
+status: holds
+how: calculated
+day: 2026-12-27
+see: engine/wood.js, engine/textbook.js
+
+| | Before | Now |
+|---|---|---|
+| Plates on their edge, compared with the exact answer | 17 to 18% too stiff | 2%, short ones 8% |
+| Weight of skin and insulation in the quick look | 30% of it | all of it |
+
+What it changed:
+
+| Set | Strength used |
+|---|---|
+| Hive, detailed test | at most 9 points more |
+| Cuttlebone | at most 5 points up or down |
+| Coral, Barnacle | up to 40 points up or down. They failed before and still do |
+| Banyan | three storeys now need double plates at the foot |
 
 # Building and changing
 

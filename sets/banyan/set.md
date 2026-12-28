@@ -16,16 +16,19 @@ Hollow trunks, joined by deep hollow bands. One plate and one key, for very larg
 | Pipes | inside trunks and bands |
 
 ## Does it work?
-Three storeys, in first looks. Joints are guesses, and only a few storms and snows were tried. The lean of the worst storey counts, not the average.
+Three storeys, in first looks, if the tallest trunks have double plates in their lowest storey. Joints are guesses, and only a few storms and snows were tried. The lean of the worst storey counts, not the average.
 
 | Stepped hill, gardens on all terraces, keys 0.1 mm loose | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| Three storeys, 35 rooms | 16.9 mm | 82% |
-| The same, a plate of a middle trunk gone | 17.0 mm | 86% |
-| The same, a side plate of a band gone | 15.4 mm | **134%** |
-| The same, 0.3 mm loose | **27.1 mm** | 87% |
-| Four storeys, 84 rooms | 19.8 mm | **102%** |
-| Four, tallest trunks doubled in their two lowest storeys | 19.7 mm | 86% |
+| Three storeys, 35 rooms, all plates single | 13.7 mm | **111%** |
+| Double plates in the lowest storey of the tallest trunks | 13.7 mm | 93% |
+| The same, a plate of a middle trunk gone | 11.3 mm, not all storms | 93% |
+| The same, a side plate of a band gone | 11.4 mm, not all storms | **104%** |
+| The same, 0.3 mm loose | **21.5 mm** | 63%, not all storms |
+| Four storeys, 84 rooms, all plates single, coarser net | 19.6 mm | **129%** |
+| Four, double plates in the two lowest storeys, coarser net | 19.4 mm | 93% |
+
+We had written that single plates are enough for three storeys. That came from two faults of the simulator, now repaired ([[F37]]).
 
 ### What the hill taught us
 - Tight joints matter more than thick wood ([[F31]]).

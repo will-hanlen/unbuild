@@ -178,7 +178,7 @@ Both change every result, so they are repaired together and everything is calcul
 Enough when: all problems in `engine/textbook.js` are within 5%, and no published result is older than the repair.
 
 ## W22 Count the push of weight on a building that leans
-status: open
+status: answered by F38
 day: 2026-12-27
 see: [[F36]]
 
@@ -190,6 +190,19 @@ A leaning building is pushed further by its own weight. We do not count that. En
 | Our buildings | probably much less, because they are light and lean little |
 
 Enough when: the simulator counts it, and the hand sum for the wooden frame comes out right.
+
+## W23 Calculate a real wooden frame until it comes out right
+status: open
+day: 2026-12-27
+answers: Q09
+see: [[F36]]
+
+Our first try missed: a quarter too strong, far too stiff. We left out the layers of brackets on the columns and the small gaps between them.
+
+- add the brackets, pressed across the grain, and the gaps
+- if the paper does not give enough measures, take a simpler experiment: one wooden wall on anchors
+
+Enough when: strength is within 20% and movement within a factor of 1.5, without changing a number to make it fit.
 
 # Later
 
@@ -238,7 +251,7 @@ Enough when: a small model of one room is read by a camera, and the simulator sa
 status: open
 day: 2026-12-27
 
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight ([[F31]], [[F34]]).
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight and the tallest trunks have double plates at their foot ([[F31]], [[F34]]).
 
 To try:
 

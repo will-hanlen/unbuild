@@ -3,6 +3,188 @@ Pictures for the page Moodboard: like prior art, but looser, and also of things 
 
 Every picture is in the public domain, CC0, CC BY or CC BY-SA, the work and the photograph of it, or was made by this project, which `who` then says. For CC BY and CC BY-SA the address of the license stands behind it, and the large view also shows the license and the source. The first picture of a wall is also its cover, which has no room for that, so it has to be one of the others. The page where that is said stands under `from`. `file` gives the size in points and the average color, which fills the place until the picture has come. All of them were made smaller, none was changed otherwise except where `cropped` says so.
 
+# Vision of a living world | a-living-world
+
+## Tropical Forest with Monkeys
+file: site/moodboard/monkeys.webp 1076 × 855 #686f5d
+who: Henri Rousseau
+when: 1910
+from: https://commons.wikimedia.org/wiki/File:Henri_Rousseau,_Tropical_Forest_with_Monkeys,_1910,_NGA_61253.jpg
+license: CC0
+
+A painted jungle under a pale sky. Five monkeys, black, grey, orange and brown, sit and swing among leaves that are each painted alone. Dark red plants stand in front, and white and yellow flowers as large as heads grow between them.
+
+## Ogimachi, a village in Shirakawa-gō
+file: site/moodboard/ogimachi.webp 1175 × 783 #565b43
+who: 663highland
+when: 2009
+from: https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg
+license: CC BY 2.5 https://creativecommons.org/licenses/by/2.5
+
+A village in Japan seen from a hill. Houses with steep thatched roofs stand apart from each other, and yellow rice fields, vegetable beds and trees fill all the ground between them. Behind the last houses the dark forest begins.
+
+## A coral reef near Sharm El Sheikh
+file: site/moodboard/coral-bay.webp 1184 × 777 #3775b2
+who: 74papa
+when: 2016
+from: https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%B0%D0%BB%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5_%D1%80%D0%B8%D1%84%D1%8B_%D0%B1%D1%83%D1%85%D1%82%D1%8B_%D0%9A%D0%BE%D1%80%D0%B0%D0%BB_%D0%91%D0%B5%D0%B9.jpg
+license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+A hill of corals in bright blue water. Fans, branches and round cushions in cream, violet and yellow grow on top of each other, and hundreds of small orange fish swim around them like sparks.
+
+## The Court of Gayumars
+file: site/moodboard/gayumars.webp 797 × 1155 #9f8872
+who: attributed to Sultan Muhammad
+when: around 1522 to 1525
+from: https://commons.wikimedia.org/wiki/File:The_Court_of_Gayumars_(Cropped).jpg
+license: Public domain
+
+A page from a Persian Book of Kings. The first king sits on a mountain, and people and animals stand in a ring below him. The rocks are violet, blue and orange and seem to be alive, and trees grow over the frame into the golden margin.
+
+## Farm Garden with Sunflowers
+file: site/moodboard/klimt-garden.webp 953 × 966 #75806b
+who: Gustav Klimt
+when: 1907
+from: https://commons.wikimedia.org/wiki/File:Gustav_Klimt,_1907,_Farm_Garden_with_Sunflowers,_%C3%96sterreichische_Galerie_Belvedere.jpg
+license: Public domain
+
+A square painting filled to the edges with flowers. Tall sunflowers with heavy leaves stand among red, blue, violet, orange and white blossoms, and there is no sky and no path.
+
+## Starlings over Gretna
+file: site/moodboard/starlings.webp 1343 × 685 #535f7c
+who: caroline legg
+when: 2018
+from: https://commons.wikimedia.org/wiki/File:Starling_Murmuration,_Gretna,_Dumfriesshire_(44032515620).jpg
+license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+
+Thousands of starlings fly as one dark cloud in a grey evening sky. The cloud looks like a huge animal bending down to the bare trees and the fields below it.
+
+## Ōno, Distant View of Mount Daisen
+file: site/moodboard/rain-daisen.webp 785 × 1172 #7b988b
+who: Utagawa Hiroshige
+when: 1853
+from: https://commons.wikimedia.org/wiki/File:Hoki_Province,_Ono,_Distant_View_of_Mount_Daisen_(5759400410).jpg
+license: Public domain
+
+A woodblock print of people planting rice in the rain. They wear straw capes and round hats and stand bent in the green water in small groups. Behind them are dark trees and a grey mountain in the clouds.
+
+## A comb of honey bees
+file: site/moodboard/queen-cells.webp 1108 × 831 #96783b
+who: shawn caza
+when: 2011
+from: https://commons.wikimedia.org/wiki/File:Capped_emergency_supercedure_queen_cells_of_the_honey_bee.JPG
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+A honeycomb in a wooden frame, seen from close by. On the left the cells are open and dark, in the middle they are closed with yellow wax. Two large rough cells, in which queens grow, hang between them, and a few bees walk along the edge.
+
+## The Hay Harvest
+file: site/moodboard/haymaking.webp 1129 × 815 #726d54
+who: Pieter Bruegel the Elder
+when: 1565
+from: https://commons.wikimedia.org/wiki/File:The_haymaking,_by_Pieter_Bruegel_(I).jpg
+license: Public domain
+
+A wide valley in summer. Three women walk with rakes on their shoulders, others carry baskets of fruit and vegetables on their heads, and small figures load hay on a wagon. Behind them are villages, cliffs, a river and blue hills.
+
+## Actiniae, from Art Forms in Nature, plate 49
+file: site/moodboard/sea-anemones.webp 810 × 1136 #a18969
+who: Ernst Haeckel
+when: 1904
+from: https://commons.wikimedia.org/wiki/File:Haeckel_Actiniae.jpg
+license: Public domain
+
+Fifteen sea anemones drawn together in one underwater scene. They look like flowers, columns, mushrooms and small palms, in red, yellow, pink and violet, and every one of them is an animal.
+
+## Turquoise swirls in the Black Sea
+file: site/moodboard/black-sea.webp 959 × 959 #666d65
+who: Norman Kuring, NASA
+when: 2017
+from: https://commons.wikimedia.org/wiki/File:Turquoise_Swirls_in_the_Black_Sea.jpg
+license: Public domain
+
+Part of the Earth from space, with black sky at the right edge. In the middle lies the Black Sea, full of turquoise swirls made by tiny plants that drift in the water. Clouds, green land and brown desert are around it.
+
+## Trochilidae, from Art Forms in Nature, plate 99
+file: site/moodboard/hummingbirds.webp 810 × 1136 #828566
+who: Ernst Haeckel
+when: 1904
+from: https://commons.wikimedia.org/wiki/File:Haeckel_Trochilidae.jpg
+license: Public domain
+
+Twelve kinds of hummingbirds fill a page between ferns, leaves and pink flowers. They are green, red and orange, with crests, long tails and bills like needles, and on the left is a nest with two eggs.
+
+## Mushrooms on a mossy log
+file: site/moodboard/sulphur-tufts.webp 1154 × 797 #373e35
+who: Stu Images
+when: 2014
+from: https://commons.wikimedia.org/wiki/File:Yellow_Sulphur_Tuft_Mushrooms_(133326737).jpeg
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+Many small mushrooms with pale round caps grow out of a rotting log. Moss covers the wood like a tiny landscape, and the forest behind it is dark and out of focus.
+
+## A path through the Palm House at Kew
+file: site/moodboard/palm-house.webp 849 × 1083 #6b7352
+who: Daniel Case
+when: 2014
+from: https://commons.wikimedia.org/wiki/File:Walkway_through_palms_in_Palm_House,_Kew_Gardens.jpg
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+A straight path inside a large greenhouse, with sunlight falling through palm leaves that nearly close above it. A small group of people stands at the far end and looks into the green.
+
+## The Large Blue Horses
+file: site/moodboard/large-blue-horses.webp 1268 × 725 #897997
+who: Franz Marc
+when: 1911
+from: https://commons.wikimedia.org/wiki/File:Franz_Marc_005.jpg
+license: Public domain
+
+Three blue horses stand close together with lowered heads. The curves of their backs return in the red, green and yellow hills behind them, so that animals and land seem to be one shape.
+
+## Plate 9, from Metamorphosis insectorum Surinamensium
+file: site/moodboard/merian-morpho.webp 839 × 1097 #d0c8b3
+who: Maria Sibylla Merian
+when: 1705
+from: https://commons.wikimedia.org/wiki/File:Plate_9,_Maria_Sibylla_Merian%27s_Metamorphosis_Insectorum_Surinamensium_(1730).tif
+license: Public domain
+
+A branch with red flowers and an open fruit full of purple seeds. A caterpillar sits on a twig, a chrysalis lies on the fruit, and two butterflies, one bright blue and one brown with rings like eyes, fly above. The whole life of one animal is on one plant.
+
+## A green turtle over a reef in Hawaii
+file: site/moodboard/green-turtle.webp 1108 × 831 #558681
+who: Brocken Inaglory
+when: 2010
+from: https://commons.wikimedia.org/wiki/File:Green_turtle_swimming_over_coral_reefs_in_Kona.jpg
+license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+A sea turtle glides just above the corals in clear, shallow water. The pattern of dark plates on its head and flippers is as regular as a pavement, and light plays on the surface over it.
+
+## The Sower
+file: site/moodboard/sower.webp 1074 × 857 #68634d
+who: Vincent van Gogh
+when: 1888
+from: https://commons.wikimedia.org/wiki/File:The_Sower_-_painting_by_Van_Gogh.jpg
+license: Public domain
+
+A man walks over a ploughed field and throws seed with a wide swing of his arm. The earth is made of short blue, violet and orange strokes, and a large yellow sun stands on the horizon and fills the whole sky.
+
+## Tree of Paradise
+file: site/moodboard/seraphine-tree.webp 781 × 1178 #766864
+who: Séraphine Louis
+when: 1928
+from: https://commons.wikimedia.org/wiki/File:S%C3%A9raphine_Louis_-_Tree_of_Paradise_-_MoMA.jpg
+license: Public domain
+
+A tree leans over a blue stream. Each of its leaves is large and has its own pattern in red, blue and yellow, like feathers or eyes, and the trunk and the banks are covered with small red leaves too.
+
+## City lights and northern lights over Canada
+file: site/moodboard/aurora-canada.webp 1175 × 783 #1d1f27
+who: NASA, from the International Space Station
+when: 2025
+from: https://commons.wikimedia.org/wiki/File:City_lights_dot_the_Canadian_landscape_underneath_an_aurora_(iss072e725406).jpg
+license: Public domain
+
+The night side of the Earth from space. Towns shine as white and golden points that are joined by thin lines, and above the curved edge of the planet hangs a green and red veil of light under the stars.
+
 # Roots and rivers | roots-and-rivers
 
 ## Ancient Courses of the Mississippi River, plate 22, sheet 7
