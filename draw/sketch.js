@@ -60,8 +60,8 @@ export function band(name, points, r = 0.02, { go, when, closed = false, color =
 // [x, z, height, where the slider takes the floor they stand on]
 export const people = (...P) => P.forEach(([x, z, y = 0, go]) => { for (const m of person(x * M, z * M, y * M)) if (go) things.push({ m, at: m.position.clone().divideScalar(M), go: steps(go, [0, 1]) }); });
 // a view for the stage. look: [from which side, how high], in degrees. draw: builds the sketch
-export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35, 18], near = 0.93, built } = {}) => {
-  const view = { id, name, text, kind, near, built, slide: slide && [slide], counts: {},
+export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35, 18], near = 0.93, close, aim, built } = {}) => { // close: under 1 the camera steps nearer than needed for the box around everything. aim: looks higher, in parts of the picture
+  const view = { id, name, text, kind, near, close, aim, built, slide: slide && [slide], counts: {},
     cam: from(look),
     build() {
       list = []; things = []; counts = {}; draw(); view.counts = counts;

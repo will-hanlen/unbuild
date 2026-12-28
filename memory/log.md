@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: The overview opens with the best building so far and what could live on it: water, food, waste, power and wood in circles. Drawn, not calculated.
 - step: Four storeys of [Banyan](#set/banyan) stand, 84 rooms. Walls at the back of some niches carry the storm ([[F44]]).
 - step: Niches under every band: walls to live in.
 - step: Two searches far away from Banyan. Both say: weight straight down, storm through something slanted ([[F45]]).

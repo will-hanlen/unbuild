@@ -1,6 +1,21 @@
 # Overview
 
-The text of the front page, for somebody who hears of this for the first time: normal prose, exact and simple, no details. The goal and the constraints stand above it. Each part has one drawing. {drawn} and {dropped} are counted by the page.
+The text of the front page, for somebody who hears of this for the first time: normal prose, exact and simple, no details. The goal and the constraints stand above it. Each part has one drawing. The first part stands at the top with a large one: the best building we have, and what lives on it. {drawn} and {dropped} are counted by the page.
+
+## The best building so far
+
+This hill has 84 rooms on four storeys. Its frame is made from one shape of wooden plate, 112 by 56 cm, used about 9400 times and joined by wooden keys. In our [simulation](#simulator) it stands in every storm and under every snow we try, with wet soil on all of its terraces ([how](#set/banyan)). The life on it is only drawn so far. It shows what the frame is for.
+
+- **Water.** Rain runs from the terraces into barrels and on to kitchens and showers. A reed bed cleans it, and a pond keeps it for the gardens.
+- **Food.** Vegetables, fruit, eggs, milk and honey come from the terraces and the land around the hill.
+- **Waste.** What people leave goes to the hens and the compost, and returns as soil.
+- **Power.** Solar panels stand on the terraces that get the most sun.
+- **Wood.** The trees behind the hill become new plates. A worn plate can be taken out and replaced.
+- **Rooms.** Beds, desks and shelves fit into the deep walls between the trunks.
+
+We have not yet calculated how much water, food and power such a hill would give.
+
+drawing: banyan/village
 
 ## The search
 

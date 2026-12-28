@@ -1,10 +1,11 @@
 // Buildings from the banyan set, drawn from the same description that is calculated (form.js). There plates meet in their middle planes. Here the four walls of a trunk run around it like a pinwheel, so every plate keeps its full size
 import { assemble, man } from '../../draw/assembly.js';
 import { box, people, sketch } from '../../draw/sketch.js';
+import { porch, village } from './village.js';
 import { block, build, GRID, hill, LONG, SHAPES, SHORT, STOREY, T, W } from './form.js';
 const m = v => v / 1000, gap = 6, WOOD = 0xb98549, FLOOR = 0xefe6d2, GREEN = 0x7d9b5a, EARTH = 0x8c6a4a;
 // go(name): where the slider takes a plate, and when. floors: how high it lifts them. garden: on every terrace
-function put(high, { go = () => undefined, floors, garden = true, walls, limbs } = {}) {
+function put(high, { go = () => undefined, floors, garden = true, tops = garden, walls, limbs } = {}) {
   const f = build('', high, { walls, limbs }), has = (s, i, j) => (high[i]?.[j] ?? 0) > s, bay = (s, i, j) => has(s, i, j) && has(s, i + 1, j) && has(s, i, j + 1) && has(s, i + 1, j + 1);
   const plate = (name, at, size) => box('Plate', WOOD, at.map(m), size.map(v => m(v - gap)), go(name) ?? {});
   for (const [name, { at, role }] of Object.entries(f.plates)) { if (role === 'half trunk' && !(limbs && name.endsWith('.low'))) continue; // drawn with its other half; under limbs the lower one is a half plate of its own
@@ -18,7 +19,7 @@ function put(high, { go = () => undefined, floors, garden = true, walls, limbs }
   for (let s = 0; s < Math.max(...high.flat()); s++) for (let i = 0; i < high.length; i++) for (let j = 0; j < high[0].length; j++) {
     const y = m((s + 1) * STOREY);
     // where a trunk ends below a terrace, four more lying plates hold the ends of the lids. Not calculated
-    if (has(s, i, j) && !has(s + 1, i, j) && garden) for (const [a, b, u, v] of [[-1, 0, 0, -1], [1, 0, 0, 1], [0, -1, 1, 0], [0, 1, -1, 0]]) box('Plate', WOOD, [m(i * GRID + a * W / 2 + u * T / 2), y + m(SHORT / 2), m(j * GRID + b * W / 2 + v * T / 2)], [a ? T : LONG, SHORT, b ? T : LONG].map(v => m(v - gap)));
+    if (has(s, i, j) && !has(s + 1, i, j) && tops) for (const [a, b, u, v] of [[-1, 0, 0, -1], [1, 0, 0, 1], [0, -1, 1, 0], [0, 1, -1, 0]]) box('Plate', WOOD, [m(i * GRID + a * W / 2 + u * T / 2), y + m(SHORT / 2), m(j * GRID + b * W / 2 + v * T / 2)], [a ? T : LONG, SHORT, b ? T : LONG].map(v => m(v - gap)));
     if (!bay(s, i, j)) continue; const x = m((i + 0.5) * GRID), z = m((j + 0.5) * GRID), way = floors ? { go: [0, floors, 0] } : {}; // floors lie between the sides of the bands
     for (const k of [-1, 0, 1]) box('Floor', FLOOR, [x, y - m(T) / 2, z + k * m(LONG)], [m(3 * LONG - gap), m(T) - 0.004, m(LONG - gap)], way);
     if (garden && !bay(s + 1, i, j)) for (const k of [-1, 1]) { box('Garden box', EARTH, [x, y + 0.16, z + k * 1.05], [2.86, 0.31, 0.9], way); for (let q = 0; q < 6; q++) box('Plants', GREEN, [x - 1.25 + q * 0.5, y + 0.42 + 0.06 * ((q * 7 + i + j) % 3), z + k * 1.05], [0.36, 0.2 + 0.12 * ((q * 7 + i + j) % 3), 0.6], way); } }
@@ -38,12 +39,15 @@ export const views = [
   assemble(sketch('hill', 'A hill of trunks', 'Three storeys, 35 rooms, a garden on every terrace. All of it is one shape of plate, 4128 times. The sides of the bands run through the corners of the trunks. Floors and gardens are plugged in.', () => { put(hill(6, 6, 3)); people([G * 0.5, G * 5 + 1.6], [G * 2.6, G * 5 + 2.2], [G * 0.5, G * 2.5, H + up], [G * 3.5, G * 4.5, H + up], [G * 2.5, G * 3.5, 2 * H + up], [G * 2.5, G * 2.5, 3 * H + up]); }, { look: [32, 24] }), ({ name, low, mid }) => {
     if (man(name)) return low < 1000 ? null : Math.floor((low - 1000) / STOREY) * 10 + 9; if (name !== 'Plate') return Math.floor((mid.y - 1000) / STOREY) * 10 + (name === 'Floor' ? 7 : 8);
     const y = mid.y - 100, s = Math.floor(y / STOREY), v = y - s * STOREY; return s * 10 + (v < LONG ? 0 : v < 2 * LONG ? 1 : v < STOREY - SHORT ? 2 : v < STOREY - 100 ? 3 : 4); }),
+  assemble(sketch('village', 'A village on a hill of trunks', '84 rooms on four storeys, about 9400 plates of one kind. The frame stands in every storm and snow we simulate, with wet soil on every terrace. What lives on it is a drawing.', () => { const { high, walls } = SHAPES.four; put(high, { garden: false, tops: true, walls }); village(high, walls); }, { look: [28, 23], close: 0.86, aim: 0.05 }), ({ name, low, mid }) => {
+    const E = 7 * GRID + 900, out = mid.x < -900 || mid.z < -900 || mid.x > E || mid.z > E; if (out) return null; if (man(name)) return low < 1000 ? null : 50 + Math.floor((low - 1000) / STOREY); if (name === 'Meadow') return null; if (name !== 'Plate' && name !== 'Floor') { const s = porch(SHAPES.four.high, mid.clone().divideScalar(1000)); if (s >= 0) return s * 10 + 2; } if (name !== 'Plate' && name !== 'Floor') return low < 20 && mid.y < 60 ? null : 50 + Math.floor((mid.y - 100) / STOREY);
+    const y = mid.y - 100, s = Math.floor(y / STOREY); return s * 10 + (name === 'Floor' ? 7 : y - s * STOREY < 1900 ? 0 : 3); }),
   sketch('bay', 'A bay open to the sun', '37 rooms, up to three storeys. Terraces step down around a garden. Some niches have walls that hold it all against storms.', () => { put(SHAPES.bay.high, SHAPES.bay); }, { look: [300, 32] }),
   sketch('niche', 'Walls to live in', 'A band is as deep as a bed is wide. Under every band there is a niche between two trunks: for a bed, a desk, a seat at the window. The furniture is made from the same plate. The front of the room is left out here.', () => { put([[1, 1, 1], [1, 0, 0]], { garden: false }); for (let k = 0; k < 6; k++) box('Floor', FLOOR, [G / 2 + 0.56, 0.01, 0.84 + k * 1.12], [LL * 3, 0.03, LL - 0.006]); niche(G / 2, 0, 0, 'seat'); niche(0, G / 2, 1, 'bed'); niche(0, G * 1.5, 1, 'desk'); people([G * 0.52, G * 0.45], [G * 0.3, G * 1.42]); }, { look: [40, 12] }),
   sketch('court', 'Around a court', '17 rooms and open arches in a ring.', () => { put(SHAPES.court.high, SHAPES.court); }, { look: [32, 28] }),
   sketch('bridge', 'Two hills and a bridge', '29 rooms. They cross from one hill to the other.', () => { put(SHAPES.bridge.high); }, { look: [70, 26] }),
-  sketch('limbs', 'Trunks with limbs', 'x', () => { put(SHAPES.three.high, SHAPES.three); }, { look: [32, 24] }),
-  sketch('fork', 'Under the limbs', 'x', () => { put(block(2, 2, 1), { limbs: true, floors: 0, garden: false }); people([G * 0.5, G * 0.5], [G * 0.5, 0.1]); }, { look: [32, 8] }),
+  sketch('limbs', 'Next: trunks with limbs', 'Plates lean from the trunks up to thinner bands and only push. More headroom, about as much wood. It still fails in some storms, and the seat of a limb is not solved.', () => { put(SHAPES.three.high, SHAPES.three); }, { look: [32, 24] }),
+  sketch('fork', 'Under the limbs', 'One walks through at 2.72 m, between the deep bands only at 2.16 m.', () => { put(block(2, 2, 1), { limbs: true, floors: 0, garden: false }); people([G * 0.5, G * 0.5], [G * 0.5, 0.1]); }, { look: [32, 8] }),
   sketch('room', 'Under the bands', 'Four trunks, joined by hollow bands. One walks through under a band at 2.16 m. The room between them is 3.3 m high.', () => { put(block(2, 2, 1), { floors: 2.6, garden: false, go: n => (n[0] === 'd' ? { go: [0, 1.4, 0] } : undefined) }); people([G * 0.5, G * 0.5], [G * 0.5, 0.1], [G + 1.3, G * 0.62]); }, { slide: 'Lift the floor', look: [32, 16] }),
   sketch('leave', 'One plate leaves', 'A trunk is a closed tube. Pipes and cables can run up inside, and a person fits in.', () => { put([[2]], { go: n => (n === 't0.0.0.1.1.1' ? { go: [1.1, 0, 0] } : undefined) }); people([1.9, 0.9]); }, { slide: 'Take out a plate', look: [48, 12] }),
 ];
