@@ -264,12 +264,15 @@ see: engine/look.js, engine/textbook.js
 
 | Building, one storm | Strength used without this push | With it |
 |---|---|---|
+| Cuttlebone, one room | 50% | 54% |
 | Cuttlebone, one big room | 58% | 61% |
 | Banyan, three storeys, double foot, coarser net | 85% | 87% |
 | Banyan, four storeys, double foot, coarser net | 93% | 95% |
 | A shed of crossed sticks, which leans 20 cm | 325% | 341% |
 
 Light buildings that lean little hardly feel it. Heavy ones on loose columns do.
+
+One result changed sides: two storeys of Cuttlebone move 42 mm where 40 are allowed, before 38. A finer net says the same.
 
 In Coral and Barnacle, single thin plates twisted away under snow while the building stood. That came from the coarse net: in Coral's small room, calculated with a finer one, no plate did. Whether thin plates really bulge between their joints is not answered yet.
 

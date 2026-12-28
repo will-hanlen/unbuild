@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-27
+- step: Two storeys of Cuttlebone are no longer within the limit of movement: 42 mm, and 40 are allowed ([[F38]]).
+- mistake: For an hour we thought two storeys of Barnacle fall in four storms. The calculation threw a plate from side to side, further each time. With smaller steps it comes to rest.
 - mistake: The first recalculation with the push of the lean ran for two hours without a word. Thin plates of Coral twisted away on a coarse net, and the program followed them. Now it notices, names them and goes on, and every building is saved when it is done.
 - step: The simulator counts that a leaning building is pushed further by its own weight ([[F38]]). Two more problems with exact answers are within 5%.
 - dead end: The first real experiment with today's simulator, a wooden frame, came out a quarter too strong and far too stiff. One column between flat faces is too simple.
