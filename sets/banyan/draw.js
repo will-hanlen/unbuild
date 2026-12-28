@@ -4,12 +4,13 @@ import { box, people, sketch } from '../../draw/sketch.js';
 import { block, build, GRID, hill, LONG, SHAPES, SHORT, STOREY, T, W } from './form.js';
 const m = v => v / 1000, gap = 6, WOOD = 0xb98549, FLOOR = 0xefe6d2, GREEN = 0x7d9b5a, EARTH = 0x8c6a4a;
 // go(name): where the slider takes a plate, and when. floors: how high it lifts them. garden: on every terrace
-function put(high, { go = () => undefined, floors, garden = true } = {}) {
-  const f = build('', high), has = (s, i, j) => (high[i]?.[j] ?? 0) > s, bay = (s, i, j) => has(s, i, j) && has(s, i + 1, j) && has(s, i, j + 1) && has(s, i + 1, j + 1);
+function put(high, { go = () => undefined, floors, garden = true, walls } = {}) {
+  const f = build('', high, { walls }), has = (s, i, j) => (high[i]?.[j] ?? 0) > s, bay = (s, i, j) => has(s, i, j) && has(s, i + 1, j) && has(s, i, j + 1) && has(s, i + 1, j + 1);
   const plate = (name, at, size) => box('Plate', WOOD, at.map(m), size.map(v => m(v - gap)), go(name) ?? {});
   for (const [name, { at, role }] of Object.entries(f.plates)) { if (role === 'half trunk') continue;
     const c = [0, 1, 2].map(k => at.reduce((s, p) => s + p[k], 0) / 4), big = [0, 1, 2].map(k => Math.max(...at.map(p => p[k])) - Math.min(...at.map(p => p[k])) || T), d = [0, 2].map(k => Math.sign(at[1][k] - at[0][k]));
     if (['lid', 'bottom', 'middle'].includes(role)) { const [, line, j, n] = name.split('.'), turn = line[0] === 'z', i = turn ? +j : +line.slice(1), a = turn ? 2 : 0; c[a] = i * GRID + W / 2 + T / 2 + LONG * (+n + 0.5); big[a] = LONG; if (role !== 'middle') c[1] += (role === 'lid' ? 1 : -1) * T / 2; plate(name, c, big); continue; }
+    if (role === 'wall') { const [, line, j, n] = name.split('.'), turn = line[0] === 'z', a = turn ? 2 : 0; c[a] = (turn ? +j : +line.slice(1)) * GRID + W / 2 + T / 2 + SHORT * (+n + 0.5); big[a] = SHORT; plate(name, c, big); continue; }
     // walls, and sides that run on from them: moved on by half the thickness. A plate that runs through a corner is one piece; an upright plate at the end keeps its width
     [0, 2].forEach((k, q) => { c[k] += d[q] * (T / 2 - (role === 'end' ? T / 2 : role === 'half side' ? SHORT / 2 : 0)); if (d[q]) big[k] = role === 'half side' ? LONG : role === 'end' ? SHORT : big[k]; }); plate(name, c, big); }
   for (let s = 0; s < Math.max(...high.flat()); s++) for (let i = 0; i < high.length; i++) for (let j = 0; j < high[0].length; j++) {

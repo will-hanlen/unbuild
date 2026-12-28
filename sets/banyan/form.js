@@ -10,6 +10,7 @@ const TOUCH = 100;
 // two plates that meet along u: how many keys on a meter, and whether they may turn freely. Three plates on one line share the keys of one seam. Infinity: two halves of one plate, which runs through a corner
 export function seam(plates, i, j, u) {
   const A = plates[i], B = plates[j], R = [A.role, B.role], has = r => R.includes(r), along = p => Math.abs(p.at[1][0] - p.at[0][0]) > 1, flat = along(A) === along(B), upright = Math.abs(u[1]) > 0.9;
+  if (has('wall')) return { keys: R[0] === R[1] ? KEYS[upright ? 'upright' : 'level'] : KEYS['corner at a band'] }; // a third plate on a line that others use too
   if (has('lid') || has('bottom')) { const n = has('lid') ? 'lid' : 'bottom'; if (R[0] === R[1]) return { keys: KEYS[Math.abs(u[i.split('.')[1][0] === 'z' ? 2 : 0]) > 0.9 ? 'lids, long' : 'lids, short'] }; return { keys: KEYS[`${n} to ${has('side') || has('half side') || has('end') || has('middle') ? 'side' : 'trunk'}`], turns: true }; }
   if (!upright) return { keys: R.every(r => ['side', 'half side', 'end', 'middle'].includes(r)) ? KEYS.sides : KEYS.level };
   if (has('trunk')) return { keys: flat ? KEYS.upright : KEYS.corner };
@@ -28,7 +29,7 @@ export const SHAPES = {
   bridge: [[1, 2, 2, 1, 0, 0, 0, 0], [2, 3, 3, 1, 0, 0, 1, 1], [2, 3, 2, 2, 2, 2, 2, 1], [1, 2, 2, 2, 2, 3, 3, 2], [0, 1, 1, 0, 0, 2, 3, 2], [0, 0, 0, 0, 0, 1, 2, 1]],
 };
 // high: how many storeys each trunk has. soil: kg/m² on every terrace, floor: kg/m² of all that is plugged in. foot: skin of the plates of a trunk with three storeys on it, mm, others have skin. key: as KEY
-export function build(name, high, { soil = 350, floor = 60, skin = 7.5, foot = 8, key = KEY } = {}) {
+export function build(name, high, { soil = 350, floor = 60, skin = 7.5, foot = 8, key = KEY, walls = [] } = {}) {
   const plates = {}, covers = {}, nx = high.length, nz = high[0].length, x = i => i * GRID, h = W / 2, top = Math.max(...high.flat()), has = (s, i, j) => i >= 0 && j >= 0 && i < nx && j < nz && high[i][j] > s, bay = (s, i, j) => has(s, i, j) && has(s, i + 1, j) && has(s, i, j + 1) && has(s, i + 1, j + 1); let area = 0;
   const wall = (n, p, q, y0, y1, kind, role, line) => { plates[n] = { at: [[p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]]], kind, role, ...(line && { line }) }; }, lie = (n, [x0, z0], [x1, z1], y, role) => { plates[n] = { at: [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], kind: 'plate', role }; };
   const web = skin => ({ skin, deep: T, web: 0.3, bare: true, kg: KG + (skin - 6.5) * 0.853 }), kinds = { plate: web(skin), foot: web(foot) };
@@ -47,6 +48,8 @@ export function build(name, high, { soil = 350, floor = 60, skin = 7.5, foot = 8
     // the third side in the middle of a band, lids and bottoms
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) for (const [n, on, turn] of [[`x${i}.${j}`, has(s, i, j) && has(s, i + 1, j), false], [`z${i}.${j}`, has(s, i, j) && has(s, i, j + 1), true]]) if (on) { const long = (GRID - W) / 3, a = x(turn ? j : i), b = x(turn ? i : j); for (let m = 0; m < 3; m++) { const u = a + h + m * long, P = (u, v) => (turn ? [v, u] : [u, v]);
       for (const [f, y0] of [['up', c + SHORT], ['low', c]]) wall(`g${s}.${n}.${m}.${f}.0`, P(u, b), P(u + long, b), y0, y0 + SHORT, 'plate', 'middle'); for (const v of [0, 1]) { const p = P(u, b - h + v * h), q = P(u + long, b + v * h); lie(`d${s}.${n}.${m}.${v}`, p, q, t, 'lid'); lie(`c${s}.${n}.${m}.${v}`, p, q, c, 'bottom'); } } }
+    // walls: [band, side of it, lowest storey, storeys]. The back of a niche: plates from trunk to trunk under one side of a band, standing on the same side of the band below
+    for (const [n, e, s0 = 0, more = 9] of walls) { const turn = n[0] === 'z', [i, j] = n.slice(1).split('.').map(Number); if (s < s0 || s >= s0 + more || !has(s, i, j) || !has(s, i + !turn, j + turn)) continue; const a = x(turn ? j : i) + h, b = x(turn ? i : j) + e * h, P = u => (turn ? [b, u] : [u, b]), long = (GRID - W) / 6; for (let m = 0; m < 6; m++) for (const v of [0, 1]) wall(`w${s}.${n}.${m}.${v}`, P(a + m * long), P(a + (m + 1) * long), y + v * LONG, y + (v + 1) * LONG, 'plate', 'wall'); }
     // wind on every outside, people on every floor with a room above, snow on the terraces
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (bay(s, i, j)) { area += GRID * GRID / 1e6; const [L, R, N, S] = [bay(s, i - 1, j), bay(s, i + 1, j), bay(s, i, j - 1), bay(s, i, j + 1)], x0 = x(i) - (L ? 0 : h), x1 = x(i + 1) + (R ? 0 : h), z0 = x(j) - (N ? 0 : h), z1 = x(j + 1) + (S ? 0 : h), put = (n, at, kind = 'side') => { covers[`${n}${s}.${i}.${j}`] = { at, kind }; }, side = (n, a, b) => put(n, [[a[0], y, a[1]], [b[0], y, b[1]], [b[0], t, b[1]], [a[0], t, a[1]]]);
       put('o', [[x0, t, z0], [x1, t, z0], [x1, t, z1], [x0, t, z1]], bay(s + 1, i, j) ? 'people' : 'side'); if (!L) side('w', [x0, z0], [x0, z1]); if (!R) side('e', [x1, z0], [x1, z1]); if (!N) side('n', [x0, z0], [x1, z0]); if (!S) side('s', [x0, z1], [x1, z1]); } }
