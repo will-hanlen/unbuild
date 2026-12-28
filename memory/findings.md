@@ -195,8 +195,54 @@ The [banyan](#set/banyan) changed until it stood and could be built. Keys only t
 - Before, the loss of one side plate loaded the band to three times what it can carry.
 - The hill is the same from all four sides, so 10 of our 19 kinds of weather stand for all.
 - Three storeys with one plate gone: only a few plates tried. They passed.
-- Four storeys lean little enough, but the wood at some edges is pressed too hard, 121% in one storm.
+- Four storeys need walls as well ([[F44]]).
 - 97% is close. A finer net or another wind could turn it.
+- The slots: one plate calculated finely with all of them (`tools/slotted.mjs`). At the foot of a trunk the wood left between the slots uses 99%, the simple rule of the test said 97%. Pulled, no more than 60%. At the sharp corners of a slot the wood is crushed a little: they should be round.
+
+## F44 The back wall of a niche carries the storm: four storeys of banyan stand
+status: holds
+how: calculated
+day: 2026-12-28
+see: sets/banyan, tools/hill.mjs
+
+Under every band of the [banyan](#set/banyan) there is a niche between two trunks, 1.12 m deep. Some niches get a back wall of the same plates, keyed from trunk to trunk. Furniture goes in front of it. The idea comes from the wall strips of [Cuttlebone](#set/cuttlebone) ([[F42]]).
+
+| Four storeys, 84 rooms | Without walls | With 8 walls on each of the three lower storeys |
+|---|---|---|
+| Lean of a storey in the worst storm, limit 20 mm | 12.1 mm | 7.9 mm |
+| Strength used, worst of all storms and snows | **122%** | 98% |
+| Plates | 8880 | 9168 |
+
+- The weak place was the foot of the tallest trunks: too much pressed on the edges of the plates. Walls take the storm away from there.
+- Eight walls in pairs leave the middle of the hill open. Four around the middle room hold as well, but close it.
+- Other shapes, wind from all sides:
+
+| Shape | Without walls | With walls |
+|---|---|---|
+| Two hills and a bridge, 29 rooms | stands, 96% | |
+| Around a court, 17 rooms | **105%** | stands, 89% |
+| A bay open to the sun, 37 rooms | not tried | BAY_NOW |
+
+- We looked for a simple rule: how many trunks for how much wind. It fits closed hills, but not a court. So every shape needs its own test.
+- Not tested: one wall or plate gone at four storeys.
+
+## F45 Two searches far away: weight and storm should not share one joint
+status: holds
+how: calculated roughly
+day: 2026-12-28
+see: jumps
+
+Two searches for something quite different from the [banyan](#set/banyan), one without any joint that is bent, one with a shape that is stiff by itself. Same soil, same storms, three storeys, 35 rooms.
+
+| | Banyan | Hinges that only press | Leaning legs between the rooms |
+|---|---|---|---|
+| Lean of a storey, limit 20 mm | 9.5 mm | 9.5 mm | 12.5 mm |
+| Strength used | 97% | 90% | **106%** |
+| Wood on a square meter of floor | 50 kg | 16 kg | 43 kg |
+| Weak side | much wood | falls in a storm if the soil is gone. The knot is not drawn | legs stand in the passages |
+
+- Both came to the same advice: keep the wide trunks, let the weight go straight down, and let something slanted that only pushes carry the storm.
+- Tried and dead, with a sum for each: arches, houses of cards, floors hung from masts, ropes as stays, a honeycomb standing on edge, a spiral floor. They are in `jumps/one/result.md` and `jumps/two/result.md`.
 
 ## F06 Round shapes waste floor
 status: holds

@@ -380,7 +380,7 @@
    "form": "sets/coral/form.js#wide",
    "name": "Coral, one wide room, 6 m wide",
    "most": 20,
-   "mark": "ef317aa5d4c9",
+   "mark": "bc8265893223",
    "worst": { "load": "snow 0", "rest": true, "share": 2.6656, "mm": 103.68, "bulge": 7 },
    "moves": 103.68,
    "runs": [
@@ -409,7 +409,7 @@
    "form": "sets/coral/form.js#loose",
    "name": "Coral, one room with loose joints",
    "most": 20,
-   "mark": "29fef402e973",
+   "mark": "c58b55a29533",
    "worst": { "load": "snow 0", "rest": true, "share": 1.8153, "mm": 70.1, "bulge": 3 },
    "moves": 70.1,
    "runs": [
@@ -438,7 +438,7 @@
    "form": "sets/barnacle/form.js#room",
    "name": "Barnacle, one room, 4.4 m wide",
    "most": 20,
-   "mark": "acda1687bb24",
+   "mark": "29ce23a07d82",
    "worst": { "load": "snow 0", "rest": true, "share": 1.2937, "mm": 36.33, "bulge": 15 },
    "moves": 36.33,
    "runs": [
