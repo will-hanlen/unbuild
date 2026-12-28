@@ -101,24 +101,39 @@ export class Look {
     const s = storm ? -1 : 1; for (let k = 0; k < f.length; k += 6) { const down = min(f[k + 1], 0) / -200; f[k] += down * to[0] * s; f[k + 2] += down * to[2] * s; } return factor === 1 ? f : f.map(v => v * factor); // out of plumb. Wind that comes from w pushes the other way
   }
   // A building that leans is pushed further by what it carries (P-delta). The forces this adds when it stands moved by U: every triangle and every stick pulls or pushes along the direction it has now, not the one it had before
-  lean(U) {
+  // whole: every plate tilts as one piece here, instead of bending along
+  lean(U, whole) {
     const f = new Float64Array(U.length);
-    for (const v of Object.values(this.P)) { const [x, y] = v.R, C = v.C; for (const { n, b, c, A } of v.tri) { let ex = 0, ey = 0, g = 0; for (let a = 0; a < 3; a++) { const k = 6 * n[a], p = x[0] * U[k] + x[1] * U[k + 1] + x[2] * U[k + 2], q = y[0] * U[k] + y[1] * U[k + 1] + y[2] * U[k + 2]; ex += b[a] * p; ey += c[a] * q; g += c[a] * p + b[a] * q; }
-      const [sx, sy, s] = C.map(r => A * (r[0] * ex + r[1] * ey + r[2] * g)); for (let d = 0; d < 3; d++) { let gx = 0, gy = 0; for (let a = 0; a < 3; a++) { gx += b[a] * U[6 * n[a] + d]; gy += c[a] * U[6 * n[a] + d]; } for (let a = 0; a < 3; a++) f[6 * n[a] + d] -= b[a] * (sx * gx + s * gy) + c[a] * (s * gx + sy * gy); } } }
+    for (const v of Object.values(this.P)) { const [x, y] = v.R, C = v.C, T = [0, 0, 0, 0, 0, 0]; let all = 0; if (whole) for (const { n, b, c, A } of v.tri) { all += A; for (let d = 0; d < 3; d++) for (let a = 0; a < 3; a++) { T[d] += A * b[a] * U[6 * n[a] + d]; T[3 + d] += A * c[a] * U[6 * n[a] + d]; } } for (const { n, b, c, A } of v.tri) { let ex = 0, ey = 0, g = 0; for (let a = 0; a < 3; a++) { const k = 6 * n[a], p = x[0] * U[k] + x[1] * U[k + 1] + x[2] * U[k + 2], q = y[0] * U[k] + y[1] * U[k + 1] + y[2] * U[k + 2]; ex += b[a] * p; ey += c[a] * q; g += c[a] * p + b[a] * q; }
+      const [sx, sy, s] = C.map(r => A * (r[0] * ex + r[1] * ey + r[2] * g)); for (let d = 0; d < 3; d++) { let gx = 0, gy = 0; if (whole) { gx = T[d] / all; gy = T[3 + d] / all; } else for (let a = 0; a < 3; a++) { gx += b[a] * U[6 * n[a] + d]; gy += c[a] * U[6 * n[a] + d]; } for (let a = 0; a < 3; a++) f[6 * n[a] + d] -= b[a] * (sx * gx + s * gy) + c[a] * (s * gx + sy * gy); } } }
     for (const v of Object.values(this.S)) for (const { n: [a, b], R: [x], L, local } of v.beams) { let e = 0; for (let k = 0; k < 3; k++) e += x[k] * (U[6 * b + k] - U[6 * a + k]); const N = local[0] * e / L; for (let k = 0; k < 3; k++) { const d = N * (U[6 * b + k] - U[6 * a + k] - x[k] * e); f[6 * a + k] += d; f[6 * b + k] -= d; } }
     return f;
   }
-  // rest, and again with the push of the lean, until that no longer changes. grows: a building that finds no end falls over
-  settle(f, o) { let r = this.sys.rest(f, o), steps = r.steps; if (this.old) return r; for (let k = 0, was = null; k < 25 && r.ok; k++) { const g = this.lean(r.U); let most = 0; for (let i = 0; i < g.length; i += 6) for (let q = 0; q < 3; q++) most = max(most, abs(g[i + q] - (was ? was[i + q] : 0))); if (most < 5 * (o.tol ?? 1)) return { ...r, steps, rounds: k }; was = g; const F = f.map((v, i) => v + g[i]); let next = this.sys.rest(F, { ...o, from: r.U }); if (!next.ok) next = this.sys.rest(F, o); r = next; steps += r.steps; } return { ...r, ok: false, steps }; }
+  // rest, and again with the push of the lean, until that no longer changes. If the change grows, it takes half the step: a plate in tension would else be thrown from side to side. If it grows with the smallest step too: it runs away.
+  // Then once more with plates that tilt as wholes: thin plates held at few points of a coarse net twist away on their own, while the building stands. Those are named (bulge). If it still runs away, the building falls
+  settle(f, o) {
+    const first = this.sys.rest(f, o); if (this.old) return first; const tol = 5 * (o.tol ?? 1); let steps = first.steps, bulge = [], r = first;
+    for (const whole of [false, true]) {
+      r = first; let was = null, last = Infinity, up = 0, step = 1;
+      for (let k = 0; k < 100 && r.ok; k++) {
+        const g = this.lean(r.U, whole), d = n => { let m = 0; for (let q = 0; q < 3; q++) m = max(m, abs(g[6 * n + q] - (was ? was[6 * n + q] : 0))); return m; }; let most = 0; for (let n = 0; n < this.X.length; n++) most = max(most, d(n));
+        if (most < tol) return { ...r, steps, rounds: k, bulge };
+        if (most > last) { step = max(step / 2, 1 / 16); up = step > 1 / 16 ? 0 : up + 1; } last = most; if (up > 5) { if (!whole) bulge = Object.keys(this.P).filter(i => this.of[i].some(n => d(n) > most / 10)); break; }
+        was = was ? was.map((v, i) => v + step * (g[i] - v)) : g; const F = f.map((v, i) => v + was[i]); let next = this.sys.rest(F, { ...o, from: r.U }); if (!next.ok) next = this.sys.rest(F, o); r = next; steps += r.steps;
+      }
+      if (!bulge.length) break;
+    }
+    return { ...r, ok: false, steps, bulge };
+  }
   run(name, { factor = 1, tol = 1 } = {}) {
-    const t0 = performance.now(), { U, F, ok, steps, left } = this.settle(this.loads(name, factor), { tol, extra: 1e-9 }), sums = new Map(), top = {}, pieces = {}, put = (what, share, a, b) => { if (share > (top[what]?.share ?? 0)) top[what] = { share, a, b }; for (const i of [a, b]) if (i && i !== 'ground') pieces[i] = max(pieces[i] ?? 0, share); };
+    const t0 = performance.now(), { U, F, ok, steps, left, bulge } = this.settle(this.loads(name, factor), { tol, extra: 1e-9 }), sums = new Map(), top = {}, pieces = {}, put = (what, share, a, b) => { if (share > (top[what]?.share ?? 0)) top[what] = { share, a, b }; for (const i of [a, b]) if (i && i !== 'ground') pieces[i] = max(pieces[i] ?? 0, share); };
     this.rows.forEach(({ lim, key }, k) => { const h = F[k] > 0 ? lim[2] : lim[5], id = key.join('\n'); let s = sums.get(id); if (!s) sums.set(id, s = { key, v: 0 }); s.v += h ? (F[k] / h) ** 2 : 0; }); for (const { key, v } of sums.values()) put(key[0], sqrt(v), key[1], key[2]);
     const part = (n, R, o) => { for (let a = 0; a < 3; a++) o[a] = R[a][0] * U[n] + R[a][1] * U[n + 1] + R[a][2] * U[n + 2]; return o; }, mv = [0, 0, 0], tn = [0, 0, 0];
     for (const [i, v] of Object.entries(this.P)) for (const z of [-v.k.deep / 2, v.k.deep / 2]) { const S = v.tri.map(({ n, b, c }) => { let ex = 0, ey = 0, g = 0; for (let a = 0; a < 3; a++) { part(6 * n[a], v.R, mv); part(6 * n[a] + 3, v.R, tn); const x = mv[0] + z * tn[1], y = mv[1] - z * tn[0]; ex += b[a] * x; ey += c[a] * y; g += c[a] * x + b[a] * y; } return max(...[0, 1].map(r => abs(v.Z[r][0] * ex + v.Z[r][1] * ey + v.Z[r][2] * g))) * E; }).sort((a, b) => a - b), q = 0.95 * (S.length - 1), l = Math.floor(q); put('skin', (S[l] + ((S[l + 1] ?? S[l]) - S[l]) * (q - l)) / SKIN, i); } // the highest twentieth is left out: points where a force goes in
     for (const [i, v] of Object.entries(this.S)) { const [b, h] = v.k.size, I = min(b, h) ** 3 * max(b, h) / 12; let best = 0, low = Infinity; for (const { n, local, R } of v.beams) { const u = n.flatMap(a => [...part(6 * a, R, [0, 0, 0]), ...part(6 * a + 3, R, [0, 0, 0])]), q = a => { let s = 0; for (let k = 0; k < 12; k++) s += local[12 * a + k] * u[k]; return s; }, N = q(6), M = [4, 5].map(a => max(abs(q(a)), abs(q(a + 6)))); best = max(best, abs(N) / b / h / PRESS + (M[0] / (b * h * h / 6) + M[1] / (h * b * b / 6)) / BEND); low = min(low, N); }
       const c = [...v.cuts].sort((a, b) => a - b), span = max(...c.slice(1).map((e, k) => e - c[k])) * v.L; put('stick', max(best, -min(low, 0) / (PI ** 2 * (v.k.E ?? ES) * 0.67 * I / span ** 2) + (low < 0 ? best : 0)), i); }
     let moves = 0, at = 0; for (let k = 0; k < this.X.length; k++) { const d = hypot(U[6 * k], U[6 * k + 1], U[6 * k + 2]); if (d > moves) { moves = d; at = k; } }
-    return { load: name, rest: ok, steps, left, share: max(0, ...Object.values(top).map(t => t.share)), top, pieces, moves, where: Object.keys(this.of).find(i => this.of[i].includes(at)), ms: performance.now() - t0, U };
+    return { load: name, rest: ok, bulge, steps, left, share: max(0, ...Object.values(top).map(t => t.share)), top, pieces, moves, where: Object.keys(this.of).find(i => this.of[i].includes(at)), ms: performance.now() - t0, U };
   }
   count() { const o = {}; for (const D of [this.P, this.S, this.C]) for (const [i, v] of Object.entries(D)) { const c = o[v.kind ?? 'cover'] ??= { n: 0, heaviest: 0, kg: 0 }; c.n++; c.heaviest = max(c.heaviest, this.kg[i]); c.kg += this.kg[i]; } return o; }
 }

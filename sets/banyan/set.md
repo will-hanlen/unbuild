@@ -30,6 +30,8 @@ Three storeys, in first looks, if the tallest trunks have double plates in their
 
 We had written that single plates are enough for three storeys. That came from two faults of the simulator, now repaired ([[F37]]).
 
+The push of the leaning hill's own weight is not in this table. It adds about 2 points ([[F38]]).
+
 ### What the hill taught us
 - Tight joints matter more than thick wood ([[F31]]).
 - Walls stand on walls, not on posts ([[F32]]).

@@ -10,6 +10,7 @@ It is a finite element calculation: every plate and stick is cut into small part
 | Seams between plates | About every 200 mm, at both faces, a spring in each direction. It does nothing until the play is used up, then it pushes back | Gap springs, linear after contact, different in pull and push. Strength is checked afterwards: root of the sum of squares over pull, slide and out. No yielding |
 | Joints between sticks | A spring in each direction, with play. The sticks can turn against each other, unless the building says otherwise | Pinned, with slip |
 | Coming to rest | The program tries, sees which joints touch, and tries again, until less than 1 N is out of balance | Newton's method with line search on the total energy. Then repeated with the forces that the moved shape adds (P-Δ, from the geometric stiffness of every triangle and stick), until they stop changing. Small rotations. The finer calculation of the hive does not do this yet |
+| A plate that twists away | On a coarse net a thin plate is held at few points, and can twist away alone while the building stands. Then we calculate again with plates that tilt as wholes, and count that plate | When the added forces grow, the P-Δ loop halves its step, down to 1/16. If they still grow, it starts once more with the mean slope of each plate (no P-δ inside plates). If it runs away again, the building falls. The first way calls a post fallen from about 0.95 of its buckling load, the second a tall plate between 1.05 and 1.2 |
 
 ## The wood
 | | In plain words | For engineers |
