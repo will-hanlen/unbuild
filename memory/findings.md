@@ -226,6 +226,28 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 - We looked for a simple rule: how many trunks for how much wind. It fits closed hills, but not a court. So every shape needs its own test.
 - Not tested: one wall or plate gone at four storeys.
 
+## F46 Leaning plates under thin bands: more headroom, not enough strength yet
+status: holds
+how: calculated
+day: 2026-12-28
+see: [[F45]]
+
+The two far searches said: weight and storm should not share one joint. So we gave the [banyan](#set/banyan) limbs: plates that lean from a trunk up to a thinner band and only push. Walls behind some niches take the storm.
+
+| | Deep bands | Thin bands on limbs |
+|---|---|---|
+| Room to walk under a band | 2.16 m | 2.72 m |
+| Wood on a square meter of floor, three storeys | 50 kg | 52 kg |
+| Hill of three storeys, 10 kinds of weather | all pass | 2 fail, keys at 102% |
+| Any one plate gone, small hill | all 678 pass | 632 of 633 pass, the worst at 111% |
+| Bay, court and bridge, 19 kinds of weather each | all pass | all three shapes fail, up to 139% |
+
+- without limbs, thin bands fail by far
+- limbs alone do not hold a storm: the bridge has no walls and fails in it
+- not solved: the seat. A limb pushes about 18 kN down along the wall of the trunk, as much as three keys can hold
+
+So the deep bands stay. Limbs are worth another look once there is a seat for them.
+
 ## F45 Two searches far away: weight and storm should not share one joint
 status: holds
 how: calculated
