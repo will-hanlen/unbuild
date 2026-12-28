@@ -47,7 +47,7 @@ value: {"Q": 0.7, "OWN": 0.35, "SNOW": 1.2}
 
 | Q | a strong storm at 3 m above open land |
 | SNOW | snow on the roof, from 1.5 kN/m² on the ground |
-| OWN | insulation and skin on the frame. **The quick look only uses 30% of it, by mistake**, see [[W21]] |
+| OWN | insulation and skin on the frame |
 | Unit | kN/m² |
 
 The place itself is our choice.

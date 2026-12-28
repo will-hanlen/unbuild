@@ -162,12 +162,12 @@ answers: Q09
 
 Our older program was compared with six published experiments. The programs we use today were only compared with exact answers.
 
-Next to them, one newer experiment close to our sets: a wall of wooden plates on anchors, pushed sideways. Its joints are measured one by one, so nothing has to be guessed.
+Next to them, the frame of [[F36]] and one experiment close to our sets: a wall of wooden plates on anchors, pushed sideways. Its joints are measured one by one, so nothing has to be guessed.
 
 Enough when: all six are calculated again, and the page on how we test says how far off each one is.
 
 ## W21 Repair two faults of the simulator
-status: open
+status: answered by F37
 day: 2026-12-27
 
 - plates on their edge come out 17 to 18% too stiff ([[F35]]): a better triangle, or a finer net
@@ -176,6 +176,20 @@ day: 2026-12-27
 Both change every result, so they are repaired together and everything is calculated again.
 
 Enough when: all problems in `engine/textbook.js` are within 5%, and no published result is older than the repair.
+
+## W22 Count the push of weight on a building that leans
+status: open
+day: 2026-12-27
+see: [[F36]]
+
+A leaning building is pushed further by its own weight. We do not count that. Engineers call it P-Δ.
+
+| | Rough sums by hand |
+|---|---|
+| The wooden frame of [[F36]], heavy, on loose columns | a quarter of its strength is lost |
+| Our buildings | probably much less, because they are light and lean little |
+
+Enough when: the simulator counts it, and the hand sum for the wooden frame comes out right.
 
 # Later
 
@@ -224,7 +238,7 @@ Enough when: a small model of one room is read by a camera, and the simulator sa
 status: open
 day: 2026-12-27
 
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight ([[F31]], [[F34]]).
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. In first looks a hill of three storeys stands if the keys are tight and the tallest trunks have double plates at their foot ([[F31]], [[F34]]).
 
 To try:
 
