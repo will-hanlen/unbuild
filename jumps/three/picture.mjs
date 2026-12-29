@@ -1,0 +1,12 @@
+// node jumps/three/picture.mjs   side.svg: the middle bearing wall of the hill seen from its back, ground plan below, and the knot cut through at the right
+import { writeFileSync } from 'node:fs'; import * as S from './stacks.js';
+const f = S.build(S.hill(6, 6, 3)), { BAY, GRID, STOREY, UP } = S, out = [], C = { up: '#a9744f', mid: '#c28f63', rail: '#7f9b76', cas: '#d9a441', lin: '#8a5a3c', joist: '#cfd8c3', shelf: '#e8cf9a' };
+const box = (x, y, w, h, c, o = 1) => out.push(`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${c}"${o < 1 ? ` fill-opacity="${o}"` : ''} stroke="#333" stroke-width="8"/>`), line = 12;
+for (const r of f.rows) if (r.kind === 'case') { const m = r.name.match(/case(\d)\.x\.(\d+),(\d+)/); if (m && +m[3] === line) for (let k = 0; k < 3; k++) box(+m[2] * BAY, -(+m[1]) * STOREY - 60 - (k + 1) * 1080, 2 * BAY, 1070, C.cas, 0.45); }
+for (const p of f.posts) if (p.b === line && p.kind === 'bear') for (let k = 0; k < p.n; k++) box(p.a * BAY + (k - p.n / 2) * UP.t, -(p.s + 1) * STOREY, UP.t, STOREY, p.k === UP ? C.up : C.mid);
+for (const b of f.bars) if (b.kind === 'rail') { const [p, q] = [f.X[b.a], f.X[b.b]]; if (p[2] !== line * BAY || q[2] !== p[2]) continue; box(p[0], -p[1] - 9, q[0] - p[0], 18, C.rail); if (q[0] - p[0] > BAY) box(p[0], -p[1] + 20, q[0] - p[0], 220, C.lin); }
+const y0 = 1500; for (const p of f.posts) if (p.s === 0) { const x = p.a * BAY, z = y0 + p.b * BAY; for (let k = 0; k < p.n; k++) p.kind === 'bear' ? box(x + (k - p.n / 2) * 40, z - 122, 40, 245, C.up) : box(x - 122, z - 20, 245, 40, C.up); }
+for (const r of f.rows) { const m = r.name.match(/case0\.(.)\.(\d+),(\d+)/); if (r.kind === 'case' && m) m[1] === 'x' ? box(m[2] * BAY, y0 + m[3] * BAY + 78, 2 * BAY, 45, C.cas) : box(m[2] * BAY + 78, y0 + m[3] * BAY, 45, 2 * BAY, C.cas); }
+// the knot, ten times as large as the wall: lower board with tongue and two shoulders, rail, wedges, upper board, joists
+const k = 10, X = 24000, Y = -3000, b = (x, y, w, h, c) => box(X + x * k, Y - (y + h) * k, w * k, h * k, c); b(0, -200, 245, 200, C.up); b(60, 0, 125, 40, C.up); b(0, 0, 60, 18, C.rail); b(185, 0, 60, 18, C.rail); b(60, 40, 125, 40, C.lin); b(60, 80, 125, 260, C.up); b(-340, 18, 395, 240, C.joist); b(190, 18, 395, 240, C.joist);
+writeFileSync(new URL('side.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -10500 31000 ${10500 + y0 + 5 * GRID + 600}">${out.join('')}</svg>`);

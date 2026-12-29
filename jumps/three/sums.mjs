@@ -1,0 +1,14 @@
+// Hand sums for the candidates: node jumps/three/sums.mjs. kN, m. Loads with safety, as in engine/look.js. One room is 3.6 x 3.6 m, storeys 3.36 m
+import { need } from '../one/form.js'; import * as S from './stacks.js';
+const g = 9.81e-3, G = 3.6, H = 3.36, t = need(350, 60, true, false), r = need(0, 60, false, true), PEG = 6, p = (...a) => console.log(...a.map(v => (typeof v === 'number' ? +v.toFixed(2) : v)));
+p('terrace', t, 'floor under a room', r, 'kN/m2');
+p('1 bookcase walls: a meter of wall under a terrace and two rooms', (t + 2 * r) * G, 'kN; one place, every 60 cm,', (t + 2 * r) * G * 0.6, 'kN; one board', S.UP.kg, 'kg holds', S.UP.hold, 'behind a cassette', S.MID.kg, 'kg', S.MID.hold, '; tongue', S.UP.tongue, S.MID.tongue, '; cassette', S.CASE.kg, 'kg, lintel board', S.LINTEL.kg, 'kg');
+{ const V = 0.5 * (t + r) * G * 2 * G; p('2 lattice girders a storey high over two rooms, every second line: at each end', V, 'kN, last slanted stick', V * Math.SQRT2, 'kN =', V * Math.SQRT2 / PEG, 'pegs'); }
+{ const m = 2 * 0.56 * G * 3 * 1.2; p('3 walls of crates full of earth, 56 cm thick: earth for one room', m, 't, on the lowest crate of 1 m', (3 * 3.36 * 0.56 * 1.2 * 9.81 + (t + 2 * r) * G), 'kN'); }
+{ const N = (t + 2 * r) * G * G, a = 0.1; p('4 piles of crossed sticks: a post of one storey, 4 % drier, sinks', H * 0.0025 * 4 * 1000, 'mm; presses', N / (4 * a * a) / 1e3, 'N/mm2 on four crossings of 10 x 10 cm, about 2 allowed; under it E is 370: sinks', N / 1.42 / (4 * a * a) / 370e3 * H * 1000, 'mm more'); }
+p('5 earth hung low inside the trunks to press the seams: a terrace already presses each trunk with', 0.9 * 410 * g * 4.56 ** 2, 'kN; hung on ropes 10 m long that creep 1 %:', 100, 'mm to take up');
+{ const w = t * 0.6, L = 3.4, f = 0.5; p('6 bow and string under every joist line: string', w * L ** 2 / 8 / f, 'kN =', w * L ** 2 / 8 / f / PEG, 'pegs at each end; two flat joists need none, bend with', w * L * L / 8, 'kNm of', 2 * S.JOIST.M); }
+p('7 floor as a hanging ribbon, sag 1/20: pulls', t * 3.4 ** 2 / 8 / 0.17, 'kN on each meter of rim');
+{ const V = 290 / 36, h = H, I = 4 * 0.08 ** 4 / 12; p('8 long posts of lapped sticks, clamped into each other: each bends with', V * h / 2, 'kNm, moves', V * h ** 3 / (12 * 11e6 * I) * 1000, 'mm a storey with four sticks of 8 cm'); }
+{ const w = t * G / 2; p('9 mat of short sticks, each lying on the next (span 3.4, sticks 1.2): in the middle', t * 3.4 ** 2 / 8 / 2, 'kNm a meter each way; a stick every 30 cm, notched to half of 16 cm, may bend', 0.06 * 0.08 ** 2 / 6 * 14e3 / 0.3, 'kNm a meter'); }
+p('10 earth in beds only above the walls, none in the middle of a room: joist bends with', 0.6 * need(0, 60, true, false) * 3.4 ** 2 / 8 + 0.6 * 1.35 * 350 * 3.4 * g / 2 * 0.425, 'kNm, spread evenly', 0.6 * t * 3.4 ** 2 / 8);
