@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: One short [Vision](#vision) in place of the long essay and its draft.
 - step: No trees on buildings: they make the pieces under them hard to change.
 - step: The overview has its old order again. The village stands beside the constraints, in place of the hive.
 - dead end: Thin bands on leaning plates for [Banyan](#set/banyan), for now. More headroom, but bay, court and bridge fail in storms ([[F46]]).
@@ -44,7 +45,7 @@ Steps forward, dead ends and mistakes, newest first. Lines are added at the top 
 - mistake: The first good results of that hill were flattered. Where four plates meet, six joints had been counted. Counted once, and with every plate pressed as well as pulled, the drawing had to change.
 - step: The simulator has a fast way beside the old one. A storm on a hill of 1566 plates takes about 6 seconds, not 54, by the same strict rule. In 12 comparisons the two were at most 0.0011 of the strength apart. Hills with loose joints now come to rest.
 - step: A plan for a faster and simpler simulator. In a trial, one factorization instead of 95 brought one storm on a hill from 54 to 2.4 seconds, stopped a little earlier than we allow for a pass.
-- step: A shorter [vision](#vision/draft) stands beside the long one, to be read and compared.
+- step: A shorter [vision](#vision) stands beside the long one, to be read and compared.
 - step: FarmBot, a robot that gardens, is in [Prior art](#prior-art).
 - step: Dynamicland is in [Prior art](#prior-art), and a building that can be read as a program is on the [roadmap](#roadmap).
 - step: The [vision](#vision) explains the connection to name and form in Buddhism, and in what sense a building with its people is a living thing.
