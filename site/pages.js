@@ -26,11 +26,11 @@ async function overview() {
   <h2>Examples</h2><div class="pair small">${(await Promise.all(SHOWN.map(at => show(at)))).join('')}</div>`;
 }
 // an essay: headings, paragraphs, and lines `drawing: set/view`, each a small drawing. After it, if its own words do not fit here: ` | name | text`. And lines `picture: site/dream.jpg | what it shows, for people who cannot see it | caption`, a picture that does not move
-async function essay(draft) {
-  if (draft && draft !== 'draft') return;
-  const [head, ...parts] = (await text(`memory/${draft ? 'vision-draft' : 'organism'}.md`)).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
+async function essay(more) {
+  if (more) return;
+  const [head, ...parts] = (await text('memory/organism.md')).trim().split(/^## /m), [title, lead, ...start] = head.split(/\n{2,}/);
   const show = async l => (await Promise.all(l.map(async p => { if (p.startsWith('picture:')) { const [f, shows, words, ...no] = p.slice(8).split('|').map(t => t.trim()); if (!words || no.length) throw new Error('a picture needs a file, what it shows, and a caption'); return `<div class="pair aside">${still(picture(f), shows, words)}</div>`; } const at = p.match(/^drawing: (([\w-]+)\/([\w-]+))(?: \| (.+?) \| (.+))?$/); if (!at) return html(p); const v = (await drawings(at[2])).all.get(at[3]); if (!v) throw new Error('no drawing ' + at[1]); return `<div class="pair aside">${figure(at[1], at[4] ? { ...v, name: at[4], text: at[5] } : v, { wide: true })}</div>`; }))).join('');
-  return `<h1>${title.slice(2).split(' | ')[0]}</h1><p class="sub">${title.split(' | ')[1]}</p>${draft ? '' : '<p>There is also a <a href="#vision/draft">shorter draft of this essay</a>.</p>'}${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
+  return `<h1>${title.slice(2).split(' | ')[0]}</h1><p class="sub">${title.split(' | ')[1]}</p>${html(lead).replace('<p>', '<p class="lead">')}${await show(start)}${(await Promise.all(parts.map(async t => { const [h, ...l] = t.trim().split(/\n{2,}/); return `<h2>${h}</h2>${await show(l)}`; }))).join('')}`;
 }
 async function all() {
   const S = await sets(), have = Object.keys(STATES).filter(t => S.some(s => s.state === t));
