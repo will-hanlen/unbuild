@@ -249,6 +249,30 @@ Around the hill, for 50 people:
 
 So the terraces are for herbs, berries, shade and joy. The food comes from the land around. Water and power can come close with twice the panels, and with water used twice.
 
+## F50 A hall of 12.6 m in the middle of a hill
+status: holds
+how: calculated
+day: 2026-12-28
+see: [[N15]], [[F44]], [[F47]], sets/banyan, tools/hill.mjs
+
+Four trunks in the middle of a [banyan](#set/banyan) with three storeys begin only above the second storey. Below them is one room of 12.6 by 12.6 m. Two things carry what lies above:
+
+- **Great walls.** Both sides of every band above the hall are closed from trunk to trunk. So each line is a hollow beam as high as a storey
+- **Steps.** Under them courses of plates reach out from the edge, each one further than the one below. The weight is pressed to the sides, as in an arch
+
+| Three storeys, ten kinds of storm and snow | Strength used | Lean of a storey, limit 20 mm |
+|---|---|---|
+| Hall of 12.6 m, glass over the middle, gardens around it | 89% | 10.5 mm |
+| The same, gardens over all of it | **109%** | 11.5 mm |
+| Hall of 8 m, gardens over all of it | 75% | 7.4 mm |
+| Hall of 12.6 m, one plate gone: each of 138 around the hall in turn, snow, weaker weather | 71% | 4.4 mm |
+
+- Height: 6.7 m under the great walls, 10 m between them, 3.4 m under the lowest step at the edge
+- Steps matter most. In a small hall under snow: 109% without them, 56% with them
+- The hall takes 541 plates for walls and steps, and saves more than that in trunks and bands below. The whole hill needs 8800 plates in place of 9400, but it has 56 rooms and the hall in place of 83 rooms
+- Pieces: the same plate, half plate and key
+- Not tested: a hall under four storeys, how it is put up without props, people dancing in time, sound
+
 ## F49 A hill made of bookcases: half the wood, but it hangs on tight pegs
 status: holds
 how: calculated
