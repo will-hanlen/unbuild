@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: A fourth far search: a round hall, 14 m wide, stands under a garden. 16 walls reach inward and press against each other around a skylight ([[F51]]).
 - step: A hall of 12.6 m, 6.7 to 10 m high, stands in the middle of a [Banyan](#set/banyan) hill. Steps of plates carry it like an arch ([[F50]]).
 - step: [Banyan](#set/banyan) gets jambs: upright plates under both ends of every band. Four storeys stand without walls, and doors are 2.72 m high ([[F47]]).
 - step: What the village would give: water for 22 of its 50 people, vegetables for 2 to 8 ([[F48]]).

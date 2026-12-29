@@ -249,6 +249,33 @@ Around the hill, for 50 people:
 
 So the terraces are for herbs, berries, shade and joy. The food comes from the land around. Water and power can come close with twice the panels, and with water used twice.
 
+## F51 A round hall of 14 m under a garden
+status: holds
+how: calculated
+day: 2026-12-28
+see: [[N15]], [[F50]], [[F47]], jumps/four, sets/banyan
+
+A fourth far search, for large halls. 16 hollow walls stand around the hall like the spokes of a wheel, with rooms between them. Higher up each one reaches further in, until all press against each other around a skylight. The roof pushes them outward, the rooms that lean inward push back.
+
+| | Round | In the grid ([[F50]]) |
+|---|---|---|
+| Hall | 14 m wide | 12.6 by 12.6 m |
+| Height | 8.4 m in the middle | 6.7 m under the great walls, 10 m between |
+| Roof | garden on all of it | glass over the middle, gardens around it |
+| Strength used, worst storm or snow | 90% | 89% |
+| Lean of a storey, limit 20 mm | 7.6 mm | 10.5 mm |
+| Wood on a square meter of floor | 51 kg | 61 kg |
+| Sizes of plate | 19 | 2 |
+| Floor in a hill | a building of its own in a hole of 26 m | grows out of the hill |
+
+- **Pieces:** 83% of the plates are those of the [banyan](#set/banyan) or their halves. The rings between the walls need a length for each radius
+- **One plate gone:** each of 210 in snow, weaker weather. All stand
+- **At the foot** a wall pushes outward with 8% of its weight. Friction holds that, no pulled ring is needed
+- **Wider:** 16.3 m fails under a full garden, 115%. With no soil on the inner 11.8 m it stands, 95%
+- **Weak spot:** with joints 0.4 times as stiff it goes just over, 101%, and the roof sinks 41 mm, limit 39
+- **Not solved:** only 48 cm inside a wall for a hand with a key; how two plates side by side share weight; the last plates are set 9 m above the hall
+- The grid stays the way for most halls, because it needs no new pieces. The round one is for the great hall of a village
+
 ## F50 A hall of 12.6 m in the middle of a hill
 status: holds
 how: calculated
@@ -266,12 +293,16 @@ Four trunks in the middle of a [banyan](#set/banyan) with three storeys begin on
 | The same, gardens over all of it | **109%** | 11.5 mm |
 | Hall of 8 m, gardens over all of it | 75% | 7.4 mm |
 | Hall of 12.6 m, one plate gone: each of 138 around the hall in turn, snow, weaker weather | 71% | 4.4 mm |
+| The five worst of those, two storms, weaker weather | 78% | 7.1 mm |
+| Hall of 12.6 m with a fourth storey: rooms on top of it | **115%** | 13.8 mm |
+| Hall of 12.6 m with a fourth storey: hall three storeys high | **136%** | 15.5 mm |
 
 - Height: 6.7 m under the great walls, 10 m between them, 3.4 m under the lowest step at the edge
 - Steps matter most. In a small hall under snow: 109% without them, 56% with them
 - The hall takes 541 plates for walls and steps, and saves more than that in trunks and bands below. The whole hill needs 8800 plates in place of 9400, but it has 56 rooms and the hall in place of 83 rooms
 - Pieces: the same plate, half plate and key
-- Not tested: a hall under four storeys, how it is put up without props, people dancing in time, sound
+- Under four storeys it fails: the great walls are pulled off the trunks that hang between them
+- Not tested: how it is put up without props, people dancing in time, sound
 
 ## F49 A hill made of bookcases: half the wood, but it hangs on tight pegs
 status: holds
