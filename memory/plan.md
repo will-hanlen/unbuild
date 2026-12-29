@@ -286,13 +286,13 @@ Enough when: a small model of one room is read by a camera, and the simulator sa
 status: open
 day: 2026-12-27
 
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. A hill of three storeys stands in every storm and snow we try, with keys that only touch ([[F43]]).
+A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. Hills of three and four storeys stand in every storm and snow we try, with keys that only touch ([[F47]]).
 
 To try:
 
 - wind from 36 directions, a finer net, keys with some play
-- one plate or one wall gone at four storeys
-- thinner bands with leaning plates under them ([[F45]])
+- one plate gone at four storeys
+- slots in a jamb: three plates share one corner of a trunk
 - a key with rounded sides, so that lids can turn by one degree
 - round corners for the slots
 - the order of building, and which plates come out alone

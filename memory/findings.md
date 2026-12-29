@@ -226,6 +226,79 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 - We looked for a simple rule: how many trunks for how much wind. It fits closed hills, but not a court. So every shape needs its own test.
 - Not tested: one wall or plate gone at four storeys.
 
+## F48 What the hill gives: a home for 50, not a farm for 50
+status: holds
+how: by hand
+day: 2026-12-28
+see: sets/banyan/gives.mjs, sets/banyan/village.js
+
+Areas from the drawing of the village on the [banyan](#set/banyan): 84 rooms, 49 terraces. 35 m² of floor for each person make 50 people. A mild, wet climate is assumed.
+
+| | The hill gives | Enough for |
+|---|---|---|
+| Rain from all terraces, half of it kept by the soil | 408 m³ a year | 22 people at 50 liters a day, with dry toilets |
+| Power from 10 terraces with panels, mean of the year | 18 MWh a year | 33 people at 1.5 kWh a day, no heating |
+| The same on a winter day | a quarter | 8 people |
+| Vegetables, terraces as drawn | 120 m² of beds | 2 people |
+| Vegetables, beds on all terraces without panels | 390 m² of beds | 8 people |
+
+Around the hill, for 50 people:
+
+- all food without meat: about 6.5 hectares of fields
+- wood for worn plates, if one lasts 40 years: 1.2 hectares
+
+So the terraces are for herbs, berries, shade and joy. The food comes from the land around. Water and power can come close with twice the panels, and with water used twice.
+
+## F49 A hill made of bookcases: half the wood, but it hangs on tight pegs
+status: holds
+how: calculated
+day: 2026-12-28
+see: jumps/three
+
+A third search far away. Every wall is a bookcase 25 cm deep. Its upright boards stand on the boards of the storey below and carry the joists, so soil goes straight down. The backs of the bookcases carry the storm.
+
+| Three storeys, 35 rooms | Limit | Bookcases |
+|---|---|---|
+| Lean of a storey, pegs with 0.3 mm of play | 20 mm | 16.8 mm |
+| Pegs with 1 mm of play, the first guess | 20 mm | **26.6 mm** |
+| Joints 0.4 times as stiff | 20 mm | **31 mm** |
+| Strength used | 100% | 88% |
+| Wood on a square meter of floor, without joists | | 23 kg |
+
+- four storeys, the bay and the court fail
+- the place where floor and wall cross is not solved
+- calculated with points and springs, which is kinder than the look at the [banyan](#set/banyan)
+
+What we keep: weight goes down through many things that stand. A wall for the storm must be as wide as it is high.
+
+## F47 Jambs: the band stands on something, and four storeys need no walls
+status: holds
+how: calculated
+day: 2026-12-28
+see: [[F44]], [[F45]], [[F46]], sets/banyan, tools/hill.mjs, jumps/three
+
+Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So the weight was the problem, not the storm. Now an upright plate stands under each end of a band, at both sides, like the jamb of a door. It only has to press. The band can be half as deep.
+
+| | Deep bands | Bands on jambs |
+|---|---|---|
+| Four storeys, 84 rooms, no walls | **122%** | 80% |
+| Three storeys, 35 rooms | 97% | 74% |
+| Two hills and a bridge | 96% | 71% |
+| Around a court | 89%, with 6 walls | 78%, no walls |
+| Bay | 100%, with 10 walls | 92%, with 6 walls |
+| Any one plate gone, two storeys | 91% | 92% |
+| Door between two rooms | 3.36 m wide, 2.16 m high | 2.24 m wide, 2.72 m high |
+| Wood on a square meter of floor, four storeys | 48 kg, with 8 walls 50 | 52 kg |
+| Pieces | plate, key | plate, half plate, key |
+
+- **Outside** the wind turns the jambs like open doors. A shelf between each pair stops that
+- **Inside** the top plate of a jamb lies along the band and reaches 56 cm further. Without it 9 of 761 plates could not be missed. Outside the wind catches that plate, so there it is short
+- More walls do not always help. A wall on a thin band pries at it
+- Joints 0.4 times as stiff, three storeys: 13.2 mm, 86%. No soil, four storeys: 74%
+- Not tested: one plate gone at four storeys, slots in a jamb
+
+The idea joins two others: hinges that only press ([[F45]]) and thin bands ([[F46]]). A third far search came to the same place by itself: set boards into the niches and take the soil off the bands.
+
 ## F46 Leaning plates under thin bands: more headroom, not enough strength yet
 status: holds
 how: calculated

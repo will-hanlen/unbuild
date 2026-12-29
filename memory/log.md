@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-28
+- step: [Banyan](#set/banyan) gets jambs: upright plates under both ends of every band. Four storeys stand without walls, and doors are 2.72 m high ([[F47]]).
+- step: What the village would give: water for 22 of its 50 people, vegetables for 2 to 8 ([[F48]]).
+- dead end: Walls made of bookcases. Half the wood, but they lean too far as soon as the pegs have play ([[F49]]).
 - step: One short [Vision](#vision) in place of the long essay and its draft.
 - step: No trees on buildings: they make the pieces under them hard to change.
 - step: The overview has its old order again. The village stands beside the constraints, in place of the hive.
