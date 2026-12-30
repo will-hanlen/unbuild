@@ -1,0 +1,9 @@
+// Which pieces every set is drawn with, counted in its drawings: node tools/pieces.mjs   writes sets/drawn.json. The pages take their list of pieces from it, and check.mjs fails when it is old
+// name -> in: the drawings that show it, sizes: in cm, longest first, the most frequent first. No size where a piece is drawn from several parts or in its exact shape
+import { readFileSync, writeFileSync } from 'node:fs'; import { begin } from '../draw/base.js';
+const root = new URL('../', import.meta.url), R = f => readFileSync(new URL(f, root), 'utf8');
+export async function drawn() { const out = {}; for (const id of JSON.parse(R('sets/order.json'))) { const { views } = await import(`../sets/${id}/draw.js`), locks = /^locks: none/m.test(R(`sets/${id}/set.md`)) ? [] : (await import(`../sets/${id}/locks.js`)).views, all = {};
+  for (const v of [...views, ...locks]) { begin(); v.build()?.(0); for (const [name, c] of Object.entries(v.counts ?? {})) { const e = (all[name] ??= { in: [], n: {}, parts: false }); e.in.push(v.id); e.parts ||= !!c.parts; for (const [k, q] of Object.entries(c.sizes ?? {})) e.n[k] = (e.n[k] ?? 0) + q; } }
+  out[id] = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, e]) => [k, { in: e.in, sizes: e.parts ? [] : Object.entries(e.n).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(q => q[0]) }])); } return out; }
+export const write = o => '{\n' + Object.entries(o).map(([id, l]) => ` ${JSON.stringify(id)}: {\n` + Object.entries(l).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n }').join(',\n') + '\n}\n';
+if (process.argv[1] === new URL(import.meta.url).pathname) { const o = await drawn(); writeFileSync(new URL('sets/drawn.json', root), write(o)); console.log(Object.entries(o).map(([id, l]) => `${id} ${Object.keys(l).length}`).join(', ')); }

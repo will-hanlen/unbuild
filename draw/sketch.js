@@ -15,9 +15,10 @@ export const NAMES = { Post: WOOD, Beam: 0xe9d3a3, Plate: DARK, Wedge: LOCK, 'Sl
 const V = (...a) => new T.Vector3(...a), cl = (e, [a, b]) => { const x = Math.min(1, Math.max(0, (e - a) / (b - a))); return x * x * (3 - 2 * x); };
 // go: how far, [x, y, z], within `when`, or a way in steps: [[from, to, [x, y, z]], ...]
 const steps = (go, when) => go && (Array.isArray(go[0]) ? go.map(([a, b, d]) => [V(...d), [a, b]]) : [[V(...go), when]]), walk = (p, way, e) => { if (way) for (const [d, w] of way) p.addScaledVector(d, cl(e, w)); return p; };
-let list, things, counts, who = 0; // who: the number of the piece that is being drawn. Parts without a name belong to the piece before them
-const note = (name, color) => { if (name) { who++; const c = (counts[name] ??= { n: 0, color }); c.n++; } }, tint = (name, color) => NAMES[name] ?? color;
-const push = (name, color, at, size, turn, go, when = [0, 1], whole) => { color = tint(name, color); note(name, color); list.push({ name, piece: who, color, at, size, turn, go: steps(go, when), whole }); };
+let list, things, counts, last, who = 0; // who: the number of the piece that is being drawn. Parts without a name belong to the piece before them
+// size in meters: every size a piece is drawn in is written down, in centimeters, rounded up, longest first. tools/pieces.mjs makes the list of pieces from it
+const note = (name, color, size) => { if (name) { who++; const c = last = (counts[name] ??= { n: 0, color, sizes: {} }); c.n++; if (size) { const k = size.map(v => Math.ceil(v * 100 - 0.05)).sort((a, b) => b - a).join(' × '); c.sizes[k] = (c.sizes[k] ?? 0) + 1; } } else if (last) last.parts = true; }, tint = (name, color) => NAMES[name] ?? color;
+const push = (name, color, at, size, turn, go, when = [0, 1], whole) => { color = tint(name, color); note(name, color, whole?.size ?? size); list.push({ name, piece: who, color, at, size, turn, go: steps(go, when), whole }); };
 // whole: { at, size } of a piece drawn from several boxes, for the checker. The other boxes have no name
 export const box = (name, color, at, size, { ry = 0, rz = 0, rx = 0, go, when, whole } = {}) => push(name, color, V(...at), size, new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz, 'YXZ')), go, when, whole);
 // from a to b. w: across, level. d: the other way
@@ -28,9 +29,11 @@ export function stick(name, color, a, b, w, d, { go, when, up = [0, 1, 0] } = {}
 }
 // one long piece bent along points P, drawn as short straight sticks
 export function bent(name, color, P, w, d, o = {}) { note(name, tint(name, color)); for (let i = 0; i + 1 < P.length; i++) stick(null, tint(name, color), P[i], P[i + 1], w, d, o); }
+// the longest edge of a flat piece, how far it reaches beside that edge, how thick it is
+const across = (P, thick) => { const Q = P.map(p => V(...p)), E = Q.map((q, i) => Q[(i + 1) % Q.length].clone().sub(q)), i = E.reduce((b, e, k) => (e.length() > E[b].length() + 1e-6 ? k : b), 0), u = E[i].clone().normalize(); return [E[i].length(), Math.max(...Q.map(q => { const d = q.clone().sub(Q[i]); return d.addScaledVector(u, -d.dot(u)).length(); })), thick]; };
 // a flat piece with corners P, any number, thick towards `out`
 export function plate(name, color, P, thick, { go, when = [0, 1], out } = {}) {
-  color = tint(name, color); note(name, color); const mid = P.reduce((s, p) => s.add(V(...p)), V()).divideScalar(P.length), Q = P.map(p => V(...p).sub(mid).multiplyScalar(0.96)), n = out ? V(...out) : V().crossVectors(Q[1].clone().sub(Q[0]), Q[2].clone().sub(Q[0])).normalize(), v = [];
+  color = tint(name, color); note(name, color, P.length > 4 ? null : across(P, thick)); const mid = P.reduce((s, p) => s.add(V(...p)), V()).divideScalar(P.length), Q = P.map(p => V(...p).sub(mid).multiplyScalar(0.96)), n = out ? V(...out) : V().crossVectors(Q[1].clone().sub(Q[0]), Q[2].clone().sub(Q[0])).normalize(), v = [];
   const up = Q.map(q => q.clone().addScaledVector(n, thick / 2)), lo = Q.map(q => q.clone().addScaledVector(n, -thick / 2)), tri = (...t) => t.forEach(p => v.push(p.x * M, p.y * M, p.z * M));
   Q.forEach((_, i) => { const j = (i + 1) % Q.length; if (i && j) { tri(up[0], up[i], up[j]); tri(lo[0], lo[j], lo[i]); } tri(up[i], lo[i], lo[j]); tri(up[i], lo[j], up[j]); });
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();

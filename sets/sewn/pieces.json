@@ -1,7 +1,7 @@
 [
-  {"name":"Triangle","size":"74.1 × 74.1 × 5.2","kg":"4.7","wood":"plywood"},
+  {"name":"Triangle","note":"three sides of the same length","size":"113 × 98 × 5.2","kg":"4.7","wood":"plywood"},
   {"name":"Square","size":"113.2 × 113.2 × 5.2","kg":"9.6","wood":"plywood"},
-  {"name":"Leaf beside the door","size":"74.1 × 74.1 × 5.2","kg":"5.1","wood":"plywood"},
+  {"name":"Leaf beside the door","note":"a flat triangle","size":"194 × 57 × 5.2","kg":"5.1","wood":"plywood"},
   {"name":"Half door frame","size":"196.6 × 12 × 4.5","kg":"8.9","wood":"plywood"},
   {"name":"Cord, a meter","size":"100 × 0.6 × 0.6","kg":"0.03"},
   {"name":"Sill"},

@@ -1,0 +1,30 @@
+{
+ "about": "Things in the drawings that are not pieces of a set. Any other name in a drawing is shown among the pieces on the page of its set, by itself",
+ "alive or loose": [
+  "Books",
+  "Compost",
+  "Crate of berries",
+  "Cushion",
+  "Field",
+  "Flower meadow",
+  "Garden",
+  "Goat",
+  "Hanging plants",
+  "Hen",
+  "Lily pond",
+  "Meadow",
+  "Path",
+  "Plants",
+  "Planted bed",
+  "Pond",
+  "Reed bed",
+  "Reeds",
+  "Tree",
+  "Vegetable bed"
+ ],
+ "of another set": [
+  "Floor of the house",
+  "Lid of the house",
+  "Wall of the house"
+ ]
+}
