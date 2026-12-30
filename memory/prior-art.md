@@ -589,45 +589,13 @@ license: Public domain
 from: https://commons.wikimedia.org/wiki/File:Bessonneau_aircraft_hangar_under_construction_at_%C3%89tampes_aerodrome_with_French_Farman_MF.11s_behind_(cropped).jpg
 cropped: yes
 
-From 1908 a French rope and canvas maker sold a hangar of wooden trusses under canvas. It was 20 m wide inside and 24 m long or longer. 20 people could put it up in two days, and armies moved it from field to field.
+A hangar from 1908: wooden trusses under canvas, 20 m wide inside. 20 people could put it up in two days, and armies moved it from field to field.
 
 We took: Wood can span a large hall and still travel. Every frame is the same, so the hall grows one frame at a time.
 
 We do not copy: It carries only canvas, and steel bolts hold it. Our roofs carry gardens.
 
 Read more: [the Bessonneau hangar](https://en.wikipedia.org/wiki/Bessonneau_hangar), [types of hangars](https://www.abct.org.uk/airfield-buildings-guide/hangar-types/)
-
-## P-nissen Nissen huts
-picture: site/prior-art/nissen.webp 800 × 535
-shows: Two huts on a muddy field, one still open: wooden floors, thin round ribs over them, and soldiers at work
-by: John Warwick Brooke
-license: Public domain
-from: https://commons.wikimedia.org/wiki/File:The_Battle_of_the_Somme,_July-november_1916_Q4597.jpg
-cropped: yes
-
-A hut from 1916: steel ribs, a wooden floor, and curved metal sheets. All of it fits on one army wagon. Six people put it up in four hours. At least 100,000 were built in the First World War.
-
-We took: Plan for the wagon and the number of hands first, then draw the building.
-
-We do not copy: A round wall leaves no place for a cupboard, and no room can stand on top.
-
-Read more: [Nissen hut](https://en.wikipedia.org/wiki/Nissen_hut)
-
-## P-bailey Bailey bridges
-picture: site/prior-art/bailey.webp 800 × 533
-shows: Six soldiers in helmets work at the side of a bridge made of equal steel frames with crossed bars
-by: Nachoom Assis
-license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
-from: https://commons.wikimedia.org/wiki/File:Bailey_Bridge_7.jpg
-cropped: yes
-
-A bridge from one steel panel, 3 m long, repeated and joined by pins. It carries tanks. No crane is needed: about six people carry a panel. The bridge is built on one bank and rolled across the gap.
-
-We took: One piece, doubled or tripled where the load is high. Our [round hall](#set/banyan) does the same with plates.
-
-We do not copy: A panel weighs about 260 kg. Ours stay under 10.
-
-Read more: [how it was invented](https://warfarehistorynetwork.com/article/ordnance-the-british-bailey-bridge/), [Bailey bridge](https://en.wikipedia.org/wiki/Bailey_bridge)
 
 ## P-folding Folding army tents
 picture: site/prior-art/folding-tent.webp 800 × 533
@@ -636,28 +604,13 @@ by: Joshua Taeckens, U.S. Army
 license: Public domain
 from: https://commons.wikimedia.org/wiki/File:TRADEWINDS_24_preparation,_sustainment_missions_ongoing_in_Barbados_(8370165).jpg
 
-The frame is a net of crossed struts, joined for good and folded into a bundle, with the cloth already on it. At least four people lift, spread and push it up in minutes. A tent of 38 m² weighs 264 kg and packs into a box about a meter high.
+A net of crossed struts unfolds with the cloth already on it. Four people or more can put up 38 m² in minutes. Other tents stand on beams of air, filled by a pump in ten minutes.
 
-We took: An idea to test: a folding frame that holds up a wooden hall while it is built, then moves on to the next.
+We took: An idea to test: a folding frame or beams of air hold up a wooden hall while it is built, then move on to the next.
 
 We do not copy: The struts cannot be made into anything else.
 
-Read more: [the manual](http://www.reevesems.com/userfiles/File/Manuals/XB.pdf)
-
-## P-bigtent The largest army tents
-picture: site/prior-art/big-tent.webp 800 × 533
-shows: A row of tall metal arches stands open on a gravel field, beside a large yellow crane
-by: Ryan Ahmed, U.S. Army
-license: Public domain
-from: https://commons.wikimedia.org/wiki/File:U_S_Air_Force_Civil_Engineers_Construct_LAMS_for_Coalition_Members_(8872564).jpg
-
-Metal arches under cloth, for aircraft. One of 23 by 59 m comes in three containers. By its maker's count, 8 people need about nine days. On this field a crane set the arches. Smaller army tents stand on beams of air: a pump fills a tent of 10 by 6 m in ten minutes.
-
-We took: Beams of air are another way to hold up a hall while it is built.
-
-We do not copy: Cranes, pumps, and metal and cloth from far away.
-
-Read more: [a tent for aircraft](https://xfactorsg.com/lams/), [tents on beams of air](https://www.army.mil/article/66467/providing_shelter_for_soldiers)
+Read more: [the manual](http://www.reevesems.com/userfiles/File/Manuals/XB.pdf), [tents on beams of air](https://www.army.mil/article/66467/providing_shelter_for_soldiers)
 
 # Projects with problems
 
