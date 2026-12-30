@@ -3,7 +3,7 @@ name: Banyan
 state: passes some tests
 shape: Plate
 holds by: key
-top: round, village, hall, niche, bay, hill, court, bridge, room, arch, leave
+top: round, village, turned, hall, niche, bay, hill, court, bridge, room, arch, leave
 ---
 Hollow trunks, joined by hollow bands. One plate, whole or half, and one key, for very large buildings.
 
@@ -29,6 +29,7 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 | Around a court, 17 rooms | 13.0 mm | 90% |
 | A hall of 12.6 m inside three storeys, glass over its middle ([[F50]]) | 8.3 mm | **128%** |
 | A round hall of 14 m under a garden, extra sizes of plate ([[F51]]) | 8.6 mm | 92% |
+| Only the roof of turned squares, over 8 m, glass and gardens ([[F56]]) | | 52% |
 | A bay open to the sun, 37 rooms | 7.8 mm | 83% |
 
 Calculated again on 30 December, after a mistake in our program ([[F53]]).

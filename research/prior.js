@@ -92,6 +92,12 @@ function reciprocal() {
   }
   person(0, 10); person(-30, 26);
 }
+// squares of beams, each turned by an eighth of a turn, its corners on the middles below. Posts, and a window to the sky
+function lantern() {
+  let c = 92, y = 62; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) stick([x * c, 0, z * c], [x * c, y - 5, z * c], 9, 9, DARK);
+  for (let n = 0; n < 4; n++) { const t = n * PI / 4, on = (u, v, h) => [u * cos(t) - v * sin(t), h, u * sin(t) + v * cos(t)], d = 10 - n, up = n ? [0, 16 * n, 0] : null; for (let k = 0; k < 4; k++) { const s = k % 2, e = k < 2 ? -c : c, w = c + d / 2; stick(s ? on(-w, e, y) : on(e, -w, y + d * 0.5), s ? on(w, e, y) : on(e, w, y + d * 0.5), d, d, [OAK, PINE, OAK, RED][n], up); } y += d * 1.5; c /= Math.SQRT2; }
+  person(0, 10); person(-34, 30);
+}
 function lamella() {
   const n = 10, m = 9, R = 92, step = 26, at = (i, j) => { const t = PI * (0.04 + 0.92 * i / n); return [-R * cos(t), R * sin(t) - R * sin(PI * 0.04), j * step - m * step / 2]; };
   for (let i = 0; i < n; i++) for (let j = 0; j <= m; j++) for (const k of [1, -1]) if (!((i + j) % 2) && j + k >= 0 && j + k <= m) {
@@ -288,6 +294,7 @@ export const views = [
   view('plates', [150, 100, 260, 0, 50, 0], plates, 'Pull the plates apart'),
   view('weave', [120, 105, 260, 0, 34, 0], weave),
   view('circle', [130, 175, 170, 0, 42, 0], reciprocal, 'Take one away'),
+  view('lantern', [150, 150, 210, 0, 44, 0], lantern, 'Lift the squares apart'),
   view('lamella', [130, 95, 270, 0, 38, 0], lamella),
   view('bent', [170, 125, 220, 0, 28, 0], gridshell),
   view('dome', [130, 85, 170, 0, 42, 0], dome),

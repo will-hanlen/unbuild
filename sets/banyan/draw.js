@@ -3,6 +3,7 @@ import { assemble, man } from '../../draw/assembly.js';
 import { box, people, sketch } from '../../draw/sketch.js';
 import { past } from '../../draw/tour.js';
 import { round } from './round.js';
+import { turned } from './turned.js';
 import { porch, village } from './village.js';
 import { block, build, GRID, hill, LONG, SHAPES, SHORT, STOREY, T, W } from './form.js';
 const m = v => v / 1000, gap = 6, WOOD = 0xb98549, FLOOR = 0xefe6d2, GREEN = 0x7d9b5a, EARTH = 0x8c6a4a;
@@ -57,6 +58,7 @@ export const views = [
     for (let k = 0; k < 4; k++) { box('Table', WOOD, [G * 2.62 + k * 2.3, 0.72, G * 3.1], [2.2, 0.08, 1.1]); for (const b of [-0.95, 0.95]) box('Bench', WOOD, [G * 2.62 + k * 2.3, 0.44, G * 3.1 + b], [2.2, 0.06, 0.36]); }
     people(...[0.1, 0.9, 2.2, 3.1, 4.6, 5.3, 6.9].map((a, k) => [G * 2.5 + a, G * 3.1 + (k % 2 ? 0.95 : -0.95)]), [G * 4.6, G * 2.6], [G * 4.7, G * 2.72], [G * 2.4, G * 2.4], [G * 1.5, G * 3.4, H + up], [G * 5.6, G * 3.3, H + up], [G * 2.3, G * 2.4, 3 * H + up], [G * 4.6, G * 2.6, 3 * H + up]); }, { look: [12, 11], close: 0.8 }),
   Object.assign(sketch('round', 'A round hall in a hollow hill', 'A hall 14 m wide and 8.4 m high. 16 hollow walls stand around it like the spokes of a wheel. Higher up each one reaches further in, until they press against each other around a skylight. Gardens cover the roof, 48 rooms stand around the hall. The rings between the walls need extra sizes of plate. Cut open here.', round, { look: [10, 16], close: 1.02 }), { tour: past(30, 8) }), // seen from the side that is cut open
+  sketch('turned', 'A turned square', 'A roof over a hall of 8 m, after the houses of the Pamir mountains. Two rings of hollow beams lie on each other, each turned by an eighth of a turn. The corners of the lower ring stand on trunks in the middle of every side. Only the plate, the half plate and the key are needed. The roof is calculated, the walls below it are not yet.', () => { put([[2, 2, 2], [2, 0, 2], [2, 2, 2]], { tops: false }); turned(G, 2 * H + up, G, called); people([G * 0.8, G * 0.9], [G * 1.1, G * 1.15], [G * 1.3, G * 0.8]); }, { look: [26, 34] }),
   sketch('court', 'Around a court', '17 rooms and open arches in a ring.', () => { put(SHAPES.court.high, SHAPES.court); }, { look: [32, 28] }),
   sketch('bridge', 'Two hills and a bridge', '29 rooms. They cross from one hill to the other.', () => { put(SHAPES.bridge.high); }, { look: [70, 26] }),
   sketch('room', 'Under the bands', 'Four trunks, joined by hollow bands. Upright plates carry the ends of every band: jambs. A shelf holds each pair of them together. The passage between them is 2.24 m wide and 2.72 m high, the room 3.3 m high.', () => { put(block(2, 2, 1), { floors: 2.6, garden: false, go: n => (n[0] === 'd' ? { go: [0, 1.4, 0] } : undefined) }); people([G * 0.5, G * 0.5], [G * 0.5, 0.1], [G + 1.3, G * 0.62]); }, { slide: 'Lift the floor', look: [32, 16] }),

@@ -259,6 +259,19 @@ Comes apart again? The simple ring can, in the right order. Roofs like Zollinger
 
 Read more: [sticks that carry each other](https://www.structuremag.org/article/reciprocal-frame-structures/), [Zollinger's roof](https://www.designingbuildings.co.uk/wiki/Zollinger_roof)
 
+## P-lantern Roofs of turned squares
+drawing: lantern
+
+Houses in the Pamir mountains have a roof of wooden squares inside each other, each one smaller and higher, with a window to the sky at the top. Most descriptions name four squares, for earth, water, air and fire. Stepped roofs like this are also known from Georgia, Kashmir and China.
+
+We took: A ring that lies turned on another makes the hole smaller, and needs no slanted joint. Two of them carry a roof over 8 m ([[F56]]).
+
+We do not copy: Beams as long as a tree. Ours are hollow and made of plates.
+
+Comes apart again? We found nothing about that. The squares only lie on each other.
+
+Read more: [the Pamiri house](https://pamirs.org/about/the-pamiri-house), [where its numbers come from](https://nur.nu.edu.kz/handle/123456789/8478), [lantern roofs](https://en.wikipedia.org/wiki/Roof_lantern)
+
 # Architects and designers
 
 ## A10 Christopher Alexander

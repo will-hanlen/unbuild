@@ -330,6 +330,30 @@ A third search far away. Every wall is a bookcase 25 cm deep. Its upright boards
 
 What we keep: weight goes down through many things that stand. A wall for the storm must be as wide as it is high.
 
+## F56 A turned square carries a roof over 8 m with the pieces we have
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[P-lantern]], [[F50]], [[F55]], jumps/five, sets/banyan
+
+A fifth far search, this time in sacred geometry. Houses in the Pamir mountains have roofs of squares inside squares. We built one from the [banyan](#set/banyan): two rings of hollow beams, one on the other, each turned by an eighth of a turn. The corners of a ring stand on the middles of the beams below.
+
+| Hall | Strength used | With soft joints ([[F55]]) | Roof sinks, soft joints |
+|---|---|---|---|
+| 8 m, glass | 51% | 61% | 15 mm, limit 27 |
+| 8 m, garden around it, glass in the middle | 52% | 61% | 16 mm |
+| 8 m, garden on all of it | **121%** | **146%** | **37 mm** |
+| 12.6 m, glass | **119%** | **130%** | **44 mm**, limit 42 |
+| 17 m, glass | **179%** | | **46 mm**, without soft joints |
+
+- **No new piece.** The rings only lie on each other, so no corner of 45 degrees must be cut
+- **Any one plate gone:** it stands, with 55% in weaker weather
+- **The seat matters as much as the span.** At 8 m a trunk stands under every corner of the first ring. At 12.6 m there is none, all the weight lands on a few points of the wall, and deeper beams help little: 113%. At 17 m there are trunks again, but the beams are too weak
+- 59 kg of wood on a square meter of hall, 3.4 m high. Half as high it still stands, 75%, with soft joints 89%
+- **Not solved:** where two rings cross, up to 19 kN press on a spot of 8 by 11 cm. By hand it holds about 18. It needs a board between them
+- **Not looked at:** the hall below the roof. Its walls are taken as stiff
+
 ## F55 With joints as soft as in real walls, four storeys of the banyan still stand
 status: holds
 front: yes

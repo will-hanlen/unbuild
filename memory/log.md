@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: A fifth far search, in sacred geometry: a roof of turned squares, as in the Pamir mountains. With the plates of [Banyan](#set/banyan) it stands over 8 m, also with soft joints. Over 12.6 and 17 m it fails ([[F56]]).
 - step: The mistake with short seams is mended in the engine itself, and all sets are calculated again. Two new tests against sums on paper would have caught it ([[F53]]).
 - step: With joints as soft as in real walls three and four storeys of [Banyan](#set/banyan) still stand. Its court and the round hall do not ([[F55]]).
 - mistake: The plate of [Banyan](#set/banyan) had no rib inside, though our program took ribs for granted. Its thin skins could have buckled. Now it has one, and weighs 9.9 kg ([[F54]]).
