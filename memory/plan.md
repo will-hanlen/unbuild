@@ -12,10 +12,10 @@ see: [[F53]], [[F39]], [[F36]]
 
 Correct first, then simple, then fast. One mistake in how seams were held changed the numbers of a whole set. So the simulator gets its own round of work before any new building.
 
-1. **Mend it at the root.** Every seam is held in two points or more, in the engine itself. Coral, Barnacle and a room of the hive have the mistake too, and are calculated again
-2. **Tests that would have caught it.** One plate, two plates and a corner, pushed from every side, against sums on paper
-3. **As soft as real walls.** Real walls of plywood boxes moved two to three times further than ours. Their joints worked only 0.4 times as stiff as when tested one by one ([[F39]]). Every building of Banyan is calculated with such joints as well, and must stand
-4. **What is left out:** plates that buckle, gaps in the seams, a finer net at the corners, wood that creeps under a load for years
+1. **Mend it at the root.** Done: every seam and foot is held in two points or more, in the engine itself. All sets are calculated again
+2. **Tests that would have caught it.** Done for a narrow plate on a seam and on its feet. Still to come: a corner, pushed from every side
+3. **As soft as real walls.** Real walls of plywood boxes moved two to three times further than ours. Their joints worked only 0.4 times as stiff as when tested one by one ([[F39]]). Done: three and four storeys, bay and bridge stand, the court and the round hall fail ([[F55]])
+4. **What is left out:** plates that buckle, done, they need a rib ([[F54]]). Still to come: gaps in the seams, a finer net at the corners, wood that creeps under a load for years
 5. **Guesses side by side.** Every guessed number is varied between a low and a high value. A building only counts as standing when it stands with all of them
 6. **A second opinion.** The small hill of 10 rooms in another program that engineers use
 7. Then one way to add up what a joint carries in place of several, and less waiting

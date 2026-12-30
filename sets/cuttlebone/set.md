@@ -22,7 +22,7 @@ Partly. Quick looks, rougher than the tests of the hive.
 | One room | {cuttlebone/room share} | {cuttlebone/room mm} |
 | Three rooms open to each other, wind from 8 directions | | {cuttlebone/three mm} |
 | Room 6.2 m wide | | **{cuttlebone/big mm}** |
-| High room with a balcony | {cuttlebone/balcony share}, at the feet | |
+| High room with a balcony | **{cuttlebone/balcony share}**, at the feet | |
 | One room, every joint 1 mm loose | | **{cuttlebone/loose mm}** |
 | One room, only upright seams loose | | {cuttlebone/ears mm} |
 
@@ -30,7 +30,7 @@ Partly. Quick looks, rougher than the tests of the hive.
 - Where a wall runs straight on or ends at a door, one more wall strip stands across it ([[F42]]). Without them single strips bowed too far.
 - If all joints were 0.4 times as stiff as guessed, as in a real plywood wall, one room and two storeys still pass. Three rooms move 21.3 mm.
 - Wind from 36 directions was tried before the strips across: then the three rooms moved too much in 16 of 109 kinds of weather.
-- The high room was over 100% while we guessed how much a foot holds sideways. Now we use the foot as drawn.
+- The high room fails by a little in one of 19 storms, the one that lifts. Before the program was mended on 30 December it just passed ([[F53]]).
 - The usual play of a joint is a third of a millimeter.
 
 ### Which small parts are needed

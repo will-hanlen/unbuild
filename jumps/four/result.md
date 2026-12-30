@@ -32,9 +32,9 @@ Hand sums: `node jumps/four/sums.mjs`. All for a hall 16 m wide. With safety: a 
 ## The pieces
 | Piece | Size | Weight | Where |
 |---|---|---|---|
-| Plate of the banyan | 56 x 112 x 8 cm | 9.4 kg | all of the fins. Its half, 56 x 56 cm, at every second end |
-| Ring plates | 56 cm by 66 to 109 cm | up to 9.1 kg | from fin to fin, standing and lying. Each radius has its own length: 15 sizes, some with a slanted end |
-| Wedge plates, two | 112 cm long, narrow at one end | 3.6 and 9.8 kg | flat on top, in the gaps around the skylight |
+| Plate of the banyan | 56 x 112 x 8 cm | 9.9 kg | all of the fins. Its half, 56 x 56 cm, at every second end |
+| Ring plates | 56 cm by 66 to 109 cm | up to 9.7 kg | from fin to fin, standing and lying. Each radius has its own length: 15 sizes, some with a slanted end |
+| Wedge plates, two | 112 cm long, narrow at one end | 3.8 and 10.4 kg | flat on top, in the gaps around the skylight |
 | Key | that of the banyan | | |
 
 - **Kinds:** 19 sizes of plate and one key. 60% of all plates are the banyan's, with its halves 83%.
@@ -66,8 +66,8 @@ Hall 14 m, garden on the roof. Bold: over a limit.
 
 | | Lean | Roof sinks | Keys | Edges pressed | Plywood |
 |---|---|---|---|---|---|
-| Every storm and snow, wind from 32 sides | 7.4 mm | 22 mm | 76% | 86% | 89% |
-| Joints 0.4 times as stiff | 13.6 | **41** | 78% | 86% | **101%** |
+| Every storm and snow, wind from 32 sides | 8.6 mm | 23 mm | 78% | 88% | 92% |
+| Joints 0.4 times as stiff | 15.3 | **42** | 83% | 89% | **105%** |
 | 0.1 mm of play in every key | 8.9 | 28 | 90% | 87% | 97% |
 | Soil gone on one half | 5.5 | 18 | 63% | 76% | 77% |
 | No soil, storm that lifts | 5.4 | 3 | 70% | 22% | 36% |
@@ -75,6 +75,8 @@ Hall 14 m, garden on the roof. Bold: over a limit.
 | Finer nets, snow | 1.9 | 19 | 66% | 84% | 85% |
 | One plate gone, weather without safety | moves 19, limit 40 | | 76% | 74% | 67% |
 | One fin alone, before the skylight closes, own weight only | 0.7 | 5 | 22% | 28% | 28% |
+
+The first two lines are from 30 December, with a rib in every plate ([[F54]]) and the mended program ([[F53]]). The others and the tables above are older.
 
 - **One plate gone:** each of the 210 different ones in snow, no one fails. The worst 19 of them in two storms too. Where two lie side by side, one goes.
 - It never falls, not even without soil. But then the feet must hold it down, with about 24 kN on a meter.

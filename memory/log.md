@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: The mistake with short seams is mended in the engine itself, and all sets are calculated again. Two new tests against sums on paper would have caught it ([[F53]]).
+- step: With joints as soft as in real walls three and four storeys of [Banyan](#set/banyan) still stand. Its court and the round hall do not ([[F55]]).
+- mistake: The plate of [Banyan](#set/banyan) had no rib inside, though our program took ribs for granted. Its thin skins could have buckled. Now it has one, and weighs 9.9 kg ([[F54]]).
 - mistake: Our program held short seams in one point, so plates could turn there. Mended, [Banyan](#set/banyan) uses more of its strength than we said, four storeys 93% in place of 80%, and the square hall of 12.6 m fails ([[F53]], [[F50]]).
 - step: A hill of 10 rooms can be put up plate by plate without props. 120 of 1492 plates must be held for a moment ([[F52]]).
 - step: Every piece that stands in a drawing can now be turned on the page of its set. A piece nobody has described gets its shape straight from a building.

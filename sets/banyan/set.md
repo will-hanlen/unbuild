@@ -22,21 +22,23 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.2 mm | 89% |
-| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | being calculated again | |
-| Four storeys, 84 rooms, every storm and snow | 7.2 mm | 93% |
-| Two hills and a bridge, 29 rooms | 8.1 mm | 82% |
-| Around a court, 17 rooms | 13.2 mm | 92% |
-| A hall of 12.6 m inside three storeys, glass over its middle ([[F50]]) | 8.5 mm | **125%** |
-| A round hall of 14 m under a garden, extra sizes of plate ([[F51]]) | 7.6 mm | 90% |
-| A bay open to the sun, 37 rooms | 8.1 mm | 85% |
+| Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.1 mm | 85% |
+| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 7.4 mm | 86% |
+| Four storeys, 84 rooms, every storm and snow | 7.0 mm | 89% |
+| Two hills and a bridge, 29 rooms | 7.9 mm | 77% |
+| Around a court, 17 rooms | 13.0 mm | 90% |
+| A hall of 12.6 m inside three storeys, glass over its middle ([[F50]]) | 8.3 mm | **128%** |
+| A round hall of 14 m under a garden, extra sizes of plate ([[F51]]) | 8.6 mm | 92% |
+| A bay open to the sun, 37 rooms | 7.8 mm | 83% |
 
-All but the round hall were calculated again on 30 December, after a mistake in our program ([[F53]]).
+Calculated again on 30 December, after a mistake in our program ([[F53]]).
+
+- **Joints as soft as in real walls:** three and four storeys, bay and bridge stand. The court and the round hall fail ([[F55]])
 
 - **Keys:** only as many as a hand can reach, and only touching, not clamped ([[F40]])
 - **Walls:** only the bay needs them, in six niches. Elsewhere every niche can stay open
 - **Slots:** checked for the version before, with deep bands ([[F43]]). The jambs take load away from there
-- **Not counted:** wind from more than 8 directions, plates that buckle, ground that sinks
+- **Not counted:** wind from more than 8 directions, ground that sinks
 
 ### What the hill taught us
 - Tight joints matter more than thick wood ([[F31]]).
@@ -65,8 +67,8 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - Under a band there are 2.72 m on the ground and 2.64 m further up, 56 cm less at the sides of an inner door
 - One plate gone at four storeys
 - How a hall is put up without props. A small hill needs none ([[F52]])
-- A hall of 12.6 m in the grid fails, 125% ([[F50]])
-- Plates that buckle
+- A hall of 12.6 m in the grid fails, 128% ([[F50]])
+- Two plates are heavier than our 10 kg: the lowest ones of tall trunks, 10.3 kg, and the wide wedge plate of the round hall, 10.4 kg
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
 - Stairs, windows, rain. The floors between the bands
 

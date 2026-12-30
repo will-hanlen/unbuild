@@ -158,9 +158,9 @@ We thought two storeys of [cuttlebone](#set/cuttlebone) lean too far. Mostly it 
 
 | Building, all storms and snows | Movement before | With strips across | Allowed | Strength used |
 |---|---|---|---|---|
-| One room | 18.6 mm | 9.6 mm | 20 | 38% |
-| Two storeys | **42.1 mm** | 30.3 mm | 40 | 87% |
-| Three rooms open to each other | 19.9 mm | 18.3 mm | 20 | 58% |
+| One room | 18.6 mm | 9.5 mm | 20 | 38% |
+| Two storeys | **42.1 mm** | 29.9 mm | 40 | 85% |
+| Three rooms open to each other | 19.9 mm | 18.0 mm | 20 | 58% |
 
 With all joints only 0.4 times as stiff, as in a real wall ([[F39]]):
 
@@ -267,8 +267,8 @@ A fourth far search, for large halls. 16 hollow walls stand around the hall like
 | Hall | 14 m wide | 12.6 by 12.6 m |
 | Height | 8.4 m in the middle | 6.7 m under the great walls, 10 m between |
 | Roof | garden on all of it | glass over the middle, gardens around it |
-| Strength used, worst storm or snow | 90% | **125%** |
-| Lean of a storey, limit 20 mm | 7.6 mm | 8.5 mm |
+| Strength used, worst storm or snow | 92% | **128%** |
+| Lean of a storey, limit 20 mm | 8.6 mm | 8.3 mm |
 | Wood on a square meter of floor | 51 kg | 61 kg |
 | Sizes of plate | 19 | 2 |
 | Floor in a hill | a building of its own in a hole of 26 m | grows out of the hill |
@@ -277,7 +277,7 @@ A fourth far search, for large halls. 16 hollow walls stand around the hall like
 - **One plate gone:** each of 210 in snow, weaker weather. All stand
 - **At the foot** a wall pushes outward with 8% of its weight. Friction holds that, no pulled ring is needed
 - **Wider:** 16.3 m fails under a full garden, 115%. With no soil on the inner 11.8 m it stands, 95%
-- **Weak spot:** with joints 0.4 times as stiff it goes just over, 101%, and the roof sinks 41 mm, limit 39
+- **Weak spot:** with joints 0.4 times as stiff it fails, 105%, and the roof sinks 42 mm, limit 39 ([[F55]])
 - **Not solved:** only 48 cm inside a wall for a hand with a key; how two plates side by side share weight; the last plates are set 9 m above the hall
 - The round hall is the only large hall that stands now. One in the grid would need no new pieces, but it fails ([[F50]])
 
@@ -297,12 +297,12 @@ Four trunks in the middle of a [banyan](#set/banyan) with three storeys begin on
 
 | Hall of 12.6 m, three storeys, glass over the middle, gardens around it | Limit | Result |
 |---|---|---|
-| Strength used, worst of ten storms and snows | 100% | **125%** |
-| Strength used, snow alone | 100% | **117%** |
-| Lean of a storey | 20 mm | 8.5 mm |
+| Strength used, worst of ten storms and snows | 100% | **128%** |
+| Strength used, snow alone | 100% | **121%** |
+| Lean of a storey | 20 mm | 8.3 mm |
 | Kinds of weather it stands | 10 | **3** |
 
-- **Weak place:** the top corners of the trunks that hang above the hall. The keys there are pulled too hard. The wood itself is not the problem, 74%
+- **Weak place:** the top corners of the trunks that hang above the hall. The keys there are pulled too hard. The wood itself is not the problem: plywood 81%, pressed edges 92%
 - **Next:** more keys or another plate at these corners
 - A smaller hall of 8 m, and halls with one plate gone, are not calculated again yet
 - With a fourth storey or gardens over all of it the hall failed even in the old, kinder numbers
@@ -330,27 +330,73 @@ A third search far away. Every wall is a bookcase 25 cm deep. Its upright boards
 
 What we keep: weight goes down through many things that stand. A wall for the storm must be as wide as it is high.
 
+## F55 With joints as soft as in real walls, four storeys of the banyan still stand
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F39]], [[F47]], [[F51]], [[F54]], tools/hill.mjs
+
+In real walls of plywood boxes the joints worked only 0.4 times as stiff as when they were tested one by one ([[F39]]). So we made every joint of the [banyan](#set/banyan) that much softer, just as strong as before, and sent the same storms and snows.
+
+| | Strength used | With soft joints | Lean, limit 20 mm |
+|---|---|---|---|
+| Three storeys | 85% | 92% | 10.6 mm |
+| Four storeys | 89% | 96% | 12.2 mm |
+| Bay | 83% | 86% | 13.0 mm |
+| Two hills and a bridge | 77% | 84% | 12.6 mm |
+| Around a court | 90% | **105%** | **21.3 mm** |
+| Round hall of 14 m | 92% | **105%** | 15.3 mm |
+
+- Buildings lean almost twice as far, but most stay inside the limits
+- The court fails in 3 of 19 storms. In the round hall the plywood goes over its limit, and the roof sinks 42 mm, limit 39
+- 96% leaves no room for anything else we have not counted
+- **Not looked at:** gaps in the seams, wood that gives way over years, softer feet
+
+## F54 The plate of the banyan needs a rib inside, or its skins buckle
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F47]], sets/banyan/skins.mjs
+
+The plate of the [banyan](#set/banyan) is two skins of plywood, 7.5 mm thick, on a rim of spruce. Between the rims 50 cm of skin are free. The program took ribs between the skins for granted. The plate we described had none. Now it has one, in the drawing and in the calculation.
+
+| Pressed along its length | The skins buckle at |
+|---|---|
+| Rim only | 6 to 11 N/mm² |
+| One rib in the middle, 18 mm thick | 27 to 48 N/mm² |
+| What the test allows for the wood | 12 N/mm² |
+
+- The skins of the worst plates carry about 8 N/mm². With the rim alone some could buckle before the wood gives way
+- One rib solves it. It weighs 0.6 kg, so the plate grows from 9.4 to 9.9 kg. Our limit for one person is 10 kg
+- Two plates go over that limit: the lowest ones of tall trunks, 10.3 kg, and the wide wedge plate of the round hall ([[F51]]), 10.4 kg
+- The first number is for skins that can turn at the rim, the second for skins held firmly. The truth lies between
+
 ## F53 Short seams were held in one point: Banyan uses more of its strength than we said
 status: holds
 how: calculated
 day: 2026-12-30
-see: [[F47]], [[F50]], tools/hill.mjs
+see: [[F47]], [[F50]], engine/look.js
 
-Our program holds two plates together at points along their seam. A seam of 56 cm got only one point in the middle. So a plate could turn around it like a pinwheel, which no real plate with keys can do. Now every seam has two points or more.
+Our program holds two plates together at points along their seam. A seam of 56 cm got only one point in the middle. So a plate could turn around it like a pinwheel, which no real plate with keys can do. Now every seam has two points or more, at places where they resist a turn exactly as the whole seam would. The plates also got a rib ([[F54]]).
 
 | [Banyan](#set/banyan) | Before | Now | Lean of a storey, now |
 |---|---|---|---|
-| Three storeys | 74% | 89% | 6.2 mm |
-| Four storeys | 80% | 93% | 7.2 mm |
-| Bay | 92% | 85% | 8.1 mm |
-| Two hills and a bridge | 71% | 82% | 8.1 mm |
-| Around a court | 78% | 92% | 13.2 mm |
-| Hall of 12.6 m | 89% | **125%** | 8.5 mm |
+| Three storeys | 74% | 85% | 6.1 mm |
+| Four storeys | 80% | 89% | 7.0 mm |
+| Bay | 92% | 83% | 7.8 mm |
+| Two hills and a bridge | 71% | 77% | 7.9 mm |
+| Around a court | 78% | 90% | 13.0 mm |
+| Hall of 12.6 m | 89% | **128%** | 8.3 mm |
 
 - The buildings are stiffer than we said. Stiff corners draw more force to themselves, so most of them use more of their strength
-- 93% is close to the limit. Forces gather at corners, and a finer net may see more
+- 89% is close to the limit. Forces gather at corners, and a finer net may see more
+- Two new tests against sums on paper would have caught it: a narrow plate on a seam, and on its feet, pushed along its edge
 - Found by building a hill plate by plate ([[F52]]): a single plate fell over in the direction in which it is strongest
 - Older results with this set, [[F43]], [[F44]], [[F45]] and [[F46]], were made the old way
+- [Cuttlebone](#set/cuttlebone) and the hive changed by a few points. Only the high room of Cuttlebone with a balcony crosses the limit now, from 98% to 103%
+- Barnacle uses less than we said, one room 108% in place of 129%. It still fails, and so does Coral
 
 ## F52 A hill of 10 rooms can be put up plate by plate
 status: holds
@@ -384,12 +430,12 @@ Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So
 
 | | Deep bands | Bands on jambs |
 |---|---|---|
-| Four storeys, 84 rooms, no walls | **122%** | 93% |
-| Three storeys, 35 rooms | 97% | 89% |
-| Two hills and a bridge | 96% | 82% |
-| Around a court | 89%, with 6 walls | 92%, no walls |
-| Bay | 100%, with 10 walls | 85%, with 6 walls |
-| Any one plate gone, two storeys | 91% | being calculated again |
+| Four storeys, 84 rooms, no walls | **122%** | 89% |
+| Three storeys, 35 rooms | 97% | 85% |
+| Two hills and a bridge | 96% | 77% |
+| Around a court | 89%, with 6 walls | 90%, no walls |
+| Bay | 100%, with 10 walls | 83%, with 6 walls |
+| Any one plate gone, two storeys | 91% | 86% |
 | Door between two rooms | 3.36 m wide, 2.16 m high | 2.24 m wide, 2.72 m high |
 | Wood on a square meter of floor, four storeys | 48 kg, with 8 walls 50 | 52 kg |
 | Pieces | plate, key | plate, half plate, key |
@@ -397,7 +443,7 @@ Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So
 - **Outside** the wind turns the jambs like open doors. A shelf between each pair stops that
 - **Inside** the top plate of a jamb lies along the band and reaches 56 cm further. Without it 9 of 761 plates could not be missed. Outside the wind catches that plate, so there it is short
 - More walls do not always help. A wall on a thin band pries at it
-- The numbers on the right are new since 30 December ([[F53]]). The deep bands and the hill with softer joints are not calculated again
+- The numbers on the right are new since 30 December ([[F53]]). The deep bands are not calculated again. One plate gone was calculated just before the plate got its rib ([[F54]])
 - Not tested: one plate gone at four storeys, slots in a jamb
 
 The idea joins two others: hinges that only press ([[F45]]) and thin bands ([[F46]]). A third far search came to the same place by itself: set boards into the niches and take the soil off the bands.
@@ -517,7 +563,7 @@ see: engine/textbook.js
 | Small banyan, two storeys | 400 mm | 11.7 mm | 80% |
 | | 190 mm | 10.2 mm | 68% |
 
-Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass.
+Forces gather at the corners, and a finer net sees more of it. So a result just below 100% is not a pass. The table was made before the mistake with short seams was mended ([[F53]]).
 
 ## F36 Wooden joints loosen with use, and a calculation without gaps is too stiff
 status: holds
