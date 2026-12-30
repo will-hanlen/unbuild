@@ -4,6 +4,7 @@ state: fails some tests
 shape: Board on edge
 holds by: weight
 top: hall
+learned: Short planks span ten meters when each presses on the next. Nothing holds them down when wind lifts the roof.
 ---
 Short straight planks woven over and under each other into an arch.
 

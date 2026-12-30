@@ -4,6 +4,7 @@ state: passes some tests
 shape: Box or brick
 holds by: wedge
 top: cave
+learned: Furniture can carry the house. But a wall of boxes needs all its wedges tight, and hundreds of boxes.
 ---
 Thick walls stacked from open boxes. Shelf, bed, seat, stair and house in one.
 

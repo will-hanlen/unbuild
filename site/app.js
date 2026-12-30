@@ -13,7 +13,6 @@ const near = el => new Promise(go => { const s = new IntersectionObserver(l => {
 let ends = []; const PARTS = [['[data-view]', 'embed', (m, el) => m.wire(el), near], ['.board', 'board', (m, el) => m.hang(el)], ['#test', 'test', (m, el) => m.test(el.querySelector('#test'))], ['[data-run]', 'again', (m, el) => m.again(el)]];
 function live(el) {
   for (const [q, f, begin, when] of PARTS) if (el.querySelector(q) && !(HOME && f === 'board')) Promise.resolve(when?.(el)).then(() => module(`site/${f}.js`)).then(async m => { const end = el.isConnected && (await begin(m, el)); if (end) el.isConnected ? ends.push(end) : end(); });
-  el.querySelector('.states')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; el.querySelectorAll('.states button').forEach(o => o.setAttribute('aria-pressed', on && o === b)); el.querySelectorAll('[data-is]').forEach(a => (a.hidden = on && a.dataset.is !== b.dataset.state)); });
 }
 // one drawing on the whole screen, #view/hive/hill. It lies over the page, which stays as it is. inside: it was opened from this page, so closing it is going back
 let stage, name = document.title;

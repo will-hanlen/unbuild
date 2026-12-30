@@ -5,6 +5,7 @@ shape: Shell
 holds by: band
 locks: none
 top: court
+learned: Equal edges let any plate join any other. Cords loosen when the wood dries, and then the room leans.
 ---
 Triangles and squares laced together at the edges, like a shoe.
 

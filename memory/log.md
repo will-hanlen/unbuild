@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: [Banyan](#set/banyan) leads from now on. Twelve other sets, older findings and plans are in the [archive](#research/archive), each set with what we learned from it.
 - step: Of the army buildings in [prior art](#prior-art) two stay, those we can use: the wooden hangar and the folding tent.
 - step: Five ways armies build fast are in [prior art](#prior-art). By hand: wooden tent hangars, huts, bridges of one panel, folding tents. For the largest tent we saw a crane at work.
 

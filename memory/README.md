@@ -37,6 +37,7 @@ What it means and where it stops being true: a small table, or one to three shor
 ```
 
 - **Ids are never used twice.** Link with `[[F11]]`.
+- **Front and archive.** We work on few things at a time. A finding that shapes the main set gets `front: yes`, a plan or question that waits gets `status: rests`, a set that waits gets a line `learned:` in its `set.md`. The rest stands on the page Archive and is still true.
 - **Nothing is quietly rewritten.** If a fact turns out wrong, set `status: replaced by F12`, and F12 says why. The site shows only what holds.
 - **how** is one of `calculated`, `by hand` (sums on paper), `seen` (in real buildings), `read`, `judgment`, `guess`.
 - **Numbers from a test are not typed.** Write `{hive/into over}`: the run `into` of `sets/hive/runs.json`. Words: `share`, `over`, `mm`, `extra`.

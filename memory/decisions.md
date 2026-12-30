@@ -215,3 +215,9 @@ status: holds
 day: 2026-12-28
 
 A tree with its roots cannot be moved, so the pieces under it are too hard to change. Trees stand on the ground. On terraces only plants in beds and crates.
+
+## N36 One building, complete
+status: holds
+day: 2026-12-30
+
+Banyan is the project. Four sets stay in front: Banyan, Batwing, Fungus, Mangrove. The others rest in the archive, nothing is deleted. First one small building with every question answered, then larger ones. New far searches only when Banyan is stuck.

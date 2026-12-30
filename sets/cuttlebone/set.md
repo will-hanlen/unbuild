@@ -4,6 +4,7 @@ state: fails some tests
 shape: Panel
 holds by: wedge
 top: house, balcony, room
+learned: A folded wall stands on its own. Three rooms still pass, but fewer than half of the plates come out alone.
 ---
 Zigzag walls between deep floors, from one five-sided tile and two kinds of strips.
 

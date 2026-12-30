@@ -4,6 +4,7 @@ state: fails some tests
 shape: Box
 holds by: pin
 top: up, inside, room
+learned: One closed box can be wall, floor and roof, and slides out alone. Plain pins leave the seams between boxes far too soft.
 ---
 One closed box, laid like bricks, is wall, floor and roof.
 

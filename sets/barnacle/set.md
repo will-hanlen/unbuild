@@ -4,6 +4,7 @@ state: fails some tests
 shape: Board on edge
 holds by: pin
 top: up, room, inside
+learned: Thin strips in a ring make good walls. The lid of loose boxes is the weak place, and a dry winter loosens its joint.
 ---
 Thin upright strips in a ring, a lid of light boxes on top.
 

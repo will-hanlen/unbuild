@@ -6,6 +6,7 @@ What we have learned so far. Newest knowledge wins: a finding that no longer hol
 
 ## F02 Small gaps matter more than strength
 status: holds
+front: yes
 how: calculated
 day: 2026-12-27
 
@@ -115,6 +116,7 @@ Plates of the [hive](#set/hive) hold each other by the shape of their edges. One
 
 ## F03 Plates forgive mistakes, sticks do not
 status: holds
+front: yes
 how: calculated
 day: 2026-12-27
 
@@ -174,6 +176,7 @@ With all joints only 0.4 times as stiff, as in a real wall ([[F39]]):
 
 ## F43 Three storeys of banyan stand, even with any one plate gone
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: sets/banyan, tools/hill.mjs
@@ -228,6 +231,7 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 
 ## F48 What the hill gives: a home for 50, not a farm for 50
 status: holds
+front: yes
 how: by hand
 day: 2026-12-28
 see: sets/banyan/gives.mjs, sets/banyan/village.js
@@ -251,6 +255,7 @@ So the terraces are for herbs, berries, shade and joy. The food comes from the l
 
 ## F51 A round hall of 14 m under a garden
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: [[N15]], [[F50]], [[F47]], jumps/four, sets/banyan
@@ -278,6 +283,7 @@ A fourth far search, for large halls. 16 hollow walls stand around the hall like
 
 ## F50 A hall of 12.6 m in the middle of a hill
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: [[N15]], [[F44]], [[F47]], sets/banyan, tools/hill.mjs
@@ -328,6 +334,7 @@ What we keep: weight goes down through many things that stand. A wall for the st
 
 ## F47 Jambs: the band stands on something, and four storeys need no walls
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: [[F44]], [[F45]], [[F46]], sets/banyan, tools/hill.mjs, jumps/three
@@ -378,6 +385,7 @@ So the deep bands stay. Limbs are worth another look once there is a seat for th
 
 ## F45 Two searches far away: weight and storm should not share one joint
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: jumps
@@ -424,6 +432,7 @@ Thicker plywood, 9 mm in place of 6.5, saved only 1 mm. The key has to pull itse
 
 ## F32 Trunks should be closed, and walls should rest on walls
 status: holds
+front: yes
 how: calculated
 day: 2026-12-27
 
@@ -451,6 +460,7 @@ A few storms and snows, not all. Plates that buckle and the order of building we
 
 ## F35 A finer net changes the strength used, but hardly the movement
 status: holds
+front: yes
 how: calculated
 day: 2026-12-27
 see: engine/textbook.js
@@ -587,6 +597,7 @@ Then the key of the [banyan](#set/banyan). We had guessed 5 for both ways:
 
 ## F41 The keys of the banyan are stiff enough, but too few fit at the ends of its bands
 status: holds
+front: yes
 how: calculated
 day: 2026-12-28
 see: tools/joint.mjs, sets/banyan

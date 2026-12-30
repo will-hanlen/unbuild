@@ -5,6 +5,7 @@ shape: Panel
 holds by: pin
 locks: none
 top: room, house, two
+learned: A folded sheet is very strong for its weight. The joints, not the leaf, decide how far it leans.
 ---
 Strips 60 cm wide, pressed from thin sheet into one deep wave. One bent piece makes every corner.
 

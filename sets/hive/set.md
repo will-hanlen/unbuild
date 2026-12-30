@@ -4,6 +4,7 @@ state: fails some tests
 shape: Panel
 holds by: spring
 top: hill, cut, three
+learned: A wooden lever can squeeze a whole wall tight. But one wall open to the wind is already too much for thin hidden cards.
 ---
 Six-sided rooms that join side by side and stack.
 

@@ -4,6 +4,7 @@ state: passes some tests
 shape: Stick
 holds by: wedge
 top: tower
+learned: One kind of joint can make a house, a stair or a tower. Notches weaken the beams that carry most.
 ---
 Beams hook onto posts. One hammer blow on a wedge makes each joint tight.
 

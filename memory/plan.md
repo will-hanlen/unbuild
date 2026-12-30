@@ -4,42 +4,59 @@ The plan, W... The site shows it. An entry that is done gets `status: answered b
 
 # Now
 
-## W01 A joint for boxes that stays tight
+## W26 One small building, complete
 status: open
-day: 2026-12-27
-answers: Q03
+day: 2026-12-30
+answers: Q01, Q05
 
-The lid of the [barnacle](#set/barnacle) is far too soft with plain pins. A new joint, a pin with two cones and a key, passes the three storms and snows we tried, but only freshly tightened. A dry winter makes it loose.
+A [banyan](#set/banyan) of 10 rooms: nine on the ground, one above them, a terrace around it. Every question about it gets an answer before we draw larger ones.
 
-Looking for one of these:
+| Part | What is missing |
+|---|---|
+| Building it | an order by hand, and where a prop is needed |
+| Changing it | which plates come out alone, and whether a hand reaches every key |
+| Floors, stairs, windows | not drawn on this grid |
+| Skin, furniture, garden | [batwing](#set/batwing), [fungus](#set/fungus) and [mangrove](#set/mangrove), made to fit it |
+| Water | the way of the rain from the terrace to the ground |
+| A second opinion | the same building in another program for engineers |
 
-- a joint that follows the wood when it shrinks
-- a room that passes with 0.3 mm of play
-
-Enough when: one room stays under 20 mm in every storm and snow, with joints that nobody has touched for a year.
+Enough when: somebody who has never seen it could build it, live in it and take it down again from our drawings, and two programs agree that it stands.
 
 ## W02 Put a building up piece by piece, on the computer
 status: open
 day: 2026-12-27
 answers: Q01
 
-A new program adds one piece after the other and checks after each that everything still stands. In the barnacle the walls do well. The lid does not, before it is complete.
+First the 10 rooms above. A program adds one piece after the other and checks after each that everything still stands.
 
-Enough when: one room of each set we work on has an order in which it stands after every step, and we can say where a prop is needed.
-
-Later, when a design works in theory. Two hints from a reader:
+Two hints from a reader:
 
 - Props and wedges that stay only for a while are allowed. A building need not carry itself at every step.
 - Look for steps that only balance: four table legs set up on their own, then the top lowered onto them. An exact calculation says they stand, the smallest push says no. So push every half-built state a little from all sides.
 
-## W03 Learn from people who solved parts of this
+Enough when: the small building has an order in which it stands after every step, and we can say where a prop is needed.
+
+# Next
+
+## W20 A hill on hollow trunks
 status: open
 day: 2026-12-27
-answers: Q03, Q04
 
-Carpenters, furniture makers and engineers have measured loose joints, floors made of short pieces, and houses that come apart. We collect their numbers and turn them into changes we can test.
+The [banyan](#set/banyan) for very large buildings: one plate of 56 × 112 cm, one key, one foot. Hills of three and four storeys stand in every storm and snow we try, with keys that only touch ([[F47]]).
 
-Enough when: every number we guessed for a joint has a measured one beside it, or we know that nobody has measured it.
+In every round we take the weakest point, try two or three ways to mend it, and keep one:
+
+- the round hall with fewer sizes of plate, 5 in place of 19 ([[F51]])
+- wind from 36 directions, a finer net, keys with some play
+- one plate gone at four storeys
+- a hall under four storeys, and how it is put up ([[F50]])
+- a light frame that holds up a hall while it is built and then moves on: folded like an army tent, or a beam of air ([prior art](#prior-art))
+- slots in a jamb: three plates share one corner of a trunk
+- a key with rounded sides, so that lids can turn by one degree
+- round corners for the slots
+- a hill with rooms, gardens, and pipes inside the trunks
+
+Enough when: four storeys pass every test with 0.3 mm of play, and a person can take out any plate.
 
 ## W10 A skin that keeps the rain out
 status: open
@@ -57,8 +74,100 @@ Next:
 
 Enough when: a roof and a wall are drawn with a way for the water at every seam.
 
-## W14 Put thick wood around every pin
+## W07 A foot that holds a light house down
 status: open
+day: 2026-12-27
+answers: Q02
+
+We know how hard the wind pulls, and the cuttlebone has a first drawing of a foot. We want one kind that works for several sets.
+
+Enough when: one foot holds the worst storm in ordinary ground, and two people can put it in and take it out.
+
+## W09 Check our programs against real experiments again
+status: open
+day: 2026-12-27
+answers: Q09
+
+Our older program was compared with six published experiments. The one we use today was compared with exact answers and two others.
+
+The two others are the frame of [[F36]] and the wall of [[F39]].
+
+Enough when: all six are calculated again, and the page on how we test says how far off each one is.
+
+## W23 Calculate a real wooden wall until it comes out right
+status: open
+day: 2026-12-27
+answers: Q09
+see: [[F36]], [[F39]]
+
+The wooden frame does not tell how wide its gaps are, so it would be guessing. A wall of plywood boxes tells more: strength a fifth too low, stiffness two to three times too high.
+
+- the two walls with windows
+- why joints in a whole wall are softer: calculate one bow tie and one peg finely, with their gaps
+
+Enough when: strength is within 20% and movement within a factor of 1.5, without changing a number to make it fit.
+
+## W03 Learn from people who solved parts of this
+status: open
+day: 2026-12-27
+answers: Q03, Q04
+
+Carpenters, furniture makers and engineers have measured loose joints, floors made of short pieces, and houses that come apart. We collect their numbers and turn them into changes we can test.
+
+Enough when: every number we guessed for a joint has a measured one beside it, or we know that nobody has measured it.
+
+# Later
+
+## W11 Pipes and wires that move with the walls
+status: open
+day: 2026-12-27
+answers: Q07
+
+There is room in the deep floors and behind the furniture. Nobody has drawn how a sink or a lamp moves from one wall to another.
+
+Enough when: a sink moves to another wall in a drawing, and no wall has to be opened for it.
+
+## W12 Fire, and the way out
+status: open
+day: 2026-12-27
+answers: Q06
+
+Thin plywood burns fast. This decides how tall and how close together such buildings may be.
+
+Enough when: we know how long each piece lasts in a fire, and every drawing of a tall building shows two ways out.
+
+## W19 A building that can be read as a program
+status: open
+day: 2026-12-27
+
+In [Dynamicland](#prior-art) a room is the computer, and its programs are things that people move by hand. Our buildings are made of few kinds of pieces on one grid, so their form is already close to a text.
+
+To try:
+
+- a mark on every piece that says what it is, readable by eye and by camera
+- a building that shows its own weak or loose pieces with light
+- a change tried out by laying small cards on a table, before anybody lifts a plate
+
+Enough when: a small model of one room is read by a camera, and the simulator says whether it would stand.
+
+# Set aside
+
+## W01 A joint for boxes that stays tight
+status: rests
+day: 2026-12-27
+answers: Q03
+
+The lid of the [barnacle](#set/barnacle) is far too soft with plain pins. A new joint, a pin with two cones and a key, passes the three storms and snows we tried, but only freshly tightened. A dry winter makes it loose.
+
+Looking for one of these:
+
+- a joint that follows the wood when it shrinks
+- a room that passes with 0.3 mm of play
+
+Enough when: one room stays under 20 mm in every storm and snow, with joints that nobody has touched for a year.
+
+## W14 Put thick wood around every pin
+status: rests
 day: 2026-12-27
 answers: Q04
 
@@ -74,10 +183,8 @@ A block glued around each hole may be worth more than a thicker pin.
 
 Enough when: every pin in the sets we work on sits in wood that holds the 3 kN we count, with safety, and no piece weighs more than 10 kg.
 
-# Next
-
 ## W04 A way out for every piece of the cuttlebone
-status: open
+status: rests
 day: 2026-12-27
 answers: Q01
 
@@ -86,7 +193,7 @@ Only 61 of the 151 plates in one room of the [cuttlebone](#set/cuttlebone) come 
 Enough when: every plate can come out on its own, and the room is as stiff as before.
 
 ## W05 A lid for wide rooms
-status: open
+status: rests
 day: 2026-12-27
 
 For shops, workshops and halls. A barnacle room 6 m wide moves {barnacle/wide mm}, and we allow 20.
@@ -100,7 +207,7 @@ To try:
 Enough when: a room 6 m wide stays under 20 mm, and every box can still come out.
 
 ## W15 Lift each row of the lid as one beam
-status: open
+status: rests
 day: 2026-12-27
 answers: Q01
 
@@ -125,7 +232,7 @@ In our lids all long boxes lie the same way, so across them only the pins carry.
 Enough when: the lid moves at least a tenth less than today. Otherwise we drop it.
 
 ## W18 Let the wind come from more directions
-status: open
+status: rests
 day: 2026-12-27
 
 Rooms that only just pass can fail when the wind comes from a direction in between ([[F30]]). `tools/turns.mjs` calculates 36 directions. First the single cuttlebone room and the two rooms side by side, then every set that passes the quick look.
@@ -133,24 +240,15 @@ Rooms that only just pass can fail when the wind comes from a direction in betwe
 Enough when: every building that we call passing has been calculated with wind every ten degrees.
 
 ## W06 Stronger hidden cards for the hive
-status: open
+status: rests
 day: 2026-12-27
 
 Wind that blows straight into an open side of the [hive](#set/hive) is {hive/into over} too much for the thin cards that lock its plates. Stronger ones would be enough by our calculation. They have to be drawn and weighed.
 
 Enough when: the cards are drawn, no plate weighs more than 10 kg, and all rooms with one open side pass.
 
-## W07 A foot that holds a light house down
-status: open
-day: 2026-12-27
-answers: Q02
-
-We know how hard the wind pulls, and the cuttlebone has a first drawing of a foot. We want one kind that works for several sets.
-
-Enough when: one foot holds the worst storm in ordinary ground, and two people can put it in and take it out.
-
 ## W08 One frame inside, one outside, on a real room
-status: open
+status: rests
 day: 2026-12-27
 
 The [fungus](#set/fungus) and the [mangrove](#set/mangrove) are drawn next to imagined walls. In a real set they need:
@@ -159,17 +257,6 @@ The [fungus](#set/fungus) and the [mangrove](#set/mangrove) are drawn next to im
 - slits in the edge of the floor for the balcony
 
 Enough when: one barnacle room carries both and still passes its tests.
-
-## W09 Check our programs against real experiments again
-status: open
-day: 2026-12-27
-answers: Q09
-
-Our older program was compared with six published experiments. The one we use today was compared with exact answers and two others.
-
-The two others are the frame of [[F36]] and the wall of [[F39]].
-
-Enough when: all six are calculated again, and the page on how we test says how far off each one is.
 
 ## W21 Repair two faults of the simulator
 status: answered by F37
@@ -196,21 +283,8 @@ A leaning building is pushed further by its own weight. We do not count that. En
 
 Enough when: the simulator counts it, and the hand sum for the wooden frame comes out right.
 
-## W23 Calculate a real wooden wall until it comes out right
-status: open
-day: 2026-12-27
-answers: Q09
-see: [[F36]], [[F39]]
-
-The wooden frame does not tell how wide its gaps are, so it would be guessing. A wall of plywood boxes tells more: strength a fifth too low, stiffness two to three times too high.
-
-- the two walls with windows
-- why joints in a whole wall are softer: calculate one bow tie and one peg finely, with their gaps
-
-Enough when: strength is within 20% and movement within a factor of 1.5, without changing a number to make it fit.
-
 ## W24 A joint that is tight and stays tight
-status: open
+status: rests
 day: 2026-12-27
 answers: Q03
 see: [[F39]]
@@ -239,65 +313,11 @@ The bands of the [banyan](#set/banyan) are hollow beams with two sides. When a p
 
 Enough when: three storeys stand in every storm and snow, and in three of them, without the safety factor, with any one plate gone.
 
-# Later
-
-## W11 Pipes and wires that move with the walls
-status: open
-day: 2026-12-27
-answers: Q07
-
-There is room in the deep floors and behind the furniture. Nobody has drawn how a sink or a lamp moves from one wall to another.
-
-Enough when: a sink moves to another wall in a drawing, and no wall has to be opened for it.
-
-## W12 Fire, and the way out
-status: open
-day: 2026-12-27
-answers: Q06
-
-Thin plywood burns fast. This decides how tall and how close together such buildings may be.
-
-Enough when: we know how long each piece lasts in a fire, and every drawing of a tall building shows two ways out.
-
 ## W13 A fair way to compare the sets
-status: open
+status: rests
 day: 2026-12-27
 answers: Q08
 
 A set can be strong and dull, or clever and impossible to take apart. We want to ask every set the same few questions and show the answers side by side.
 
 Enough when: one table shows every set we have calculated, and the best set is not only a matter of taste.
-
-## W19 A building that can be read as a program
-status: open
-day: 2026-12-27
-
-In [Dynamicland](#prior-art) a room is the computer, and its programs are things that people move by hand. Our buildings are made of few kinds of pieces on one grid, so their form is already close to a text.
-
-To try:
-
-- a mark on every piece that says what it is, readable by eye and by camera
-- a building that shows its own weak or loose pieces with light
-- a change tried out by laying small cards on a table, before anybody lifts a plate
-
-Enough when: a small model of one room is read by a camera, and the simulator says whether it would stand.
-
-## W20 A hill on hollow trunks
-status: open
-day: 2026-12-27
-
-A set for very large buildings, called Banyan: one plate of 56 × 112 cm, one key, one foot. Hills of three and four storeys stand in every storm and snow we try, with keys that only touch ([[F47]]).
-
-To try:
-
-- wind from 36 directions, a finer net, keys with some play
-- one plate gone at four storeys
-- a hall under four storeys, and how it is put up ([[F50]])
-- a light frame that holds up a hall while it is built and then moves on: folded like an army tent, or a beam of air ([prior art](#prior-art))
-- slots in a jamb: three plates share one corner of a trunk
-- a key with rounded sides, so that lids can turn by one degree
-- round corners for the slots
-- the order of building, and which plates come out alone
-- a hill with rooms, gardens, and pipes inside the trunks
-
-Enough when: four storeys pass every test with 0.3 mm of play, and a person can take out any plate.

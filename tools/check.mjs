@@ -16,7 +16,7 @@ for (const f of files.filter(f => /\.(md|js|mjs|json|html|css|c)$/.test(f) && f 
   for (const w of new Set(t.toLowerCase().match(/[a-z][a-z-]{4,}/g))) ok(!SECRET.includes(hash(w)), f + ': a private word');
 }
 // ---- memory: form, ids, links, numbers
-const STATUS = /^(holds|open|dropped|replaced by [A-Z]\d+|answered by [A-Z]\d+|worth a closer look|tested, does not work yet|maybe|not now)$/, runs = { hive: J('sets/hive/runs.json'), ...quicks(J('tests/runs.json')) }, ids = new Map(), all = [];
+const STATUS = /^(holds|open|rests|dropped|replaced by [A-Z]\d+|answered by [A-Z]\d+|worth a closer look|tested, does not work yet|maybe|not now)$/, runs = { hive: J('sets/hive/runs.json'), ...quicks(J('tests/runs.json')) }, ids = new Map(), all = [];
 const MEMORY = ['findings', 'questions', 'plan', 'constraints', 'decisions', 'dropped', 'ideas', 'prior-art', 'numbers', 'trust'];
 for (const f of MEMORY) for (const e of notes(R(`memory/${f}.md`)).entries) { all.push([f, e]); ok(e.id, `${f}: no id: ${e.title}`); ok(!ids.has(e.id), `${f}: ${e.id} twice`); ids.set(e.id, e); for (const id of e.meta.also?.split(', ') ?? []) { ok(!ids.has(id), `${f}: ${id} twice`); ids.set(id, e); } if (!['prior-art', 'trust'].includes(f)) ok(STATUS.test(e.meta.status ?? ''), `${f} ${e.id}: status "${e.meta.status}"`); if (f === 'findings') ok(/^(calculated|by hand|seen|read|judgment|guess)$/.test(e.meta.how), `${e.id}: how "${e.meta.how}"`); ok(e.body, `${e.id}: empty`); }
 for (const [f, e] of all) { const to = e.meta.status?.match(/by ([A-Z]\d+)/)?.[1]; if (to) ok(ids.has(to), `${e.id}: replaced by ${to}, which does not exist`); }

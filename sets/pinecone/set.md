@@ -5,6 +5,7 @@ state: only sketched
 shape: Panel
 holds by: hook
 top: house, leave
+learned: Scales that overlap keep rain out without any tight joint. To change one, those above it come off first.
 ---
 Wooden scales on hooks, over a layer of insulation. Each bay can be opened alone.
 

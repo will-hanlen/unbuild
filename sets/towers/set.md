@@ -4,6 +4,7 @@ state: passes some tests
 shape: Ring or drum
 holds by: band
 top: forest
+learned: Hollow trunks can carry a wide roof with nothing else holding it. The trunks of Banyan come from here.
 ---
 Hollow wooden trunks carry a wide roof. Nothing else holds it up.
 

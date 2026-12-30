@@ -4,6 +4,7 @@ state: passes some tests
 shape: Box or brick
 holds by: band
 top: shell
+learned: Boxes pulled together by a band make a good arch. One open band can bring an arch down, so no part may depend on one band.
 ---
 Light boxes stacked into an arch and pulled together by a band, like beads on a string.
 

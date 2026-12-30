@@ -21,7 +21,7 @@ day: 2026-12-27
 How much wood shrinks and wears is partly a guess.
 
 ## Q04 How strong is one oak pin?
-status: open
+status: rests
 day: 2026-12-27
 
 Most joints rely on it. We assume about 300 kg, a guess for thin pins.
@@ -45,7 +45,7 @@ day: 2026-12-27
 Drawn for one set only.
 
 ## Q08 Which set can build the most interesting things?
-status: open
+status: rests
 day: 2026-12-27
 
 We have no fair way to measure it yet. One proposal is to ask of every set:

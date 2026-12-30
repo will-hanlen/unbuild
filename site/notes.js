@@ -12,7 +12,7 @@ export function notes(text) {
   }
   return out;
 }
-export const holds = e => !/^(replaced|answered)/.test(e.meta.status ?? '');
+export const holds = e => !/^(replaced|answered|rests)/.test(e.meta.status ?? ''), rests = e => /^rests/.test(e.meta.status ?? '');
 // a set: what stands between the two --- lines, its first sentence, and its sections by heading
 export function set(text) {
   const [, top, body] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/), [line, ...parts] = body.split(/^## /m);
