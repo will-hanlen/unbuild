@@ -6,7 +6,7 @@ What we do not know yet. An answered question gets `status: answered by F..`. Qu
 status: open
 day: 2026-12-27
 
-We test finished buildings, not each step of putting them up or taking them apart.
+A small [banyan](#set/banyan) of 10 rooms does, on a calm day, when 120 of its plates are held for a moment ([[F52]]). Open: wind while building, floors, larger hills, taking it apart.
 
 ## Q02 What holds it to the ground?
 status: open

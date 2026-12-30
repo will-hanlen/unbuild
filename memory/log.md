@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- mistake: Our program held short seams in one point, so plates could turn there. Mended, [Banyan](#set/banyan) uses more of its strength than we said, four storeys 93% in place of 80%, and the square hall of 12.6 m fails ([[F53]], [[F50]]).
+- step: A hill of 10 rooms can be put up plate by plate without props. 120 of 1492 plates must be held for a moment ([[F52]]).
 - step: Every piece that stands in a drawing can now be turned on the page of its set. A piece nobody has described gets its shape straight from a building.
 - mistake: The page of Banyan named 3 pieces. Its drawings show many more: floors, outer walls, windows, stairs, ring plates. The list was written by hand. Now it is counted from the drawings, and what nobody has described is shown as only sketched. The first count also found two wrong sizes in Sewn.
 - step: [Banyan](#set/banyan) leads from now on. Twelve other sets, older findings and plans are in the [archive](#research/archive), each set with what we learned from it.

@@ -17,7 +17,7 @@ drawing: fungus/evening
 
 ## Look at Banyan
 
-Banyan is our best set so far. One wooden plate, its half and one key make hills of rooms with gardens on every terrace, and large halls inside.
+Banyan is our best set so far. One wooden plate, its half and one key make hills of rooms with gardens on every terrace, and a large round hall inside.
 
 [See how Banyan works](#set/banyan)
 

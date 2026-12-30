@@ -13,7 +13,7 @@ A [banyan](#set/banyan) of 10 rooms: nine on the ground, one above them, a terra
 
 | Part | What is missing |
 |---|---|
-| Building it | an order by hand, and where a prop is needed |
+| Building it | there is an order, no props are needed ([[F52]]). Missing: a hand at every key, the way of the plates up |
 | Changing it | which plates come out alone, and whether a hand reaches every key |
 | Floors, stairs, windows | not drawn on this grid |
 | Skin, furniture, garden | [batwing](#set/batwing), [fungus](#set/fungus) and [mangrove](#set/mangrove), made to fit it |
@@ -23,7 +23,7 @@ A [banyan](#set/banyan) of 10 rooms: nine on the ground, one above them, a terra
 Enough when: somebody who has never seen it could build it, live in it and take it down again from our drawings, and two programs agree that it stands.
 
 ## W02 Put a building up piece by piece, on the computer
-status: open
+status: answered by F52
 day: 2026-12-27
 answers: Q01
 
@@ -49,7 +49,7 @@ In every round we take the weakest point, try two or three ways to mend it, and 
 - the round hall with fewer sizes of plate, 5 in place of 19 ([[F51]])
 - wind from 36 directions, a finer net, keys with some play
 - one plate gone at four storeys
-- a hall under four storeys, and how it is put up ([[F50]])
+- the hall of 12.6 m in the grid: it fails at the corners above it ([[F50]]). How it is put up
 - a light frame that holds up a hall while it is built and then moves on: folded like an army tent, or a beam of air ([prior art](#prior-art))
 - slots in a jamb: three plates share one corner of a trunk
 - a key with rounded sides, so that lids can turn by one degree

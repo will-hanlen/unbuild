@@ -3,13 +3,15 @@
 // keys carry pull, sliding and what goes along the key, with 7.2 kN each; bending of a seam comes on top. Pressing goes through half of the edge: 80 kN on a meter, summed over all plates that press on it
 // Limits, set before the first run: 100%, 20 mm a storey; one plate gone: moves at most 40 mm
 import { Look, LOADS } from '../engine/look.js'; import { wasm } from './mark.mjs'; import { once } from '../engine/once.js'; import * as F_ from '../sets/banyan/form.js';
+// every seam is held in two points or more. In one only, as the net does with 56 cm, a plate could turn on it. ONE=1: as it was before 30 December 2026
+class Two extends Look { seams() { const { fine } = this; this.fine = Math.min(fine, 280); super.seams(); this.fine = fine; } }
 const CAP = 7.2, EDGE = 80, W = wasm(), sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(...a), plus = (a, b) => a.map((v, i) => v + b[i]), [what = 'whole', part = '0/1'] = process.argv.slice(2), [k0, n0] = part.split('/').map(Number);
 const TEN = ['presses 0', 'lifts 0', 'presses 45', 'lifts 45', 'presses 90', 'lifts 90', 'snow 0', 'half 0', 'half 90', 'presses 135'];
 const ALSO = JSON.parse(process.env.ALSO || '{}'); // more words for build(), such as {"jambs":false}
 function jobs() {
   if (process.env.JOBS) return JSON.parse(process.env.JOBS);
   if (what === 'whole' || what === 'dump') return (what === 'dump' ? ['presses 0'] : TEN).map(l => [l, { hill: [6, 6, 3], loads: [l] }]);
-  if (F_.SHAPES[what]) return (what === 'four' || what === 'three' ? TEN : LOADS).map(l => [l, { map: F_.SHAPES[what].high, walls: F_.SHAPES[what].walls, loads: [l] }]); // not the same from all sides: every kind of weather
+  if (F_.SHAPES[what]) return (['four', 'three', 'hall'].includes(what) ? TEN : LOADS).map(l => [l, { ...F_.SHAPES[what], map: F_.SHAPES[what].high, loads: [l] }]); // not the same from all sides: every kind of weather
   const f0 = F_.build('', F_.hill(4, 4, 2), ALSO), P = Object.entries(f0.plates), z = P.flatMap(([, p]) => p.at.map(q => q[2])), middle = (Math.min(...z) + Math.max(...z)) / 2, halves = new Map(), all = []; // a plate that runs through a corner is two halves
   for (const [n, p] of P) if (p.role.startsWith('half')) { const k = p.line + (n.includes('.up') ? 'up' : 'low'); halves.set(k, [...(halves.get(k) ?? []), n]); } else all.push(n); all.push(...[...halves.values()].map(l => l.join('+')));
   const at = Object.fromEntries(P); return all.filter(n => at[n.split('+')[0]].at.reduce((s, q) => s + q[2], 0) / 4 <= middle + 1).map(n => [n, { ...ALSO, hill: [4, 4, 2], gone: n, calm: true, loads: ['presses 0', 'lifts 45', 'snow 0'] }]); }
@@ -18,7 +20,7 @@ for (const [name, o] of J) { const t0 = performance.now(), f = F_.build('', o.ma
   for (const q of (o.gone ?? '').split('+').filter(Boolean)) for (const k of Object.keys(f.plates)) if (k === q) { const p = f.plates[k], half = p.role.startsWith('half') ? 0.5 : 1, more = f.kinds[p.kind].kg - f.kinds.plate.kg * half, m = k.match(/^(g.*\.)(-?)(\d+)$/), b = m && +m[3] ? m[1] + (m[2] ? '' : '-') + m[3] : null; delete f.plates[k]; gone.push(k); // its load goes to the side across the band
     if (more > 0.5 && b && f.plates[b]) { const K = f.kinds[f.plates[b].kind]; f.kinds['more' + k] = { ...K, kg: K.kg + more }; f.plates[b] = { ...f.plates[b], kind: 'more' + k }; } }
   if (o.gone && gone.length !== o.gone.split('+').length) throw new Error('not found: ' + o.gone);
-  const L = new Look(f, { wasm: W, fine: FINE }); 
+  const L = new (process.env.ONE ? Look : Two)(f, { wasm: W, fine: FINE }); 
   const line = (x, k) => k + ':' + x.map((v, q) => (q === k ? '' : Math.round(v / 8))).join(), ax_ = d => d.findIndex(v => Math.abs(v) / len(d) > 0.99), M = new Map(); for (const p of Object.values(L.P)) for (const [a, b] of p.edges) { const k = ax_(sub(b, a)), id = line(a, k); (M.get(id) ?? M.set(id, []).get(id)).push([Math.min(a[k], b[k]) - 1, Math.max(a[k], b[k]) + 1]); }
   const on = (x, u) => { const k = ax_(u); return (M.get(line(x, k)) ?? []).filter(([a, b]) => x[k] > a && x[k] < b).length; };
   { // where n plates press on one line the wood between them is shared: 2 / n of the stiffness for every pair

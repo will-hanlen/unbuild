@@ -267,8 +267,8 @@ A fourth far search, for large halls. 16 hollow walls stand around the hall like
 | Hall | 14 m wide | 12.6 by 12.6 m |
 | Height | 8.4 m in the middle | 6.7 m under the great walls, 10 m between |
 | Roof | garden on all of it | glass over the middle, gardens around it |
-| Strength used, worst storm or snow | 90% | 89% |
-| Lean of a storey, limit 20 mm | 7.6 mm | 10.5 mm |
+| Strength used, worst storm or snow | 90% | **125%** |
+| Lean of a storey, limit 20 mm | 7.6 mm | 8.5 mm |
 | Wood on a square meter of floor | 51 kg | 61 kg |
 | Sizes of plate | 19 | 2 |
 | Floor in a hill | a building of its own in a hole of 26 m | grows out of the hill |
@@ -279,36 +279,34 @@ A fourth far search, for large halls. 16 hollow walls stand around the hall like
 - **Wider:** 16.3 m fails under a full garden, 115%. With no soil on the inner 11.8 m it stands, 95%
 - **Weak spot:** with joints 0.4 times as stiff it goes just over, 101%, and the roof sinks 41 mm, limit 39
 - **Not solved:** only 48 cm inside a wall for a hand with a key; how two plates side by side share weight; the last plates are set 9 m above the hall
-- The grid stays the way for most halls, because it needs no new pieces. The round one is for the great hall of a village
+- The round hall is the only large hall that stands now. One in the grid would need no new pieces, but it fails ([[F50]])
 
-## F50 A hall of 12.6 m in the middle of a hill
+## F50 A hall of 12.6 m in the grid does not stand yet
 status: holds
 front: yes
 how: calculated
-day: 2026-12-28
-see: [[N15]], [[F44]], [[F47]], sets/banyan, tools/hill.mjs
+day: 2026-12-30
+see: [[N15]], [[F44]], [[F47]], [[F53]], sets/banyan, tools/hill.mjs
+
+Until 30 December this said that the hall stands, with 89%. That was wrong. Our program held short seams in one point only ([[F53]]). With the mistake mended the hall fails.
 
 Four trunks in the middle of a [banyan](#set/banyan) with three storeys begin only above the second storey. Below them is one room of 12.6 by 12.6 m. Two things carry what lies above:
 
 - **Great walls.** Both sides of every band above the hall are closed from trunk to trunk. So each line is a hollow beam as high as a storey
 - **Steps.** Under them courses of plates reach out from the edge, each one further than the one below. The weight is pressed to the sides, as in an arch
 
-| Three storeys, ten kinds of storm and snow | Strength used | Lean of a storey, limit 20 mm |
+| Hall of 12.6 m, three storeys, glass over the middle, gardens around it | Limit | Result |
 |---|---|---|
-| Hall of 12.6 m, glass over the middle, gardens around it | 89% | 10.5 mm |
-| The same, gardens over all of it | **109%** | 11.5 mm |
-| Hall of 8 m, gardens over all of it | 75% | 7.4 mm |
-| Hall of 12.6 m, one plate gone: each of 138 around the hall in turn, snow, weaker weather | 71% | 4.4 mm |
-| The five worst of those, two storms, weaker weather | 78% | 7.1 mm |
-| Hall of 12.6 m with a fourth storey: rooms on top of it | **115%** | 13.8 mm |
-| Hall of 12.6 m with a fourth storey: hall three storeys high | **136%** | 15.5 mm |
+| Strength used, worst of ten storms and snows | 100% | **125%** |
+| Strength used, snow alone | 100% | **117%** |
+| Lean of a storey | 20 mm | 8.5 mm |
+| Kinds of weather it stands | 10 | **3** |
 
-- Height: 6.7 m under the great walls, 10 m between them, 3.4 m under the lowest step at the edge
-- Steps matter most. In a small hall under snow: 109% without them, 56% with them
-- The hall takes 541 plates for walls and steps, and saves more than that in trunks and bands below. The whole hill needs 8800 plates in place of 9400, but it has 56 rooms and the hall in place of 83 rooms
-- Pieces: the same plate, half plate and key
-- Under four storeys it fails: the great walls are pulled off the trunks that hang between them
-- Not tested: how it is put up without props, people dancing in time, sound
+- **Weak place:** the top corners of the trunks that hang above the hall. The keys there are pulled too hard. The wood itself is not the problem, 74%
+- **Next:** more keys or another plate at these corners
+- A smaller hall of 8 m, and halls with one plate gone, are not calculated again yet
+- With a fourth storey or gardens over all of it the hall failed even in the old, kinder numbers
+- The round hall has a program of its own that never had the mistake. It stands ([[F51]])
 
 ## F49 A hill made of bookcases: half the wood, but it hangs on tight pegs
 status: holds
@@ -332,6 +330,47 @@ A third search far away. Every wall is a bookcase 25 cm deep. Its upright boards
 
 What we keep: weight goes down through many things that stand. A wall for the storm must be as wide as it is high.
 
+## F53 Short seams were held in one point: Banyan uses more of its strength than we said
+status: holds
+how: calculated
+day: 2026-12-30
+see: [[F47]], [[F50]], tools/hill.mjs
+
+Our program holds two plates together at points along their seam. A seam of 56 cm got only one point in the middle. So a plate could turn around it like a pinwheel, which no real plate with keys can do. Now every seam has two points or more.
+
+| [Banyan](#set/banyan) | Before | Now | Lean of a storey, now |
+|---|---|---|---|
+| Three storeys | 74% | 89% | 6.2 mm |
+| Four storeys | 80% | 93% | 7.2 mm |
+| Bay | 92% | 85% | 8.1 mm |
+| Hall of 12.6 m | 89% | **125%** | 8.5 mm |
+
+- The buildings are stiffer than we said. Stiff corners draw more force to themselves, so most of them use more of their strength
+- 93% is close to the limit. Forces gather at corners, and a finer net may see more
+- Found by building a hill plate by plate ([[F52]]): a single plate fell over in the direction in which it is strongest
+- Older results with this set, [[F43]], [[F44]], [[F45]] and [[F46]], were made the old way
+
+## F52 A hill of 10 rooms can be put up plate by plate
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F47]], sets/banyan, tools/order.mjs
+
+A program adds the 1492 plates of a small [banyan](#set/banyan) one by one. After each plate somebody leans on it with 25 kg, from four sides, on a day without wind. The half-built hill must not tip over, not move more than 20 mm and not break.
+
+| | Plates |
+|---|---|
+| Stand at once | 1372 |
+| Must be held until the next ones are in | 120 |
+
+- **The first six plates of every trunk** must be held, 96 together. Then the ring is wide enough
+- **One or two plates in the middle side** of 16 of the 28 bands must be held, 24 together, until the next one joins them. These are the bands at the edge of a storey
+- **The order matters.** The lowest plates of the jambs come right after the lowest ring of a trunk. They give it a wide foot. In our first order trunks could tip over until the second ring was closed
+- No props are needed, only hands. The worst plate moves 10 mm
+- Every plate has a free way in
+- **Not looked at:** wind while building, floors, how a hand reaches the keys, how plates get up to the second storey
+
 ## F47 Jambs: the band stands on something, and four storeys need no walls
 status: holds
 front: yes
@@ -343,12 +382,12 @@ Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So
 
 | | Deep bands | Bands on jambs |
 |---|---|---|
-| Four storeys, 84 rooms, no walls | **122%** | 80% |
-| Three storeys, 35 rooms | 97% | 74% |
-| Two hills and a bridge | 96% | 71% |
-| Around a court | 89%, with 6 walls | 78%, no walls |
-| Bay | 100%, with 10 walls | 92%, with 6 walls |
-| Any one plate gone, two storeys | 91% | 92% |
+| Four storeys, 84 rooms, no walls | **122%** | 93% |
+| Three storeys, 35 rooms | 97% | 89% |
+| Two hills and a bridge | 96% | being calculated again |
+| Around a court | 89%, with 6 walls | being calculated again, no walls |
+| Bay | 100%, with 10 walls | 85%, with 6 walls |
+| Any one plate gone, two storeys | 91% | being calculated again |
 | Door between two rooms | 3.36 m wide, 2.16 m high | 2.24 m wide, 2.72 m high |
 | Wood on a square meter of floor, four storeys | 48 kg, with 8 walls 50 | 52 kg |
 | Pieces | plate, key | plate, half plate, key |
@@ -356,7 +395,7 @@ Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So
 - **Outside** the wind turns the jambs like open doors. A shelf between each pair stops that
 - **Inside** the top plate of a jamb lies along the band and reaches 56 cm further. Without it 9 of 761 plates could not be missed. Outside the wind catches that plate, so there it is short
 - More walls do not always help. A wall on a thin band pries at it
-- Joints 0.4 times as stiff, three storeys: 13.2 mm, 86%. No soil, four storeys: 74%
+- The numbers on the right are new since 30 December ([[F53]]). The deep bands and the hill with softer joints are not calculated again
 - Not tested: one plate gone at four storeys, slots in a jamb
 
 The idea joins two others: hinges that only press ([[F45]]) and thin bands ([[F46]]). A third far search came to the same place by itself: set boards into the niches and take the soil off the bands.

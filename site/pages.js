@@ -15,7 +15,7 @@ async function linker(...letters) { const by = new Map(); for (const f of new Se
 const HOW = { calculated: ['ok', 'Calculated'], 'by hand': ['open', 'By hand'], seen: ['ok', 'Seen in real buildings'], read: ['open', 'Read'], judgment: ['open', 'Our judgment'], guess: ['bad', 'A guess'] };
 
 // the drawings at the end of the front page
-const SHOWN = ['banyan/hall', 'banyan/niche', 'batwing/row', 'fungus/weekend', 'mangrove/street'];
+const SHOWN = ['banyan/bay', 'banyan/niche', 'batwing/row', 'fungus/weekend', 'mangrove/street'];
 async function overview() {
   const S = await sets(), gone = (await memory('dropped')).entries;
   const show = async (at, wide) => { const [id, name] = at.split('/'), v = (await drawings(id)).all.get(name); if (!v) throw new Error('no drawing ' + at); const up = wide === 'part' && v.frame === 'end'; return figure(at, v, { bare: !up, plays: up ? 'e' : 't', title: `Set: <a href="#set/${id}">${S.find(s => s.id === id).name}</a>`, text: '' }); }, part = async (h, words, at) => `<section class="beside"><div><h2>${h}</h2>${words}</div>${await show(at, 'part')}</section>`;

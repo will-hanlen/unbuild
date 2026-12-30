@@ -4,7 +4,7 @@ Rewrite this file at the end of every session. Keep it under a page.
 
 ## State, 28 December 2026
 - This folder is the project. The old one is an archive: read it when something is missing here, do not work in it.
-- **[Banyan](#set/banyan) is the main set.** It stands at four storeys with keys that a hand can reach ([[F43]], [[F44]]). Its bands stand on jambs now ([[F47]]): four storeys without any walls, 80% of the strength used. `jambs: false` in `form.js` is the version before. The overview shows the hill of four storeys as a village (`sets/banyan/village.js`): only the frame is calculated.
+- **[Banyan](#set/banyan) is the main set.** It stands at four storeys with keys that a hand can reach ([[F43]], [[F44]]). Its bands stand on jambs now ([[F47]]): four storeys without any walls, 93% of the strength used. The hall in the grid fails since a mistake in `hill.mjs` was mended ([[F53]], [[F50]]). `jambs: false` in `form.js` is the version before. The overview shows the hill of four storeys as a village (`sets/banyan/village.js`): only the frame is calculated.
 - Its tests: `tools/hill.mjs` (whole hills, pair by pair), `tools/joint.mjs` (one key), `tools/slotted.mjs` (one plate with its slots). `hill.mjs gone` takes out every plate in turn, half an hour on two threads.
 - [Cuttlebone](#set/cuttlebone) rests. The [hive](#set/hive) is the only set with a detailed test.
 - The storm grows with height in all tests ([[E05]]).

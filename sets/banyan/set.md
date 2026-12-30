@@ -22,19 +22,19 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 8.9 mm | 74% |
-| The same, joints 0.4 times as stiff, four kinds of weather | 13.2 mm | 86% |
-| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 7.9 mm | 92% |
-| Four storeys, 84 rooms, every storm and snow | 10.6 mm | 80% |
-| The same without any soil, two storms | 9.6 mm | 74% |
-| Two hills and a bridge, 29 rooms | 11.0 mm | 71% |
-| Around a court, 17 rooms | 16.1 mm | 78% |
-| A hall of 12.6 m inside three storeys, glass over its middle | 10.5 mm | 89% |
+| Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.2 mm | 89% |
+| Two storeys, 10 rooms, each plate taken out in turn, weaker weather | being calculated again | |
+| Four storeys, 84 rooms, every storm and snow | 7.2 mm | 93% |
+| Two hills and a bridge, 29 rooms | being calculated again |  |
+| Around a court, 17 rooms | being calculated again |  |
+| A hall of 12.6 m inside three storeys, glass over its middle ([[F50]]) | 8.5 mm | **125%** |
 | A round hall of 14 m under a garden, extra sizes of plate ([[F51]]) | 7.6 mm | 90% |
-| A bay open to the sun, 37 rooms | 10.8 mm | 92% |
+| A bay open to the sun, 37 rooms | 8.1 mm | 85% |
+
+All but the round hall were calculated again on 30 December, after a mistake in our program ([[F53]]).
 
 - **Keys:** only as many as a hand can reach, and only touching, not clamped ([[F40]])
-- **Walls:** only the bay needs them, in six niches, and the hall, above it ([[F50]]). Elsewhere every niche can stay open
+- **Walls:** only the bay needs them, in six niches. Elsewhere every niche can stay open
 - **Slots:** checked for the version before, with deep bands ([[F43]]). The jambs take load away from there
 - **Not counted:** wind from more than 8 directions, plates that buckle, ground that sinks
 
@@ -64,8 +64,8 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - Driving a key out from inside a trunk or a band
 - Under a band there are 2.72 m on the ground and 2.64 m further up, 56 cm less at the sides of an inner door
 - One plate gone at four storeys
-- How a hall is put up without props
-- A hall of 12.6 m under four storeys fails in storms, 115% ([[F50]])
+- How a hall is put up without props. A small hill needs none ([[F52]])
+- A hall of 12.6 m in the grid fails, 125% ([[F50]])
 - Plates that buckle
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
 - Stairs, windows, rain. The floors between the bands
