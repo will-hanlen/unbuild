@@ -20,7 +20,7 @@ drawing: fungus/weekend | A shop becomes a classroom | Move the slider. Six shel
 
 ## People keep it alive
 
-Wood cannot heal itself. Somebody has to notice a worn piece and replace it. So when we call a building alive, we mean the building together with the people who look after it.
+Pieces wear out, and somebody has to notice and replace them. So when we call a building alive, we mean the building together with the people who look after it.
 
 That is work, but every building needs it. Here the people inside can do most of it themselves. If two people can move a wall in an afternoon, and move it back the next day, they will try things. They will put a bench where everybody stops to talk, or a window where the morning sun is.
 
@@ -38,15 +38,13 @@ drawing: banyan/village | A hill of rooms with gardens | Drawn with one of our s
 
 ## Small choices at the bottom
 
-This is a philosophical project as much as a building project. The question behind it is how the first choices in a system shape everything that grows from it.
+What a building is made of decides what can happen in it.
 
-In geometry, if you change one basic rule, you get a different kind of space. We think buildings work the same way. If a wall is poured in one block, every change is a demolition. If it is held by keys that a hand can pull, a change is an afternoon's work. Names matter too: a board called waste is thrown away, and the same board called a spare piece is kept.
+If the walls are poured in concrete, people arrange their lives around the walls. If the walls are pieces that come apart by hand, people can arrange the walls around their lives. Nobody has to plan that difference. It comes from the piece.
 
-So we put most of our effort into the smallest things: the shape of a piece, how it locks, and what it is called.
+We think every world works like this. It starts with a few basic things and the ways they can join, and everything else grows out of them. What the basic things do not allow never happens, and after a while nobody thinks of it.
 
-Name and form are also an old pair in Buddhism. Form is the body, name is the mind's side of it, and the two together make a living being. One text compares consciousness and name-and-form to [two bundles of reeds that lean on each other](https://www.accesstoinsight.org/tipitaka/sn/sn12/sn12.067.than.html). If you take one away, the other falls. For us, the pieces are the form, and the attention and care of the people are the name. Together they make something that is alive in the way a forest is alive.
-
-One day the building might also hold its own computer. In [Dynamicland](#prior-art), programs are cards that people move around in a room. In a building like that, moving a wall could change a program.
+So to get a different world, change what it is made of. That is the idea behind this project, and it is why we spend most of our time on one small piece and how it locks.
 
 ## Why it is called Unbuild
 

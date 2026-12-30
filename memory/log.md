@@ -2,6 +2,9 @@
 
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
+## 2026-12-29
+- step: The front page opens with the round hall and leads to [Banyan](#set/banyan) in place of a list of findings.
+
 ## 2026-12-28
 - step: A fourth far search: a round hall, 14 m wide, stands under a garden. 16 walls reach inward and press against each other around a skylight ([[F51]]).
 - step: A hall of 12.6 m, 6.7 to 10 m high, stands in the middle of a [Banyan](#set/banyan) hill. Steps of plates carry it like an arch ([[F50]]).

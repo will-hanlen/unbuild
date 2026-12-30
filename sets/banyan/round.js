@@ -14,5 +14,6 @@ export function round() {
   plate('Skylight', 0x9cc4cf, Array.from({ length: 16 }, (_, k) => [1.35 * cos(k * PI / 8), 18 * S + 0.16, 1.35 * sin(k * PI / 8)]), 0.04);
   plate('Floor', FLOOR, Array.from({ length: 25 }, (_, k) => [6.9 * cos(PI + k * PI / 24), 0.03, 6.9 * sin(PI + k * PI / 24)]), 0.03);
   for (const r of [3.2]) for (let k = 0; k < 7; k++) { const a = PI + 0.35 + k * 0.41; box('Table', WOOD, [r * cos(a), 0.72, r * sin(a)], [1.15, 0.07, 0.8], { ry: -a + PI / 2 }); }
-  people(...Array.from({ length: 9 }, (_, k) => { const a = PI + 0.2 + k * 0.34, r = k % 2 ? 2.4 : 4; return [r * cos(a), r * sin(a)]; }), [0.4, -0.6], [-0.5, -0.9], [-R(13), -1.9, 6 * S + 0.08], [R(12), -1.9, 6 * S + 0.08], [-R(16.5), -2.2, 12 * S + 0.1], [2.6, -R(5), 18 * S + 0.42]);
+  const on = (i, k, s) => { const g = turn * (i + 0.5); return [R(k) * cos(g), R(k) * sin(g), 6 * s * S + 0.05]; }; // in the middle between two walls, on the floor of a storey
+  people(...Array.from({ length: 9 }, (_, k) => { const a = PI + 0.2 + k * 0.34, r = k % 2 ? 2.4 : 4; return [r * cos(a), r * sin(a)]; }), [0.4, -0.6], [-0.5, -0.9], on(8, 12.2, 1), on(15, 12.2, 1), on(9, 11.5, 2), on(11, 3.6, 3));
 }

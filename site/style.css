@@ -89,6 +89,7 @@ dialog.stage { width: 100%; height: 100%; max-width: none; max-height: none; mar
 .tools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px }
 button { font: inherit; font-size: 15px; font-weight: 600; border: 0; background: #fff; color: var(--ink); border-radius: 6px; min-height: 38px; padding: 4px 12px; cursor: pointer }
 button[aria-pressed=true] { background: var(--ink); color: #fff }
+main a.go { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; border-radius: 6px; padding: 9px 16px } @media (hover: hover) { main a.go:hover { background: var(--link) } } /* a link that stands alone on the front page */
 .side button, .test button { border: 2px solid var(--ink) }
 .close { float: right; margin: 0 0 8px 12px }
 .test { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; margin-top: 20px } .test .picture { aspect-ratio: 5 / 4 }
