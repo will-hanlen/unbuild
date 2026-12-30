@@ -2,6 +2,9 @@
 
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
+## 2026-12-30
+- step: Five ways armies build fast are in [prior art](#prior-art). By hand: wooden tent hangars, huts, bridges of one panel, folding tents. For the largest tent we saw a crane at work.
+
 ## 2026-12-29
 - step: The front page opens with the round hall and leads to [Banyan](#set/banyan) in place of a list of findings.
 

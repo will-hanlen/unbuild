@@ -293,6 +293,7 @@ To try:
 - wind from 36 directions, a finer net, keys with some play
 - one plate gone at four storeys
 - a hall under four storeys, and how it is put up ([[F50]])
+- a light frame that holds up a hall while it is built and then moves on: folded like an army tent, or a beam of air ([prior art](#prior-art))
 - slots in a jamb: three plates share one corner of a trunk
 - a key with rounded sides, so that lids can turn by one degree
 - round corners for the slots
