@@ -25,8 +25,8 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 | Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.2 mm | 89% |
 | Two storeys, 10 rooms, each plate taken out in turn, weaker weather | being calculated again | |
 | Four storeys, 84 rooms, every storm and snow | 7.2 mm | 93% |
-| Two hills and a bridge, 29 rooms | being calculated again |  |
-| Around a court, 17 rooms | being calculated again |  |
+| Two hills and a bridge, 29 rooms | 8.1 mm | 82% |
+| Around a court, 17 rooms | 13.2 mm | 92% |
 | A hall of 12.6 m inside three storeys, glass over its middle ([[F50]]) | 8.5 mm | **125%** |
 | A round hall of 14 m under a garden, extra sizes of plate ([[F51]]) | 7.6 mm | 90% |
 | A bay open to the sun, 37 rooms | 8.1 mm | 85% |

@@ -343,6 +343,8 @@ Our program holds two plates together at points along their seam. A seam of 56 c
 | Three storeys | 74% | 89% | 6.2 mm |
 | Four storeys | 80% | 93% | 7.2 mm |
 | Bay | 92% | 85% | 8.1 mm |
+| Two hills and a bridge | 71% | 82% | 8.1 mm |
+| Around a court | 78% | 92% | 13.2 mm |
 | Hall of 12.6 m | 89% | **125%** | 8.5 mm |
 
 - The buildings are stiffer than we said. Stiff corners draw more force to themselves, so most of them use more of their strength
@@ -384,8 +386,8 @@ Snow alone used 85% of the strength of the four-storey [banyan](#set/banyan). So
 |---|---|---|
 | Four storeys, 84 rooms, no walls | **122%** | 93% |
 | Three storeys, 35 rooms | 97% | 89% |
-| Two hills and a bridge | 96% | being calculated again |
-| Around a court | 89%, with 6 walls | being calculated again, no walls |
+| Two hills and a bridge | 96% | 82% |
+| Around a court | 89%, with 6 walls | 92%, no walls |
 | Bay | 100%, with 10 walls | 85%, with 6 walls |
 | Any one plate gone, two storeys | 91% | being calculated again |
 | Door between two rooms | 3.36 m wide, 2.16 m high | 2.24 m wide, 2.72 m high |
