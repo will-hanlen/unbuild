@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Summer in ten real years. Clay keeps the house cool in Wales, Germany and Oregon. In Portugal it needs shade, in Missouri it is too hot ([[F80]]).
 - step: Ten winters for the barrels outside. The hose freezes for up to 16 days in a row, so four barrels stand under each staircase ([[F79]]).
 - step: The plan has one table of what 24 people need to live there, and what is missing ([[W26]]).
 - step: Railings, steps, gutters and the boards of the skin have joints with sums ([[F78]]). The wall upstairs is 1 m high under the windows, so it needs no railing.

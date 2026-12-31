@@ -73,7 +73,7 @@ Three houses for eight, a common house and a storehouse, all from the pieces of 
 | Ground | screws and gravel ([[F62]]) | frost, ground that sinks unevenly |
 | Rain and wind outside | no bare spot, everything held ([[F71]], [[F78]]) | seals of doors and windows |
 | Fire | half an hour, and the house stands after a fire in one room ([[F76]]) | an hour between two homes, the shared attic, smoke |
-| Warmth | 11 to 14 m³ of wood a year for a house ([[F58]]) | warm water, heat in summer |
+| Warmth | 3 to 14 m³ of wood a year for a house ([[F58]]). Cool enough in summer in three of five places ([[F80]]) | warm water, shade |
 | Water | from the roof to a pump, and from the sink to a bed of reeds ([[F75]]). 11 days of frost ([[F79]]) | a stream, pond or well for the garden and for dry places ([[F61]]) |
 | Food | 4 hectares, everything goes back to the soil ([[F69]]), a storehouse ([[F70]]) | animals, vitamin B12, hours in the field |
 | Power | 41 kW of sun, dark weeks with half the use ([[F61]]) | where the batteries stand, wires |

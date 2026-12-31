@@ -305,6 +305,27 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows. How the house is held to the ground: [[F62]]. Fire: [[F76]]
 
+## F80 Summer: clay and open windows keep the house cool in three of five places
+status: holds
+front: no
+how: calculated
+day: 2026-12-30
+see: [[F58]], [[F68]], sets/banyan/summer.mjs
+
+Hour by hour, ten real years. Limit, set before the first run: at most 3% of all hours over 26 °C.
+
+| Hours over 26 °C | West Wales | East of Germany | North of Missouri | Oregon | South of Portugal |
+|---|---|---|---|---|---|
+| As drawn, windows open when it is cooler outside | 0.1% | 1.5% | **15.5%** | 2.1% | **7.7%** |
+| The same without clay on the walls | 0.4% | **4.0%** | **17.9%** | **6.2%** | **12.7%** |
+| With shade before the glass, and twice the air | 0.0% | 0.2% | **6.5%** | 0.3% | 1.8% |
+
+- **Clay does more than hold back fire:** 28 tons of it take up the heat of a day. In Oregon and Germany the house passes only because of it
+- **In Portugal** it needs shade, and wind through the rooms. There is no piece for shade yet
+- **In Missouri** it is too hot whatever we open. Another place, or another roof
+- **Without a fire** the house loses a third of its warmth toward the outside in 20 hours
+- **Assumed:** one temperature for the whole house, air changed 3 times an hour through open windows, half of the wood inside takes part. Damp air is not counted, and in Missouri it makes heat worse
+
 ## F79 Water in winter: the hose freezes long before the barrels do
 status: holds
 front: no
