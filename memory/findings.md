@@ -371,6 +371,27 @@ The standard is the edge of a plate, not the plate. Walls run in twelve directio
 - **Not solved:** 324 of 540 posts, and plates behind a lid, do not come out alone
 - **Not calculated:** if a post holds its keys. The fit was tested in plan only
 
+## F88 Every piece comes out after at most two others, and the building stands meanwhile
+status: holds
+front: yes
+how: calculated
+day: 2026-12-31
+see: [[F86]], [[F15]], jumps/six
+
+A program pushes every piece out in every way it could go and notes what is in its way. We had thought that 324 posts were stuck for good. They are not: they leave between two walls once a plate or two are off.
+
+| Eight six-sided rooms, 1,992 pieces | |
+|---|---|
+| Come out alone, once their own keys are out | 1,404 |
+| One other piece first | 414 |
+| Two others first | 174 |
+
+- **It stands meanwhile:** 134 times something is out, three kinds of weather without safety, none fails. Worst 76%, it moves 9.5 mm, limit 40
+- **Joined with square rooms:** the same, but four plates at the strip between both parts need four lids off first
+- **The post is just strong enough.** With a key pulling with all it has, 7.2 kN, its layers slide on each other with 1.74 N/mm². Birch plywood holds [2.2 to 2.9](https://www.metsagroup.com/contentassets/139c3bf415c04a2e981d33add1e8dc36/metsa_wood_plywood_for_concrete_formwork_technical_data.pdf), with safety in wind 1.7 to 2.2. So it is used with 79 to 105%
+- **A post is softer than a plate:** by about half for each key. Buildings with joints 0.4 times as stiff stand, so that is covered
+- **Not known:** how much pull across its layers the plywood takes, 0.9 N/mm² here. How a hand reaches the keys
+
 ## F87 A lock in the face or a cell as the standard: both break a rule
 status: holds
 how: calculated

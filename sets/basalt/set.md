@@ -48,13 +48,13 @@ In the house that winds and around the court, walls of the same plates close two
 Stronger, but with more wood: a trunk for every 13 m² of ground, in Banyan 21.
 
 ### Not counted
-- the post itself. We take it that a key holds in it as well as in a plate
+- how much pull across its layers the plywood of a post takes. All else in it is just strong enough ([[F88]])
 - the hole in each room: floors are only weight here
 - how it stands while it is built
 
 ## Open questions
 - Floors for six-sided rooms
-- Does the post hold its keys? Its slots leave little wood between them
+- More wood around the slots of the post
 - Can a hand reach the keys inside a trunk of three plates?
 - A large hall
 - A roof and a skin for corners of 120 degrees

@@ -55,7 +55,7 @@ see: [[F86]], [[F87]], [[F40]]
 
 The edge won ([[F86]]). What it still owes, the hardest first:
 
-1. **The post.** Calculate it finely with four keys that pull, and find one that comes out: perhaps in three parts, the middle one first
+1. **The post.** Done: it comes out as it is, and it is just strong enough ([[F88]]). Still to come: more wood around its slots, and the pull across its layers
 2. **One page for the rule**, so that anybody can draw a piece that fits, and a program that says if it does
 3. **Ten pieces that are not walls** by the same rule: window, door, stair, bookcase, bed, slope for a roof
 4. **New names** for all pieces of Banyan and Basalt, from their shape

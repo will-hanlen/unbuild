@@ -10,7 +10,7 @@ All of this is calculated or guessed on a computer. Nothing was built. Questions
 | 2 Square and six-sided together | **yes**, side by side | no | no, one body fills the space |
 | 3 Stands | **yes**, 70%, soft joints 73% | tight pegs yes, 0.3 mm loose 99% | not calculated |
 | 4 Simple, light | **5 kinds and the key**, up to 9.7 kg | not drawn | **no**: one cube of 56 cm is a box of 12 kg, two together far over 10 |
-| 5 Any piece comes out alone | **not all**, see below | not tested | not tested |
+| 5 Any piece comes out | **after at most two others**, see below | not tested | not tested |
 | 6 A name from the shape | **yes** | not tested | not tested |
 
 ## The rule of the edge
@@ -24,10 +24,10 @@ All of this is calculated or guessed on a computer. Nothing was built. Questions
 Any piece with such edges fits, whatever it is in the middle: a window, a door, a bookcase. Rules 4 and 5 came from the test: without them 319 of 400 plans had walls that ran into each other, with rule 4 alone 3, with both none.
 
 ## What does not work yet
-- **Taking out.** Of 1,992 pieces of eight rooms 588 are stuck when only their own keys are out: 264 plates of trunks behind a lid or a shelf, and 324 posts with walls around them. Lids and shelves come out first. For the posts there is no answer
-- The post itself: do its keys hold? The same guess as in Basalt
+- **Taking out.** Of 1,992 pieces of eight rooms 588 need one or two others off first. In the joined building four plates need four lids off. It stands meanwhile (`change`, `stands`)
+- The post is just strong enough, 79 to 105% of its plywood when a key pulls with all it has (`post`)
 - Slopes, and anything that is not upright or level
 - The fit was tested in plan, not for storeys that differ
 
 ## Programs
-`fit` buildings by chance, `out` taking out, `pegs` the face, `both` storms on the joined building, `names` its real pieces and their names. The run with pegs 1 mm loose did not come to an end and was stopped.
+`fit` buildings by chance, `out` taking out, `pegs` the face, `both` storms on the joined building, `names` its real pieces and their names, `change` what must come off first, `stands` storms while pieces are out, `post` the post alone. The run with pegs 1 mm loose did not come to an end and was stopped.

@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-31
+- step: Every piece of Basalt comes out after at most two others, and the building stands meanwhile ([[F88]]).
+- mistake: We had called 324 posts stuck. We had only asked if they come out alone, not what has to go first.
+- step: The post, calculated finely: just strong enough. A bar through its middle does not help.
 - step: The edge of a plate is the standard. Square and six-sided rooms stand in one building, five kinds of pieces and the key, in all 19 kinds of weather ([[F86]]).
 - step: A program names each piece from its shape alone, as with a 2 × 4 brick.
 - dead end: Holes in the face, and equal bodies, as the standard for the whole frame ([[F87]]).
