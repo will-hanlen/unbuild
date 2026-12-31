@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- dead end: Four changes to make the house stand with keys 0.3 mm loose: fewer strips beside the doors (two ways), walls in the other direction, more weight. The worst seam stays at 113 to 140% ([[F67]]).
+- step: Every guess in the house varied, one at a time. Loose keys and very soft joints are what it cannot take ([[F67]]).
 - step: How long the plates last in a fire: a skin 5 minutes, a plate 10 to 15. Too short to live in. Clay would help ([[F66]]).
 - step: The work of a house, counted step by step: at least 1,800 hours, two thirds of it at a table ([[F65]]).
 - step: The slots for the skin do no harm to the frame. 54 plates calculated finely ([[F63]]).

@@ -16,7 +16,7 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 2. **Tests that would have caught it.** Done for a narrow plate on a seam and on its feet. Still to come: a corner, pushed from every side
 3. **As soft as real walls.** Real walls of plywood boxes moved two to three times further than ours. Their joints worked only 0.4 times as stiff as when tested one by one ([[F39]]). Done: three and four storeys, bay and bridge stand, the court and the round hall fail ([[F55]])
 4. **What is left out:** plates that buckle, done, they need a rib ([[F54]]). Still to come: gaps in the seams, a finer net at the corners, wood that creeps under a load for years
-5. **Guesses side by side.** Every guessed number is varied between a low and a high value. A building only counts as standing when it stands with all of them
+5. **Guesses side by side.** Begun: one at a time for the house ([[F67]]). Still to come: two together, and the other buildings. Every guessed number is varied between a low and a high value. A building only counts as standing when it stands with all of them
 6. **A second opinion.** The small hill of 10 rooms in another program that engineers use
 7. Then one way to add up what a joint carries in place of several, and less waiting
 

@@ -304,6 +304,35 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F67 The house stands on tight keys: more than 0.1 mm of play is too much
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F33]], [[F40]], [[F57]], [[W27]]
+
+The house for eight in its two worst storms, one from the side that presses and one that lifts. One guess changed at a time.
+
+| What we changed | Most used | Lean of a storey |
+|---|---|---|
+| Nothing | 86% | 10.9 mm |
+| Every key 0.1 mm loose | 97% | 13.7 mm |
+| Every key 0.2 mm loose | **110%** | 16.9 mm |
+| Every key 0.3 mm loose | **121%** | 19.9 mm |
+| Every key 1 mm loose | **194%**, finds no rest | **40.7 mm** |
+| Joints a quarter as stiff | 93% | **24.2 mm** |
+| Joints twice as stiff | 93% | 8.4 mm |
+| Ground a third as stiff, or three times stiffer | 88%, 85% | 13.0, 9.9 mm |
+| Long screws a third as stiff, or three times stiffer | 87%, 92% | 12.4, 10.9 mm |
+| Half the weight in the rooms | 95% | 11.0 mm |
+| Roof lighter or heavier | 88%, 87% | 11.0, 10.9 mm |
+
+- **Precision decides.** Ground, screws and weight change little. A sloppy key ruins the house
+- **Why it can work:** a wedge of plywood pulls itself tight and gets 0.06 mm loose in a dry winter ([[F33]]). A wedge of solid oak gets 0.9 mm loose, too much
+- **What people must do:** drive every key until it is tight, and again after the first dry winter
+- **Where it breaks first:** with 0.3 mm, 3 of about 4,000 stretches of seam are overloaded. All are at narrow strips beside a door, under the band. Leaving strips out, more walls or more weight did not help: the load goes to the next strip
+- **Not done:** only some keys loose, as in a real house. Each guess was changed alone, never two together
+
 ## F66 In a fire our plates do not last: nobody should live in this house yet
 status: holds
 front: yes
