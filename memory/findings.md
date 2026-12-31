@@ -304,6 +304,28 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F73 Ceilings of solid wood: half an hour from below, too
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F68]], [[W28]], [[Q06]], sets/banyan/hand.mjs
+
+| Where | What hangs there |
+|---|---|
+| Under the joists | a board of spruce, 111 × 27 × 4 cm, 5.6 kg. Three tongues on it stand beside the joists, a peg through each lies on the lower edge of the joist |
+| Under the bands | the same board with two wooden mushrooms, in the round holes of the plate |
+| Joints | about 1 cm, damp clay. It grips in a groove all around the board |
+
+- **All that holds a board is above it.** Our first design had wooden hooks below. They burn from three sides and let go after about 25 minutes, before the board does
+- **After 30 minutes** 27 mm are charred and 7 more are weak ([rule](https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/08-FRANGI-EC-FireDesign-WS.pdf)). The last 6 mm carry their own weight four times
+- **At a joint** the clay is 4 cm deep: 37 minutes by the rule for clay, if it stays in. **This is the weakest part of the claim.** Clay shrinks, and nobody has burned such a joint
+- **How many:** 568 in the house, 600 in the common house. No ceiling of a room is bare
+- **Weight:** 3 tons. Every board on its plate or joist, 19 kinds of weather: the house 87%, with soft joints 90%. The common house 95% and 91%. Both lean as before. With clay and ceilings a house weighs 63 tons
+- **Taking one off:** under a band, slide it 12 mm. Under joists, the pegs are pulled from above, so a plate of the floor comes up first
+- **Two kinds of pieces fewer:** the narrow skin panel is a sawn one, the step of a stair is a sawn board. So the ceiling fits within 40
+- **Not covered:** stairs, doors, windows, the edges of plates beside a passage, 27 m² of narrow places on walls, and the hollows. A fire that gets into a trunk still climbs through the house. It is **not safe yet**
+
 ## F72 Nothing floats: every piece touches another, down to the ground
 status: holds
 front: yes
@@ -422,7 +444,7 @@ see: [[F66]], [[W28]], [[F57]], sets/banyan/clay.js
 - **Where the clay comes from:** 16 m³ for a house. The trenches under it leave 35 m³ of soil. If that is clay, it is enough
 - **What else it gives:** clay stores warmth and takes up damp. Not in our year yet
 - **Taking one off:** four of five come off straight away. 611 need the board around the corner to go first, 174 stand behind a stair or furniture
-- **Not covered:** ceilings, stairs, doors, windows, the edges of plates beside a passage, about 27 m² of narrow places. Their ceilings still fall early, so the house is **not safe yet**
+- **Not covered:** stairs, doors, windows, the edges of plates beside a passage, about 27 m² of narrow places. The ceilings: [[F73]]
 
 ## F67 The house stands on tight keys: more than 0.1 mm of play is too much
 status: holds

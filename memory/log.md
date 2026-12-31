@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Ceilings of solid wood in the house and the common house ([[F73]]).
+- mistake: The first ceiling hung on wooden hooks below the boards, and its text promised 40 minutes in a fire. The hooks would have let go after about 25. Now everything that holds a board is above it.
 - mistake: 450 pieces of the house for eight touched nothing, most of them bricks of stoves that had no way for the smoke. Found by a new test that follows every touch down to the ground. All of them have a place now ([[F72]]).
 - mistake: The roof was open along the whole ridge, although our text said the last course reaches over it. Also open: the edge of the roof above the end walls, and the sides of windows and doors. Seen first in a picture, then by a new test from all sides. Closed now ([[F71]]).
 - step: The check now looks for bare spots in the roof and the outer walls of all three buildings.

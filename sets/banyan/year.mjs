@@ -8,7 +8,7 @@ const R = 0.17, wall = 1 / (R + 0.16 / 0.038 * 0.93 + 0.3), roof = 1 / (R + 0.2 
 // a building as the weather sees it. HT, AIR: W a degree lost through the skin and with the air. SOUTH: m² of glass to the sun. CATCH: m² of rain that arrives. SUN: kW. TANK: liters
 export function measure(plan) {
   const L = house(plan), G = CLEAR + 1200, Q = plan.deep * G, n = k => L.filter(p => p.n === k).length, area = k => L.filter(p => p.n === k).reduce((s, p) => { const a = [...p.s].sort((x, y) => y - x); return s + a[0] * a[1] / 1e6; }, 0);
-  const box = [plan.long * G / 1e3 + 1.2, 3.35 * plan.storeys, Q / 1e3 + 1.2], AREA = { wall: area('Skin panel') + area('Half skin panel'), glass: area('Window'), door: area('Half door'), roof: box[0] * box[2], ground: box[0] * box[2] };
+  const box = [plan.long * G / 1e3 + 1.2, 3.35 * plan.storeys, Q / 1e3 + 1.2], AREA = { wall: area('Skin panel'), glass: area('Window'), door: area('Half door'), roof: box[0] * box[2], ground: box[0] * box[2] };
   return { AREA, HT: AREA.wall * wall + AREA.glass * glass + AREA.door * door + AREA.roof * roof + AREA.ground * ground, AIR: 0.34 * box[0] * box[1] * box[2] * 0.7 * 0.4, SOUTH: L.filter(p => p.n === 'Window' && p.c[2] > Q / 2).length * 0.23, CATCH: (box[0] + 0.2) * (box[2] + 0.9) * 0.85, SUN: n('Solar panel') * 0.1, TANK: n('Barrel') * 220 };
 }
 const H8 = measure(HOUSE), { AREA, HT, AIR, SOUTH, CATCH, SUN, TANK } = H8;
