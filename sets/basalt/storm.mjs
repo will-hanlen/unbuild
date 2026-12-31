@@ -1,0 +1,7 @@
+// node sets/basalt/storm.mjs '{"n":1,"top":2,"long":2}' [weather ...]   a hill of rooms with six corners. soft: joints that much less stiff
+import { build, hill } from './form.js'; import { look, judge } from './judge.js'; import { KEY } from '../banyan/form.js';
+const o = JSON.parse(process.argv[2]), loads = process.argv.length > 3 ? process.argv.slice(3) : ['presses 0', 'lifts 0', 'presses 45', 'presses 90', 'lifts 90', 'snow 0', 'half 0'], pc = v => (100 * v).toFixed(0) + '%', t = performance.now();
+if (o.soft) { const s = ([k, c]) => [k * o.soft, c]; o.touch = 100 * o.soft; o.key = { play: 0, pull: s(KEY.pull), slide: s(KEY.slide), out: s(KEY.out) }; }
+const f = build(o.rooms ?? hill(o.n, o.top, o.edge), o), L = look(f); console.log(`${process.argv[2]} ${f.count} rooms ${(f.wide / 1000).toFixed(2)} m wide, ${f.trunks} trunks, ${Object.keys(f.plates).length} plates, ${(f.kg / f.area).toFixed(0)} kg/m2 on ${f.area.toFixed(0)} m2, ${L.X.length} points${L.warn.length ? ' WARN ' + L.warn[0] : ''}`);
+let bad = 0; for (const l of loads) { const r = judge(f, L, l), ok = r.rest && r.all <= 1 && r.lean <= 20; if (!ok) bad++; console.log(` ${ok ? 'STANDS' : 'FAILS '} ${l.padEnd(10)}${r.rest ? '' : ' NO REST'} lean ${r.lean.toFixed(1)} mm | keys ${pc(r.keys)} press ${pc(r.press)} foot ${pc(r.foot)} skin ${pc(r.skin)} | ${Object.entries(r.sort).sort((a, b) => b[1].v - a[1].v).slice(0, 3).map(([k, s]) => `${k} ${pc(s.v)}`).join(', ')} | ${((performance.now() - t) / 1000).toFixed(0)} s`); }
+if (bad) process.exitCode = 1;

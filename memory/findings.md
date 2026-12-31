@@ -326,6 +326,39 @@ A strap may stretch by [7% at the load it is made for](https://products.tatastee
 - **Our guesses:** stiffness of the places where boards meet, and how much pull is lost in a year. We found no measurement for straps around a frame like this
 - **Not calculated:** fire, an open door in a storm, building it
 
+## F84 Trunks of three plates give six-sided rooms, and carry five storeys
+status: holds
+front: yes
+how: calculated
+day: 2026-12-31
+see: [[F47]], [[F55]], [[F85]], sets/basalt
+
+[Banyan](#set/banyan) has square rooms because its trunks have four sides. With three sides, bands leave a trunk in three ways, 120 degrees apart. Rooms get six corners, and a building can bend. Same plate, same key ([Basalt](#set/basalt)).
+
+| Bare frame with deep gardens | Strength used | Weather |
+|---|---|---|
+| 27 rooms, three storeys | 77% | all 19 |
+| 64 rooms, four storeys | 80% | 7 |
+| 125 rooms, five storeys | 83% | 3 |
+| A house that winds, 28 rooms | 90% | all 19 |
+| Around a court, 61 rooms | 98% | all 19 |
+| Rooms 6.1 m wide, full garden | **141%** | 2 |
+
+- **Taller costs little.** The weak place is the seam in the middle of a band. It carries its own terrace, no matter how many storeys stand below
+- **A post is needed.** Four plates of 8 cm meet at a corner, two of them at 60 degrees. Without a post they run into each other. Each plate is counted with 3.3 keys on a meter into the post
+- **A ring one room thick is weak** at the top: a court with such a third storey failed in a storm that lifts, 105%. High at the back and low toward the sun it stands
+- **Thin limbs need walls.** The house that winds and the court each failed in one storm that lifts, 111% and 113%. Closing two of three outer niches with plates holds them. A few storms had not shown it, all 19 did
+- **It costs wood:** a trunk for every 13 m² of ground, in Banyan 21
+- **Not calculated:** if the post holds its keys, floors, building it
+
+## F85 Trunks of three and four plates do not fit into one room
+status: holds
+how: calculated
+day: 2026-12-31
+see: [[F84]], sets/basalt/five.mjs
+
+A room between both kinds of trunks would have five corners, three of 120 and two of 90 degrees. If all its sides are whole plates, it never closes: 15,552 rooms tried, sides of one to six plates, none fits. The best is open by 12 cm. So a building has one net or the other, or it needs one odd plate where they meet.
+
 ## F83 Where joints can only press, the frame must be made of triangles
 status: holds
 front: yes

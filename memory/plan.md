@@ -22,6 +22,50 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 
 Enough when: the two programs agree within a tenth, the real walls come out within the limits of [[W23]], and every result says how much of it is a guess.
 
+## W32 One grid, one lock, endless pieces: three explorations
+status: open
+day: 2026-12-31
+answers: Q01
+see: [[N38]], [[F84]], [[F85]], [[F47]], [[F36]]
+
+What our sets taught us: most of those that failed did so at the joint, hardly one at the shape of its pieces. The key of Banyan holds any wood that has the right edge. And two of our nets do not fit together, because corners take up room that was not planned ([[F85]]). So the standard is where two pieces meet. It can sit in three places:
+
+| | The standard is | Pieces are |
+|---|---|---|
+| 1 | **the edge:** slots at fixed steps, a post that takes edges at every 30 degrees | any flat shape with such edges |
+| 2 | **the face:** holes at fixed steps, layers that overlap like bricks | any board or plate with such holes |
+| 3 | **the cell:** space cut into equal bodies with the same lock on every side | any group of cells |
+
+The same questions for all three, set before the first design:
+
+1. **Does it always fit?** A program draws hundreds of pieces and buildings by chance from the rules. Every joint must close within 1 mm, and no two pieces may collide
+2. **Old and new together:** the shapes of Banyan and of Basalt in one building
+3. **Does it stand?** The same three buildings: one room, a hill of three storeys, one that bends. The storms and limits of Banyan, with soft joints
+4. **Is it simple?** These three with at most 40 kinds, no piece over 10 kg
+5. **Can it change?** Any piece comes out without moving its neighbors
+6. **Does its shape name it?** A program makes the name of every piece from its shape alone, in whole steps of the grid. Same name, same piece
+
+Enough when: one of the three answers all six, or we know which rule breaks each of them.
+
+## W31 Can Basalt become a house, and a very large building?
+status: open
+day: 2026-12-31
+answers: Q01
+see: [[F84]], [[F85]]
+
+The frame of [Basalt](#set/basalt) stands with five storeys. The hardest first:
+
+1. **The post.** Calculate it finely, as the key was in [[F40]]: four plates pull on it at once
+2. **A floor** for a room with six sides, from few kinds of pieces
+3. **A large hall** in the honeycomb: six rooms around one that is left out, with nothing standing in it
+4. All 19 kinds of weather and soft joints for four and five storeys
+5. Building it plate by plate, as in [[F52]], and hands inside a narrow trunk
+6. Then a house for eight, piece by piece, as in Banyan
+
+Limits: those of Banyan.
+
+Enough when: post and floor have an answer, or the post has shown that it cannot hold.
+
 ## W30 Can people live in a limpet?
 status: open
 day: 2026-12-31
@@ -68,7 +112,7 @@ see: [[F66]], [[F63]]
 
 A skin of a plate burns through in 5 minutes. Before anybody can live in the house, people must have time to get out, and the other home must not burn too.
 
-Limits, set before the first design: 30 minutes for walls and floors, 60 between two homes. No piece over 10 kg, no more than 40 kinds.
+Limits, set before the first design: 30 minutes for walls and floors, 60 between two homes. No piece over 10 kg. For this house no more than 40 kinds.
 
 1. Boards of clay on the walls. Done: 55 by 27 cm, 3.5 cm thick, half an hour ([[F68]])
 2. The ceilings. Done: boards of solid wood, 4 cm thick, half an hour if the clay in the joints stays ([[F73]])

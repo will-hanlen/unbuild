@@ -9,6 +9,7 @@ Rewrite this file at the end of every session. Keep it under a page.
 - **They stand in our calculations:** wind, snow, soft joints, any one plate gone, one room burned out ([[F57]], [[F60]], [[F76]]). Keys carry up to 95% in the common house. Nothing has been built.
 - Nothing may be drawn without size, weight, joint and place. `tools/check.mjs` tests it for all three: collisions, bare spots, floating pieces, a floor under every step, doors that open, furniture that rests on something.
 - **New: [Limpet](#set/limpet)**, a round room under cloth, tightened with straps ([[F82]], [[F83]]). One room stands in our calculations. No answer yet for fire and doors ([[W30]]). Its list of pieces is `house.js`, tests: `count`, `storm proof`, `sums`.
+- **New: [Basalt](#set/basalt)**, a fork of Banyan for other shapes: trunks of three plates, rooms with six sides ([[F84]]). Only a frame, no floors yet. Next: the post, then floors, then a hall ([[W31]]). Tests in `sets/basalt`: `count`, `storm`, `gone`, `five`.
 - [Cuttlebone](#set/cuttlebone) and the [hive](#set/hive) rest.
 
 ## How to test Banyan

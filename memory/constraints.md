@@ -10,11 +10,17 @@ tested: yes
 
 How: A program works out the weight of every piece that has a size.
 
-## C12 A set has at most 40 kinds of pieces
+## C21 Every piece fits one grid and one lock, and there can be endless pieces
+status: holds
+tested: not yet
+
+As with Lego: the stud and its spacing never change, the bricks do. Anybody can add a piece, and it fits all others.
+
+## C12 A few basic buildings need at most 40 kinds of pieces
 status: holds
 tested: yes
 
-Fewer is better.
+It shows that the system is simple enough to start with. A set may have many more.
 
 How: Counted by a program.
 

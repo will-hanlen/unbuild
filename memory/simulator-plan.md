@@ -30,7 +30,7 @@ A variant is its parent and one change: `{ skin: 7.5 }`. It passes these gates i
 
 | Gate | What | Time | Dropped when |
 |---|---|---|---|
-| 1 Count | weight, kinds, joint sums | under 1 s, guess | over 10 kg or 40 kinds |
+| 1 Count | weight, kinds, joint sums | under 1 s, guess | over 10 kg, or a basic building needs more than 40 kinds |
 | 2 Small block | 2 × 2 trunks, two storeys, 3 loads | about 2 s | better than its parent in nothing |
 | 3 Hill | about 1500 plates, 2 storms | about 8 s | over a limit |
 | 4 Hard cases | all weather, joints 1 mm loose, one piece of each kind gone, each step of building | some minutes, guess | over a limit |

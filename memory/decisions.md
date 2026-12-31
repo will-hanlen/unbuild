@@ -45,7 +45,7 @@ day: 2026-12-27
 So that one person can carry any piece.
 
 ## N08 At most 40 kinds of piece
-status: holds
+status: replaced by N38
 day: 2026-12-27
 
 Counted by outline and holes. Fewer is better, but do not drop a useful piece only to lower the count.
@@ -227,3 +227,15 @@ status: holds
 day: 2026-12-31
 
 [Limpet](#set/limpet) tries what [[N06]] and [[N13]] do not allow: straps of polyester that carry load, and that hold the skin and the room to the ground. All wood and all joints between wood stay without steel. Banyan stays the main set.
+
+## N38 The grid and the lock are the standard, not the number of pieces
+status: holds
+day: 2026-12-31
+
+As with Lego: one standard shape and one way to lock, and nearly endless pieces that follow it. What a set must fix is where locks sit, at which angles pieces meet, and the lock itself. Some basic buildings must still work with at most 40 kinds of pieces, to prove that it is not too complicated.
+
+## N39 A piece is named by its shape, in steps of the grid
+status: holds
+day: 2026-12-31
+
+As with a 2 × 4 brick: first the family, then its size counted in steps. "Plate 14 × 7", not "lid" or "side". What a piece does in a building is not its name, because the same piece does many things. Two pieces with the same name can always take each other's place. A piece that has no whole numbers in its name does not fit the grid, so the name is also a test. New sets start with this, Banyan and Basalt follow when the grid is chosen ([[W32]]).

@@ -3,6 +3,11 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-31
+- step: A new rule. Not the number of pieces is fixed but the grid and the lock, as with Lego. Three explorations follow ([[W32]]).
+- step: A new set, [Basalt](#set/basalt): Banyan with trunks of three plates. Rooms have six sides, buildings bend. It stands with five storeys and 125 rooms in three kinds of weather, smaller ones in all 19 ([[F84]]).
+- dead end: Trunks of three and four plates in one room. With whole plates it never closes ([[F85]]).
+- dead end: A court with a third storey one room thick. A storm that lifts pulls a band out of its post, 105%.
+- mistake: The first model of Basalt let four plates meet in one line and gave every pair keys of its own. Real plates would run into each other. Now there is a post, and each plate has only its own keys.
 - step: A new set, [Limpet](#set/limpet): a round room of boards that only press, under cloth, tightened to the ground with straps. 971 pieces, 1.9 tons. It stands in all 19 kinds of weather, with soft joints and with any piece gone ([[F82]]).
 - step: Belts and crosses, triangles in the roof: the shape does the work that keys do in Banyan ([[F83]]).
 - dead end: Straps as braces in a wall. They stretch too much.
