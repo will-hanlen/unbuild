@@ -54,7 +54,7 @@ Limits, set before the first design: 30 minutes for walls and floors, 60 between
 1. Boards of clay on the walls. Done: 55 by 27 cm, 3.5 cm thick, half an hour ([[F68]])
 2. The ceilings. Done: boards of solid wood, 4 cm thick, half an hour if the clay in the joints stays ([[F73]])
 3. The hollows: no fire gets in from a room for half an hour, and with all bare plates of one room lost the house stands ([[F76]]). For longer they need something that closes them at every floor
-4. The wall between two homes: two walls with a hollow between them. What could fill it?
+4. The wall between two homes, limit 60 minutes. By hand it holds about 45: the clay 32, then three skins of plates, 2 to 5 minutes each. Clay on both faces inside the hollow would make it 73. That is 38 m² more, about 300 boards and 2.4 tons, not calculated in the frame. The trunk between the homes needs the same. **The attic is open from one home to the other**, a fire there meets no wall at all
 
 Enough when: every wall, ceiling and hollow of the house has its minutes, by a rule or a test somebody published, and none is below the limit.
 

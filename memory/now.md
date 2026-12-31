@@ -2,27 +2,36 @@
 
 Rewrite this file at the end of every session. Keep it under a page.
 
-## State, 28 December 2026
+## State, 30 December 2026
 - This folder is the project. The old one is an archive: read it when something is missing here, do not work in it.
-- **[Banyan](#set/banyan) is the main set.** It stands at four storeys with keys that a hand can reach ([[F43]], [[F44]]). Its bands stand on jambs now ([[F47]]): four storeys without any walls, 93% of the strength used. The hall in the grid fails since a mistake in `hill.mjs` was mended ([[F53]], [[F50]]). `jambs: false` in `form.js` is the version before. The overview shows the hill of four storeys as a village (`sets/banyan/village.js`): only the frame is calculated.
-- Its tests: `tools/hill.mjs` (whole hills, pair by pair), `tools/joint.mjs` (one key), `tools/slotted.mjs` (one plate with its slots). `hill.mjs gone` takes out every plate in turn, half an hour on two threads.
-- [Cuttlebone](#set/cuttlebone) rests. The [hive](#set/hive) is the only set with a detailed test.
-- The storm grows with height in all tests ([[E05]]).
+- **[Banyan](#set/banyan) is the main set, and the aim is a real commune off the grid.** The table in [[W26]] says what 24 people need, what we have and what is missing. Start there.
+- Three buildings are drawn piece by piece in `sets/banyan/house.js`: a house for eight, a common house, a storehouse. Drawing, count, weight and tests come from the same list.
+- **They stand in our calculations:** wind, snow, soft joints, any one plate gone, one room burned out ([[F57]], [[F60]], [[F76]]). Keys carry up to 95% in the common house. Nothing has been built.
+- Nothing may be drawn without size, weight, joint and place. `tools/check.mjs` tests it for all three: collisions, bare spots, floating pieces, a floor under every step, doors that open, furniture that rests on something.
+- [Cuttlebone](#set/cuttlebone) and the [hive](#set/hive) rest.
+
+## How to test Banyan
+| Question | Program in `sets/banyan` |
+|---|---|
+| Do pieces collide, float, leave gaps? | `count`, `held`, `cover` |
+| Can people walk, open doors, sit? | `walk`, `swing`, `rest` |
+| What does each piece carry, by hand? | `hand` |
+| What does a fire in a room reach? | `fire`, then `tools/hill.mjs` with those plates gone |
+| Water, frost, heat, wood, power | `water`, `frost`, `summer`, `year` |
+| Material and hours | `stuff` |
+
+After any change of the frame, the clay or the ceilings: calculate all 19 kinds of weather again with the clay on its plates.
 
 ## Next
-The plan that everybody can read is `plan.md`. Here are only the details for whoever does the work. Change both.
-1. **Banyan.** A key with rounded sides for lids that turn. Slots in a jamb. Finer net, wind from 36 directions, one plate gone at four storeys. No trees on buildings (N35). Then floors between the bands, stairs, windows in a niche, rain.
-2. **The village.** It gives water for 22 of 50 people and food for few ([[F58]]). Next: water used twice, more panels, the land around it. Soil is most of the load. The lightest frame we found falls in a storm once the soil is gone ([[F45]]).
-3. **Order of building.** First the theory. Later: props are allowed, and a half-built state that only just balances must be found by pushing it a little.
-4. **Hive.** Stronger hidden cards: 3.24 kN a meter in place of 2.43 brought wind into an open side from 108% to 95% ([[Q01]], [[Q02]]).
-5. **The other layers.** Fungus, Mangrove, Pinecone and Batwing are drawn, with hand sums beside them ([[N31]]). They were made for rooms of the hive: which of them fit a banyan?
-
-## Left in the old project
-- Exact definitions of 16 sets, with rules for their buildings (`web/engine/rules.js`, `web/sets/define`).
-- The Tree kit with its interiors, water and power, and the sails ([[D09]], [[D08]]).
-- The model of Leaf, and the hive bar made of two flanges on a spine.
-- Searches for loose pieces, prices, warmth, handling times.
+The plan everybody can read is `plan.md`. Change both.
+1. **Fire between two homes:** clay inside the hollow and the trunk, a wall in the attic ([[W28]]). More weight, so the frame again.
+2. **What still has no hold** ([[W29]]): tubs and barrels, the boards beside a front door.
+3. **Living:** warm water, shade before the windows, a pond or well, where batteries stand.
+4. **Look again at the hook of the skin.** Two of its sums were changed while it failed them ([[F78]]).
+5. **The simulator** ([[W27]]): a second program, a finer net, creep.
+6. The order of building with every hand at its place. The halls and the court on real ground.
 
 ## Do not
 - Trust a quick look as proof. It is for finding out what is worth more work.
-- Count a saving before every piece is counted. The limbs looked 18% lighter until their own plates were in the sum.
+- Trust that a piece is held because it touches something. The tables touched, and would have fallen apart ([[F81]]).
+- Leave a kind of piece out of a test without saying so. Slanted pieces were left out, and the stairs ran through a wall.
