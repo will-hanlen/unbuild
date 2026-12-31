@@ -34,9 +34,9 @@ const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (
 export function home(put0, { skip }) {
   for (const m of [1, -1]) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }); stove(put0, skip, m, 2);
     for (const z of [3000, 3583]) for (const k of [0, 1]) put('Barrel', [1172, 80 + 465 + 931 * k, z], [580, 930, 580]); // under the stairs, for days when the water outside is ice: 880 liters a home
-    table(put, G + 2280, 2500);
+    table(put, G + 2228, 2500);
     // kitchen: at the wall between the two homes. Upright plates with shelves between them, the top at 90 cm, and a tub as the sink
-    { counter(put, 2 * G - 600 - 280, 1232); put('Barrel', [2 * G - 940, LOW + 465, 930], [580, 930, 580]); // filled with sand: what drips through it is to drink
+    { counter(put, 2 * G - 600 - 280 - 50, 1232); /* 5 cm off the wall, there is clay on it */ put('Barrel', [2 * G - 960, LOW + 465, 930], [580, 930, 580]); // filled with sand: what drips through it is to drink
       }
     bath(put);
     // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
@@ -48,7 +48,7 @@ export function home(put0, { skip }) {
 // the common house: a kitchen at one end, three tables, two stoves, a bath and a workbench at the other end
 export function common(put0, { skip }) {
   const put = (n, c, s) => put0(n, c, s, { part: 'home' }), far = (n, [x, y, z], s) => put0(n, [L4 - x, y, z], s, { part: 'home' }); for (const m of [1, -1]) stove(put0, skip, m, 1);
-  for (const d of [0, 1]) counter(put, -230, d * G + 1165); for (const z of [1700, G + 1700]) counter(put, 2700, z - 700); // along the end wall, and two in the middle of the room
+  for (const d of [0, 1]) counter(put, -180, d * G + 1165); for (const z of [1700, G + 1700]) counter(put, 2700, z - 700); // along the end wall, and two in the middle of the room
   table(put, G + 2280, 2500); table(put, G + 2280, G + 2280); table(put, 2 * G + 2280, G + 2280); bath(far);
   for (const z of [G + 1100, G + 2900]) { put('Plate', [3 * G + 2280, LOW + 280, z + 320], [1120, 560, T]); for (const e of [-520, 520]) put('Half plate', [3 * G + 2280 + e, LOW + 280, z], [T, 560, 560]); for (const k of [0, 1, 2]) put('Plate', [3 * G + 2280, LOW + 600 + 80 * k, z], [1120, T, 560]); }
   for (const n of OPEN) skip('Plate', p => p.id === n);

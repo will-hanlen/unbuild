@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: The common house burns, too. A fire in its kitchen brought it down, 234%: no clay behind the counters. They moved by 5 cm, now it uses 64% ([[F76]]).
 - mistake: The plates of every table top hung over their supports by up to 52 cm. Found by a new test that asks what furniture rests on ([[F81]]).
 - step: Summer in ten real years. Clay keeps the house cool in Wales, Germany and Oregon. In Portugal it needs shade, in Missouri it is too hot ([[F80]]).
 - step: Ten winters for the barrels outside. The hose freezes for up to 16 days in a row, so four barrels stand under each staircase ([[F79]]).

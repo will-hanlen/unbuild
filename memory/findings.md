@@ -426,19 +426,22 @@ A program looks from 160 points of a room in all directions, a million times, an
 
 | Fire in | Plates lost | Strength used |
 |---|---|---|
-| the room with the stairs | 7 | 56% |
-| the kitchen | 15 | 65% |
-| upstairs, over the stairs | 9 | 68% |
-| upstairs, over the kitchen | 8 | 56% |
+| the room with the stairs | 6 | 56% |
+| the kitchen | 8 | 56% |
+| upstairs, over the stairs | 10 | 69% |
+| upstairs, over the kitchen | 10 | 67% |
+| common house, any one of its eight squares | 4 to 8 | 64% |
+| common house, the whole hall at once | 46 | 64% |
 
 The other home is the mirror of this one.
 
 - **What was wrong first:** with every plate lost that the fire could see, the house fell, 165%. The stairs stood so close to three walls that no clay fitted behind them. That room alone: 124%
+- **The common house fell at first,** 234%. Its kitchen counters stood tight against the end walls, so there was no clay behind them. They stand 5 cm away from the wall now, in the house for eight, too
 - **The stairs were wrong too.** Their slanted sides ran through the wall and through their own posts, and the joint in the middle of each side rested on nothing. Now they rest on a table of two posts and four shelves, 5 cm off the wall. The count of pieces in the same place looks at slanted ones, too
 - **Without railings at the windows** ([[F78]]) there is room for clay behind them. Before that the rooms upstairs used 90%
 - **Edges:** a plate whose edge of 8 cm is bare counts as whole. There is solid wood of 30 mm, 27 of them char. **That is close**
 - **It rests on** the clay in the joints staying where it is ([[F73]]), and on the doors: a fire that passes a door is in two rooms
-- **Not tested:** two rooms, the common house, the time after 30 minutes, the wall between the homes for an hour, people getting out through smoke. No fire has been lit
+- **Not tested:** two rooms of the house, the time after 30 minutes, the wall between the homes for an hour, people getting out through smoke. No fire has been lit
 
 ## F75 Water: from the roof to the tap, and from the sink to a bed of reeds
 status: holds
