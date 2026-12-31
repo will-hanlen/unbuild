@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Food for the commune: 4 hectares for 24 people, 12 tons to store, and the dry toilets close the loop ([[F69]]).
+- mistake: The clay on the common house left out the niches at its end walls, and a second test ran without any clay because our script found no free wall. Both seen from a number that was 0 or a picture that looked wrong, both done again.
 - step: Boards of clay on every wall of both buildings. They hang by a wooden mushroom and give the wood half an hour in a fire. 27 tons, and the frame carries them ([[F68]]).
 - step: Trim boards and frame boards are one kind now, so the clay board fits into 40 kinds.
 - dead end: Four changes to make the house stand with keys 0.3 mm loose: fewer strips beside the doors (two ways), walls in the other direction, more weight. The worst seam stays at 113 to 140% ([[F67]]).

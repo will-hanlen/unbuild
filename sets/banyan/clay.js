@@ -7,7 +7,7 @@ const MIN = 60; // narrower strips are not cut, there the joint is filled by han
 export function room(plan, [X, Y, Z]) { const L = plan.long * G, Q = plan.deep * G, off = v => ((v + G / 2) % G + G) % G - G / 2, gx = off(X), gz = off(Z), i = Math.round(X / G), d = Math.floor(Z / G);
   if (X < -560 || X > L + 560 || Z < -560 || Z > Q + 560 || Y > plan.storeys * H || (Math.abs(gx) < 560 && Math.abs(gz) < 560)) return false;
   const y = ((Y % H) + H) % H; if (y > 2240 + 560 && (Math.abs(gx) < 560 || Math.abs(gz) < 560)) return false; // the hollow of a band
-  return !(Math.abs(gx) < 560 && plan.frame.walls.some(([w]) => w === `z${i}.${d}`)); }
+  return !(Math.abs(gx) < 560 && plan.frame.walls.filter(([w]) => w === `z${i}.${d}`).length > 1); } // closed by plates on both sides. With one it is a niche of the room
 export function clay(list, put, plan) {
   const cell = 1000, M = new Map(), keys = (lo, hi) => { const k = []; for (let a = Math.floor(lo[0] / cell); a <= Math.floor(hi[0] / cell); a++) for (let b = Math.floor(lo[1] / cell); b <= Math.floor(hi[1] / cell); b++) for (let c = Math.floor(lo[2] / cell); c <= Math.floor(hi[2] / cell); c++) k.push(a + ',' + b + ',' + c); return k; };
   const add = (p, lo = p.c.map((v, q) => v - p.s[q] / 2), hi = p.c.map((v, q) => v + p.s[q] / 2)) => { const b = { p, lo, hi }; for (const k of keys(lo, hi)) (M.get(k) ?? M.set(k, []).get(k)).push(b); };

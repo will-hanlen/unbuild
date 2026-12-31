@@ -304,6 +304,33 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F69 Food for 24 people: 4 hectares, and only if everything goes back to the soil
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F61]], sets/banyan/land.mjs
+
+Mostly plants, no bought fertilizer. Yields are our cautious guesses. A quarter of the harvest is lost to seed, mice, rot and bad years.
+
+| For one person | A day | Field | To store for 24 |
+|---|---|---|---|
+| Grain | 300 g | 420 m² | 3.5 t, 5 m³ |
+| Potatoes | 500 g | 120 m² | 5.8 t, 9 m³ |
+| Beans and lentils | 80 g | 190 m² | 0.9 t, 1 m³ |
+| Sunflowers for oil | 40 g of oil | 430 m² | 1.6 t, 4 m³ |
+| Vegetables, fruit | the rest | 110 m² of garden | |
+| Clover, so the soil can rest | | 390 m² | |
+| **Together** | **2,300 kcal, 69 g protein** | **1,670 m²** | **12 t, 19 m³** |
+
+- **Land for 24:** fields and garden 4 ha, forest 2 to 8 ha ([[F61]]). About 11 ha in Germany. Sieben Linden, a real one, has about 14 ha for as many people
+- **The loop has to close.** A harvest takes 3.6 kg of nitrogen a year for each person. A person eats 4.1 kg and gives all of it back. In a [trial over 40 years](https://fibl.org/fileadmin/documents/shop/1741-dok-dossier-en.pdf) soil without enough manure lost its nitrogen year after year
+- **So a dry toilet is not a makeshift.** It is what feeds the field. Solids rest [1.5 to 2 years](https://susana.org/_resources/documents/default/2-323-esr-factsheet-5-en.pdf), urine up to 6 months, the last of it a month before harvest. Never solids on what is eaten raw
+- **Barrels to keep it:** 10 for urine and 12 for solids at each house for eight. The house has 28 for rain now
+- **What is missing in the food:** vitamin B12. It needs a few animals or a pill
+- **Where to store 12 tons:** not on our floors. It needs a cool room on the ground, not drawn yet
+- **Not done:** hours of work in the field, animals, tools, water for the field, a bad year after a bad year
+
 ## F68 Boards of clay on every wall: half an hour more, for 27 tons
 status: holds
 front: yes
@@ -320,12 +347,13 @@ see: [[F66]], [[W28]], [[F57]], sets/banyan/clay.js
 
 - **Half an hour:** by the [rule from furnace tests](https://digikogu.taltech.ee/et/Download/dcb3d7ea-acf4-4420-a618-f8568cb3534e), wood behind 35 mm of clay begins to char after 32 minutes. Over the mushroom there are 26 mm: 22 minutes, then its disc of 9 mm has to burn
 - **The rule is for plaster on a wall.** We use it for boards with filled joints. Nobody has burned ours
-- **How many:** 3,435 for a house, 2,938 for the common house. More than half are sawn shorter, in corners and at the floor
+- **How many:** 3,435 for a house, 3,432 for the common house. More than half are sawn shorter, in corners and at the floor
 - **Weight:** 27 tons. The house weighs 61 tons in place of 34
-- **The frame carries it,** every board on its plate, 19 kinds of weather: the house 84%, with soft joints 87%. The common house 96% and 92%. The long screws are pulled 1.1 kN in place of 2.7
+- **The frame carries it,** every board on its plate, 19 kinds of weather: the house 84%, with soft joints 87%. The common house 95% and 92%. The long screws are pulled 1.1 kN in place of 2.7
 - **The new holes** make a plate 4% softer. No stress near a limit grows, in 54 plates calculated finely
 - **By hand:** neck of the mushroom 18%, clay carried from one end 53%
 - **Work:** 590 hours more, our guess
+- **Where the clay comes from:** 16 m³ for a house. The trenches under it leave 35 m³ of soil. If that is clay, it is enough
 - **What else it gives:** clay stores warmth and takes up damp. Not in our year yet
 - **Taking one off:** four of five come off straight away. 611 need the board around the corner to go first, 174 stand behind a stair or furniture
 - **Not covered:** ceilings, stairs, doors, windows, the edges of plates beside a passage, about 27 m² of narrow places. Their ceilings still fall early, so the house is **not safe yet**
@@ -513,7 +541,8 @@ Three houses for eight and a common house share water and power. Ten real years 
 - **Money:** wood and plywood alone come to about €13,000 a person, from a few prices we found in shops. Screws in the ground, glass, sun panels and batteries are not in it
 - **The low sun:** the house in the south stands far enough away that its shadow at noon on 21 December, 32 m long at 52 degrees north, misses the windows behind it
 - **Assumed:** 1.2 kWh a day for each person, 19 °C, 7 stacked m³ of wood a hectare and year, 3 mm of water for the garden on every dry summer day
-- **Not done:** fields, animals, compost, dirty water, paths, permits. The failures of real communes we read about came from money, permits, overwork and fire, not from beams
+- **Food and compost:** [[F69]]
+- **Not done:** animals, dirty water, paths, permits. The failures of real communes we read about came from money, permits, overwork and fire, not from beams
 
 ## F60 A common house for 24, two rooms deep, from the same pieces
 status: holds
