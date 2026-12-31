@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: A commune for 24 through ten real years. Sharing power and tanks helps a lot. No roof can water its garden ([[F61]]).
+- step: A common house for 24 from the same pieces, two rooms deep. Its frame stands in all 19 weathers ([[F60]]).
+- mistake: The sum by hand for a plate as a floor still had the old, thicker skins. With the thin ones it uses 26% of its strength.
 - step: The house for eight has kitchens, stoves, baths and beds, made of the same plates and five more kinds of pieces ([[F57]]).
 - step: Two groups of plates do nothing in that house. Without them, and with thinner skins, it still stands. Its trunks become cupboards ([[F59]]).
 - dead end: A floor of plates and keys alone, without joists. It uses 148% of its strength and sinks 52 mm.

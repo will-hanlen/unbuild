@@ -304,6 +304,51 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, the joints of the skin in a storm, fire, what a ground screw really holds
 
+## F61 A commune for 24: what the weather gives, and what land and work it takes
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F57]], [[F58]], [[F60]], sets/banyan/year.mjs
+
+Three houses for eight and a common house share water and power. Ten real years of weather, day by day.
+
+| | West Wales | East of Germany | North of Missouri | Oregon | South of Portugal |
+|---|---|---|---|---|---|
+| Firewood a year, stacked | 46 m³ | 52 m³ | 54 m³ | 41 m³ | 12 m³ |
+| Forest that grows it | 7 ha | 7 ha | 8 ha | 6 ha | 2 ha |
+| Tank, so that 40 liters a day for each person never run dry | 45 m³ | none is enough | 80 m³ | 145 m³ | none is enough |
+| Water the garden wants in a summer | 980 m³ | 1,160 m³ | 1,090 m³ | 1,240 m³ | 1,330 m³ |
+| Dark days a year, battery of 60 kWh | 12 | 17 | 0 | 3 | 0 |
+
+- **Sharing helps.** In Wales a house alone has 43 dark days a year with a battery of 40 kWh. The four buildings together have 12 with 60. If everyone uses half in dark weeks: none, in all five places
+- **A roof cannot water a garden.** All roofs together catch 260 to 700 m³ in a year. A commune needs a stream, a pond or a well
+- **Land:** garden 0.3 ha, forest 2 to 8 ha. Sieben Linden in Germany has [0.6 ha for each person](https://siebenlinden.org/wp-content/uploads/2018/04/StudieUniTurinFinal.pdf), forest and fields together. For 24 that is 14 ha
+- **Work:** a garden takes about [2.8 hours a square meter and year](https://pmc.ncbi.nlm.nih.gov/articles/PMC7156066/). With 110 m² each, that is 6 hours a week for every person
+- **Money:** wood and plywood alone come to about €13,000 a person, from a few prices we found in shops. Screws in the ground, glass, sun panels and batteries are not in it
+- **The low sun:** the house in the south stands far enough away that its shadow at noon on 21 December, 32 m long at 52 degrees north, misses the windows behind it
+- **Assumed:** 1.2 kWh a day for each person, 19 °C, 7 stacked m³ of wood a hectare and year, 3 mm of water for the garden on every dry summer day
+- **Not done:** fields, animals, compost, dirty water, paths, permits. The failures of real communes we read about came from money, permits, overwork and fire, not from beams
+
+## F60 A common house for 24, two rooms deep, from the same pieces
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F57]], [[F59]], sets/banyan/house.js, sets/banyan/hand.mjs, tools/hill.mjs
+
+One storey, four bays long and two deep. A kitchen, three tables, two stoves, a bath, a workshop. No new kind of piece.
+
+| | Limit | Ordinary joints | Soft joints |
+|---|---|---|---|
+| Strength used, worst of 19 weathers | 100% | 96% | 91% |
+| Lean of the storey | 20 mm | 8 mm | 12.8 mm |
+
+- **Roof:** a rafter is too short for half of this roof. Two pass each other over a low wall in the attic. By hand: rafters 44%, the three joists under that wall 68%
+- **At the ridge** the two sides lean on each other and push 6 kN outward a rafter. Where two rafters pass, that needs three oak pegs. What a peg holds is still our guess
+- **Pieces:** about 5,200, 36 tons. Almost as much as the house for eight, for one storey: the ground takes 624 screws
+- **Not done:** one plate gone, the skin in a storm. Beside the low wall 28 cm of the attic floor have no wool, whole mats do not fit
+
 ## F59 A house needs fewer plates than a hill, and money decides more than strength
 status: holds
 front: yes
