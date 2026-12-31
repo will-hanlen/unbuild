@@ -3,7 +3,7 @@ name: Banyan
 state: passes some tests
 shape: Plate
 holds by: key
-top: house, commune, common, living, eating, sleeping, open, layers, turned, round, hill, bay, court, bridge, hall, room, arch, leave
+top: house, commune, common, living, eating, sleeping, open, clay, layers, turned, round, hill, bay, court, bridge, hall, room, arch, leave
 ---
 Hollow trunks, joined by hollow bands. One plate and one key make walls, floors and beams.
 
@@ -15,6 +15,7 @@ Hollow trunks, joined by hollow bands. One plate and one key make walls, floors 
 | Rooms | 3.4 m wide between the bands, up to 3.3 m high |
 | Floors | the same plate, on joists from band to band |
 | Outer skin | boards with wool behind, on pegs. Each panel comes off alone |
+| Clay | boards on every wall of a room. A wooden mushroom in the back hangs in a hole of the plate |
 | Roof | rafters are the joists again. The slope is 1 in 2, so a plate on edge fits under them |
 | Niches | under every band, between two jambs, 1.1 m deep and 2.24 m long |
 | Pipes | inside trunks and bands |
@@ -24,7 +25,7 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| **The house for eight, every storm and snow ([[F57]])** | 10.9 mm | 86% |
+| **The house for eight, every storm and snow ([[F57]])** | 10.8 mm, soft joints 17.5 mm | 87% |
 | Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.1 mm | 85% |
 | Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 7.4 mm | 86% |
 | Four storeys, 84 rooms, every storm and snow | 7.0 mm | 89% |
@@ -76,7 +77,7 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
 - The house: how rain is kept out around a window, how the skin meets the ground, how the sill holds on to the plates above it
 - **Tight keys:** with 0.2 mm of play the house is overloaded ([[F67]])
-- **Fire:** the plates burn through too fast to live in ([[F66]])
+- **Fire:** the walls have clay for half an hour ([[F68]]). Ceilings, stairs and the edges of passages have nothing yet ([[F66]])
 - The court fails on real ground, 124%. The halls were tested only on ground that is too good ([[F62]])
 - How windows and trim boards are held in a storm ([[F63]])
 

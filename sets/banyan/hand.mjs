@@ -24,4 +24,9 @@ const D = 2 * 6.5 * 36.75 ** 2 * 0.9 * EP; { const q = 2.4 / 1000, L = 1120, M =
 for (const [n, high, plan, loops] of [['House', 8.4, 2.84 + 0.26, 2], ['Common house', 6.2, 4.56 + 0.8, 4]]) { const q = 1.5 * 1.11 * 0.7 * (high / 3) ** 0.3, one = q * 1.7 * 1.14 * 0.39, all = (q * 1.2 - 0.9 * 0.45) * 1.14 * plan, loop = all / loops * (loops > 2 ? 1.2 : 1);
   console.log(`${n}: roof lifted with ${one.toFixed(2)} kN at a saddle, ${all.toFixed(1)} kN at a rafter, ${loop.toFixed(1)} kN at a loop of rope`);
   say('  peg under the edge of the rafter', one * 1e3 / (40 * 37) / 2.6, 0, 1); say('  cap of the saddle, bent', one * 500 * 45 / (420 * 15 ** 2 / 6) / BEND, 0, 1); say('  leg of the saddle, torn at its hole', one * 500 / (18 * 19) / 15, 0, 1); say('  peg in the slot of the plate', loop * 1e3 / (20 * 40) * 1.5 / 6.6, 0, 1); say('  rope, two strands, safety of 4', loop / (2 * 10 / 4), 0, 1); }
+// a board of clay on its mushroom. Clay with fibers: 0.3 N/mm² when bent and 1.5 when pressed, low guesses. Neck 24 round, 15 mm from the clay to the skin at most
+{ const { KIT } = await import('./kit.js'), kg = KIT['Clay board'].kg, N = kg * 9.81 * 1.5, neck = Math.PI * 24 ** 3 / 32, arm = 17.5 + 9; say('Clay board: neck of the mushroom, bent', N * arm / neck / BEND, 0, 1, `${kg.toFixed(1)} kg`); say('  skin of the plate under the neck', N / (24 * 0.6 * 6.5) / 15, 0, 1); say('  clay, carried from one end', N / 1.5 * 1.5 * 548 / 8 / (268 * 35 ** 2 / 6) / 0.3, 0, 1);
+  const push = 500; say('  clay, somebody leans on it: 50 kg on a corner', push * 1.5 / (60 * 60) / 1.5, 0, 1); }
+// how long the wood behind it stays cool: 1.1 mm - 6.6 minutes (Liblik 2023, tests with 10 to 44 mm). The disc is 9 thick
+for (const [n, mm] of [['Clay board, full', 35], ['over the disc of the mushroom', 26.4]]) console.log(`${n}: wood begins to char after ${(1.1 * mm - 6.6).toFixed(0)} minutes`);
 

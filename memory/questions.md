@@ -36,7 +36,7 @@ Water has to run off without leaks where many small roofs meet.
 status: open
 day: 2026-12-27
 
-Not tested: how long the pieces hold, and how people get out of a tall building.
+By hand sums a bare plate lasts 10 to 15 minutes ([[F66]]). With clay in front of it 30 ([[F68]]). Ceilings have no answer yet, and nobody has looked at how people get out of a tall building.
 
 ## Q07 Can pipes and wires be as easy to move as the walls?
 status: open

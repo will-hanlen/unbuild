@@ -32,7 +32,7 @@ A skin of a plate burns through in 5 minutes. Before anybody can live in the hou
 
 Limits, set before the first design: 30 minutes for walls and floors, 60 between two homes. No piece over 10 kg, no more than 40 kinds.
 
-1. Boards of clay, 56 by 56 cm and 2 cm thick, on the slots of the plates. About 1,270 for the walls of a house, 13 tons, around €12,000 in a shop. Two kinds of pieces would have to go
+1. Boards of clay on the walls. Done: 55 by 27 cm, 3.5 cm thick, half an hour ([[F68]])
 2. The ceilings: a joist has a web of 8 mm
 3. Something that closes the hollow trunks and bands at every floor
 4. The wall between two homes: two walls with a hollow between them. What could fill it?

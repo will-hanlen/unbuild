@@ -285,8 +285,8 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 6,200, without about 7,900 keys |
-| Weight | 34 tons, none of the pieces over 10 kg |
+| Pieces | about 6,300, without 3,400 boards of clay and 7,900 keys |
+| Weight | 34 tons, with clay on the walls 61 ([[F68]]). None of the pieces over 10 kg |
 | Kinds of pieces | 40 with the round hall, limit 40 |
 | Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
 | In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
@@ -303,6 +303,32 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F68 Boards of clay on every wall: half an hour more, for 27 tons
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F66]], [[W28]], [[F57]], sets/banyan/clay.js
+
+| One board | |
+|---|---|
+| Size | 55 × 27 cm, 3.5 cm thick, 8.7 kg |
+| Made of | clay with sand and hemp fibers, cast, dried, not fired |
+| Hangs by | a wooden mushroom in its back. The head goes into a round hole of the plate, the board drops 13 mm |
+| Joints | 12 mm, filled with damp clay. Water opens them again |
+
+- **Half an hour:** by the [rule from furnace tests](https://digikogu.taltech.ee/et/Download/dcb3d7ea-acf4-4420-a618-f8568cb3534e), wood behind 35 mm of clay begins to char after 32 minutes. Over the mushroom there are 26 mm: 22 minutes, then its disc of 9 mm has to burn
+- **The rule is for plaster on a wall.** We use it for boards with filled joints. Nobody has burned ours
+- **How many:** 3,435 for a house, 2,938 for the common house. More than half are sawn shorter, in corners and at the floor
+- **Weight:** 27 tons. The house weighs 61 tons in place of 34
+- **The frame carries it,** every board on its plate, 19 kinds of weather: the house 84%, with soft joints 87%. The common house 96% and 92%. The long screws are pulled 1.1 kN in place of 2.7
+- **The new holes** make a plate 4% softer. No stress near a limit grows, in 54 plates calculated finely
+- **By hand:** neck of the mushroom 18%, clay carried from one end 53%
+- **Work:** 590 hours more, our guess
+- **What else it gives:** clay stores warmth and takes up damp. Not in our year yet
+- **Taking one off:** four of five come off straight away. 611 need the board around the corner to go first, 174 stand behind a stair or furniture
+- **Not covered:** ceilings, stairs, doors, windows, the edges of plates beside a passage, about 27 m² of narrow places. Their ceilings still fall early, so the house is **not safe yet**
 
 ## F67 The house stands on tight keys: more than 0.1 mm of play is too much
 status: holds
@@ -353,7 +379,7 @@ see: [[F57]], [[Q06]], [[W12]]
 - **Clay is heavy.** 20 mm on one side of a plate weighs 21 kg, twice our limit. It would have to hang in smaller boards, from the slots of the wall
 - **The frame can carry it.** 13 tons of clay in the rooms: 87% of its strength, 89% with soft joints, in six weathers. The weight even helps. A storm pulls 1.9 kN at a screw in place of 2.7, so the short screws would do in firm clay too ([[F62]])
 - **What we have:** two ways out of every room upstairs, the stairs and a door above a railing, 3.5 m over the ground. 15 cm between the stove and all wood
-- **Next:** [[W28]]
+- **Next:** [[W28]]. The walls have their clay now ([[F68]])
 
 ## F65 How much work: at least 1,800 hours for a house, most of it at a table
 status: holds
@@ -375,7 +401,8 @@ Every step is counted from the list of pieces. The minutes for each step are our
 | Carry, place, drive the keys | 6,200 pieces, 7,900 keys | 2.5 and 0.5 | 330 |
 | **Together** | | | **1,800** |
 
-- **Three houses and a common house:** 7,300 hours, 300 for each of 24 people
+- **With clay on the walls** ([[F68]]): 590 hours more, 2,400 for a house
+- **Three houses and a common house, without clay:** 7,300 hours, 300 for each of 24 people
 - **Expect double.** People who build their own house report 20 to 30 hours a square meter. That would be 3,300 to 5,000 hours for this one. Mistakes, learning, water, power, transport and weather are not in our count
 - **Two thirds is making pieces.** That can be done under a roof in winter, by people of any strength, before there is any land
 - **Putting it up is the small part.** Moving or changing a house costs about a quarter of the work, not all of it again

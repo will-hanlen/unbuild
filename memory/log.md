@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Boards of clay on every wall of both buildings. They hang by a wooden mushroom and give the wood half an hour in a fire. 27 tons, and the frame carries them ([[F68]]).
+- step: Trim boards and frame boards are one kind now, so the clay board fits into 40 kinds.
 - dead end: Four changes to make the house stand with keys 0.3 mm loose: fewer strips beside the doors (two ways), walls in the other direction, more weight. The worst seam stays at 113 to 140% ([[F67]]).
 - step: Every guess in the house varied, one at a time. Loose keys and very soft joints are what it cannot take ([[F67]]).
 - step: How long the plates last in a fire: a skin 5 minutes, a plate 10 to 15. Too short to live in. Clay would help ([[F66]]).
