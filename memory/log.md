@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: A house for food and firewood from the same pieces. It stands with 62% of its strength used ([[F70]]).
 - step: Food for the commune: 4 hectares for 24 people, 12 tons to store, and the dry toilets close the loop ([[F69]]).
 - mistake: The clay on the common house left out the niches at its end walls, and a second test ran without any clay because our script found no free wall. Both seen from a number that was 0 or a picture that looked wrong, both done again.
 - step: Boards of clay on every wall of both buildings. They hang by a wooden mushroom and give the wood half an hour in a fire. 27 tons, and the frame carries them ([[F68]]).

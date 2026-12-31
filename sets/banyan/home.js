@@ -42,3 +42,9 @@ export function common(put0, { skip }) {
   for (const z of [G + 1100, G + 2900]) { put('Plate', [3 * G + 2280, LOW + 280, z], [1120, 560, T]); put('Half plate', [3 * G + 1680, LOW + 280, z], [T, 560, 560]); put('Half plate', [3 * G + 2880, LOW + 280, z], [T, 560, 560]); for (const k of [0, 1, 2]) put('Plate', [3 * G + 2280, LOW + 600 + 80 * k, z], [1120, T, 560]); }
   for (const n of OPEN) skip('Plate', p => p.id === n);
 }
+// the storehouse. The first room has five bins of plates for potatoes and roots, three courses high, 1.8 m³ each, four walls like a pinwheel as in a trunk. The second has barrels for grain, beans and seeds, where no mouse gets in, two high. The other two are for firewood
+export function store(put0) { const put = (n, c, s) => put0(n, c, s, { part: 'home' });
+  for (const [x, z] of [[1210, 1330], [1210, 2540], [3340, 1330], [3340, 2540], [2280, 118]]) for (let k = 0; k < (z > 200 ? 3 : 2); k++) for (const [a, b, along] of [[-40, -560, 1], [560, -40, 0], [40, 560, 1], [-560, 40, 0]]) put('Plate', [x + a, (z > 200 ? LOW : LOW + 25) + 280 + 560 * k, z + b], along ? [1120, 560, T] : [T, 560, 1120]);
+  const barrel = (x, z, k, y = LOW) => put('Barrel', [G + x, y + 465 + 935 * k, z], [580, 930, 580]);
+  for (const k of [0, 1]) for (const x of [910, 2400, 3020, 3640]) for (let q = 0; q < 5; q++) barrel(x, 1030 + 620 * q, k); for (const x of [1600, 2280, 2960]) for (const z of [-185, 405]) barrel(x, z, 0, LOW + 25);
+}

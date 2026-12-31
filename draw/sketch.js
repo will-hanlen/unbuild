@@ -81,7 +81,7 @@ export const sketch = (id, name, text, draw, { kind = 'flex', slide, look = [35,
         for (const o of own) { walk(o.m.position.copy(o.at), o.go, e); if (o.move) o.m.quaternion.copy(far(o.m.position, new T.Quaternion(), o.move(e))); o.m.position.multiplyScalar(M); }
       };
       if (mesh.length) mesh[0][0].userData.spots = spots; set(0);
-      ground(0); return set;
+      const b = mesh[0]?.[0].boundingBox, wide = b ? Math.max(...[b.min, b.max].flatMap(v => [Math.abs(v.x), Math.abs(v.z)])) * 1.4 / 4000 : 1; ground(0).scale.setScalar(Math.max(1, wide)); return set;
     } };
   return view;
 };

@@ -1,6 +1,6 @@
 // What one house takes: material, glue, cuts, hours. node sets/banyan/stuff.mjs [common]   Everything is counted from house.js, the assumptions stand in the lines below
-import { COMMON, HOUSE, house } from './house.js'; import { KIT, HEAVY } from './kit.js'; import { build, seam } from './form.js';
-const PLAN = process.argv[2] === 'common' ? COMMON : HOUSE, L = house(PLAN), n = {}; for (const p of L) n[p.n] = (n[p.n] ?? 0) + 1;
+import { COMMON, HOUSE, house, STORE } from './house.js'; import { KIT, HEAVY } from './kit.js'; import { build, seam } from './form.js';
+const PLAN = { common: COMMON, store: STORE }[process.argv[2]] ?? HOUSE, L = house(PLAN), n = {}; for (const p of L) n[p.n] = (n[p.n] ?? 0) + 1;
 const own = Object.entries(n).filter(([k]) => !KIT[k].bought), m3 = {}, sheet = {}; let glue = 0, saw = 0;
 for (const [k, c] of own) { const f = KIT[k].slant ? 0.56 : 1; for (const [m, s] of KIT[k].parts) { const [a, b, t] = [...s].sort((x, y) => y - x); m3[m] = (m3[m] ?? 0) + c * f * a * b * t * 1e-9; if (m === 'ply') sheet[t] = (sheet[t] ?? 0) + c * f * a * b * 1e-6; saw += c; } if (KIT[k].parts.filter(p => p[0] === 'ply').length > 1) glue += c; }
 // keys: every seam of the frame, and the edges of floors by hand: 2 for each long edge

@@ -65,7 +65,7 @@ export class Picture {
     const to = v.setFromSpherical(s).clone(); right.set(to.z, 0, -to.x).normalize(); up.crossVectors(to, right);
     if (view.aim) mid.addScaledVector(up, view.aim * far * tan * 2);
     mid.addScaledVector(right, this.move[0] * far * tan * 2).addScaledVector(up, this.move[1] * far * tan * 2);
-    cam.aspect = w / h; cam.near = Math.max(0.2, Math.min(4, size / 10)); cam.updateProjectionMatrix(); cam.position.copy(mid).addScaledVector(to, far); cam.lookAt(mid);
+    cam.aspect = w / h; cam.near = Math.max(0.2, Math.min(4, size / 10), far / 1500); cam.far = Math.max(9000, far * 2.5); cam.updateProjectionMatrix(); cam.position.copy(mid).addScaledVector(to, far); cam.lookAt(mid);
     sun.target.position.copy(mid); sun.position.copy(mid).add(v.set(70, 130, 110).applyAxisAngle(new T.Vector3(0, 1, 0), Math.atan2(first.x, first.z) - 0.5)); // over the left shoulder of the first view
     lines(q.G, h / (2 * far * tan)); return q;
   }

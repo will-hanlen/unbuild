@@ -3,7 +3,7 @@ name: Banyan
 state: passes some tests
 shape: Plate
 holds by: key
-top: house, commune, common, living, eating, sleeping, open, clay, layers, turned, round, hill, bay, court, bridge, hall, room, arch, leave
+top: house, commune, common, store, land, living, eating, sleeping, open, clay, layers, turned, round, hill, bay, court, bridge, hall, room, arch, leave
 ---
 Hollow trunks, joined by hollow bands. One plate and one key make walls, floors and beams.
 

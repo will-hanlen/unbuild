@@ -304,6 +304,28 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F70 A house for food and wood, from the same pieces
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F69]], [[F61]], sets/banyan/house.js
+
+One storey, four rooms in a row, no windows, no stove. No new kind of piece.
+
+| | |
+|---|---|
+| Strength used, 19 kinds of weather | 62%, with soft joints 60% |
+| Lean | 7.5 mm, with soft joints 12.1 mm |
+| Weight | about 21 tons empty |
+| Potatoes and roots | 5 bins of plates, 8.5 m³ |
+| Grain, beans, seeds | 46 barrels, 10 m³ |
+| Firewood | two rooms, about 45 m³ with room to walk |
+
+- **Why it is needed:** 12 tons of food would press five times harder on a floor than people do. Here every floor plate lies on sills along both edges, and these on gravel
+- **Enough for one year:** a year of food, and nearly a year of wood. Wood that still dries needs a roof somewhere else
+- **Not done:** how warm it gets in summer. Potatoes want 4 to 8 °C. Air for the potatoes, mice in the bins
+
 ## F69 Food for 24 people: 4 hectares, and only if everything goes back to the soil
 status: holds
 front: yes
@@ -323,12 +345,13 @@ Mostly plants, no bought fertilizer. Yields are our cautious guesses. A quarter 
 | Clover, so the soil can rest | | 390 m² | |
 | **Together** | **2,300 kcal, 69 g protein** | **1,670 m²** | **12 t, 19 m³** |
 
+- **Drawn to scale:** [the land of a commune](#view/banyan/land). The houses are its smallest part
 - **Land for 24:** fields and garden 4 ha, forest 2 to 8 ha ([[F61]]). About 11 ha in Germany. Sieben Linden, a real one, has about 14 ha for as many people
 - **The loop has to close.** A harvest takes 3.6 kg of nitrogen a year for each person. A person eats 4.1 kg and gives all of it back. In a [trial over 40 years](https://fibl.org/fileadmin/documents/shop/1741-dok-dossier-en.pdf) soil without enough manure lost its nitrogen year after year
 - **So a dry toilet is not a makeshift.** It is what feeds the field. Solids rest [1.5 to 2 years](https://susana.org/_resources/documents/default/2-323-esr-factsheet-5-en.pdf), urine up to 6 months, the last of it a month before harvest. Never solids on what is eaten raw
 - **Barrels to keep it:** 10 for urine and 12 for solids at each house for eight. The house has 28 for rain now
 - **What is missing in the food:** vitamin B12. It needs a few animals or a pill
-- **Where to store 12 tons:** not on our floors. It needs a cool room on the ground, not drawn yet
+- **Where to store 12 tons:** in a house of its own ([[F70]])
 - **Not done:** hours of work in the field, animals, tools, water for the field, a bad year after a bad year
 
 ## F68 Boards of clay on every wall: half an hour more, for 27 tons
