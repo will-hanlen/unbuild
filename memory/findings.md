@@ -305,6 +305,29 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F77 Windows and doors turn on wooden pins, and we checked that they open
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[W29]], [[F64]], sets/banyan/swing.mjs, sets/banyan/hand.mjs
+
+Until now they stood in their openings and nothing held them.
+
+- **Held by:** round pins of birch, 2 cm thick, above and below at one side. On the other side a window has a bolt down, a door half two bolts into the wall. No new kind: they are sawn pegs
+- **In a storm,** at the corner of a house: 0.4 kN on a pin of a window, 0.6 on one of a door. Pins 38%, frame around them 41%, glass 34%
+- **A program turns each one on its pins,** 5 degrees at a time, until it touches something
+
+| First | Now |
+|---|---|
+| Our text said windows open outward. The boards around them were in the way | they open inward |
+| Pins beside a post: open 30 degrees, then the post | pins on the free side: 104 of 116 open fully |
+| Doors on the ground: 30 degrees, too | the door sits 3 cm further out, its pins clear of the post. All open 90 degrees |
+| The way out upstairs: a board across its upper edge | the board sits higher. Opens 90 degrees |
+
+- **Still do not open:** 8 windows behind the railings upstairs, 4 beside the stoves only 35 to 40 degrees. Every room has others
+- **Not done:** seals, what sheds water at the lower edge, a lock. A pin sawn from plywood, whose layers can split: nobody has tried one
+
 ## F76 One room burns for half an hour, and the house stands
 status: holds
 front: yes

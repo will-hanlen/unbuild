@@ -22,6 +22,28 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 
 Enough when: the two programs agree within a tenth, the real walls come out within the limits of [[W23]], and every result says how much of it is a guess.
 
+## W29 Nothing without a hold: what still only stands or lies there
+status: open
+day: 2026-12-30
+answers: Q01
+see: [[F77]], [[F72]]
+
+Every piece touches another one ([[F72]]). Touching does not hold in a storm, or when somebody leans on it.
+
+| Piece | What pulls | Held by |
+|---|---|---|
+| Railing | a person who leans on it, 1 kN at the top | nothing yet. Neighbours at its ends |
+| Trim board | wind, about 0.5 kN | nothing yet |
+| Gutter | rain and snow in it | nothing yet |
+| Flue | its own weight, 80 kg in a stack | stands on the stove. Sideways nothing |
+| Steps of the stairs | a foot | lie between the slanted sides, no joint drawn |
+| Shelves and plates of furniture | a person | keys, counted by nobody |
+| Tubs, pump, barrels | a push | their weight |
+
+Limits: strength 100% with the loads of [[F57]]. No new kind of piece, or one goes for it.
+
+Enough when: each kind has a joint in the drawing and a sum behind it.
+
 ## W28 A house that lasts half an hour in a fire
 status: open
 day: 2026-12-30

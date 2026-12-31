@@ -28,7 +28,7 @@ const table = (put, x, z) => { for (const e of [-1, 0, 1]) put('Plate', [x + e *
 // a kitchen counter along z: upright plates with shelves between them, the top at 90 cm, and a tub as the sink
 const counter = (put, x, z0) => { for (const z of [40, 1240, 1880]) put('Plate', [x, LOW + 560, z0 + z], [560, 1120, T]); for (const y of [300, 860]) put('Plate', [x, LOW + y, z0 + 640], [560, T, 1120]); put('Half plate', [x, LOW + 660, z0 + 1560], [560, T, 560]); put('Tub', [x, LOW + 800, z0 + 1560], [520, 200, 520]); put('Hand pump', [x, LOW + 900 + 160, z0 + 1130], [140, 320, 140]); };
 // a bath in the niche to the north, closed by plates and a door: a shower, a basin, a dry toilet. A hose from the shower and the basin leads into the pipe below the floor
-const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (const q of [0, 1]) { if (q === 1 && c < 4) continue; put(c === 4 ? 'Long step plate' : 'Plate', [x + 560 + 1120 * q, 560 * (c + 0.5), z], [1120, 560, T]); } for (const k of [0, 1]) put('Half door', [x + 1680, 578 + 1060 * k, z], [1110, 1055, 60]); for (const h of [25, 2217]) put('Board', [x + 1680, h, z], [1120, 40, 78]);
+const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (const q of [0, 1]) { if (q === 1 && c < 4) continue; put(c === 4 ? 'Long step plate' : 'Plate', [x + 560 + 1120 * q, 560 * (c + 0.5), z], [1120, 560, T]); } for (const k of [0, 1]) put('Half door', [x + 1680, 578 + 1060 * k, z], [1090, 1055, 60]); for (const h of [25, 2217]) put('Board', [x + 1680, h, z], [1120, 40, 78]);
       put('Tub', [930, LOW + 100, 200], [520, 200, 520]); for (const e of [-1, 1]) put('Half plate', [2000 + e * 320, LOW + 280, -200], [T, 560, 560]); put('Half plate', [2000, LOW + 320, -200], [560, T, 560]); put('Tub', [2000, LOW + 460, -200], [520, 200, 520]);
       for (const e of [-1, 1]) put('Half plate', [2950 + e * 320, LOW + 280, -230], [T, 560, 560]); put('Tub', [2950, LOW + 100, -230], [520, 200, 520]); put('Half plate', [2950, LOW + 520, -230], [560, T, 560]); };
 export function home(put0, { skip }) {
@@ -40,7 +40,7 @@ export function home(put0, { skip }) {
     bath(put);
     // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
     for (const b of [0, 1]) for (const a of [0, 1]) for (const c of [0, 1]) { const at = [b * G + 1720 + 1120 * a, 0, -240 + 560 * c]; put('Plate', [at[0], UP + 40, at[2]], [1120, T, 560]); put('Wool mat', [at[0], UP + 180, at[2]], [1120, 200, 560]); }
-    { const x = G + 560; for (const q of [0]) { skip('Board', p => near(p.c[0], X(x)) && near(p.c[2], 1720) && p.c[1] > H); for (let c = 0; c < 4; c++) put(c ? 'Plate' : 'Long step plate', [x, H + 560 * (c + 0.5), 1720], [T, 560, 1120]); put('Long step plate', [x, H + 2520, 2280], [T, 560, 1120]); } for (const k of [0, 1]) put('Half door', [x, UP + 528 + 1056 * k, 2840], [60, 1055, 1110]); }
+    { const x = G + 560; for (const q of [0]) { skip('Board', p => near(p.c[0], X(x)) && near(p.c[2], 1720) && p.c[1] > H); for (let c = 0; c < 4; c++) put(c ? 'Plate' : 'Long step plate', [x, H + 560 * (c + 0.5), 1720], [T, 560, 1120]); put('Long step plate', [x, H + 2520, 2280], [T, 560, 1120]); } for (const k of [0, 1]) put('Half door', [x, UP + 528 + 1056 * k, 2840], [60, 1055, 1090]); }
   }
   for (const n of OPEN) skip('Plate', p => p.id === n);
 }
