@@ -2,6 +2,13 @@
 
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
+## 2026-12-31
+- step: A new set, [Limpet](#set/limpet): a round room of boards that only press, under cloth, tightened to the ground with straps. 971 pieces, 1.9 tons. It stands in all 19 kinds of weather, with soft joints and with any piece gone ([[F82]]).
+- step: Belts and crosses, triangles in the roof: the shape does the work that keys do in Banyan ([[F83]]).
+- dead end: Straps as braces in a wall. They stretch too much.
+- dead end: A long house under straps, and the round room stretched by 4 meters. Both fall.
+- mistake: The first drawing of the crown let its rafters run through each other for 80 cm, and our sum took the crown as perfectly stiff. A real ring buckled. Spokes hold it now.
+
 ## 2026-12-30
 - step: The common house burns, too. A fire in its kitchen brought it down, 234%: no clay behind the counters. They moved by 5 cm, now it uses 64% ([[F76]]).
 - mistake: The plates of every table top hung over their supports by up to 52 cm. Found by a new test that asks what furniture rests on ([[F81]]).

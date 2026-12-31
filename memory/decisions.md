@@ -221,3 +221,9 @@ status: holds
 day: 2026-12-30
 
 Banyan is the project. Four sets stay in front: Banyan, Batwing, Fungus, Mangrove. The others rest in the archive, nothing is deleted. First one small building with every question answered, then larger ones. New far searches only when Banyan is stuck.
+
+## N37 One set may use straps and a skin tied to the ground
+status: holds
+day: 2026-12-31
+
+[Limpet](#set/limpet) tries what [[N06]] and [[N13]] do not allow: straps of polyester that carry load, and that hold the skin and the room to the ground. All wood and all joints between wood stay without steel. Banyan stays the main set.

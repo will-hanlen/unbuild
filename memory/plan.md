@@ -22,6 +22,25 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 
 Enough when: the two programs agree within a tenth, the real walls come out within the limits of [[W23]], and every result says how much of it is a guess.
 
+## W30 Can people live in a limpet?
+status: open
+day: 2026-12-31
+answers: Q01
+see: [[F82]], [[F83]], [[N37]]
+
+[Limpet](#set/limpet) needs a quarter of the pieces of Banyan for each square meter, but it is an empty shell. What decides if it is worth more work, the hardest first:
+
+1. **Fire.** Straps melt. What still stands on a calm day when they are gone, and how long do people have? Two ways out
+2. **A door** that can stay in place in a storm
+3. **The blocks** where five boards meet: flat places for each, their weight, how they are cut
+4. **Building it** with four people: which piece first, what holds the crown
+5. A passage between two rooms, and the rain between them
+6. A floor, warmth like Banyan
+
+Limits: those of [[F57]], half an hour in a fire, no piece over 10 kg.
+
+Enough when: fire and door have an answer, or one of them has shown that it cannot work.
+
 ## W29 Nothing without a hold: what still only stands or lies there
 status: open
 day: 2026-12-30

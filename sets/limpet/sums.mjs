@@ -1,0 +1,21 @@
+// What each piece of Limpet carries, by hand, with the forces of all tests in storm.mjs: node sets/limpet/sums.mjs. Limit 100%, written down before the first sum. N, mm
+import { CASES, test, worst } from './storm.mjs'; import { cloth } from '../batwing/sums.js';
+const by = {}, top = {}; for (const [, o] of CASES) { const w = worst(test(o)); for (const [k, [v]] of Object.entries(w.by)) by[k] = Math.max(by[k] ?? 0, Math.abs(v)); for (const k of ['strap', 'belt', 'up', 'down', 'side']) top[k] = Math.max(top[k] ?? 0, w[k]); }
+const D = 0.9 / 1.3, BEND = 24 * D, PRESS = 21 * D, OUT = [], say = (what, share) => OUT.push([what, Math.round(share * 100) + '%']);
+const kc = (free, t) => { const l = free / (t / Math.sqrt(12)) / Math.PI * Math.sqrt(21 / 7400), k = 0.5 * (1 + 0.2 * (l - 0.3) + l * l); return Math.min(1, 1 / (k + Math.sqrt(Math.max(0, k * k - l * l)))); }; // free: length that can buckle, t: thickness that way
+const W = 40 * 120 ** 2 / 6, A = 4800, WIND = 0.00151, SUCK = 0.0014, SNOW = 0.0018; // wind and snow with their safety of 1.5: on a wall, sucking at a wall, on the roof
+// a board: n side by side, force in kN, load on each mm of length, thickness against buckling: boards that are only pegged count as single ones
+const board = (what, n, kN, L, load, t = 40, free = L) => say(what, kN * 1e3 / (n * A) / (kc(free, t) * PRESS) + load * L * L / 8 / (n * W) / BEND);
+board('Post, storm on its wall sheets, and pressed', 3, by['post pressed'], 2340, WIND * 2070, 40, 2340 / 4); // its pegs hold the three boards to each other in four fields
+board('The same post, if its boards buckle one by one between their pegs and all together', 3, by['post pressed'], 2340, WIND * 2070, 120 * 0.75);
+board('Strut, held in its middle', 1, by['strut pressed'], 2570, 0, 40, 1285); board('Rafter, with snow', 2, by['rafter pressed'], 1880, SNOW * 900); board('Top rafter, with snow', 2, by['top rafter pressed'], 1250, SNOW * 650);
+board('Ring board at the shoulders', 2, by['ring pressed'] ?? 0, 1740, 0); board('Knee board', 2, by['knee ring pressed'], 962, 0); board('Crown board, pushed by a rafter 6 cm beside its end', 2, by['crown pressed'] ?? 0, 517, 0); board('Spoke, with snow on the cap', 2, by['spoke pressed'] ?? 0, 770, SNOW * 517 / 2);
+const pulled = Math.max(...Object.entries(by).filter(([k]) => /pulled/.test(k)).map(([, v]) => v)); say(`Boards that are pulled, at most ${pulled} kN, on two oak pegs of 3 kN (a guess)`, pulled / 6);
+say('Post on its foot, across the grain of the larch', by['post pressed'] * 1e3 / (3 * A) / (2.7 * D * 1.25)); say('Strut on its oak corner, at an angle to the grain', by['strut pressed'] * 1e3 / A / (8 * D * 0.6));
+const YEARS = 0.7 / 2.5; say(`Strap of 25 mm that breaks at 15 kN, a third lost to the sun, 2.5 times safe`, top.strap / 2 / (15 * YEARS)); say('Belt of 50 mm that breaks at 50 kN, the same', top.belt / (50 * YEARS));
+const turn = 5000 * 34; say('Winder, bent between its cheeks', 5000 * 172 / 4 / (Math.PI * 60 ** 3 / 32) / (30 * D)); say('Pin that keeps it from turning back', turn / 90 * 15 / (Math.PI * 30 ** 3 / 32) / (30 * D)); say(`Lever of 80 cm: a push of ${Math.round(turn / 800 / 9.81)} kg, for one person limit 25`, turn / 800 / 9.81 / 25);
+const c = cloth(SUCK / 1.5, 2070, 500, 0.6), STRONG = 60 / 7; say(`Wall sheet, pull ${c.pull.toFixed(1)} kN on each meter, a seventh of the strength on its data sheet`, 1.5 * c.pull / STRONG); say(`It bulges ${c.bulge.toFixed(0)} mm, limit 130 to the wood behind it`, c.bulge / 130);
+say('Toggle every 42 cm at a post, two sheets pull it off', SUCK * 2070 * 420 * 45 / 4 / (Math.PI * 20 ** 3 / 32) / (30 * D));
+say('A post beside a door that stands open in a storm: the sheet of its other side pulls alone', 1.5 * c.pull * 2340 ** 2 / 8 / (3 * 120 * 40 ** 2 / 6) / BEND);
+say('Foot pulled out of the ground, three screws of 3.3 kN', top.up / 9.9); say('Foot pushed sideways, three screws of 2 kN (a guess)', top.side / 6); say('Foot pressed on packed gravel, 150 kN on a m²', top.down * 1e3 / (Math.PI * 200 ** 2) / 0.15);
+if (process.argv[1]?.endsWith('sums.mjs')) { const w = Math.max(...OUT.map(o => o[0].length)); console.log(OUT.map(([a, b]) => a.padEnd(w + 2) + b).join('\n')); }

@@ -305,6 +305,49 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows. How the house is held to the ground: [[F62]]. Fire: [[F76]]
 
+## F82 Straps are bad braces and good holders
+status: holds
+front: yes
+how: calculated
+day: 2026-12-31
+see: sets/limpet/storm.mjs, sets/limpet/sums.mjs, [[N37]]
+
+A strap may stretch by [7% at the load it is made for](https://products.tatasteelnederland.com/ts/sites/default/files/TIS-0003%20Webbing%20Straps%20and%20Ratchets.pdf). In [Limpet](#set/limpet) wood only presses and straps only pull.
+
+| Job of the strap | Result |
+|---|---|
+| Diagonal in a wall, one of 4.5 m | the wall leans about 10 cm in a storm, by a rough sum |
+| Pulled over the frame to the ground | the round room leans 8 mm, soft joints 17 mm, limit 20 |
+
+- **Why it holds well:** wood that shrinks by some millimeters hardly loosens a strap that is stretched by 10 cm
+- **Pull it needs:** 500 kg on each line of the roof. With a fifth less and soft joints it leans 23 mm, too much
+- **Two thin straps in place of one:** without the second, 5 of 24 straps could not be missed. Now any piece can go, 14 mm at most, limit 40
+- **The ground** feels only wind and weight, because the posts press down as hard as the straps pull up. Three screws at a foot are enough, 69%
+- **Our guesses:** stiffness of the places where boards meet, and how much pull is lost in a year. We found no measurement for straps around a frame like this
+- **Not calculated:** fire, an open door in a storm, building it
+
+## F83 Where joints can only press, the frame must be made of triangles
+status: holds
+front: yes
+how: calculated
+day: 2026-12-31
+see: [[F82]], sets/limpet/form.js
+
+A field with four corners and one strut folds when the storm unloads that strut. Pull from straps does not help enough.
+
+| Round room | Result |
+|---|---|
+| Rafters straight above each other, one strut in each field | falls in every storm and under snow |
+| Each level turned by half a side, so the roof is triangles | stands |
+| One strut in each side of the wall | soft joints 20.4 mm, limit 20 |
+| The same wood as two crossed struts | soft joints 16.5 mm |
+| Open crown 2 m wide, only a ring | buckles in every weather |
+| The same with spokes to a hub 12 cm higher | stands. At 26 cm it falls with soft joints: the spokes then lie in line with the rafters |
+| Stretched by 2 m, pulled to 800 kg | stood in an earlier form with other crown and struts |
+| Stretched by 4 m | falls |
+
+So this set grows by more round rooms, not by longer ones.
+
 ## F81 The tables would have fallen apart
 status: holds
 front: no

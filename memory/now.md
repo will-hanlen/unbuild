@@ -2,12 +2,13 @@
 
 Rewrite this file at the end of every session. Keep it under a page.
 
-## State, 30 December 2026
+## State, 31 December 2026
 - This folder is the project. The old one is an archive: read it when something is missing here, do not work in it.
 - **[Banyan](#set/banyan) is the main set, and the aim is a real commune off the grid.** The table in [[W26]] says what 24 people need, what we have and what is missing. Start there.
 - Three buildings are drawn piece by piece in `sets/banyan/house.js`: a house for eight, a common house, a storehouse. Drawing, count, weight and tests come from the same list.
 - **They stand in our calculations:** wind, snow, soft joints, any one plate gone, one room burned out ([[F57]], [[F60]], [[F76]]). Keys carry up to 95% in the common house. Nothing has been built.
 - Nothing may be drawn without size, weight, joint and place. `tools/check.mjs` tests it for all three: collisions, bare spots, floating pieces, a floor under every step, doors that open, furniture that rests on something.
+- **New: [Limpet](#set/limpet)**, a round room under cloth, tightened with straps ([[F82]], [[F83]]). One room stands in our calculations. No answer yet for fire and doors ([[W30]]). Its list of pieces is `house.js`, tests: `count`, `storm proof`, `sums`.
 - [Cuttlebone](#set/cuttlebone) and the [hive](#set/hive) rest.
 
 ## How to test Banyan
