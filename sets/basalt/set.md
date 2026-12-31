@@ -3,7 +3,7 @@ name: Basalt
 state: passes some tests
 shape: Plate
 holds by: key
-top: hill, winding, court, room, wide
+top: hill, joined, winding, court, room, wide
 ---
 Banyan with trunks of three plates. Rooms get six sides, and buildings can bend.
 
@@ -24,6 +24,7 @@ Calculated, bare frame with gardens of 350 kg on each square meter of terrace. N
 | House that winds, 28 rooms | 90% | 82% | all 19 |
 | Around a court, 61 rooms | **98%** | 86% | all 19 |
 | Wider rooms, 6.1 m, only 100 kg of planting | 92% | 93% | all 19 |
+| Squares and six sides joined, 16 rooms | 70% | 73% | all 19 |
 | Hill, 64 rooms, four storeys | 80% | | 7 |
 | Hill, 125 rooms, five storeys | 83% | | 3 |
 | Any one of 242 plates gone, 8 rooms, weather without safety | 75% | | 3 |
@@ -71,7 +72,7 @@ Plate, half plate and key come from Banyan. Lid and post are new.
 
 ## Not decided yet
 - The post is drawn 56 cm high, so that it weighs 8.3 kg. Shorter posts would be easier to change, longer ones stiffer
-- How to join Basalt and Banyan. Trunks of three and of four plates never close one room with whole plates ([[F85]])
+- Rooms between trunks of three and of four plates. They never close with whole plates ([[F85]]). Two buildings side by side do join ([[F86]])
 
 ## Where it comes from
 - [Banyan](#set/banyan)

@@ -3,6 +3,10 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-31
+- step: The edge of a plate is the standard. Square and six-sided rooms stand in one building, five kinds of pieces and the key, in all 19 kinds of weather ([[F86]]).
+- step: A program names each piece from its shape alone, as with a 2 × 4 brick.
+- dead end: Holes in the face, and equal bodies, as the standard for the whole frame ([[F87]]).
+- mistake: The first plans by chance let walls stand 30 degrees apart. Four of five had walls that ran into each other. Now the rule forbids it.
 - step: A new rule. Not the number of pieces is fixed but the grid and the lock, as with Lego. Three explorations follow ([[W32]]).
 - step: A new set, [Basalt](#set/basalt): Banyan with trunks of three plates. Rooms have six sides, buildings bend. It stands with five storeys and 125 rooms in three kinds of weather, smaller ones in all 19 ([[F84]]).
 - dead end: Trunks of three and four plates in one room. With whole plates it never closes ([[F85]]).

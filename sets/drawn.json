@@ -42,11 +42,11 @@
   "Wool mat": {"in":["house","open","living","clay","sleeping","common","eating","layers"],"sizes":["112 × 56 × 20"]}
  },
  "basalt": {
-  "Half plate": {"in":["hill","winding","court","room","wide"],"sizes":["56 × 56 × 8"]},
+  "Half plate": {"in":["hill","joined","winding","court","room","wide"],"sizes":["56 × 56 × 8"]},
   "Key": {"in":["post"],"sizes":[]},
-  "Lid": {"in":["hill","winding","court","room","wide"],"sizes":["120 × 56 × 8"]},
-  "Plate": {"in":["hill","winding","court","room","wide","post"],"sizes":["112 × 56 × 8"]},
-  "Post": {"in":["hill","winding","court","room","wide","post"],"sizes":["56 × 18 × 17"]}
+  "Lid": {"in":["hill","joined","winding","court","room","wide"],"sizes":["120 × 56 × 8"]},
+  "Plate": {"in":["hill","joined","winding","court","room","wide","post"],"sizes":["112 × 56 × 8"]},
+  "Post": {"in":["hill","joined","winding","court","room","wide","post"],"sizes":["56 × 18 × 17"]}
  },
  "limpet": {
   "Belt": {"in":["room","straps","court"],"sizes":[]},

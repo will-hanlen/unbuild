@@ -23,7 +23,7 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 Enough when: the two programs agree within a tenth, the real walls come out within the limits of [[W23]], and every result says how much of it is a guess.
 
 ## W32 One grid, one lock, endless pieces: three explorations
-status: open
+status: answered by F86
 day: 2026-12-31
 answers: Q01
 see: [[N38]], [[F84]], [[F85]], [[F47]], [[F36]]
@@ -46,6 +46,24 @@ The same questions for all three, set before the first design:
 6. **Does its shape name it?** A program makes the name of every piece from its shape alone, in whole steps of the grid. Same name, same piece
 
 Enough when: one of the three answers all six, or we know which rule breaks each of them.
+
+## W33 The edge as the standard for everything
+status: open
+day: 2026-12-31
+answers: Q01
+see: [[F86]], [[F87]], [[F40]]
+
+The edge won ([[F86]]). What it still owes, the hardest first:
+
+1. **The post.** Calculate it finely with four keys that pull, and find one that comes out: perhaps in three parts, the middle one first
+2. **One page for the rule**, so that anybody can draw a piece that fits, and a program that says if it does
+3. **Ten pieces that are not walls** by the same rule: window, door, stair, bookcase, bed, slope for a roof
+4. **New names** for all pieces of Banyan and Basalt, from their shape
+5. Plans by chance with storeys, and storms on some of them
+
+Limits: those of Banyan.
+
+Enough when: a piece that nobody planned for fits into Banyan and Basalt, stands and comes out again.
 
 ## W31 Can Basalt become a house, and a very large building?
 status: open

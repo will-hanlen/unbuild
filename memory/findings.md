@@ -351,6 +351,37 @@ see: [[F47]], [[F55]], [[F85]], sets/basalt
 - **It costs wood:** a trunk for every 13 m² of ground, in Banyan 21
 - **Not calculated:** if the post holds its keys, floors, building it
 
+## F86 One grid and one key join square and six-sided rooms
+status: holds
+front: yes
+how: calculated
+day: 2026-12-31
+see: [[F84]], [[F85]], [[F87]], jumps/six
+
+The standard is the edge of a plate, not the plate. Walls run in twelve directions and meet at posts. From post to post it is a whole number of steps of 8 cm, and the plate between is two steps shorter.
+
+| | Result |
+|---|---|
+| 400 plans by chance, 4,800 rooms with 3, 4, 6 and 12 sides | every joint closes, no collision, 27 kinds of posts |
+| 8 square and 8 six-sided rooms in one building | stands in all 19 kinds of weather, 70%, with soft joints 73% |
+| Kinds of pieces in it | 5 and the key |
+
+- **Two rules make it work:** walls at a post stand at least 60 degrees apart, and two posts are never nearly in the same place. Without them four of five plans had walls that ran into each other
+- **A program can name every piece from its shape:** Plate 14 × 7, Post 120-90-60-90 × 7
+- **Not solved:** 324 of 540 posts, and plates behind a lid, do not come out alone
+- **Not calculated:** if a post holds its keys. The fit was tested in plan only
+
+## F87 A lock in the face or a cell as the standard: both break a rule
+status: holds
+how: calculated
+day: 2026-12-31
+see: [[F86]], [[F36]], jumps/six
+
+- **Holes in the face:** straight boards always meet, turned ones hardly ever: 12 of 406 places fit. Tight pegs could carry eight rooms. With 0.3 mm of play they use 99%, and wood never stays that tight
+- **Equal bodies:** they always fit, but one cube of 56 cm is a box of 12 kg even from thin plywood. So a group of them is too heavy to carry
+
+Holes in the face stay useful for what hangs on a wall.
+
 ## F85 Trunks of three and four plates do not fit into one room
 status: holds
 how: calculated
