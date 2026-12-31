@@ -304,6 +304,32 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F65 How much work: at least 1,800 hours for a house, most of it at a table
+status: holds
+front: yes
+how: guess
+day: 2026-12-30
+see: [[F59]], [[F61]], sets/banyan/stuff.mjs
+
+Every step is counted from the list of pieces. The minutes for each step are our guess, nobody has timed them.
+
+| House for eight | How many | Minutes each | Hours |
+|---|---|---|---|
+| Saw the parts | 30,000 | 0.6 | 300 |
+| Cut the slots | 19,500 | 0.4 | 130 |
+| Glue and press | 3,100 pieces | 9 | 460 |
+| Sand and oil | 3,500 pieces | 4 | 230 |
+| Make keys, pegs, hooks, saddles | 9,600 | 1.3 | 200 |
+| Dig trenches, pack gravel, turn in screws | 35 m³, 64 screws | | 170 |
+| Carry, place, drive the keys | 6,200 pieces, 7,900 keys | 2.5 and 0.5 | 330 |
+| **Together** | | | **1,800** |
+
+- **Three houses and a common house:** 7,300 hours, 300 for each of 24 people
+- **Expect double.** People who build their own house report 20 to 30 hours a square meter. That would be 3,300 to 5,000 hours for this one. Mistakes, learning, water, power, transport and weather are not in our count
+- **Two thirds is making pieces.** That can be done under a roof in winter, by people of any strength, before there is any land
+- **Putting it up is the small part.** Moving or changing a house costs about a quarter of the work, not all of it again
+- **Where to save first:** the glued pieces. Fewer parts in a plate would save more than faster building
+
 ## F64 What holds the roof down in a storm: saddles, pegs and rope
 status: holds
 front: yes
@@ -341,7 +367,8 @@ The panels of the outer skin “hung on pegs”. No peg was in the drawing, and 
 
 - **Slots:** every plate has two, 4.8 by 2.2 cm, right through, halfway up. Whether a plate lies or stands, its slots are exactly behind the middle of a panel. That is true for all 798 panels of the house and the common house
 - **The hook** is one piece. It goes through a slot upright and is turned a quarter. The panel hangs on its lip, so the hook cannot turn back
-- **One panel comes off alone:** lift it by 16 mm, pull it out. No tool
+- **One panel comes off alone:** lift it by 16 mm, swing it out like a door. No tool
+- **Rain:** a strip on the back of each panel reaches 2 cm behind the next one. What the wind drives into the joint runs down on it. Nobody has sprayed water at it
 - **Inside** the same slots are free for shelves, lamps and tools
 
 | In the worst storm at a corner of the house | Strength used |
@@ -353,7 +380,8 @@ The panels of the outer skin “hung on pegs”. No peg was in the drawing, and 
 
 - **The most pulled hook** holds 1.0 kN
 - **More pieces:** 932 hooks for a house. With the roof its pieces are now about 6,200 ([[F64]])
-- **Not done:** how rain is kept out between two panels side by side. What the slots do to the strength of a plate in the frame. How windows and trim boards are held. The roof: [[F64]]
+- **In the frame** the slots do no harm. We calculated the 54 most loaded plates of both houses finely, in one storm, with and without them: their stress stays the same within about 1%. The wood between the slots of the keys uses 53% at most
+- **Not done:** how windows and trim boards are held. The roof: [[F64]]
 
 ## F62 Our ground was too good. On real ground the house for eight failed, and what makes it stand
 status: holds

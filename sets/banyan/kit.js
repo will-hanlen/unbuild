@@ -5,7 +5,8 @@ const COLOR = { ply: 0xb98549, spruce: 0xd8b77c, larch: 0x9a6a42, wool: 0xe6dcc2
 // a hollow plate: two skins of 6.5, rails of 30 around, a rib of 18, and wool. Halfway up it has slots of 48 by 22 right through, 28 cm to both sides of the middle, in a block of wood. What hangs on a wall hangs there, inside and outside
 const plate = (a, b, skin = 6.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]], ...(a > 1100 ? [-280, 280] : a > 1000 ? [] : [0]).flatMap(x => [-1, 1].map(e => ['spruce', [90, 21, d], [x, e * 19.5, 0]])), ...[-1, 1].map(e => ['wool', [a - 60, in_ / 2 - 9, d], [0, e * (in_ / 4 + 4.5), 0]])]; };
 // a panel of the outer skin. The strip reaches 16 mm down behind the lip of the hooks
-const skin = a => [['larch', [a, 560, 14], [0, 0, 45]], ...[-1, 0, 1].map(e => ['ply', [10, 540, 160], [e * (a / 2 - 30), 0, -42]]), ['spruce', [a, 50, 35], [0, 42.5, -104]], ['wool', [a - 40, 540, 125], [0, 0, -24.5]], ['wool', [a - 40, 240, 35], [0, -150, -104]], ['wool', [a - 40, 200, 35], [0, 170, -104]]];
+// a second strip stands up behind one side of the boards and reaches 2 cm behind the next panel: what the wind drives into the joint runs down on it
+const skin = a => [['larch', [a, 560, 14], [0, 0, 45]], ['larch', [40, 544, 10], [a / 2, 0, 33]], ...[-1, 0, 1].map(e => ['ply', [10, 540, 160], [e * (a / 2 - 30), 0, -42]]), ['spruce', [a, 50, 35], [0, 42.5, -104]], ['wool', [a - 40, 540, 125], [0, 0, -24.5]], ['wool', [a - 40, 240, 35], [0, -150, -104]], ['wool', [a - 40, 200, 35], [0, 170, -104]]];
 const X = 1140; // a quarter of the grid: outer skin, rafters, shingles
 export const KIT = {
   // frame
@@ -29,8 +30,8 @@ export const KIT = {
   Saddle: { drawn: '42 × 15 × 2', does: 'covers the joint between two shingles and holds both of them down, and the edges of the sun panels. Two legs reach down beside the rafter, a peg goes through them under its upper edge', parts: [['larch', [150, 15, 420], [0, 0, 0]], ['ply', [18, 175, 40], [32, -95, 0]], ['ply', [18, 175, 40], [-32, -95, 0]]] },
   Rope: { does: 'hemp, 12 mm, a loop of 2.4 m. Goes over a rafter and through a slot of the wall below it. A peg in the loop twists it tight', parts: [[-7, -7], [7, -7], [-7, 7], [7, 7]].map(([y, z]) => ['hemp', [600, 12, 9], [0, y, z]]), bought: true },
   // outer skin
-  'Skin panel': { does: 'boards outside, three ribs and wool behind. A strip across the ribs hangs behind the lips of the hooks. Lifted by 16 mm it comes off alone', parts: skin(X) },
-  'Half skin panel': { does: 'the same at a corner', parts: skin(600) },
+  'Skin panel': { drawn: '114 × 56 × 17.4', does: 'boards outside, three ribs and wool behind. A strip across the ribs hangs behind the lips of the hooks. Lifted by 16 mm it swings out like a door and comes off alone', parts: skin(X) },
+  'Half skin panel': { drawn: '60 × 56 × 17.4', does: 'the same at a corner', parts: skin(600) },
   Hook: { drawn: '20 × 6 × 5', does: 'holds the skin on the wall in a storm. Goes through a slot of a plate upright, and is turned a quarter. The strip of the panel then lies in it, so it cannot turn back', parts: [['spruce', [200, 35, 36], [0, -12.5, -6]], ['ply', [200, 60, 12], [0, 0, 18]], ['ply', [20, 20, 80], [0, -12.5, -64]], ['ply', [20, 46, 25], [0, -12.5, -116.5]]] },
   'Gable skin': { drawn: '126 × 51 × 18', does: 'the same for the slanted end of the roof', parts: [['larch', [1120, 560, 14], [0, 0, 45]], ['wool', [1120, 540, 160], [0, 0, -42]], ['ply', [10, 540, 160], [540, 0, -42]], ['ply', [10, 270, 160], [0, -135, -42]], ['spruce', [560, 50, 35], [280, 42.5, -104]]], slant: true },
   'Trim board': { does: 'closes the skin at the corners of the house and at the slanted ends of the roof', parts: [['larch', [3440, 200, 20], [0, 0, 0]]] },
