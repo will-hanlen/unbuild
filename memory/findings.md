@@ -318,6 +318,7 @@ A program walks through every storey, square by square of 5 cm, wherever a perso
 | Four trunks had no wall toward a passage, on both storeys, and no floor. Upstairs that was a fall of 3.4 m | 32 plates close them |
 | Upstairs, from the seat at the window into the opening of the stairs: 3 m | one more railing in each home |
 
+- **Within reach:** somebody must be able to stand at every sink, bed, bench and barrel. The kitchen of the second home stood in the closed hollow between the homes, where nobody could enter. Half the barrels in the storehouse stood behind others, with 4 cm between them. Both have new places
 - **Why nobody saw it:** a rule left out one side of every trunk to save plates ([[F59]]). It is right where a double wall stands in front. At a passage it opened a shaft
 - **All three buildings pass.** The check of the project runs this test from now on
 - **The frame is stronger with these walls:** the house 84%, its plates pressed 79% in place of 87%

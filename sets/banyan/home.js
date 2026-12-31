@@ -38,7 +38,7 @@ export function home(put0, { skip }) {
   for (const m of [1, -1]) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }); stove(put0, skip, m, 2);
     table(put, G + 2280, 2500);
     // kitchen: at the wall between the two homes. Upright plates with shelves between them, the top at 90 cm, and a tub as the sink
-    { const x = m > 0 ? 2 * G - 600 - 280 : L4 - (2 * G - 520 + 280); counter(put, x, 1165);
+    { counter(put, 2 * G - 600 - 280, 1165);
       for (let k = 0; k < 5; k++) pipe(put, 2 * G - 280, k); }
     bath(put);
     // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
@@ -59,5 +59,5 @@ export function common(put0, { skip }) {
 export function store(put0) { const put = (n, c, s) => put0(n, c, s, { part: 'home' });
   for (const [x, z] of [[1210, 1330], [1210, 2540], [3340, 1330], [3340, 2540], [2280, 118]]) for (let k = 0; k < (z > 200 ? 3 : 2); k++) for (const [a, b, along] of [[-40, -560, 1], [560, -40, 0], [40, 560, 1], [-560, 40, 0]]) put('Plate', [x + a, LOW + 280 + 560 * k, z + b], along ? [1120, 560, T] : [T, 560, 1120]);
   const barrel = (x, z, k, y = LOW) => put('Barrel', [G + x, y + 465 + 935 * k, z], [580, 930, 580]);
-  for (const k of [0, 1]) for (const x of [910, 2400, 3020, 3640]) for (let q = 0; q < 5; q++) barrel(x, 1030 + 620 * q, k); for (const x of [1600, 2280, 2960]) for (const z of [-185, 405]) barrel(x, z, 0);
+  for (const k of [0, 1]) for (const x of [910, 1990, 2572, 3650]) for (let q = 0; q < 5; q++) barrel(x, 1030 + 620 * q, k); for (const [x, z] of [[1500, 405], [3060, 405], [2990, G + 150]]) for (const k of [0, 1]) barrel(x, z, k); /* one at the end of each aisle, one beside the door */
 }

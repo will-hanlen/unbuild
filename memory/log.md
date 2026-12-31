@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- mistake: The kitchen of the second home stood inside a closed wall, and half the barrels of the storehouse could not be reached. The walk through every room now also asks for that. Both moved ([[F74]]).
 - mistake: Four trunks of the house for eight stood open toward a passage, upstairs too, with no floor inside. Somebody could have fallen 3.4 m. A rule that saves plates had left the walls out. Found while looking for ways a fire could take, closed now, and a new test walks through every room ([[F74]]).
 - step: The hole around the smoke pipe is walled up with bricks.
 - step: Ceilings of solid wood in the house and the common house ([[F73]]).
