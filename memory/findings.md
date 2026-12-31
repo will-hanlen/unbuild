@@ -305,6 +305,25 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows. How the house is held to the ground: [[F62]]. Fire: [[F76]]
 
+## F81 The tables would have fallen apart
+status: holds
+front: no
+how: calculated
+day: 2026-12-30
+see: [[W29]], [[F72]], [[F78]], sets/banyan/rest.mjs
+
+A program asks of every table, bed, bench, shelf and tub what lies under it. Limits: no edge reaches out more than 20 cm, no gap is wider than 1.12 m. A shelf may also hang between two upright plates, with two keys at each end, like the shelves of the frame.
+
+| What it found | Now |
+|---|---|
+| The top of every table: four plates side by side on three supports. The inner ones reached 52 cm into the air | turned by 90 degrees they rest at both ends. The same number of plates |
+| The top of the workbenches lay on one plate in the middle, and reached out 24 cm | the ends stand under it, the long plate behind |
+| The seat of the dry toilet was too high for its keys | 8 cm lower |
+
+- **Now all 259 pieces** in the three buildings rest or hang. The check of the project runs this test from now on
+- **By hand:** a person who stands on a table uses 11% of a plate, 100 kg on a shelf 13% of its keys
+- **Why nobody saw it:** each piece touched another one, and that was all we had asked ([[F72]])
+
 ## F80 Summer: clay and open windows keep the house cool in three of five places
 status: holds
 front: no

@@ -32,11 +32,10 @@ Every piece touches another one ([[F72]]). Touching does not hold in a storm, or
 
 | Piece | What pulls | Held by |
 |---|---|---|
-| Shelves and plates of furniture | a person | keys, counted by nobody |
 | Tubs, pump, barrels | a push | their weight |
 | Boards between a front door and the window beside it, and on the ground before a door | hardly any wind | the boards around them |
 
-Done: railings, steps, gutters, boards of the skin ([[F78]]), windows and doors ([[F77]]). The flue stands on the stove, and every floor is walled up around it ([[F74]]).
+Done: railings, steps, gutters, boards of the skin ([[F78]]), furniture ([[F81]]), windows and doors ([[F77]]). The flue stands on the stove, and every floor is walled up around it ([[F74]]).
 
 Limits: strength 100% with the loads of [[F57]]. No new kind of piece, or one goes for it.
 
