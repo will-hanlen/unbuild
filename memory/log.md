@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Railings, steps, gutters and the boards of the skin have joints with sums ([[F78]]). The wall upstairs is 1 m high under the windows, so it needs no railing.
+- mistake: The corner boards hung on nothing. Tied to the skin they overloaded its strips, 136%. The strips are thicker now. Two sums for the hook were wrong and are changed.
 - step: Windows and doors turn on wooden pins. A new test opens each of them ([[F77]]). What still has no hold is a list now ([[W29]]).
 - mistake: The front doors would have opened 30 degrees, and the way out upstairs not at all: a board lay across it.
 - mistake: The sides of the stairs ran through a wall and through their own posts, and met in the middle over nothing. The count of collisions had left out slanted pieces. Built anew.

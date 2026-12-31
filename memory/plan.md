@@ -26,19 +26,17 @@ Enough when: the two programs agree within a tenth, the real walls come out with
 status: open
 day: 2026-12-30
 answers: Q01
-see: [[F77]], [[F72]]
+see: [[F77]], [[F78]], [[F72]]
 
 Every piece touches another one ([[F72]]). Touching does not hold in a storm, or when somebody leans on it.
 
 | Piece | What pulls | Held by |
 |---|---|---|
-| Railing | a person who leans on it, 1 kN at the top | nothing yet. Neighbours at its ends |
-| Trim board | wind, about 0.5 kN | nothing yet |
-| Gutter | rain and snow in it | nothing yet |
-| Flue | its own weight, 80 kg in a stack | stands on the stove. Sideways nothing |
-| Steps of the stairs | a foot | lie between the slanted sides, no joint drawn |
 | Shelves and plates of furniture | a person | keys, counted by nobody |
 | Tubs, pump, barrels | a push | their weight |
+| Boards between a front door and the window beside it, and on the ground before a door | hardly any wind | the boards around them |
+
+Done: railings, steps, gutters, boards of the skin ([[F78]]), windows and doors ([[F77]]). The flue stands on the stove, and every floor is walled up around it ([[F74]]).
 
 Limits: strength 100% with the loads of [[F57]]. No new kind of piece, or one goes for it.
 

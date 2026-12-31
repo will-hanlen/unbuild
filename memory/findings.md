@@ -285,25 +285,51 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 6,300, without 3,400 boards of clay and 7,900 keys |
-| Weight | 34 tons, with clay on the walls 61 ([[F68]]). None of the pieces over 10 kg |
+| Pieces | about 12,000, 3,600 of them boards of clay, without 8,400 keys |
+| Weight | 65 tons, 28 of them clay ([[F68]]). None of the pieces over 10 kg |
 | Kinds of pieces | 40 with the round hall, limit 40 |
 | Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
 | In each home | kitchen, table for eight, stove of bricks bedded in clay, bath with a dry toilet, two rooms with a bed for two |
 
 | Frame, 19 kinds of weather | Limit | Result | Joints 0.4 times as stiff |
 |---|---|---|---|
-| Strength used | 100% | 86% | 85% |
-| Lean of a storey | 20 mm | 10.9 mm | 17.9 mm |
+| Strength used | 100% | 84% | 90% |
+| Lean of a storey | 20 mm | 10.3 mm | 16.5 mm |
 
 - **One room deep:** every room has windows on two sides. In a hill the rooms in the middle have none
 - **A closed wall between the two homes** and at both ends. Without them the feet are pulled out of the ground when joints are soft, 110%
 - **One plate gone:** 783 plates of the frame, half of the house, the other half is its mirror. Each one taken out alone, in two storms and in snow, without safety. All stand, 90% at worst, and nothing moves more than 18 mm, limit 40. Tested without clay and ceilings
 - **Three storeys** in this shape fail, 175%
-- **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
+- **Floors, roof, stairs, railings:** by hand sums. The weakest is the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
-- **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
+- **Not done:** rain around the windows. How the house is held to the ground: [[F62]]. Fire: [[F76]]
+
+## F78 Railings, stairs, gutters and corner boards: each has a joint now
+status: holds
+front: no
+how: by hand
+day: 2026-12-30
+see: [[W29]], [[F77]], [[F63]], sets/banyan/hand.mjs, sets/banyan/house.js
+
+No new kind of piece. All of it is pegs, rope and boards that were there already.
+
+| Piece | Held by | Load | Strength used |
+|---|---|---|---|
+| Wall under the windows upstairs | is 1 m high now, and needs no railing | | |
+| Railing at the stairs | pegs, below in the floor, above in a joist on its side: the handrail | 1 kN outward | 72% |
+| Handrail | the short railing against the wall, and a strut across the stairs. It is 2.4 m above the step below it | 1 kN on its free end | 38%, clay under the strut 62% |
+| Steps | a tenon at each end goes through the side. Every fifth has a peg outside | 100 kg | 28% |
+| Gutter | a loop of rope at each rafter | full, with 80 kg of snow | 67% |
+| Boards at the corners | a loop through both and through the ends of the strips behind the panels | storm | 6%, but see below |
+| Boards at the slanted roof ends | two loops around the last rafter. One board of 40 cm in place of two of 20 | storm | 47% |
+| Boards around windows and doors | two pegs into the skin | storm on their edge | 3% |
+
+- **The corner boards pull on the skin.** With them its strips used 136%. They are 7 cm high now in place of 5: 97%. The most pulled hook holds 1.7 kN in place of 1.0, its head presses on the plate with 89%
+- **We changed two sums for the hook while it failed them.** One left out the block of wood around each slot. The other took plywood as cut between its layers, but the head is cut across them, like our pegs. We think both are right now. Whoever checks this should begin here
+- **Less glass upstairs,** 31 m² in place of 36 for the house. The wood for heating stays the same within 0.2 m³ a year
+- **The way out upstairs** begins 1.04 m above the floor. The [rule we use](https://www.north-norfolk.gov.uk/media/1809/building-control-guidance-notes-means_of_escape.pdf) allows 1.1
+- **Not covered:** somebody who pulls the railing into the room, children who climb, rope in rain for many years
 
 ## F77 Windows and doors turn on wooden pins, and we checked that they open
 status: holds
@@ -325,7 +351,7 @@ Until now they stood in their openings and nothing held them.
 | Doors on the ground: 30 degrees, too | the door sits 3 cm further out, its pins clear of the post. All open 90 degrees |
 | The way out upstairs: a board across its upper edge | the board sits higher. Opens 90 degrees |
 
-- **Still do not open:** 8 windows behind the railings upstairs, 4 beside the stoves only 35 to 40 degrees. Every room has others
+- **Still do not open far:** 4 beside the stoves, 35 to 40 degrees. Every room has others. 8 stood behind railings upstairs. There is a wall in their place now ([[F78]])
 - **Not done:** seals, what sheds water at the lower edge, a lock. A pin sawn from plywood, whose layers can split: nobody has tried one
 
 ## F76 One room burns for half an hour, and the house stands
@@ -396,7 +422,7 @@ A program walks through every storey, square by square of 5 cm, wherever a perso
 - **All three buildings pass.** The check of the project runs this test from now on
 - **The frame is stronger with these walls:** the house 84%, its plates pressed 79% in place of 87%
 - **The smoke pipe** went through an opening of 56 × 112 cm in the trunk beside the stove. A fire would have climbed the trunk from there. Bricks of the stove close it now, 11.5 cm thick
-- **Not tested:** windows upstairs, how hard somebody may push a railing where it is fastened, children who climb
+- **Not tested:** children who climb. How the railing is fastened: [[F78]]
 
 ## F73 Ceilings of solid wood: half an hour from below, too
 status: holds
@@ -611,7 +637,7 @@ Every step is counted from the list of pieces. The minutes for each step are our
 | Carry, place, drive the keys | 6,200 pieces, 7,900 keys | 2.5 and 0.5 | 330 |
 | **Together** | | | **1,800** |
 
-- **With clay on the walls** ([[F68]]): 590 hours more, 2,400 for a house
+- **With clay, ceilings and all the pegs** as drawn today: 2,800 for a house
 - **Three houses and a common house, without clay:** 7,300 hours, 300 for each of 24 people
 - **Expect double.** People who build their own house report 20 to 30 hours a square meter. That would be 3,300 to 5,000 hours for this one. Mistakes, learning, water, power, transport and weather are not in our count
 - **Two thirds is making pieces.** That can be done under a roof in winter, by people of any strength, before there is any land
@@ -661,15 +687,15 @@ The panels of the outer skin “hung on pegs”. No peg was in the drawing, and 
 
 | In the worst storm at a corner of the house | Strength used |
 |---|---|
-| Strip on the back of a panel | 79% |
+| Strip on the back of a panel | 97% |
 | Boards | 26% |
-| Head of the hook | 68% |
-| Skin of the plate around the slot | 98% |
+| Head of the hook, pressed on the plate | 89% |
+| Head of the hook, cut | 39% |
 
-- **The most pulled hook** holds 1.0 kN
+- **The most pulled hook** holds 1.7 kN, since the boards at the corners hang on the skin ([[F78]])
 - **More pieces:** 932 hooks for a house. With the roof its pieces are now about 6,200 ([[F64]])
 - **In the frame** the slots do no harm. We calculated the 54 most loaded plates of both houses finely, in one storm, with and without them: their stress stays the same within about 1%. The wood between the slots of the keys uses 53% at most
-- **Not done:** how windows and trim boards are held. The roof: [[F64]]
+- **The roof:** [[F64]]. Windows: [[F77]]
 
 ## F62 Our ground was too good. On real ground the house for eight failed, and what makes it stand
 status: holds
