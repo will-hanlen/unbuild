@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- dead end: Holding the house for eight in firm clay with screws under 10 kg. More of them, or a wall with a door between the rooms, still needs 107 to 118% of what they hold ([[F62]]).
+- mistake: The ground in our test held as much as a house wanted. On real ground the house for eight failed, 111%. It has closed walls across now, gravel under the sills and 64 long screws in place of 372 short ones, and stands ([[F62]]).
 - step: A commune for 24 through ten real years. Sharing power and tanks helps a lot. No roof can water its garden ([[F61]]).
 - step: A common house for 24 from the same pieces, two rooms deep. Its frame stands in all 19 weathers ([[F60]]).
 - mistake: The sum by hand for a plate as a floor still had the old, thicker skins. With the thin ones it uses 26% of its strength.

@@ -24,7 +24,7 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
-| **The house for eight, every storm and snow ([[F57]])** | 10.3 mm | 92% |
+| **The house for eight, every storm and snow ([[F57]])** | 10.9 mm | 86% |
 | Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.1 mm | 85% |
 | Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 7.4 mm | 86% |
 | Four storeys, 84 rooms, every storm and snow | 7.0 mm | 89% |
@@ -74,7 +74,8 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - A hall of 12.6 m in the grid fails, 128% ([[F50]])
 - Two plates are heavier than our 10 kg: the lowest ones of tall trunks, 10.3 kg, and the wide wedge plate of the round hall, 10.4 kg
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
-- The house: how rain is kept out around a window, how the skin meets the ground, how fast fire spreads, what a ground screw holds
+- The house: how rain is kept out around a window, how the skin meets the ground, how fast fire spreads, how the sill holds on to the plates above it
+- The hills, the bridge, the bay, the court and the halls were tested on ground that is too good ([[F62]])
 
 ## Pieces
 All of them come from one list with their solid parts (`sets/banyan/kit.js`). What is not in it cannot be drawn.

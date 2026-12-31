@@ -15,7 +15,7 @@ export const KIT = {
   'Half step plate': { does: 'the same, half as long', parts: plate(560, 560), step: 'long' },
   'Gable plate': { drawn: '126 × 51 × 8', does: 'closes the end of the roof. Its slanted side has the slope of the roof', parts: plate(1120, 560), slant: true },
   // ground
-  'Ground screw': { does: 'holds the house down. The only steel in the frame', parts: [['steel', [60, 1000, 8], [0, 0, 0]], ['steel', [100, 8, 100], [0, 504, 0]]], bought: true },
+  'Ground screw': { does: 'holds the house down in a storm. Turned 1.6 m into the ground at the corners of the trunks. The only steel in the frame. In firm clay it must be 2.1 m long', parts: [['steel', [76, 1600, 8.5], [0, 0, 0]], ['steel', [100, 8, 100], [0, 804, 0]]], bought: true },
   Sill: { does: 'lies on the screws, keeps the plates off the wet ground', parts: [['larch', [1100, 90, 140], [0, 0, 0]]] },
   // floors and roof
   Joist: { does: 'carries floors, and as a rafter the roof', parts: [['spruce', [3440, 45, 45], [0, 97.5, 0]], ['spruce', [3350, 45, 45], [0, -97.5, 0]], ['ply', [3360, 150, 8], [0, 0, 0]], ['ply', [100, 45, 75], [1670, 97.5, 0]], ['ply', [100, 45, 75], [-1670, 97.5, 0]]] },

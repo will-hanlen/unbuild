@@ -9,7 +9,7 @@
   "Frame board": {"in":["house","open","living","sleeping","common","eating","commune","layers"],"sizes":["112 × 17 × 2"]},
   "Gable plate": {"in":["house","common","layers"],"sizes":["126 × 51 × 8"]},
   "Gable skin": {"in":["house","common","commune","layers"],"sizes":["126 × 51 × 18"]},
-  "Ground screw": {"in":["house","open","common","eating","layers"],"sizes":["101 × 10 × 10"]},
+  "Ground screw": {"in":["house","open","common","eating","layers"],"sizes":["161 × 10 × 10"]},
   "Gutter": {"in":["house","common","commune","layers"],"sizes":["114 × 15 × 11"]},
   "Half door": {"in":["house","open","living","sleeping","common","eating","commune","layers"],"sizes":["111 × 105 × 6"]},
   "Half plate": {"in":["house","open","living","sleeping","common","eating","layers","hill","bay","hall","round","turned","court","bridge","room","arch"],"sizes":["56 × 56 × 8"]},

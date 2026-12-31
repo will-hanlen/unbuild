@@ -285,16 +285,16 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 4,800, without pegs and about 7,400 keys |
+| Pieces | about 4,500, without pegs and about 7,900 keys |
 | Weight | 33 tons, none of the pieces over 10 kg |
 | Kinds of pieces | 39 with the round hall, limit 40 |
-| Free floor | 152 m², 19 for each person |
+| Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
 | In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
 
 | Frame, 19 kinds of weather | Limit | Result | Joints 0.4 times as stiff |
 |---|---|---|---|
-| Strength used | 100% | 92% | 90% |
-| Lean of a storey | 20 mm | 10.3 mm | 16.8 mm |
+| Strength used | 100% | 86% | 85% |
+| Lean of a storey | 20 mm | 10.9 mm | 17.9 mm |
 
 - **One room deep:** every room has windows on two sides. In a hill the rooms in the middle have none
 - **A closed wall between the two homes** and at both ends. Without them the feet are pulled out of the ground when joints are soft, 110%
@@ -302,7 +302,35 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
-- **Not done:** rain around the windows, the joints of the skin in a storm, fire, what a ground screw really holds
+- **Not done:** rain around the windows, the joints of the skin in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F62 Our ground was too good. On real ground the house for eight failed, and what makes it stand
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F57]], [[F60]], sets/banyan/form.js, tools/hill.mjs
+
+Until now our test let the ground hold as much as the house wanted. The house stood on 372 screws of one meter. [One maker's table](https://app.nextpim.de/Cloud/6118eacef55a4834b44c3623/a3ba70a2-990d-432c-fb8c-08d79e6bb09c/Produktdatenblatt_Schraubfundamente_EN.pdf) says what such a screw holds in firm clay: 1.4 kN when pulled, 2.3 kN when pressed. A storm pulled with 6 kN and pressed with 23.
+
+| House for eight, worst weather | Limit | Strength used |
+|---|---|---|
+| Ground as before | 100% | 92% |
+| Real ground, the house as it was | 100% | **111%** by the keys, more by the screws |
+| Walls across the house closed on both sides, 64 long screws in compacted sand | 100% | 86% |
+| The same with soft joints | 100% | 85% |
+| The same in firm clay, screws of 1.6 m | 100% | **about 145%** by the screws |
+| The same in firm clay, screws of 2.1 m | 100% | 93%, soft joints 97% |
+
+- **Pressed:** the sills lie on trenches of packed gravel, 50 cm wide and 40 deep. No concrete. 35 m³ of gravel for a house: much digging
+- **Pulled:** only when a storm on the long side also lifts the roof. 64 screws of 1.6 m at the outer corners of the trunks, six at each corner in the middle of the house, three at the ends, two between. In place of 372
+- **The common house** stands by its weight alone
+- **The other buildings of Banyan** were tested on the ground that was too good: hills, bay, bridge, court, halls. They are heavier, but nobody has checked yet
+- **The ground decides which screw.** By the table one of 1.6 m holds 4.7 kN in compacted fine sand, and we allow 3.3. In firm clay it holds 2.7. There it must be 2.1 m long, and that one weighs about 11 kg, more than our limit of 10. We tried more of the short ones in clay, and doors in more walls: 107 to 118%
+- **In soft clay** even the longest holds 0.9 kN. Do not build there like this
+- **Our guesses:** 1 kN lifts a screw 1 mm. 15 kN press a meter of sill down 1 mm. In a storm each screw must also hold about 2 kN sideways, the table does not say if it can
+- **Before building:** pull a few screws on the real ground. That is what the makers ask for too
+- **Not done:** frost, ground that sinks unevenly, how the sill holds on to the plates above it
 
 ## F61 A commune for 24: what the weather gives, and what land and work it takes
 status: holds
@@ -341,12 +369,13 @@ One storey, four bays long and two deep. A kitchen, three tables, two stoves, a 
 
 | | Limit | Ordinary joints | Soft joints |
 |---|---|---|---|
-| Strength used, worst of 19 weathers | 100% | 96% | 91% |
-| Lean of the storey | 20 mm | 8 mm | 12.8 mm |
+| Strength used, worst of 19 weathers | 100% | 96% | 92% |
+| Lean of the storey | 20 mm | 8.8 mm | 13.8 mm |
 
 - **Roof:** a rafter is too short for half of this roof. Two pass each other over a low wall in the attic. By hand: rafters 44%, the three joists under that wall 68%
 - **At the ridge** the two sides lean on each other and push 6 kN outward a rafter. Where two rafters pass, that needs three oak pegs. What a peg holds is still our guess
-- **Pieces:** about 5,200, 36 tons. Almost as much as the house for eight, for one storey: the ground takes 624 screws
+- **Pieces:** about 4,600, 33 tons. As much as the house for eight, for one storey
+- **On the ground:** its weight alone holds it in every storm we tried. It has 28 long screws all the same ([[F62]])
 - **Not done:** one plate gone, the skin in a storm. Beside the low wall 28 cm of the attic floor have no wool, whole mats do not fit
 
 ## F59 A house needs fewer plates than a hill, and money decides more than strength
@@ -370,7 +399,8 @@ One house takes 2,300 m² of thin birch plywood, 18 m³ of spruce and 11 m³ of 
 | rings on the trunks | | **124%** |
 
 - **Kept:** the first two are gone now, and the skins are 6.5 mm in place of 7.5. That is 1 m³ in 5 of the plywood in the frame. The shelves stay
-- **Gained:** every trunk opens into a room and is a cupboard of 1 m². The lighter plate has room for wool, so all of them can be warm
+- **Given back:** 54 plates. On real ground the walls across the house need plates on both sides ([[F62]]). The table above was made before, on ground that was too good
+- **Gained:** four trunks open into a room and are cupboards of 1 m². The lighter plate has room for wool, so all of them can be warm
 - **Only for a house one room deep.** The hills are not tested this way
 - **Hours:** 2,400 pieces must be glued, 22,000 parts sawn. Nobody has timed it. Making the pieces is surely more work than putting them up
 
