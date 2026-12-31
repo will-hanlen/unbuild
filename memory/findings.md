@@ -298,11 +298,37 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 
 - **One room deep:** every room has windows on two sides. In a hill the rooms in the middle have none
 - **A closed wall between the two homes** and at both ends. Without them the feet are pulled out of the ground when joints are soft, 110%
+- **One plate gone:** 783 plates of the frame, half of the house, the other half is its mirror. Each one taken out alone, in two storms and in snow, without safety. All stand, 90% at worst, and nothing moves more than 18 mm, limit 40. Tested without clay and ceilings
 - **Three storeys** in this shape fail, 175%
 - **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F75 Water: from the roof to the tap, and from the sink to a bed of reeds
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F72]], [[F61]], [[F69]], sets/banyan/water.mjs
+
+Every pipe has its place in the drawing. The limits come from a [review of planted beds](https://www.susana.org/_resources/documents/default/2-930-giz2011-en-technology-review-constructed-wetlands.pdf), for places colder than 10 °C on average.
+
+| Way | How | Sum |
+|---|---|---|
+| Roof to barrels | 40 m of pipe along both end walls, 28 barrels in the north | takes 114 mm of rain an hour |
+| Barrels to the kitchen | a hand pump with 8 m of hose under the floor | lifts 1.4 m, possible are 7 |
+| Water to drink | drips through a barrel of sand beside the counter | [such filters](https://en.wikipedia.org/wiki/Biosand_filter) took out 93% of E. coli in 55 homes, fewer viruses. **So it must be boiled too** |
+| Sinks, shower, basin to the south | 32 m of pipe in the ground, 14 to 23 cm deep, 6 mm lower each meter | wanted 5 |
+| Fat and mud | two barrels in the ground, one after the other | water stays 33 hours, wanted a day |
+| Cleaning | a bed with 60 cm of sand and gravel, 8 × 3 m, reeds | 7.5 g of dirt (BOD) a m² and day, limit 10 |
+| What leaves the bed | 320 liters a day | enough for [21 to 160 m²](https://susana.org/_resources/documents/default/2-408-esr-factsheet-8-greywater-en.pdf) of trees |
+
+- **Our judgment:** water without the toilet carries half of the dirt of a person, 30 g of BOD a day. Nobody measured ours
+- **Found on the way:** the rain pipes ended in the soil, 60 cm beside the barrels, and the rain of the south side went nowhere, although our sums counted it. Pipes inside the trunks led to no sink
+- **One more kind, one fewer:** the pump is new, bought. A threshold is a sawn board now
+- **Winter:** pipes with a fall run empty. A hose or a barrel outside freezes. Not solved
+- **Not done:** warm water, water to the bath without carrying it, what keeps the bed tight below, permits. In the dry places the barrels are far too small ([[F61]])
 
 ## F74 A floor under every step: four open shafts found
 status: holds
@@ -367,7 +393,7 @@ A program follows every touch from piece to piece, from the ground up. What it c
 - **All three buildings pass.** The check of the project runs this test from now on
 - **The frame** was tested again, because the smoke goes through another plate now: the same results as before ([[F68]])
 - **To touch is not to hold.** What each touch carries is summed for the frame, floors, roof, skin and clay. Not for furniture, pipes and the stove
-- **Not done:** the way of used water out of the house, water to the taps, a floor around the stove, a door for the fire
+- **Not done:** a floor around the stove, a door for the fire. Water: [[F75]]
 
 ## F71 No bare spot from outside, down to one centimeter
 status: holds
@@ -695,7 +721,8 @@ One house takes 2,300 m² of thin birch plywood, 18 m³ of spruce and 11 m³ of 
 
 - **Kept:** the first two are gone now, and the skins are 6.5 mm in place of 7.5. That is 1 m³ in 5 of the plywood in the frame. The shelves stay
 - **Given back:** 54 plates. On real ground the walls across the house need plates on both sides ([[F62]]). The table above was made before, on ground that was too good
-- **Gained:** four trunks open into a room and are cupboards of 1 m². The lighter plate has room for wool, so all of them can be warm
+- **Taken back:** four trunks open toward a passage were to be cupboards. They had no floor, so they were shafts. 32 plates close them again ([[F74]])
+- **Gained:** the lighter plate has room for wool, so all of them can be warm
 - **Only for a house one room deep.** The hills are not tested this way
 - **Hours:** 2,400 pieces must be glued, 22,000 parts sawn. Nobody has timed it. Making the pieces is surely more work than putting them up
 
