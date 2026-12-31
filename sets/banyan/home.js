@@ -2,31 +2,40 @@
 import { GRID as G, STOREY as H } from './form.js';
 const T = 80, L4 = 4 * G, LOW = 80, UP = H + 125; // the floors
 // plates of the frame that make way for the smoke: from the stove into the trunk
-export const OPEN = ['t0.1.0.1.1.1', 't0.3.0.3.1.1'];
+export const OPEN = ['t0.1.0.1.1.1', 't0.3.0.3.0.1'];
 const near = (a, b, d = 5) => Math.abs(a - b) < d;
-// a stove in the niche to the north, beside a trunk that takes its smoke. 15 cm from all wood. Its bricks stand on sills, not on the floor. m: 1 beside the second trunk, -1 beside the last but one
-function stove(put0, skip, m, storeys) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }), sx = G + 1310, fz = m > 0 ? 260 : -260, ROWS = 19;
+// a stove in the niche to the north, beside a trunk that takes its smoke. 15 cm from all wood. Its bricks stand on sills, bedded in clay, which water opens again. m: 1 beside the second trunk, -1 beside the last but one
+// 75 by 75 cm, 1.37 m high, 19 courses. Below a hearth of 25 by 62 cm, open to the room. Behind its front a shaft goes up to the flue. Two bricks reach in over the hearth, so the next ones can lie across
+function stove(put0, skip, m, storeys) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }), sx = G + 1310, z0 = 115, fz = 240, ROWS = 19;
   for (const x of [560 * 2.5, 560 * 3.5]) skip('Floor board', p => near(p.c[1], 57.5) && near(p.c[2], 0) && near(p.c[0], X(G + 600 + x - 560)));
-  for (let y = 0; y < ROWS; y++) for (let a = 0; a < 3; a++) for (let c = 0; c < 6; c++) { if (y > 2 && y < 12 && a === 1 && c > 0 && c < 5) continue; if (y > 2 && y < 7 && a === 1 && c === 5) continue; put('Brick', [sx + 125 + a * 250, 72 + y * 72, (c - 2.5) * 125], [240, 71, 115]); } // hollow for the fire, open to the room
+  for (const z of [-210, -70, 70, 210]) put0('Sill', [X(sx + 375), -10, z], [1100, 90, 140], { part: 'ground' });
+  for (let y = 0; y < ROWS; y++) { const at = (n, x, c, s) => put(n, [sx + x, 72 + y * 72, z0 + c * 125 - 375], s), long = (x, c) => at('Brick', x, c + 0.5, [240, 71, 115]), deep = (i, c) => at('Brick', i * 125 + 62.5, c + 1, [115, 71, 240]), half = (x, c) => at('Brick', x, c + 0.5, [115, 71, 115]), six = [0, 1, 2, 3, 4, 5], fire = y > 2 && y < 6, open = c => (fire && c > 0) || (y > 2 && (c === 3 || c === 4));
+    for (const c of six) if (!open(c) && !(y % 2 && y !== 5 && (c === 0 || c === 5))) long(375, c);
+    if (y === 5 || y === ROWS - 1) { for (const c of six) { const u = y === 5 ? (c ? 60 : 0) : c === 3 || c === 4 ? 40 : 0; long(125 + u, c); long(625 - u, c); } continue; }
+    if (y % 2 === 0) { for (const i of [0, 1, 4, 5]) for (const c of [0, 2, 4]) deep(i, c); continue; }
+    for (const i of [0, 1, 4, 5]) for (const c of [1, 3]) deep(i, c);
+    for (const c of [0, 5]) if (fire && c) { long(125, c); long(625, c); } else { half(62.5, c); long(250, c); long(500, c); half(687.5, c); } }
   const top = 36 + ROWS * 72, fy = top + 670; put('Flue', [sx + 375, top + 280, fz], [220, 560, 220]); for (let k = 0; k < 3; k++) put('Flue', [sx + 485 - 280 - 560 * k, fy, fz], [560, 220, 220]);
   for (let k = 0; k < 1 + 6 * storeys; k++) put('Flue', [G, fy - 110 + 220 + 280 + 560 * k, fz], [220, 560, 220]);
   // the roof there: a steel collar in place of the shingles
-  let n = 0; for (;;) { try { skip('Shingle', p => near(p.c[0], X(G)) && p.c[2] < 2000 && Math.abs(p.c[2] - fz) < 325 && ++n); } catch { break; } } put('Flue collar', [G, H * storeys + (fz + 560) * 0.5 + 297, fz], [1140, 1, 860], { rx: -Math.atan(0.5) });
+  let n = 0; for (;;) { try { skip('Shingle', p => near(p.c[0], X(G)) && p.c[2] < 2000 && Math.abs(p.c[2] - fz) < 325 && ++n); } catch { break; } } put('Flue collar', [G, H * storeys + (fz + 500) * 0.5 + 297, fz - 60], [1140, 1, 860], { rx: -Math.atan(0.5) });
 }
+// pipes stand in a trunk, at its outer wall. house.js ties them there
+const pipe = (put, x, k) => put('Pipe', [x, 200 + 1120 * (k + 0.5), -481], [75, 1120, 75]);
 const table = (put, x, z) => { for (const e of [-1, 0, 1]) put('Plate', [x + e * 1000, LOW + 280, z], [T, 560, 1120]); for (const k of [0, 1]) for (let q = 0; q < 4; q++) put('Plate', [x + (q - 1.5) * 560, LOW + 560 + 40 + 80 * k, z], [560, T, 1120]); for (const s of [-1, 1]) for (const e of [-560, 560]) { for (let k = 0; k < 3; k++) put('Plate', [x + e, LOW + 40 + 80 * k, z + s * 950], [1120, T, 560]); put('Wool mat', [x + e, LOW + 240 + 100, z + s * 950], [1120, 200, 560]); } };
 // a kitchen counter along z: upright plates with shelves between them, the top at 90 cm, and a tub as the sink
-const counter = (put, x, z0) => { for (const z of [40, 1240, 1880]) put('Plate', [x, LOW + 560, z0 + z], [560, 1120, T]); for (const y of [300, 860]) put('Plate', [x, LOW + y, z0 + 640], [560, T, 1120]); put('Half plate', [x, LOW + 300, z0 + 1560], [560, T, 560]); put('Tub', [x, LOW + 800, z0 + 1560], [520, 200, 520]); };
+const counter = (put, x, z0) => { for (const z of [40, 1240, 1880]) put('Plate', [x, LOW + 560, z0 + z], [560, 1120, T]); for (const y of [300, 860]) put('Plate', [x, LOW + y, z0 + 640], [560, T, 1120]); put('Half plate', [x, LOW + 660, z0 + 1560], [560, T, 560]); put('Tub', [x, LOW + 800, z0 + 1560], [520, 200, 520]); };
 // a bath in the niche to the north, closed by plates and a door: a shower, a basin, a dry toilet. The pipes stand in the trunk beside it
-const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (const q of [0, 1]) { if (q === 1 && c < 4) continue; put(c === 4 ? 'Long step plate' : 'Plate', [x + 560 + 1120 * q, 560 * (c + 0.5), z], [1120, 560, T]); } for (const k of [0, 1]) put('Half door', [x + 1680, 578 + 1060 * k, z], [1110, 1055, 60]); for (const h of [22.5, 2217]) put('Threshold', [x + 1680, h, z], [1120, 45, 78]);
-      put('Tub', [930, LOW + 125, 200], [520, 200, 520]); for (const e of [-1, 1]) put('Half plate', [2000 + e * 310, LOW + 280, -200], [T, 560, 560]); put('Tub', [2000, LOW + 460, -200], [520, 200, 520]);
-      for (const e of [-1, 1]) put('Half plate', [2950 + e * 310, LOW + 280, -230], [T, 560, 560]); put('Tub', [2950, LOW + 120, -230], [520, 200, 520]); put('Half plate', [2950, LOW + 600, -230], [560, T, 560]);
-      for (let k = 0; k < 5; k++) put('Pipe', [300, 200 + 1120 * (k + 0.5), 200], [75, 1120, 75]); };
+const bath = (put, high = 5) => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (const q of [0, 1]) { if (q === 1 && c < 4) continue; put(c === 4 ? 'Long step plate' : 'Plate', [x + 560 + 1120 * q, 560 * (c + 0.5), z], [1120, 560, T]); } for (const k of [0, 1]) put('Half door', [x + 1680, 578 + 1060 * k, z], [1110, 1055, 60]); for (const h of [22.5, 2217]) put('Threshold', [x + 1680, h, z], [1120, 45, 78]);
+      put('Tub', [930, LOW + 100, 200], [520, 200, 520]); for (const e of [-1, 1]) put('Half plate', [2000 + e * 320, LOW + 280, -200], [T, 560, 560]); put('Half plate', [2000, LOW + 320, -200], [560, T, 560]); put('Tub', [2000, LOW + 460, -200], [520, 200, 520]);
+      for (const e of [-1, 1]) put('Half plate', [2950 + e * 320, LOW + 280, -230], [T, 560, 560]); put('Tub', [2950, LOW + 100, -230], [520, 200, 520]); put('Half plate', [2950, LOW + 520, -230], [560, T, 560]);
+      for (let k = 0; k < high; k++) pipe(put, 280, k); };
 export function home(put0, { skip }) {
   for (const m of [1, -1]) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }); stove(put0, skip, m, 2);
     table(put, G + 2280, 2500);
     // kitchen: at the wall between the two homes. Upright plates with shelves between them, the top at 90 cm, and a tub as the sink
     { const x = m > 0 ? 2 * G - 600 - 280 : L4 - (2 * G - 520 + 280); counter(put, x, 1165);
-      for (let k = 0; k < 5; k++) put('Pipe', [2 * G - 300, 200 + 1120 * (k + 0.5), m > 0 ? 200 : -200], [75, 1120, 75]); }
+      for (let k = 0; k < 5; k++) pipe(put, 2 * G - 280, k); }
     bath(put);
     // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
     for (const b of [0, 1]) for (const a of [0, 1]) for (const c of [0, 1]) { const at = [b * G + 1720 + 1120 * a, 0, -240 + 560 * c]; put('Plate', [at[0], UP + 40, at[2]], [1120, T, 560]); put('Wool mat', [at[0], UP + 180, at[2]], [1120, 200, 560]); }
@@ -38,13 +47,13 @@ export function home(put0, { skip }) {
 export function common(put0, { skip }) {
   const put = (n, c, s) => put0(n, c, s, { part: 'home' }), far = (n, [x, y, z], s) => put0(n, [L4 - x, y, z], s, { part: 'home' }); for (const m of [1, -1]) stove(put0, skip, m, 1);
   for (const d of [0, 1]) counter(put, -230, d * G + 1165); for (const z of [1700, G + 1700]) counter(put, 2700, z - 700); // along the end wall, and two in the middle of the room
-  table(put, G + 2280, 2500); table(put, G + 2280, G + 2280); table(put, 2 * G + 2280, G + 2280); bath(far);
+  table(put, G + 2280, 2500); table(put, G + 2280, G + 2280); table(put, 2 * G + 2280, G + 2280); bath(far, 2);
   for (const z of [G + 1100, G + 2900]) { put('Plate', [3 * G + 2280, LOW + 280, z], [1120, 560, T]); put('Half plate', [3 * G + 1680, LOW + 280, z], [T, 560, 560]); put('Half plate', [3 * G + 2880, LOW + 280, z], [T, 560, 560]); for (const k of [0, 1, 2]) put('Plate', [3 * G + 2280, LOW + 600 + 80 * k, z], [1120, T, 560]); }
   for (const n of OPEN) skip('Plate', p => p.id === n);
 }
 // the storehouse. The first room has five bins of plates for potatoes and roots, three courses high, 1.8 m³ each, four walls like a pinwheel as in a trunk. The second has barrels for grain, beans and seeds, where no mouse gets in, two high. The other two are for firewood
 export function store(put0) { const put = (n, c, s) => put0(n, c, s, { part: 'home' });
-  for (const [x, z] of [[1210, 1330], [1210, 2540], [3340, 1330], [3340, 2540], [2280, 118]]) for (let k = 0; k < (z > 200 ? 3 : 2); k++) for (const [a, b, along] of [[-40, -560, 1], [560, -40, 0], [40, 560, 1], [-560, 40, 0]]) put('Plate', [x + a, (z > 200 ? LOW : LOW + 25) + 280 + 560 * k, z + b], along ? [1120, 560, T] : [T, 560, 1120]);
+  for (const [x, z] of [[1210, 1330], [1210, 2540], [3340, 1330], [3340, 2540], [2280, 118]]) for (let k = 0; k < (z > 200 ? 3 : 2); k++) for (const [a, b, along] of [[-40, -560, 1], [560, -40, 0], [40, 560, 1], [-560, 40, 0]]) put('Plate', [x + a, LOW + 280 + 560 * k, z + b], along ? [1120, 560, T] : [T, 560, 1120]);
   const barrel = (x, z, k, y = LOW) => put('Barrel', [G + x, y + 465 + 935 * k, z], [580, 930, 580]);
-  for (const k of [0, 1]) for (const x of [910, 2400, 3020, 3640]) for (let q = 0; q < 5; q++) barrel(x, 1030 + 620 * q, k); for (const x of [1600, 2280, 2960]) for (const z of [-185, 405]) barrel(x, z, 0, LOW + 25);
+  for (const k of [0, 1]) for (const x of [910, 2400, 3020, 3640]) for (let q = 0; q < 5; q++) barrel(x, 1030 + 620 * q, k); for (const x of [1600, 2280, 2960]) for (const z of [-185, 405]) barrel(x, z, 0);
 }

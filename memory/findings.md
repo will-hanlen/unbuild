@@ -289,7 +289,7 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | Weight | 34 tons, with clay on the walls 61 ([[F68]]). None of the pieces over 10 kg |
 | Kinds of pieces | 40 with the round hall, limit 40 |
 | Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
-| In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
+| In each home | kitchen, table for eight, stove of bricks bedded in clay, bath with a dry toilet, two rooms with a bed for two |
 
 | Frame, 19 kinds of weather | Limit | Result | Joints 0.4 times as stiff |
 |---|---|---|---|
@@ -303,6 +303,28 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F72 Nothing floats: every piece touches another, down to the ground
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F71]], [[F64]], sets/banyan/held.mjs
+
+A program follows every touch from piece to piece, from the ground up. What it cannot reach floats. In the house for eight it found 450 of 9,700 pieces.
+
+| What floated | Now |
+|---|---|
+| 382 bricks of the two stoves. The middle columns stood on nothing, no brick lay over the mouth of the fire, and the smoke had no way out | a stove of 19 courses in bond, on seven sills. Two bricks reach in over the hearth, the next lie across, a shaft leads to the flue |
+| Sinks and basins | stand on a plate between their uprights |
+| Waste pipes in the trunks | tied with a rope to the inner ends of the hooks |
+| Rain pipes, 2 cm from the wall | lie on the wall, a rope into every second joint of the panels |
+| The highest saddles, 13 mm over the roof | lie on it |
+
+- **All three buildings pass.** The check of the project runs this test from now on
+- **The frame** was tested again, because the smoke goes through another plate now: the same results as before ([[F68]])
+- **To touch is not to hold.** What each touch carries is summed for the frame, floors, roof, skin and clay. Not for furniture, pipes and the stove
+- **Not done:** the way of used water out of the house, water to the taps, a floor around the stove, a door for the fire
 
 ## F71 No bare spot from outside, down to one centimeter
 status: holds
@@ -450,7 +472,7 @@ see: [[F57]], [[Q06]], [[W12]]
 - **Clay helps a lot.** In [furnace tests](https://digikogu.taltech.ee/et/Download/dcb3d7ea-acf4-4420-a618-f8568cb3534e) wood behind 20 mm of clay plaster began to char after 15 to 19 minutes, behind 30 mm after 29 to 30
 - **Clay is heavy.** 20 mm on one side of a plate weighs 21 kg, twice our limit. It would have to hang in smaller boards, from the slots of the wall
 - **The frame can carry it.** 13 tons of clay in the rooms: 87% of its strength, 89% with soft joints, in six weathers. The weight even helps. A storm pulls 1.9 kN at a screw in place of 2.7, so the short screws would do in firm clay too ([[F62]])
-- **What we have:** two ways out of every room upstairs, the stairs and a door above a railing, 3.5 m over the ground. 15 cm between the stove and all wood
+- **What we have:** two ways out of every room upstairs, the stairs and a door above a railing, 3.5 m over the ground. 15 cm between the stove and all wood, 9 cm at the flue where it enters the trunk
 - **Next:** [[W28]]. The walls have their clay now ([[F68]])
 
 ## F65 How much work: at least 1,800 hours for a house, most of it at a table
