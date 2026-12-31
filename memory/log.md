@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- mistake: The sides of the stairs ran through a wall and through their own posts, and met in the middle over nothing. The count of collisions had left out slanted pieces. Built anew.
+- step: A fire in one room: every plate it can reach taken away at once. The house stands, 90% at worst, after clay found room behind the stairs ([[F76]]).
 - step: The way of the water through the house, from the roof to a bed of reeds, every pipe at its place ([[F75]]).
 - mistake: The rain pipes ended beside the barrels, and half the roof had no way to them at all. Our sums of the rain had counted all of it. Connected now.
 - step: Each plate of the house taken out alone, 783 plates in three weathers: it stands every time ([[F57]]).

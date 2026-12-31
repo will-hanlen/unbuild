@@ -305,6 +305,30 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F76 One room burns for half an hour, and the house stands
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[W28]], [[F68]], [[F73]], [[F74]], sets/banyan/fire.mjs, tools/hill.mjs
+
+A program looks from 160 points of a room in all directions, a million times, and notes every plate of the frame whose thin face is bare. We take all of them away at once, with the clay on them, and calculate the rest. Limits as for one plate gone: 100%, 40 mm, a storm or snow without safety.
+
+| Fire in | Plates lost | Strength used |
+|---|---|---|
+| the room with the stairs | 7 | 56% |
+| the kitchen | 15 | 64% |
+| upstairs, over the stairs | 9 | 84% |
+| upstairs, over the kitchen | 9 | 90% |
+
+The other home is the mirror of this one.
+
+- **What was wrong first:** with every plate lost that the fire could see, the house fell, 165%. The stairs stood so close to three walls that no clay fitted behind them. That room alone: 124%
+- **The stairs were wrong too.** Their slanted sides ran through the wall and through their own posts, and the joint in the middle of each side rested on nothing. Now they rest on a table of two posts and four shelves, 5 cm off the wall. The count of pieces in the same place looks at slanted ones, too
+- **Edges:** a plate whose edge of 8 cm is bare counts as whole. There is solid wood of 30 mm, 27 of them char. **That is close**
+- **It rests on** the clay in the joints staying where it is ([[F73]]), and on the doors: a fire that passes a door is in two rooms
+- **Not tested:** two rooms, the common house, the time after 30 minutes, the wall between the homes for an hour, people getting out through smoke. No fire has been lit
+
 ## F75 Water: from the roof to the tap, and from the sink to a bed of reeds
 status: holds
 front: yes
