@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Every panel of the skin hangs on hooks now, and we know what each one holds in a storm ([[F63]]).
+- mistake: The skin of the house was held by nothing. We had written “pegs” and drawn none ([[F63]]).
+- step: A hill, the bay and the bridge stand on ground that cannot pull. The court fails there, 124% ([[F62]]).
 - dead end: Holding the house for eight in firm clay with screws under 10 kg. More of them, or a wall with a door between the rooms, still needs 107 to 118% of what they hold ([[F62]]).
 - mistake: The ground in our test held as much as a house wanted. On real ground the house for eight failed, 111%. It has closed walls across now, gravel under the sills and 64 long screws in place of 372 short ones, and stands ([[F62]]).
 - step: A commune for 24 through ten real years. Sharing power and tanks helps a lot. No roof can water its garden ([[F61]]).

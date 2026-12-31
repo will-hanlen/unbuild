@@ -285,8 +285,8 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 4,500, without pegs and about 7,900 keys |
-| Weight | 33 tons, none of the pieces over 10 kg |
+| Pieces | about 5,500, without pegs and about 7,900 keys |
+| Weight | 34 tons, none of the pieces over 10 kg |
 | Kinds of pieces | 39 with the round hall, limit 40 |
 | Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
 | In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
@@ -302,7 +302,32 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
-- **Not done:** rain around the windows, the joints of the skin in a storm, fire. How the house is held to the ground: [[F62]]
+- **Not done:** rain around the windows, how windows, shingles and sun panels are held in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F63 The skin was held by nothing. Now one hook in every slot holds it in a storm
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F57]], sets/banyan/kit.js, sets/banyan/hand.mjs
+
+The panels of the outer skin “hung on pegs”. No peg was in the drawing, and a peg that points outward cannot hold against wind that pulls outward.
+
+- **Slots:** every plate has two, 4.8 by 2.2 cm, right through, halfway up. Whether a plate lies or stands, its slots are exactly behind the middle of a panel. That is true for all 798 panels of the house and the common house
+- **The hook** is one piece. It goes through a slot upright and is turned a quarter. The panel hangs on its lip, so the hook cannot turn back
+- **One panel comes off alone:** lift it by 16 mm, pull it out. No tool
+- **Inside** the same slots are free for shelves, lamps and tools
+
+| In the worst storm at a corner of the house | Strength used |
+|---|---|
+| Strip on the back of a panel | 79% |
+| Boards | 26% |
+| Head of the hook | 68% |
+| Skin of the plate around the slot | 98% |
+
+- **The most pulled hook** holds 1.0 kN
+- **More pieces:** 932 hooks for a house. Its pieces are now about 5,500
+- **Not done:** how rain is kept out between two panels side by side. What the slots do to the strength of a plate in the frame. How windows, trim boards, shingles and sun panels are held
 
 ## F62 Our ground was too good. On real ground the house for eight failed, and what makes it stand
 status: holds
@@ -325,7 +350,7 @@ Until now our test let the ground hold as much as the house wanted. The house st
 - **Pressed:** the sills lie on trenches of packed gravel, 50 cm wide and 40 deep. No concrete. 35 m³ of gravel for a house: much digging
 - **Pulled:** only when a storm on the long side also lifts the roof. 64 screws of 1.6 m at the outer corners of the trunks, six at each corner in the middle of the house, three at the ends, two between. In place of 372
 - **The common house** stands by its weight alone
-- **The other buildings of Banyan** were tested on the ground that was too good: hills, bay, bridge, court, halls. They are heavier, but nobody has checked yet
+- **The other buildings of Banyan** on ground that gives and cannot pull at all, in three or four of the 19 weathers: a hill with three storeys stands (85%), the bay (92%), the bridge (87%). **The court fails**, 124% when a storm lifts it. The halls and soft joints are not checked yet
 - **The ground decides which screw.** By the table one of 1.6 m holds 4.7 kN in compacted fine sand, and we allow 3.3. In firm clay it holds 2.7. There it must be 2.1 m long, and that one weighs about 11 kg, more than our limit of 10. We tried more of the short ones in clay, and doors in more walls: 107 to 118%
 - **In soft clay** even the longest holds 0.9 kN. Do not build there like this
 - **Our guesses:** 1 kN lifts a screw 1 mm. 15 kN press a meter of sill down 1 mm. In a storm each screw must also hold about 2 kN sideways, the table does not say if it can
@@ -374,9 +399,9 @@ One storey, four bays long and two deep. A kitchen, three tables, two stoves, a 
 
 - **Roof:** a rafter is too short for half of this roof. Two pass each other over a low wall in the attic. By hand: rafters 44%, the three joists under that wall 68%
 - **At the ridge** the two sides lean on each other and push 6 kN outward a rafter. Where two rafters pass, that needs three oak pegs. What a peg holds is still our guess
-- **Pieces:** about 4,600, 33 tons. As much as the house for eight, for one storey
+- **Pieces:** about 5,300, 34 tons. As much as the house for eight, for one storey
 - **On the ground:** its weight alone holds it in every storm we tried. It has 28 long screws all the same ([[F62]])
-- **Not done:** one plate gone, the skin in a storm. Beside the low wall 28 cm of the attic floor have no wool, whole mats do not fit
+- **Not done:** one plate gone. Beside the low wall 28 cm of the attic floor have no wool, whole mats do not fit
 
 ## F59 A house needs fewer plates than a hill, and money decides more than strength
 status: holds

@@ -2,8 +2,10 @@
 // parts: [material, size, middle]. kg/m³ below
 export const HEAVY = { ply: 680, spruce: 450, larch: 590, wool: 20, glass: 2500, steel: 7850, panel: 2300, sheet: 1100, clay: 1900 };
 const COLOR = { ply: 0xb98549, spruce: 0xd8b77c, larch: 0x9a6a42, wool: 0xe6dcc2, glass: 0x9cc4cf, steel: 0x7d858c, panel: 0x24364f, sheet: 0x565f66, clay: 0xb5643c };
-// a hollow plate: two skins of 6.5, rails of 30 around, a rib of 18, and wool
-const plate = (a, b, skin = 6.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]], ...[-1, 1].map(e => ['wool', [a - 60, in_ / 2 - 9, d], [0, e * (in_ / 4 + 4.5), 0]])]; };
+// a hollow plate: two skins of 6.5, rails of 30 around, a rib of 18, and wool. Halfway up it has slots of 48 by 22 right through, 28 cm to both sides of the middle, in a block of wood. What hangs on a wall hangs there, inside and outside
+const plate = (a, b, skin = 6.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]], ...(a > 1100 ? [-280, 280] : a > 1000 ? [] : [0]).flatMap(x => [-1, 1].map(e => ['spruce', [90, 21, d], [x, e * 19.5, 0]])), ...[-1, 1].map(e => ['wool', [a - 60, in_ / 2 - 9, d], [0, e * (in_ / 4 + 4.5), 0]])]; };
+// a panel of the outer skin. The strip reaches 16 mm down behind the lip of the hooks
+const skin = a => [['larch', [a, 560, 14], [0, 0, 45]], ...[-1, 0, 1].map(e => ['ply', [10, 540, 160], [e * (a / 2 - 30), 0, -42]]), ['spruce', [a, 50, 35], [0, 42.5, -104]], ['wool', [a - 40, 540, 125], [0, 0, -24.5]], ['wool', [a - 40, 240, 35], [0, -150, -104]], ['wool', [a - 40, 200, 35], [0, 170, -104]]];
 const X = 1140; // a quarter of the grid: outer skin, rafters, shingles
 export const KIT = {
   // frame
@@ -26,9 +28,10 @@ export const KIT = {
   Shingle: { drawn: '114 × 48 × 2', does: 'one course of the roof from rafter to rafter. Lies on the course below', parts: [['larch', [1140, 18, 480], [0, 0, 0]], ['larch', [1140, 20, 35], [0, -19, 200]]] },
   'Ridge cap': { does: 'closes the ridge', parts: [['larch', [1140, 14, 200], [0, 0, 95]], ['larch', [1140, 14, 200], [0, 0, -95]]] },
   // outer skin
-  'Skin panel': { does: 'boards outside, wool behind. Hangs on pegs, comes off alone', parts: [['larch', [X, 560, 14], [0, 0, 45]], ['wool', [X, 540, 160], [0, 0, -42]], ['ply', [X, 8, 160], [0, 274, -42]], ['ply', [X, 8, 160], [0, -274, -42]]] },
-  'Half skin panel': { does: 'the same at a corner', parts: [['larch', [600, 560, 14], [0, 0, 45]], ['wool', [600, 540, 160], [0, 0, -42]], ['ply', [600, 8, 160], [0, 274, -42]], ['ply', [600, 8, 160], [0, -274, -42]]] },
-  'Gable skin': { drawn: '126 × 51 × 18', does: 'the same for the slanted end of the roof', parts: [['larch', [1120, 560, 14], [0, 0, 45]], ['wool', [1120, 540, 160], [0, 0, -42]], ['ply', [1120, 8, 160], [0, -274, -42]]], slant: true },
+  'Skin panel': { does: 'boards outside, three ribs and wool behind. A strip across the ribs hangs behind the lips of the hooks. Lifted by 16 mm it comes off alone', parts: skin(X) },
+  'Half skin panel': { does: 'the same at a corner', parts: skin(600) },
+  Hook: { drawn: '20 × 6 × 5', does: 'holds the skin on the wall in a storm. Goes through a slot of a plate upright, and is turned a quarter. The strip of the panel then lies in it, so it cannot turn back', parts: [['spruce', [200, 35, 36], [0, -12.5, -6]], ['ply', [200, 60, 12], [0, 0, 18]], ['ply', [20, 20, 80], [0, -12.5, -64]], ['ply', [20, 46, 25], [0, -12.5, -116.5]]] },
+  'Gable skin': { drawn: '126 × 51 × 18', does: 'the same for the slanted end of the roof', parts: [['larch', [1120, 560, 14], [0, 0, 45]], ['wool', [1120, 540, 160], [0, 0, -42]], ['ply', [10, 540, 160], [540, 0, -42]], ['ply', [10, 270, 160], [0, -135, -42]], ['spruce', [560, 50, 35], [280, 42.5, -104]]], slant: true },
   'Trim board': { does: 'closes the skin at the corners of the house and at the slanted ends of the roof', parts: [['larch', [3440, 200, 20], [0, 0, 0]]] },
   'Frame board': { does: 'lines the skin around windows and doors', parts: [['larch', [1120, 18, 174], [0, 0, 0]]] },
   Window: { does: 'two panes of 3 mm, opens outward', parts: [['spruce', [560, 40, 60], [0, 260, 0]], ['spruce', [560, 40, 60], [0, -260, 0]], ['spruce', [40, 480, 60], [260, 0, 0]], ['spruce', [40, 480, 60], [-260, 0, 0]], ['glass', [480, 480, 3], [0, 0, 9]], ['glass', [480, 480, 3], [0, 0, -9]]] },

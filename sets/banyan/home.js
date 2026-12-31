@@ -28,8 +28,8 @@ export function home(put0, { skip }) {
     { const x = m > 0 ? 2 * G - 600 - 280 : L4 - (2 * G - 520 + 280); counter(put, x, 1165);
       for (let k = 0; k < 5; k++) put('Pipe', [2 * G - 300, 200 + 1120 * (k + 0.5), m > 0 ? 200 : -200], [40, 1120, 40]); }
     bath(put);
-    // upstairs: a bed for two in each niche to the north, two layers of plates and two of wool. A wall and a door between the two rooms
-    for (const b of [0, 1]) for (const a of [0, 1]) for (const c of [0, 1]) { const at = [b * G + 1720 + 1120 * a, 0, -240 + 560 * c]; for (const k of [0, 1]) put('Plate', [at[0], UP + 40 + 80 * k, at[2]], [1120, T, 560]); put('Wool mat', [at[0], UP + 260, at[2]], [1120, 200, 560]); }
+    // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
+    for (const b of [0, 1]) for (const a of [0, 1]) for (const c of [0, 1]) { const at = [b * G + 1720 + 1120 * a, 0, -240 + 560 * c]; put('Plate', [at[0], UP + 40, at[2]], [1120, T, 560]); put('Wool mat', [at[0], UP + 180, at[2]], [1120, 200, 560]); }
     { const x = G + 560; for (const q of [0]) { skip('Threshold', p => near(p.c[0], X(x)) && near(p.c[2], 1720) && p.c[1] > H); for (let c = 0; c < 4; c++) put(c ? 'Plate' : 'Long step plate', [x, H + 560 * (c + 0.5), 1720], [T, 560, 1120]); put('Long step plate', [x, H + 2520, 2280], [T, 560, 1120]); } for (const k of [0, 1]) put('Half door', [x, UP + 528 + 1056 * k, 2840], [60, 1055, 1110]); }
   }
   for (const n of OPEN) skip('Plate', p => p.id === n);
@@ -37,7 +37,7 @@ export function home(put0, { skip }) {
 // the common house: a kitchen at one end, three tables, two stoves, a bath and a workbench at the other end
 export function common(put0, { skip }) {
   const put = (n, c, s) => put0(n, c, s, { part: 'home' }), far = (n, [x, y, z], s) => put0(n, [L4 - x, y, z], s, { part: 'home' }); for (const m of [1, -1]) stove(put0, skip, m, 1);
-  for (const d of [0, 1]) counter(put, -240, d * G + 1165); for (const z of [1700, G + 1700]) counter(put, 2700, z - 700); // along the end wall, and two in the middle of the room
+  for (const d of [0, 1]) counter(put, -230, d * G + 1165); for (const z of [1700, G + 1700]) counter(put, 2700, z - 700); // along the end wall, and two in the middle of the room
   table(put, G + 2280, 2500); table(put, G + 2280, G + 2280); table(put, 2 * G + 2280, G + 2280); bath(far);
   for (const z of [G + 1100, G + 2900]) { put('Plate', [3 * G + 2280, LOW + 280, z], [1120, 560, T]); put('Half plate', [3 * G + 1680, LOW + 280, z], [T, 560, 560]); put('Half plate', [3 * G + 2880, LOW + 280, z], [T, 560, 560]); for (const k of [0, 1, 2]) put('Plate', [3 * G + 2280, LOW + 600 + 80 * k, z], [1120, T, 560]); }
   for (const n of OPEN) skip('Plate', p => p.id === n);
