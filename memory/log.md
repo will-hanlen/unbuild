@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: The house for eight has kitchens, stoves, baths and beds, made of the same plates and five more kinds of pieces ([[F57]]).
+- step: Two groups of plates do nothing in that house. Without them, and with thinner skins, it still stands. Its trunks become cupboards ([[F59]]).
+- dead end: A floor of plates and keys alone, without joists. It uses 148% of its strength and sinks 52 mm.
 - step: A whole house for eight from [Banyan](#set/banyan), about 4,200 pieces: ground, frame, floors, stairs, skin and roof. It stands in every storm and snow we simulate ([[F57]]).
 - step: Ten real years of weather for that house in five places. Rain alone is not enough water. Power is, if people save in dark weeks ([[F58]]).
 - mistake: The hill had rooms without any window, and wet soil on flat wooden roofs. Nobody could live there for long. The village on it is gone from [Banyan](#set/banyan).

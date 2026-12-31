@@ -2,8 +2,8 @@
 // parts: [material, size, middle]. kg/m³ below
 export const HEAVY = { ply: 680, spruce: 450, larch: 590, wool: 20, glass: 2500, steel: 7850, panel: 2300, sheet: 1100, clay: 1900 };
 const COLOR = { ply: 0xb98549, spruce: 0xd8b77c, larch: 0x9a6a42, wool: 0xe6dcc2, glass: 0x9cc4cf, steel: 0x7d858c, panel: 0x24364f, sheet: 0x565f66, clay: 0xb5643c };
-// a hollow plate: two skins of 7.5, rails of 30 around, a rib of 18, and air. Filled with wool it would weigh more than 10 kg
-const plate = (a, b, skin = 7.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]]]; };
+// a hollow plate: two skins of 6.5, rails of 30 around, a rib of 18, and wool
+const plate = (a, b, skin = 6.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]], ...[-1, 1].map(e => ['wool', [a - 60, in_ / 2 - 9, d], [0, e * (in_ / 4 + 4.5), 0]])]; };
 const X = 1140; // a quarter of the grid: outer skin, rafters, shingles
 export const KIT = {
   // frame
@@ -15,13 +15,12 @@ export const KIT = {
   'Half step plate': { does: 'the same, half as long', parts: plate(560, 560), step: 'long' },
   'Gable plate': { drawn: '126 × 51 × 8', does: 'closes the end of the roof. Its slanted side has the slope of the roof', parts: plate(1120, 560), slant: true },
   // ground
-  'Ground plate': { does: 'the floor above the ground. Thinner skins, so there is weight left for wool inside', parts: [...plate(1120, 560, 6.5), ...[-1, 1].map(e => ['wool', [1060, 240, 67], [0, e * 130, 0]])] },
   'Ground screw': { does: 'holds the house down. The only steel in the frame', parts: [['steel', [60, 1000, 8], [0, 0, 0]], ['steel', [100, 8, 100], [0, 504, 0]]], bought: true },
   Sill: { does: 'lies on the screws, keeps the plates off the wet ground', parts: [['larch', [1100, 90, 140], [0, 0, 0]]] },
   // floors and roof
   Joist: { does: 'carries floors, and as a rafter the roof', parts: [['spruce', [3440, 45, 45], [0, 97.5, 0]], ['spruce', [3350, 45, 45], [0, -97.5, 0]], ['ply', [3360, 150, 8], [0, 0, 0]], ['ply', [100, 45, 75], [1670, 97.5, 0]], ['ply', [100, 45, 75], [-1670, 97.5, 0]]] },
   'Floor board': { does: 'covers the keys on a band, level with the floor', parts: [['spruce', [1040, 20, 560], [0, 12.5, 0]], ...[-1, 0, 1].map(k => ['spruce', [40, 25, 560], [k * 480, -10, 0]])] },
-  Threshold: { does: 'closes the gap between a floor and a band, over the ends of the joists', parts: [['spruce', [1120, 45, 78], [0, 0, 0]]] },
+  Threshold: { does: 'closes the gap between a floor and a band, and above and below a door', parts: [['spruce', [1120, 45, 78], [0, 0, 0]]] },
   'Wool mat': { does: 'lies on the top floor and keeps the warmth in', parts: [['wool', [1120, 200, 560], [0, 0, 0]]] },
   'Roof sheet': { does: 'a second skin under the shingles, for what the wind drives in', parts: [['sheet', [1300, 0.5, 3440], [0, 0, 0]]], bought: true },
   Shingle: { drawn: '114 × 48 × 2', does: 'one course of the roof from rafter to rafter. Lies on the course below', parts: [['larch', [1140, 18, 480], [0, 0, 0]], ['larch', [1140, 20, 35], [0, -19, 200]]] },
@@ -30,11 +29,10 @@ export const KIT = {
   'Skin panel': { does: 'boards outside, wool behind. Hangs on pegs, comes off alone', parts: [['larch', [X, 560, 14], [0, 0, 45]], ['wool', [X, 540, 160], [0, 0, -42]], ['ply', [X, 8, 160], [0, 274, -42]], ['ply', [X, 8, 160], [0, -274, -42]]] },
   'Half skin panel': { does: 'the same at a corner', parts: [['larch', [600, 560, 14], [0, 0, 45]], ['wool', [600, 540, 160], [0, 0, -42]], ['ply', [600, 8, 160], [0, 274, -42]], ['ply', [600, 8, 160], [0, -274, -42]]] },
   'Gable skin': { drawn: '126 × 51 × 18', does: 'the same for the slanted end of the roof', parts: [['larch', [1120, 560, 14], [0, 0, 45]], ['wool', [1120, 540, 160], [0, 0, -42]], ['ply', [1120, 8, 160], [0, -274, -42]]], slant: true },
-  'Corner board': { does: 'closes the skin at a corner of the house', parts: [['larch', [174, 1120, 20], [0, 0, 77]], ['larch', [20, 1120, 154], [77, 0, -10]]] },
-  'Barge board': { does: 'closes the skin at the slanted end of the roof', parts: [['larch', [3440, 200, 20], [0, 0, 0]]] },
+  'Trim board': { does: 'closes the skin at the corners of the house and at the slanted ends of the roof', parts: [['larch', [3440, 200, 20], [0, 0, 0]]] },
   'Frame board': { does: 'lines the skin around windows and doors', parts: [['larch', [1120, 18, 174], [0, 0, 0]]] },
   Window: { does: 'two panes of 3 mm, opens outward', parts: [['spruce', [560, 40, 60], [0, 260, 0]], ['spruce', [560, 40, 60], [0, -260, 0]], ['spruce', [40, 480, 60], [260, 0, 0]], ['spruce', [40, 480, 60], [-260, 0, 0]], ['glass', [480, 480, 3], [0, 0, 9]], ['glass', [480, 480, 3], [0, 0, -9]]] },
-  'Half door': { does: 'two of them make a door, one above a wall is the way out in a fire', parts: [['spruce', [1110, 1110, 4], [0, 0, 28]], ['spruce', [1110, 1110, 4], [0, 0, -28]], ['spruce', [1110, 30, 52], [0, 540, 0]], ['spruce', [1110, 30, 52], [0, -540, 0]], ['spruce', [30, 1050, 52], [540, 0, 0]], ['spruce', [30, 1050, 52], [-540, 0, 0]], ['wool', [1050, 1050, 52], [0, 0, 0]]] },
+  'Half door': { does: 'two of them make a door, one above a wall is the way out in a fire', parts: [['spruce', [1110, 1055, 4], [0, 0, 28]], ['spruce', [1110, 1055, 4], [0, 0, -28]], ['spruce', [1110, 30, 52], [0, 512, 0]], ['spruce', [1110, 30, 52], [0, -512, 0]], ['spruce', [30, 995, 52], [540, 0, 0]], ['spruce', [30, 995, 52], [-540, 0, 0]], ['wool', [1050, 995, 52], [0, 0, 0]]] },
   // stairs
   Stringer: { does: 'half of one side of a stair. Two meet on an upright plate', parts: [['ply', [2370, 210, 24], [0, 0, 0]]] },
   Tread: { does: 'one step', parts: [['spruce', [860, 40, 250], [0, 0, 0]]] },
@@ -44,9 +42,15 @@ export const KIT = {
   'Down pipe': { does: 'from the gutter to the barrels', parts: [['larch', [1120, 14, 100], [0, 43, 0]], ['larch', [1120, 14, 100], [0, -43, 0]], ['larch', [1120, 72, 14], [0, 0, 43]], ['larch', [1120, 72, 14], [0, 0, -43]]] },
   Barrel: { does: 'holds 220 liters of rain, stands on the ground', parts: [['sheet', [580, 930, 5], [0, 0, 0]], ['sheet', [580, 930, 5], [0, 0, 200]], ['sheet', [580, 5, 580], [0, 0, 100]]], kg: 8.5, bought: true },
   'Solar panel': { does: '100 watts. Lies on the shingles in place of nothing', parts: [], size: [1050, 30, 540], kg: 6.6, bought: true },
+  // living in it
+  Brick: { does: 'a stove that stays warm all night, built and taken down by hand', parts: [['clay', [240, 71, 115], [0, 0, 0]]] },
+  Flue: { does: 'takes the smoke up inside a trunk, with 15 cm of air to the wood. Two steel pipes, mineral wool between', parts: [['steel', [220, 560, 1], [0, 0, 110]], ['steel', [220, 560, 1], [0, 0, -110]], ['steel', [1, 560, 220], [110, 0, 0]], ['steel', [1, 560, 220], [-110, 0, 0]], ['steel', [150, 560, 1], [0, 0, 75]], ['steel', [150, 560, 1], [0, 0, -75]], ['steel', [1, 560, 150], [75, 0, 0]], ['steel', [1, 560, 150], [-75, 0, 0]]], round: Math.PI / 4, bought: true },
+  'Flue collar': { does: 'lets the flue through the roof, in place of a shingle', parts: [['steel', [1140, 0.7, 860], [0, 0, 0]]], bought: true },
+  Tub: { does: 'a sink, a wash basin, the floor of a shower, or the inside of a dry toilet', parts: [['steel', [520, 0.8, 520], [0, -100, 0]], ...[-1, 1].flatMap(e => [['steel', [520, 200, 0.8], [0, 0, e * 260]], ['steel', [0.8, 200, 520], [e * 260, 0, 0]]])], bought: true },
+  Pipe: { does: 'water, fresh or used, inside a trunk', parts: [['sheet', [1120, 40, 3], [0, 0, 18]], ['sheet', [1120, 40, 3], [0, 0, -18]], ['sheet', [1120, 3, 34], [0, 18, 0]], ['sheet', [1120, 3, 34], [0, -18, 0]]], bought: true },
   Peg: { does: 'holds skin, railings and boards on the plates', parts: [['ply', [20, 20, 120], [0, 0, 0]]] },
 };
-for (const [name, k] of Object.entries(KIT)) { const vol = k.parts.map(([m, [a, b, c]]) => HEAVY[m] * a * b * c * 1e-9), all = vol.reduce((a, b) => a + b, 0); k.kg ??= all * (k.slant ? 0.56 : 1); k.size ??= [0, 1, 2].map(q => Math.max(...k.parts.map(p => p[2][q] + p[1][q] / 2)) - Math.min(...k.parts.map(p => p[2][q] - p[1][q] / 2))); k.name = name; }
+for (const [name, k] of Object.entries(KIT)) { const vol = k.parts.map(([m, [a, b, c]]) => HEAVY[m] * a * b * c * 1e-9), all = vol.reduce((a, b) => a + b, 0); k.kg ??= all * (k.slant ? 0.56 : 1) * (k.round ?? 1); k.size ??= [0, 1, 2].map(q => Math.max(...k.parts.map(p => p[2][q] + p[1][q] / 2)) - Math.min(...k.parts.map(p => p[2][q] - p[1][q] / 2))); k.name = name; }
 // how a piece is drawn when it is seen alone: solids in cm for draw/piece.js
 export const solids = k => k.parts.map(([m, [a, b, c], [x, y, z]]) => ({ in: 'z', p: [[x - a / 2, y - b / 2], [x + a / 2, y - b / 2], [x + a / 2, y + b / 2], [x - a / 2, y + b / 2]].map(p => p.map(v => v / 10)), from: (z - c / 2 + 1000) / 10, to: (z + c / 2 + 1000) / 10, color: COLOR[m] }));
 // the list on the page and in pieces.json: node tools/pieces.mjs writes it

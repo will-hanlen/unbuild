@@ -262,7 +262,7 @@ The weather of every day from 2015 to 2024 in five places, from open-meteo.com. 
 
 | | West Wales | East of Germany | North of Missouri | Oregon | South of Portugal |
 |---|---|---|---|---|---|
-| Firewood a year, stacked | 11 m³ | 13 m³ | 13 m³ | 10 m³ | 3 m³ |
+| Firewood a year, stacked | 12 m³ | 13 m³ | 14 m³ | 10 m³ | 3 m³ |
 | Dry days a year at 40 liters each, with the barrels | 54 | 193 | 118 | 138 | 235 |
 | Tank that never runs dry | 61 m³ | none | 163 m³ | 107 m³ | none |
 | Days a year with too little power, 1.2 kWh each, battery of 40 kWh | 43 | 55 | 0 | 8 | 0 |
@@ -270,7 +270,7 @@ The weather of every day from 2015 to 2024 in five places, from open-meteo.com. 
 
 - **Water:** rain from the roof is not enough. A commune needs a well, a spring or a pond that it shares
 - **Power:** enough for light, tools and a small fridge. Not for heating or cooking in winter
-- **Heat:** wool in the ground floor saves about 6 m³ of wood a year, a third. Real houses with straw walls need about 5 m³ for eight people ([Sieben Linden](https://siebenlinden.org/wp-content/uploads/2018/04/StudieUniTurinFinal.pdf)), so ours could still be better
+- **Heat:** wool in the plates of the ground floor saves about 6 m³ of wood a year, a third. Real houses with straw walls need about 5 m³ for eight people ([Sieben Linden](https://siebenlinden.org/wp-content/uploads/2018/04/StudieUniTurinFinal.pdf)), so ours could still be better
 - **Rough:** the sun on a slope, and how much air leaks through the seams
 
 ## F57 A whole house for eight, piece by piece
@@ -285,21 +285,49 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 4,200, without keys and pegs |
-| Weight | 32 tons, none of the pieces over 10 kg |
-| Kinds of pieces | 36 with the round hall, limit 40 |
+| Pieces | about 4,800, without pegs and about 7,400 keys |
+| Weight | 33 tons, none of the pieces over 10 kg |
+| Kinds of pieces | 39 with the round hall, limit 40 |
+| Free floor | 152 m², 19 for each person |
+| In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
 
 | Frame, 19 kinds of weather | Limit | Result | Joints 0.4 times as stiff |
 |---|---|---|---|
-| Strength used | 100% | 89% | 79% |
-| Lean of a storey | 20 mm | 8.6 mm | 14 mm |
+| Strength used | 100% | 92% | 90% |
+| Lean of a storey | 20 mm | 10.3 mm | 16.8 mm |
 
 - **One room deep:** every room has windows on two sides. In a hill the rooms in the middle have none
 - **A closed wall between the two homes** and at both ends. Without them the feet are pulled out of the ground when joints are soft, 110%
 - **Three storeys** in this shape fail, 175%
 - **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
-- **Not done:** kitchen, bath and beds, rain around the windows, the joints of the skin in a storm, fire
+- **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
+- **Not done:** rain around the windows, the joints of the skin in a storm, fire, what a ground screw really holds
+
+## F59 A house needs fewer plates than a hill, and money decides more than strength
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F57]], sets/banyan/stuff.mjs, tools/hill.mjs
+
+One house takes 2,300 m² of thin birch plywood, 18 m³ of spruce and 11 m³ of larch. At the [one bulk price we found](https://buildersmerchant.com/products/bulk-buy-birch-plywood-6-5mm), £18 to £20 a square meter, the plywood alone costs more than £40,000. So we left out plates, group by group, and looked at what still stands.
+
+| Left out | Plates | Strength used, limit 100% |
+|---|---|---|
+| nothing | 0 | 89% |
+| the third side inside every band | 78 | 89% |
+| the trunk walls that look into a band across the house | 80 | 90% |
+| the shelves too | 198 with both above | 88%, but with soft joints it leans 19.9 mm, limit 20 |
+| lower sides of the upper bands | | **170%** |
+| lids of the bands across the house | | **203%** |
+| jambs on the inside | | **128%** |
+| rings on the trunks | | **124%** |
+
+- **Kept:** the first two are gone now, and the skins are 6.5 mm in place of 7.5. That is 1 m³ in 5 of the plywood in the frame. The shelves stay
+- **Gained:** every trunk opens into a room and is a cupboard of 1 m². The lighter plate has room for wool, so all of them can be warm
+- **Only for a house one room deep.** The hills are not tested this way
+- **Hours:** 2,400 pieces must be glued, 22,000 parts sawn. Nobody has timed it. Making the pieces is surely more work than putting them up
 
 ## F51 A round hall of 14 m under a garden
 status: holds

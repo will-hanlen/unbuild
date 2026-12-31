@@ -17,7 +17,7 @@ drawing: fungus/evening
 
 ## Look at Banyan
 
-Banyan is our best set so far. One wooden plate and one key make the walls, the floors and the beams. This is a house for eight people, drawn piece by piece, from the screws in the ground to the shingles on the roof. The kitchen and the bath are still missing.
+Banyan is our best set so far. One wooden plate and one key make the walls, the floors and the beams. This is a house for eight people, drawn piece by piece, from the screws in the ground to the shingles on the roof. It has kitchens, stoves, baths and beds.
 
 [See how Banyan works](#set/banyan)
 
