@@ -3,9 +3,9 @@ name: Banyan
 state: passes some tests
 shape: Plate
 holds by: key
-top: round, village, turned, hall, niche, bay, hill, court, bridge, room, arch, leave
+top: house, open, layers, turned, round, hill, bay, court, bridge, hall, room, arch, leave
 ---
-Hollow trunks, joined by hollow bands. One plate, whole or half, and one key, for very large buildings.
+Hollow trunks, joined by hollow bands. One plate and one key make walls, floors and beams.
 
 ## The idea
 | Banyan | a fig tree that grows many trunks and becomes a wood |
@@ -13,8 +13,10 @@ Hollow trunks, joined by hollow bands. One plate, whole or half, and one key, fo
 | Band | a hollow beam from trunk to trunk, as deep as a plate is wide. Three sides, the outer ones run through the corners of the trunks |
 | Jamb | upright plates under both ends of every band, at both sides. They carry it straight down by pressing. Inside, the top plate of a jamb reaches further under the band. Outside, a shelf ties two jambs together |
 | Rooms | 3.4 m wide between the bands, up to 3.3 m high |
-| Plugged in | floors, outer walls, gardens. They carry nothing but themselves |
-| Niches | under every band, between two jambs, 1.1 m deep and 2.24 m long, as long as a bed: for a bed, a desk, a kitchen |
+| Floors | the same plate, on joists from band to band |
+| Outer skin | boards with wool behind, on pegs. Each panel comes off alone |
+| Roof | rafters are the joists again. The slope is 1 in 2, so a plate on edge fits under them |
+| Niches | under every band, between two jambs, 1.1 m deep and 2.24 m long |
 | Pipes | inside trunks and bands |
 
 ## Does it work?
@@ -22,6 +24,7 @@ Up to four storeys, on the computer ([[F47]]). Quick looks, rougher than the tes
 
 | Building | Lean of a storey, limit 20 mm | Strength used |
 |---|---|---|
+| **The house for eight, every storm and snow ([[F57]])** | 8.6 mm | 89% |
 | Three storeys, 35 rooms, gardens on all terraces, every storm and snow | 6.1 mm | 85% |
 | Two storeys, 10 rooms, each plate taken out in turn, weaker weather | 7.4 mm | 86% |
 | Four storeys, 84 rooms, every storm and snow | 7.0 mm | 89% |
@@ -71,10 +74,10 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - A hall of 12.6 m in the grid fails, 128% ([[F50]])
 - Two plates are heavier than our 10 kg: the lowest ones of tall trunks, 10.3 kg, and the wide wedge plate of the round hall, 10.4 kg
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
-- Stairs, windows, rain. The floors between the bands
+- The house: where the kitchen, the bath and the beds go, how rain is kept out around a window, how the skin meets the ground
 
 ## Pieces
-One plate, half a plate, one key. A foot is not drawn yet.
+All of them come from one list with their solid parts (`sets/banyan/kit.js`). What is not in it cannot be drawn.
 
 ## To lock
 1. Set plates around a trunk, each one ending at the side of the next.

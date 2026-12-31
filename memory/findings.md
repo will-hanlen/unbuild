@@ -230,11 +230,9 @@ Under every band of the [banyan](#set/banyan) there is a niche between two trunk
 - Not tested: one wall or plate gone at four storeys.
 
 ## F48 What the hill gives: a home for 50, not a farm for 50
-status: holds
-front: yes
+status: replaced by F58
 how: by hand
 day: 2026-12-28
-see: sets/banyan/gives.mjs, sets/banyan/village.js
 
 Areas from the drawing of the village on the [banyan](#set/banyan): 84 rooms, 49 terraces. 35 m² of floor for each person make 50 people. A mild, wet climate is assumed.
 
@@ -252,6 +250,56 @@ Around the hill, for 50 people:
 - wood for worn plates, if one lasts 40 years: 1.2 hectares
 
 So the terraces are for herbs, berries, shade and joy. The food comes from the land around. Water and power can come close with twice the panels, and with water used twice.
+
+## F58 One house for eight, ten real years of weather
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F57]], sets/banyan/year.mjs, tests/weather.json
+
+The weather of every day from 2015 to 2024 in five places, from open-meteo.com. The house is measured from its own list of pieces: 112 m² of roof for rain, 8.5 kW of solar panels, 28 barrels.
+
+| | West Wales | East of Germany | North of Missouri | Oregon | South of Portugal |
+|---|---|---|---|---|---|
+| Firewood a year, stacked | 11 m³ | 13 m³ | 13 m³ | 10 m³ | 3 m³ |
+| Dry days a year at 40 liters each, with the barrels | 54 | 193 | 118 | 138 | 235 |
+| Tank that never runs dry | 61 m³ | none | 163 m³ | 107 m³ | none |
+| Days a year with too little power, 1.2 kWh each, battery of 40 kWh | 43 | 55 | 0 | 8 | 0 |
+| The same, if all use half as much in dark weeks | 0 | 0 | 0 | 0 | 0 |
+
+- **Water:** rain from the roof is not enough. A commune needs a well, a spring or a pond that it shares
+- **Power:** enough for light, tools and a small fridge. Not for heating or cooking in winter
+- **Heat:** wool in the ground floor saves about 6 m³ of wood a year, a third. Real houses with straw walls need about 5 m³ for eight people ([Sieben Linden](https://siebenlinden.org/wp-content/uploads/2018/04/StudieUniTurinFinal.pdf)), so ours could still be better
+- **Rough:** the sun on a slope, and how much air leaks through the seams
+
+## F57 A whole house for eight, piece by piece
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: sets/banyan/house.js, sets/banyan/kit.js, tools/hill.mjs, [[F56]]
+
+Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there is one list with every piece of a house at its place. The drawing, the count and the weights come from it.
+
+| | |
+|---|---|
+| Rooms | 8 on two storeys, two homes side by side |
+| Pieces | about 4,200, without keys and pegs |
+| Weight | 32 tons, none of the pieces over 10 kg |
+| Kinds of pieces | 36 with the round hall, limit 40 |
+
+| Frame, 19 kinds of weather | Limit | Result | Joints 0.4 times as stiff |
+|---|---|---|---|
+| Strength used | 100% | 89% | 79% |
+| Lean of a storey | 20 mm | 8.6 mm | 14 mm |
+
+- **One room deep:** every room has windows on two sides. In a hill the rooms in the middle have none
+- **A closed wall between the two homes** and at both ends. Without them the feet are pulled out of the ground when joints are soft, 110%
+- **Three storeys** in this shape fail, 175%
+- **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
+- **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
+- **Not done:** kitchen, bath and beds, rain around the windows, the joints of the skin in a storm, fire
 
 ## F51 A round hall of 14 m under a garden
 status: holds

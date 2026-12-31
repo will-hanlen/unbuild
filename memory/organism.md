@@ -32,9 +32,9 @@ A single house off the grid needs its own water tank, its own stove, its own sol
 
 In such a building, what one part gives off is useful to another. Rain waters the gardens on its way down. A greenhouse warms the rooms behind it. Kitchen waste becomes soil. The wood comes from a forest nearby, and a small workshop there can cut the pieces.
 
-It would not be independent of the world. By our rough sums, the terraces of a large building could grow only a small part of the food for the people in it. It still needs farms, a forest and neighbors.
+It would not be independent of the world. By our rough sums, a garden beside the house could grow only a small part of the food for the people in it. It still needs farms, a forest and neighbors.
 
-drawing: banyan/village | A hill of rooms with gardens | Drawn with one of our sets. The frame is calculated, the life on it is not.
+drawing: banyan/house | A long wooden house with solar panels on its roof | A house for eight people, drawn with one of our sets. Its frame is calculated. Nothing has been built.
 
 ## Small choices at the bottom
 
