@@ -17,6 +17,10 @@ function stove(put0, skip, m, storeys) { const X = x => (m > 0 ? x : L4 - x), pu
     for (const c of [0, 5]) if (fire && c) { long(125, c); long(625, c); } else { half(62.5, c); long(250, c); long(500, c); half(687.5, c); } }
   const top = 36 + ROWS * 72, fy = top + 670; put('Flue', [sx + 375, top + 280, fz], [220, 560, 220]); for (let k = 0; k < 3; k++) put('Flue', [sx + 485 - 280 - 560 * k, fy, fz], [560, 220, 220]);
   for (let k = 0; k < 1 + 6 * storeys; k++) put('Flue', [G, fy - 110 + 220 + 280 + 560 * k, fz], [220, 560, 220]);
+  // the opening in the trunk is walled up around the flue: 11.5 cm, on the plate below, level with it toward the room
+  const from = m > 0 ? 40 : -40, lay = (y, tall, z0, z1, first) => { if (z1 === 600) { z1 = 516; put('Brick', [G + 560, y + tall / 2, 558], [78, tall - 4, 76]); } /* beside the next wall of the trunk */ for (let z = z0, w = first; z < z1 - 20; z += w, w = 240) { if (z1 - z - w < 60) w = Math.min(w, z1 - z); if (z1 - z < w) w = z1 - z; put('Brick', [G + 542.5, y + tall / 2, z + w / 2], [115, tall - 4, w - 4]); } };
+  for (let k = 0; k < 11; k++) lay(1120 + 72 * k, 72, from, from + 560, k % 2 ? 120 : 240); lay(1912, 48, from, from + 560, 120);
+  for (let k = 0; k < 3; k++) { lay(1960 + 76 * k, 75, from, fz - 112, 240); lay(1960 + 76 * k, 75, fz + 112, from + 560, 240); } lay(2188, 50, from, from + 560, fz - 120 - from);
   // the roof there: a steel collar in place of the shingles
   let n = 0; for (;;) { try { skip('Shingle', p => near(p.c[0], X(G)) && p.c[2] < 2000 && Math.abs(p.c[2] - fz) < 325 && ++n); } catch { break; } } put('Flue collar', [G, H * storeys + (fz + 500) * 0.5 + 297, fz - 60], [1140, 1, 860], { rx: -Math.atan(0.5) });
 }

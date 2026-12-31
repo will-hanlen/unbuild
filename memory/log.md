@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- mistake: Four trunks of the house for eight stood open toward a passage, upstairs too, with no floor inside. Somebody could have fallen 3.4 m. A rule that saves plates had left the walls out. Found while looking for ways a fire could take, closed now, and a new test walks through every room ([[F74]]).
+- step: The hole around the smoke pipe is walled up with bricks.
 - step: Ceilings of solid wood in the house and the common house ([[F73]]).
 - mistake: The first ceiling hung on wooden hooks below the boards, and its text promised 40 minutes in a fire. The hooks would have let go after about 25. Now everything that holds a board is above it.
 - mistake: 450 pieces of the house for eight touched nothing, most of them bricks of stoves that had no way for the smoke. Found by a new test that follows every touch down to the ground. All of them have a place now ([[F72]]).

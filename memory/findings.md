@@ -304,6 +304,26 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F74 A floor under every step: four open shafts found
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F72]], [[F68]], [[F59]], sets/banyan/walk.mjs
+
+A program walks through every storey, square by square of 5 cm, wherever a person fits. Under each step there must be a floor or a stair.
+
+| What it found in the house for eight | Now |
+|---|---|
+| Four trunks had no wall toward a passage, on both storeys, and no floor. Upstairs that was a fall of 3.4 m | 32 plates close them |
+| Upstairs, from the seat at the window into the opening of the stairs: 3 m | one more railing in each home |
+
+- **Why nobody saw it:** a rule left out one side of every trunk to save plates ([[F59]]). It is right where a double wall stands in front. At a passage it opened a shaft
+- **All three buildings pass.** The check of the project runs this test from now on
+- **The frame is stronger with these walls:** the house 84%, its plates pressed 79% in place of 87%
+- **The smoke pipe** went through an opening of 56 × 112 cm in the trunk beside the stove. A fire would have climbed the trunk from there. Bricks of the stove close it now, 11.5 cm thick
+- **Not tested:** windows upstairs, how hard somebody may push a railing where it is fastened, children who climb
+
 ## F73 Ceilings of solid wood: half an hour from below, too
 status: holds
 front: yes
