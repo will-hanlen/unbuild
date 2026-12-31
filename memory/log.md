@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Saddles, pegs and rope hold the roof down, without steel ([[F64]]).
+- mistake: Shingles and sun panels lay loose on the roof. A storm lifts them with more than ten times their weight ([[F64]]).
 - step: Every panel of the skin hangs on hooks now, and we know what each one holds in a storm ([[F63]]).
 - mistake: The skin of the house was held by nothing. We had written “pegs” and drawn none ([[F63]]).
 - step: A hill, the bay and the bridge stand on ground that cannot pull. The court fails there, 124% ([[F62]]).

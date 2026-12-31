@@ -20,13 +20,13 @@ const counter = (put, x, z0) => { for (const z of [40, 1240, 1880]) put('Plate',
 const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (const q of [0, 1]) { if (q === 1 && c < 4) continue; put(c === 4 ? 'Long step plate' : 'Plate', [x + 560 + 1120 * q, 560 * (c + 0.5), z], [1120, 560, T]); } for (const k of [0, 1]) put('Half door', [x + 1680, 578 + 1060 * k, z], [1110, 1055, 60]); for (const h of [22.5, 2217]) put('Threshold', [x + 1680, h, z], [1120, 45, 78]);
       put('Tub', [930, LOW + 125, 200], [520, 200, 520]); for (const e of [-1, 1]) put('Half plate', [2000 + e * 310, LOW + 280, -200], [T, 560, 560]); put('Tub', [2000, LOW + 460, -200], [520, 200, 520]);
       for (const e of [-1, 1]) put('Half plate', [2950 + e * 310, LOW + 280, -230], [T, 560, 560]); put('Tub', [2950, LOW + 120, -230], [520, 200, 520]); put('Half plate', [2950, LOW + 600, -230], [560, T, 560]);
-      for (let k = 0; k < 5; k++) put('Pipe', [300, 200 + 1120 * (k + 0.5), 200], [40, 1120, 40]); };
+      for (let k = 0; k < 5; k++) put('Pipe', [300, 200 + 1120 * (k + 0.5), 200], [75, 1120, 75]); };
 export function home(put0, { skip }) {
   for (const m of [1, -1]) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }); stove(put0, skip, m, 2);
     table(put, G + 2280, 2500);
     // kitchen: at the wall between the two homes. Upright plates with shelves between them, the top at 90 cm, and a tub as the sink
     { const x = m > 0 ? 2 * G - 600 - 280 : L4 - (2 * G - 520 + 280); counter(put, x, 1165);
-      for (let k = 0; k < 5; k++) put('Pipe', [2 * G - 300, 200 + 1120 * (k + 0.5), m > 0 ? 200 : -200], [40, 1120, 40]); }
+      for (let k = 0; k < 5; k++) put('Pipe', [2 * G - 300, 200 + 1120 * (k + 0.5), m > 0 ? 200 : -200], [75, 1120, 75]); }
     bath(put);
     // upstairs: a bed for two in each niche to the north, a layer of plates and one of wool. A wall and a door between the two rooms
     for (const b of [0, 1]) for (const a of [0, 1]) for (const c of [0, 1]) { const at = [b * G + 1720 + 1120 * a, 0, -240 + 560 * c]; put('Plate', [at[0], UP + 40, at[2]], [1120, T, 560]); put('Wool mat', [at[0], UP + 180, at[2]], [1120, 200, 560]); }

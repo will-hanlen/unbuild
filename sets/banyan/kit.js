@@ -1,7 +1,7 @@
 // Every piece of the house, made of its solid parts. Its weight, its drawing and what it carries all come from here, so they cannot differ. Millimeters: x long, y high, z deep
 // parts: [material, size, middle]. kg/m³ below
-export const HEAVY = { ply: 680, spruce: 450, larch: 590, wool: 20, glass: 2500, steel: 7850, panel: 2300, sheet: 1100, clay: 1900 };
-const COLOR = { ply: 0xb98549, spruce: 0xd8b77c, larch: 0x9a6a42, wool: 0xe6dcc2, glass: 0x9cc4cf, steel: 0x7d858c, panel: 0x24364f, sheet: 0x565f66, clay: 0xb5643c };
+export const HEAVY = { ply: 680, spruce: 450, larch: 590, wool: 20, glass: 2500, steel: 7850, panel: 2300, sheet: 1100, clay: 1900, hemp: 950 };
+const COLOR = { ply: 0xb98549, spruce: 0xd8b77c, larch: 0x9a6a42, wool: 0xe6dcc2, glass: 0x9cc4cf, steel: 0x7d858c, panel: 0x24364f, sheet: 0x565f66, clay: 0xb5643c, hemp: 0xc2a878 };
 // a hollow plate: two skins of 6.5, rails of 30 around, a rib of 18, and wool. Halfway up it has slots of 48 by 22 right through, 28 cm to both sides of the middle, in a block of wood. What hangs on a wall hangs there, inside and outside
 const plate = (a, b, skin = 6.5) => { const d = 80 - 2 * skin, y = b / 2, in_ = b - 60; return [['ply', [a, b, skin], [0, 0, 40 - skin / 2]], ['ply', [a, b, skin], [0, 0, skin / 2 - 40]], ['spruce', [a, 30, d], [0, y - 15, 0]], ['spruce', [a, 30, d], [0, 15 - y, 0]], ['spruce', [30, in_, d], [a / 2 - 15, 0, 0]], ['spruce', [30, in_, d], [15 - a / 2, 0, 0]], ['spruce', [a - 60, 18, d], [0, 0, 0]], ...(a > 1100 ? [-280, 280] : a > 1000 ? [] : [0]).flatMap(x => [-1, 1].map(e => ['spruce', [90, 21, d], [x, e * 19.5, 0]])), ...[-1, 1].map(e => ['wool', [a - 60, in_ / 2 - 9, d], [0, e * (in_ / 4 + 4.5), 0]])]; };
 // a panel of the outer skin. The strip reaches 16 mm down behind the lip of the hooks
@@ -26,7 +26,8 @@ export const KIT = {
   'Wool mat': { does: 'lies on the top floor and keeps the warmth in', parts: [['wool', [1120, 200, 560], [0, 0, 0]]] },
   'Roof sheet': { does: 'a second skin under the shingles, for what the wind drives in', parts: [['sheet', [1300, 0.5, 3440], [0, 0, 0]]], bought: true },
   Shingle: { drawn: '114 × 48 × 2', does: 'one course of the roof from rafter to rafter. Lies on the course below', parts: [['larch', [1140, 18, 480], [0, 0, 0]], ['larch', [1140, 20, 35], [0, -19, 200]]] },
-  'Ridge cap': { does: 'closes the ridge', parts: [['larch', [1140, 14, 200], [0, 0, 95]], ['larch', [1140, 14, 200], [0, 0, -95]]] },
+  Saddle: { drawn: '42 × 15 × 2', does: 'covers the joint between two shingles and holds both of them down, and the edges of the sun panels. Two legs reach down beside the rafter, a peg goes through them under its upper edge', parts: [['larch', [150, 15, 420], [0, 0, 0]], ['ply', [18, 175, 40], [32, -95, 0]], ['ply', [18, 175, 40], [-32, -95, 0]]] },
+  Rope: { does: 'hemp, 12 mm, a loop of 2.4 m. Goes over a rafter and through a slot of the wall below it. A peg in the loop twists it tight', parts: [[-7, -7], [7, -7], [-7, 7], [7, 7]].map(([y, z]) => ['hemp', [600, 12, 9], [0, y, z]]), bought: true },
   // outer skin
   'Skin panel': { does: 'boards outside, three ribs and wool behind. A strip across the ribs hangs behind the lips of the hooks. Lifted by 16 mm it comes off alone', parts: skin(X) },
   'Half skin panel': { does: 'the same at a corner', parts: skin(600) },
@@ -42,7 +43,6 @@ export const KIT = {
   Railing: { does: 'at every edge where somebody could fall. Gaps of 9 cm at most', parts: [['spruce', [1120, 40, 70], [0, 470, 0]], ['spruce', [1120, 40, 40], [0, -400, 0]], ...Array.from({ length: 10 }, (_, k) => ['spruce', [25, 830, 25], [-540 + k * 120, 35, 0]])] },
   // water and sun
   Gutter: { does: 'takes the rain from the roof', parts: [['larch', [X, 18, 150], [0, 0, 0]], ['larch', [X, 90, 18], [0, 54, 66]], ['larch', [X, 90, 18], [0, 54, -66]]] },
-  'Down pipe': { does: 'from the gutter to the barrels', parts: [['larch', [1120, 14, 100], [0, 43, 0]], ['larch', [1120, 14, 100], [0, -43, 0]], ['larch', [1120, 72, 14], [0, 0, 43]], ['larch', [1120, 72, 14], [0, 0, -43]]] },
   Barrel: { does: 'holds 220 liters of rain, stands on the ground', parts: [['sheet', [580, 930, 5], [0, 0, 0]], ['sheet', [580, 930, 5], [0, 0, 200]], ['sheet', [580, 5, 580], [0, 0, 100]]], kg: 8.5, bought: true },
   'Solar panel': { does: '100 watts. Lies on the shingles in place of nothing', parts: [], size: [1050, 30, 540], kg: 6.6, bought: true },
   // living in it
@@ -50,14 +50,14 @@ export const KIT = {
   Flue: { does: 'takes the smoke up inside a trunk, with 15 cm of air to the wood. Two steel pipes, mineral wool between', parts: [['steel', [220, 560, 1], [0, 0, 110]], ['steel', [220, 560, 1], [0, 0, -110]], ['steel', [1, 560, 220], [110, 0, 0]], ['steel', [1, 560, 220], [-110, 0, 0]], ['steel', [150, 560, 1], [0, 0, 75]], ['steel', [150, 560, 1], [0, 0, -75]], ['steel', [1, 560, 150], [75, 0, 0]], ['steel', [1, 560, 150], [-75, 0, 0]]], round: Math.PI / 4, bought: true },
   'Flue collar': { does: 'lets the flue through the roof, in place of a shingle', parts: [['steel', [1140, 0.7, 860], [0, 0, 0]]], bought: true },
   Tub: { does: 'a sink, a wash basin, the floor of a shower, or the inside of a dry toilet', parts: [['steel', [520, 0.8, 520], [0, -100, 0]], ...[-1, 1].flatMap(e => [['steel', [520, 200, 0.8], [0, 0, e * 260]], ['steel', [0.8, 200, 520], [e * 260, 0, 0]]])], bought: true },
-  Pipe: { does: 'water, fresh or used, inside a trunk', parts: [['sheet', [1120, 40, 3], [0, 0, 18]], ['sheet', [1120, 40, 3], [0, 0, -18]], ['sheet', [1120, 3, 34], [0, 18, 0]], ['sheet', [1120, 3, 34], [0, -18, 0]]], bought: true },
-  Peg: { does: 'holds skin, railings and boards on the plates', parts: [['ply', [20, 20, 120], [0, 0, 0]]] },
+  Pipe: { does: 'takes rain from the gutter to the barrels, and used water down inside a trunk', parts: [['sheet', [1120, 75, 3], [0, 0, 36]], ['sheet', [1120, 75, 3], [0, 0, -36]], ['sheet', [1120, 3, 69], [0, 36, 0]], ['sheet', [1120, 3, 69], [0, -36, 0]]], bought: true },
+  Peg: { does: 'holds a saddle under its rafter, and twists a rope tight', parts: [['ply', [20, 40, 120], [0, 0, 0]]] },
 };
 for (const [name, k] of Object.entries(KIT)) { const vol = k.parts.map(([m, [a, b, c]]) => HEAVY[m] * a * b * c * 1e-9), all = vol.reduce((a, b) => a + b, 0); k.kg ??= all * (k.slant ? 0.56 : 1) * (k.round ?? 1); k.size ??= [0, 1, 2].map(q => Math.max(...k.parts.map(p => p[2][q] + p[1][q] / 2)) - Math.min(...k.parts.map(p => p[2][q] - p[1][q] / 2))); k.name = name; }
 // how a piece is drawn when it is seen alone: solids in cm for draw/piece.js
 export const solids = k => k.parts.map(([m, [a, b, c], [x, y, z]]) => ({ in: 'z', p: [[x - a / 2, y - b / 2], [x + a / 2, y - b / 2], [x + a / 2, y + b / 2], [x - a / 2, y + b / 2]].map(p => p.map(v => v / 10)), from: (z - c / 2 + 1000) / 10, to: (z + c / 2 + 1000) / 10, color: COLOR[m] }));
 // the list on the page and in pieces.json: node tools/pieces.mjs writes it
-const say = { ply: 'birch plywood', spruce: 'spruce', larch: 'larch', wool: 'sheep wool', glass: 'glass', steel: 'steel', panel: 'glass and silicon', sheet: 'plastic' }, dm = v => String(Math.round(v / 10 * 10) / 10);
+const say = { ply: 'birch plywood', spruce: 'spruce', larch: 'larch', wool: 'sheep wool', glass: 'glass', steel: 'steel', panel: 'glass and silicon', sheet: 'plastic', clay: 'clay', hemp: 'hemp' }, dm = v => String(Math.round(v / 10 * 10) / 10);
 export const cards = extra => { const own = Object.values(KIT).map(k => { const L = k.size.reduce((a, b) => Math.max(a, b)), size = [...k.size].sort((a, b) => b - a).map(v => dm(v)).join(' × '), kg = k.kg < 0.1 ? '0.03' : k.kg.toFixed(1), draw = k.slant ? slanted(k) : k.parts.length ? solids(k) : [{ in: 'z', p: [[0, 0], [105, 0], [105, 54], [0, 54]], to: 3, color: COLOR.panel }];
   return { name: k.name, size, kg, wood: [...new Set(k.parts.map(p => say[p[0]]))].join(', ') || say.panel, note: k.does + (k.bought ? '. Bought, not made' : ''), ...(k.drawn && { drawn: k.drawn }), ...(L >= 1000 && { long: Math.round(L / 10) }), color: k.parts.length ? COLOR[k.parts[0][0]] : COLOR.panel, draw }; }); const [plate, half, ...rest] = own; return [plate, half, ...extra.filter(p => p.name === 'Key'), ...rest, ...extra.filter(p => !KIT[p.name] && p.name !== 'Key')]; };
 // a triangle: two skins and three rails, or boards and wool

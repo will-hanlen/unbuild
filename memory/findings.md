@@ -285,9 +285,9 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 | | |
 |---|---|
 | Rooms | 8 on two storeys, two homes side by side |
-| Pieces | about 5,500, without pegs and about 7,900 keys |
+| Pieces | about 6,200, without about 7,900 keys |
 | Weight | 34 tons, none of the pieces over 10 kg |
-| Kinds of pieces | 39 with the round hall, limit 40 |
+| Kinds of pieces | 40 with the round hall, limit 40 |
 | Free floor | about 130 m², 16 for each person. The hollows in the closed walls are not counted |
 | In each home | kitchen, table for eight, stove of loose bricks, bath with a dry toilet, two rooms with a bed for two |
 
@@ -302,7 +302,33 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **Floors, roof, stairs, railings:** by hand sums. The weakest are the railing, 92% when one person's weight pushes it outward, and the floor of a kitchen, 90%
 - **What the count found:** joists that ran into jambs, shelves inside walls, plates that needed a step where they stand on a lid
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
-- **Not done:** rain around the windows, how windows, shingles and sun panels are held in a storm, fire. How the house is held to the ground: [[F62]]
+- **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
+
+## F64 What holds the roof down in a storm: saddles, pegs and rope
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F57]], [[F63]], sets/banyan/kit.js, sets/banyan/hand.mjs
+
+A storm lifts one shingle with up to 1.2 kN. It weighs 6 kg. Nothing held it, and nothing covered the joint to the next one.
+
+- **Saddle:** a cap over every joint between two shingles. Two legs reach down beside the rafter, a peg goes through them from the attic. It also holds the edges of the sun panels
+- **Rope:** two loops tie each rafter to the wall below it, through the slots of the plates. A peg twists them tight
+- **Ridge:** the last course in the south reaches over the one in the north. The ridge cap is gone, so there are not more kinds of pieces than allowed
+
+| In the worst storm | House for eight | Common house |
+|---|---|---|
+| Lifted at one saddle | 1.2 kN | 1.1 kN |
+| Lifted at one rafter | 5.3 kN | 8.2 kN |
+| Peg under the rafter, strength used | 31% | 28% |
+| Peg in the slot of a plate | 75% | 69% |
+| Rope, broken at four times that load | 53% | 49% |
+
+- **Assumed:** hemp of 12 mm breaks at 10 kN. [One maker says 11.65](https://weinmann-schanz.de/de/en/Installation/WS-Outdoor-2023/Operating-equipment/Wanner/Ropes/GEWA-fibre-rope/GWEA-twisted-hemp-rope-%C3%98-12-mm-25-m-long-brown-beige-sid2033331.html)
+- **Hemp gets slack and rots when it is wet.** It is under the roof, but somebody must twist it tight again from time to time
+- **No steel:** screws would be quicker. Our rule is that only what stands in the ground may be steel
+- **Not done:** pipes for fresh water. In the common house, how the low wall in the attic is tied to the joists below it. Where the legs pass the plastic sheet it has holes, 324 pairs in a house
 
 ## F63 The skin was held by nothing. Now one hook in every slot holds it in a storm
 status: holds
@@ -326,8 +352,8 @@ The panels of the outer skin “hung on pegs”. No peg was in the drawing, and 
 | Skin of the plate around the slot | 98% |
 
 - **The most pulled hook** holds 1.0 kN
-- **More pieces:** 932 hooks for a house. Its pieces are now about 5,500
-- **Not done:** how rain is kept out between two panels side by side. What the slots do to the strength of a plate in the frame. How windows, trim boards, shingles and sun panels are held
+- **More pieces:** 932 hooks for a house. With the roof its pieces are now about 6,200 ([[F64]])
+- **Not done:** how rain is kept out between two panels side by side. What the slots do to the strength of a plate in the frame. How windows and trim boards are held. The roof: [[F64]]
 
 ## F62 Our ground was too good. On real ground the house for eight failed, and what makes it stand
 status: holds
@@ -399,7 +425,7 @@ One storey, four bays long and two deep. A kitchen, three tables, two stoves, a 
 
 - **Roof:** a rafter is too short for half of this roof. Two pass each other over a low wall in the attic. By hand: rafters 44%, the three joists under that wall 68%
 - **At the ridge** the two sides lean on each other and push 6 kN outward a rafter. Where two rafters pass, that needs three oak pegs. What a peg holds is still our guess
-- **Pieces:** about 5,300, 34 tons. As much as the house for eight, for one storey
+- **Pieces:** about 6,600, 35 tons. As much as the house for eight, for one storey
 - **On the ground:** its weight alone holds it in every storm we tried. It has 28 long screws all the same ([[F62]])
 - **Not done:** one plate gone. Beside the low wall 28 cm of the attic floor have no wool, whole mats do not fit
 

@@ -76,7 +76,7 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
 - The house: how rain is kept out around a window, how the skin meets the ground, how fast fire spreads, how the sill holds on to the plates above it
 - The court fails on real ground, 124%. The halls were tested only on ground that is too good ([[F62]])
-- How windows, trim boards, shingles and sun panels are held in a storm, and rain between two panels ([[F63]])
+- How windows and trim boards are held in a storm, and rain between two panels ([[F63]])
 
 ## Pieces
 All of them come from one list with their solid parts (`sets/banyan/kit.js`). What is not in it cannot be drawn.
