@@ -304,6 +304,27 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F71 No bare spot from outside, down to one centimeter
+status: holds
+front: yes
+how: calculated
+day: 2026-12-30
+see: [[F64]], [[F63]], sets/banyan/cover.mjs
+
+A program looks at each building from above and from all four sides, every centimeter. Nothing of the wall or the roof inside may show. It found five holes in drawings we had called finished.
+
+| Hole | Now |
+|---|---|
+| The whole ridge, 15 cm wide | one more course on both sides, the southern one reaches 9 cm over the other, a folded strip of sheet below |
+| The end walls stand out 20 cm further than the roof | a strip of shingle in every course, from the last rafter to the trim board |
+| Both sides of every window and door, 2 cm | a trim board, just as thick |
+| Above every door, 2 to 3 cm | a threshold on edge |
+| The tip of each end wall | one short board |
+
+- **All three buildings pass:** the house for eight, the common house, the storehouse. The check of the project runs this test from now on
+- **Seen is not tight.** Wind drives rain sideways and upward. Behind the shingles lies the sheet, behind the boards the strips ([[F63]]). Nobody has sprayed water at it
+- **Not done:** how the trim boards are held, what seals a door, how a window sheds water at its lower edge
+
 ## F70 A house for food and wood, from the same pieces
 status: holds
 front: yes

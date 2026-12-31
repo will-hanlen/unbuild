@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- mistake: The roof was open along the whole ridge, although our text said the last course reaches over it. Also open: the edge of the roof above the end walls, and the sides of windows and doors. Seen first in a picture, then by a new test from all sides. Closed now ([[F71]]).
+- step: The check now looks for bare spots in the roof and the outer walls of all three buildings.
 - step: A house for food and firewood from the same pieces. It stands with 62% of its strength used ([[F70]]).
 - step: Food for the commune: 4 hectares for 24 people, 12 tons to store, and the dry toilets close the loop ([[F69]]).
 - mistake: The clay on the common house left out the niches at its end walls, and a second test ran without any clay because our script found no free wall. Both seen from a number that was 0 or a picture that looked wrong, both done again.
