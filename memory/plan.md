@@ -59,21 +59,30 @@ Limits, set before the first design: 30 minutes for walls and floors, 60 between
 
 Enough when: every wall, ceiling and hollow of the house has its minutes, by a rule or a test somebody published, and none is below the limit.
 
-## W26 One small building, complete
+## W26 A commune for 24 people, off the grid
 status: open
 day: 2026-12-30
 answers: Q01, Q05
+see: [[F61]], [[W28]], [[W29]]
 
-A [banyan](#set/banyan) of 10 rooms: nine on the ground, one above them, a terrace around it. Every question about it gets an answer before we draw larger ones.
+Three houses for eight, a common house and a storehouse, all from the pieces of [Banyan](#set/banyan). What people need to live there, and how far each part is.
 
-| Part | What is missing |
-|---|---|
-| Building it | there is an order, no props are needed ([[F52]]). Missing: a hand at every key, the way of the plates up |
-| Changing it | which plates come out alone, and whether a hand reaches every key |
-| Floors, stairs, windows | not drawn on this grid |
-| Skin, furniture, garden | [batwing](#set/batwing), [fungus](#set/fungus) and [mangrove](#set/mangrove), made to fit it |
-| Water | the way of the rain from the terrace to the ground |
-| A second opinion | the same building in another program for engineers |
+| Need | What we have | What is missing |
+|---|---|---|
+| A frame that stands | wind, snow, soft joints, any one plate gone ([[F57]], [[F60]]) | a second program, real joints pulled in real wood |
+| Ground | screws and gravel ([[F62]]) | frost, ground that sinks unevenly |
+| Rain and wind outside | no bare spot, everything held ([[F71]], [[F78]]) | seals of doors and windows |
+| Fire | half an hour, and the house stands after a fire in one room ([[F76]]) | an hour between two homes, the shared attic, smoke |
+| Warmth | 11 to 14 m³ of wood a year for a house ([[F58]]) | warm water, heat in summer |
+| Water | from the roof to a pump, and from the sink to a bed of reeds ([[F75]]). 11 days of frost ([[F79]]) | a stream, pond or well for the garden and for dry places ([[F61]]) |
+| Food | 4 hectares, everything goes back to the soil ([[F69]]), a storehouse ([[F70]]) | animals, vitamin B12, hours in the field |
+| Power | 41 kW of sun, dark weeks with half the use ([[F61]]) | where the batteries stand, wires |
+| Work | 2,800 hours for a house, our guess. Expect double ([[F65]]) | somebody who times it |
+| Money | wood about €13,000 a person ([[F61]]) | everything that is not wood, land |
+| Permits | | a country, a place, and somebody who asks |
+| People | rooms to be alone and together | how they decide and share work. No drawing solves that |
+
+Next, in this order: an hour of fire between two homes, warm water, the order of building with every hand at its place.
 
 Enough when: somebody who has never seen it could build it, live in it and take it down again from our drawings, and two programs agree that it stands.
 

@@ -33,6 +33,7 @@ const bath = put => { const x = 1160, z = 560; for (let c = 0; c < 5; c++) for (
       for (const e of [-1, 1]) put('Half plate', [2950 + e * 320, LOW + 280, -230], [T, 560, 560]); put('Tub', [2950, LOW + 100, -230], [520, 200, 520]); put('Half plate', [2950, LOW + 520, -230], [560, T, 560]); };
 export function home(put0, { skip }) {
   for (const m of [1, -1]) { const X = x => (m > 0 ? x : L4 - x), put = (n, [x, y, z], s, o = {}) => put0(n, [X(x), y, z], s, { part: 'home', ...o }); stove(put0, skip, m, 2);
+    for (const z of [3000, 3583]) for (const k of [0, 1]) put('Barrel', [1172, 80 + 465 + 931 * k, z], [580, 930, 580]); // under the stairs, for days when the water outside is ice: 880 liters a home
     table(put, G + 2280, 2500);
     // kitchen: at the wall between the two homes. Upright plates with shelves between them, the top at 90 cm, and a tub as the sink
     { counter(put, 2 * G - 600 - 280, 1232); put('Barrel', [2 * G - 940, LOW + 465, 930], [580, 930, 580]); // filled with sand: what drips through it is to drink

@@ -3,6 +3,8 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: Ten winters for the barrels outside. The hose freezes for up to 16 days in a row, so four barrels stand under each staircase ([[F79]]).
+- step: The plan has one table of what 24 people need to live there, and what is missing ([[W26]]).
 - step: Railings, steps, gutters and the boards of the skin have joints with sums ([[F78]]). The wall upstairs is 1 m high under the windows, so it needs no railing.
 - mistake: The corner boards hung on nothing. Tied to the skin they overloaded its strips, 136%. The strips are thicker now. Two sums for the hook were wrong and are changed.
 - step: Windows and doors turn on wooden pins. A new test opens each of them ([[F77]]). What still has no hold is a list now ([[W29]]).

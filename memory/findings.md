@@ -305,6 +305,27 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows. How the house is held to the ground: [[F62]]. Fire: [[F76]]
 
+## F79 Water in winter: the hose freezes long before the barrels do
+status: holds
+front: no
+how: calculated
+day: 2026-12-30
+see: [[F75]], [[F61]], sets/banyan/frost.mjs
+
+The barrels stand outside in the north. We let one freeze and thaw in ten real years of weather, day by day, without sun and without warmth from the house.
+
+| | West Wales | East of Germany | North of Missouri | Oregon | South of Portugal |
+|---|---|---|---|---|---|
+| Hose frozen, days a year | 1 | 11 | 43 | 2 | 0 |
+| Longest time in a row | 5 days | 10 | 16 | 5 | 0 |
+| Barrel more than half ice, days a year | 0 | 7 | 42 | 0.1 | 0 |
+
+- **Now in the drawing:** four barrels under the high end of each staircase, 880 liters for four people. At 20 liters a day each that is 11 days. Enough in four of the five places
+- **In Missouri** ice must be melted for the last days: 0.02 m³ of wood a day for eight people. Little wood, much carrying
+- **The floor** under them uses 27% of its strength
+- **Assumed:** the hose is ice on every day colder than -1 °C on average. A full barrel can burst when it freezes: leave a hand of air in it. We have measured none of this
+- **Not solved:** pipes of used water under the frost line, the bed of reeds in a long frost
+
 ## F78 Railings, stairs, gutters and corner boards: each has a joint now
 status: holds
 front: no
@@ -366,14 +387,15 @@ A program looks from 160 points of a room in all directions, a million times, an
 | Fire in | Plates lost | Strength used |
 |---|---|---|
 | the room with the stairs | 7 | 56% |
-| the kitchen | 15 | 64% |
-| upstairs, over the stairs | 9 | 84% |
-| upstairs, over the kitchen | 9 | 90% |
+| the kitchen | 15 | 65% |
+| upstairs, over the stairs | 9 | 68% |
+| upstairs, over the kitchen | 8 | 56% |
 
 The other home is the mirror of this one.
 
 - **What was wrong first:** with every plate lost that the fire could see, the house fell, 165%. The stairs stood so close to three walls that no clay fitted behind them. That room alone: 124%
 - **The stairs were wrong too.** Their slanted sides ran through the wall and through their own posts, and the joint in the middle of each side rested on nothing. Now they rest on a table of two posts and four shelves, 5 cm off the wall. The count of pieces in the same place looks at slanted ones, too
+- **Without railings at the windows** ([[F78]]) there is room for clay behind them. Before that the rooms upstairs used 90%
 - **Edges:** a plate whose edge of 8 cm is bare counts as whole. There is solid wood of 30 mm, 27 of them char. **That is close**
 - **It rests on** the clay in the joints staying where it is ([[F73]]), and on the doors: a fire that passes a door is in two rooms
 - **Not tested:** two rooms, the common house, the time after 30 minutes, the wall between the homes for an hour, people getting out through smoke. No fire has been lit
@@ -400,7 +422,7 @@ Every pipe has its place in the drawing. The limits come from a [review of plant
 - **Our judgment:** water without the toilet carries half of the dirt of a person, 30 g of BOD a day. Nobody measured ours
 - **Found on the way:** the rain pipes ended in the soil, 60 cm beside the barrels, and the rain of the south side went nowhere, although our sums counted it. Pipes inside the trunks led to no sink
 - **One more kind, one fewer:** the pump is new, bought. A threshold is a sawn board now
-- **Winter:** pipes with a fall run empty. A hose or a barrel outside freezes. Not solved
+- **Winter:** pipes with a fall run empty. A hose outside freezes, so there is water for 11 days under the stairs ([[F79]])
 - **Not done:** warm water, water to the bath without carrying it, what keeps the bed tight below, permits. In the dry places the barrels are far too small ([[F61]])
 
 ## F74 A floor under every step: four open shafts found
