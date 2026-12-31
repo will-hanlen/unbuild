@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2026-12-30
+- step: How long the plates last in a fire: a skin 5 minutes, a plate 10 to 15. Too short to live in. Clay would help ([[F66]]).
 - step: The work of a house, counted step by step: at least 1,800 hours, two thirds of it at a table ([[F65]]).
 - step: The slots for the skin do no harm to the frame. 54 plates calculated finely ([[F63]]).
 - step: Saddles, pegs and rope hold the roof down, without steel ([[F64]]).

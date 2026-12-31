@@ -74,7 +74,8 @@ By hand sums, `sets/banyan/key.js`. How it gives way: `tools/joint.mjs`.
 - A hall of 12.6 m in the grid fails, 128% ([[F50]])
 - Two plates are heavier than our 10 kg: the lowest ones of tall trunks, 10.3 kg, and the wide wedge plate of the round hall, 10.4 kg
 - 16 of 390 plates of a small hill come out only after a neighbor. Some keys need a hollow beside the slot to go in
-- The house: how rain is kept out around a window, how the skin meets the ground, how fast fire spreads, how the sill holds on to the plates above it
+- The house: how rain is kept out around a window, how the skin meets the ground, how the sill holds on to the plates above it
+- **Fire:** the plates burn through too fast to live in ([[F66]])
 - The court fails on real ground, 124%. The halls were tested only on ground that is too good ([[F62]])
 - How windows and trim boards are held in a storm ([[F63]])
 

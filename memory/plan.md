@@ -22,6 +22,23 @@ Correct first, then simple, then fast. One mistake in how seams were held change
 
 Enough when: the two programs agree within a tenth, the real walls come out within the limits of [[W23]], and every result says how much of it is a guess.
 
+## W28 A house that lasts half an hour in a fire
+status: open
+day: 2026-12-30
+answers: Q06
+see: [[F66]], [[F63]]
+
+A skin of a plate burns through in 5 minutes. Before anybody can live in the house, people must have time to get out, and the other home must not burn too.
+
+Limits, set before the first design: 30 minutes for walls and floors, 60 between two homes. No piece over 10 kg, no more than 40 kinds.
+
+1. Boards of clay, 56 by 56 cm and 2 cm thick, on the slots of the plates. About 1,270 for the walls of a house, 13 tons, around €12,000 in a shop. Two kinds of pieces would have to go
+2. The ceilings: a joist has a web of 8 mm
+3. Something that closes the hollow trunks and bands at every floor
+4. The wall between two homes: two walls with a hollow between them. What could fill it?
+
+Enough when: every wall, ceiling and hollow of the house has its minutes, by a rule or a test somebody published, and none is below the limit.
+
 ## W26 One small building, complete
 status: open
 day: 2026-12-30

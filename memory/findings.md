@@ -304,6 +304,28 @@ Until now [Banyan](#set/banyan) was a frame with things drawn on it. Now there i
 - **The flue** goes up inside a trunk. Two plates of the frame make way for it, and are left out in the test
 - **Not done:** rain around the windows, how windows are held in a storm, fire. How the house is held to the ground: [[F62]]
 
+## F66 In a fire our plates do not last: nobody should live in this house yet
+status: holds
+front: yes
+how: by hand
+day: 2026-12-30
+see: [[F57]], [[Q06]], [[W12]]
+
+| What burns | Thick | Burned through after |
+|---|---|---|
+| Skin of a plate | 6.5 mm | 5 minutes |
+| Web of a joist | 8 mm | 6 minutes |
+| Boards of the outer skin | 14 mm | 18 minutes |
+
+- **By the rule of the European code** for wood in a fire: 1 mm of plywood a minute, faster when it is thin, slower when it is dense
+- **A whole plate** has a second skin and rails of 30 mm. We guess 10 to 15 minutes until it carries nothing. Codes for houses often ask for 30, and for 60 between two homes
+- **The hollows are the worst.** Trunks and bands are joined inside. A fire that gets in goes up and along like in a chimney
+- **Clay helps a lot.** In [furnace tests](https://digikogu.taltech.ee/et/Download/dcb3d7ea-acf4-4420-a618-f8568cb3534e) wood behind 20 mm of clay plaster began to char after 15 to 19 minutes, behind 30 mm after 29 to 30
+- **Clay is heavy.** 20 mm on one side of a plate weighs 21 kg, twice our limit. It would have to hang in smaller boards, from the slots of the wall
+- **The frame can carry it.** 13 tons of clay in the rooms: 87% of its strength, 89% with soft joints, in six weathers. The weight even helps. A storm pulls 1.9 kN at a screw in place of 2.7, so the short screws would do in firm clay too ([[F62]])
+- **What we have:** two ways out of every room upstairs, the stairs and a door above a railing, 3.5 m over the ground. 15 cm between the stove and all wood
+- **Next:** [[W28]]
+
 ## F65 How much work: at least 1,800 hours for a house, most of it at a table
 status: holds
 front: yes
