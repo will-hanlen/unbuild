@@ -19,9 +19,9 @@ export const photo = m => { const [f, w, , h] = m.picture.split(' '), at = m.lic
 export const tile = (at, href, name, more = '') => `<a class="tile" href="${href}"><div class="picture" data-view="${at}"><canvas></canvas></div><figcaption><b>${name}</b>${more}</figcaption></a>`;
 let all = [], busy = false; const size = el => `${el.clientWidth} ${el.clientHeight}`, off = el => { const b = el.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };
 const next1 = () => all.filter(el => el.near && !el.failed && el.isConnected && (!el.picture || el.stale)).sort((a, b) => off(a) - off(b))[0];
-async function next() { if (busy) return; busy = true; for (let el; (el = next1()); ) { try { if (el.picture) { el.stale = false; el.size = size(el); el.picture.draw(); } else await fill(el); } catch (e) { el.failed = true; console.error(el.dataset.view, e); } await new Promise(r => setTimeout(r)); } busy = false; }
+async function next() { if (busy) return; busy = true; for (let el; (el = next1()); ) { try { if (el.picture) { el.stale = false; el.size = size(el); el.picture.draw(); } else await fill(el); } catch (e) { el.failed = true; el.dataset.is = 'failed'; console.error(el.dataset.view, e); } await new Promise(r => setTimeout(r)); } busy = false; }
 async function fill(el) {
-  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.build(); await new Promise(r => setTimeout(r)); /* the page can answer in between */ p.draw(); el.picture = p; el.size = size(el); if (el.closest('a')) return;
+  const [set, id] = el.dataset.view.split('/'), v = (await drawings(set)).all.get(id); if (!v) throw new Error('no such drawing'); const p = new Picture(v, el.firstElementChild); p.build(); await new Promise(r => setTimeout(r)); /* the page can answer in between */ p.draw(); el.picture = p; el.dataset.is = 'drawn'; el.size = size(el); if (el.closest('a')) return;
   // a finger that only taps opens the drawing on the whole screen
   const again = turnable(p, { tap: e => { if (e.pointerType === 'touch') location.hash = '#view/' + el.dataset.view; } }); alive(el, el.parentElement, v, p, again);
   if (!calm()) { if (el.dataset.plays === 't') el.plays.t = true; if (el.dataset.plays === 'e') el.shy = true; } run();
