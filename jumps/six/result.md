@@ -31,3 +31,6 @@ Any piece with such edges fits, whatever it is in the middle: a window, a door, 
 
 ## Programs
 `fit` buildings by chance, `out` taking out, `pegs` the face, `both` storms on the joined building, `names` its real pieces and their names, `change` what must come off first, `stands` storms while pieces are out, `post` the post alone. The run with pegs 1 mm loose did not come to an end and was stopped.
+
+## The post with twelve sides
+Four kinds do for all corners. Slots at 0 60 120 210 270, at 0 90 180 270, at 0 60 120 180 240 and at 0 60 120 180 270 degrees. Neighbors at 60 degrees have them at different heights. `reach` finds them, and the corners where a key is shut in. `twelve` calculates both posts in three dimensions, in cubes of 5 mm. With cubes of 10 mm sliding comes out 4 to 17% higher, and the pull at the sharp corners of a slot up to a third: there the numbers depend on the cubes, so compare the two posts, do not trust one alone.

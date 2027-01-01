@@ -88,7 +88,7 @@ Stronger, but with more wood: a trunk for every 13 m² of ground, in Banyan 21.
 
 ## Open questions
 - Floors for six-sided rooms
-- More wood around the slots of the post
+- A post with twelve equal sides fits every corner ([[F89]]). Its slots need to be stronger first
 - Can a hand reach the keys inside a trunk of three plates?
 - A large hall
 - A roof and a skin for corners of 120 degrees

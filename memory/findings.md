@@ -366,10 +366,33 @@ The standard is the edge of a plate, not the plate. Walls run in twelve directio
 | 8 square and 8 six-sided rooms in one building | stands in all 19 kinds of weather, 70%, with soft joints 73% |
 | Kinds of pieces in it | 5 and the key |
 
-- **Two rules make it work:** walls at a post stand at least 60 degrees apart, and two posts are never nearly in the same place. Without them four of five plans had walls that ran into each other
+- **Two rules make it work,** and a third lets every key out ([[F89]]): walls at a post stand at least 60 degrees apart, and two posts are never nearly in the same place. Without them four of five plans had walls that ran into each other
 - **A program can name every piece from its shape:** Plate 14 × 7, Post 120-90-60-90 × 7
 - **Taking apart, and the strength of a post:** [[F88]]
 - The fit was tested in plan only
+
+## F89 A post with twelve equal sides takes every wall, but is a little weaker
+status: holds
+front: yes
+how: calculated
+day: 2027-01-01
+see: [[F86]], [[F88]], jumps/six
+
+The post of Basalt has an odd outline, because it only follows its four walls. Walls leave in twelve directions, so we tried a post with twelve equal sides. Its sides are 4.3 cm wide and stand where the old ones stood: plates and keys stay as they are.
+
+| | Post of today | Twelve sides |
+|---|---|---|
+| Kinds for all 16 corners where every key comes out | one for each corner | **4** |
+| Weight, 56 cm high, before its slots | 8.3 to 8.5 kg | 7.8 kg |
+| Layers slide on each other, N/mm², a key pulls with all it has | 1.40 to 1.54 | 1.47 to 1.86 |
+| Layers pulled apart, N/mm² | 1.8 to 2.1 | 1.0 to 2.7 |
+| A key gives way | 0.6 mm | 0.7 to 1.5 mm |
+
+- **The limit for sliding** is 1.7 to 2.2 with safety ([[F88]]). So the new post is used with 67 to 109%, the old one with 64 to 91%
+- **Pressing is no problem:** plates touch only the middle of their edge, so we allow 43 kN on a meter. The most in three buildings, in their worst storms, is 18
+- **A rule was missing.** Where a wall has neighbors at 60 degrees on both sides, its key cannot come out, with any post. Eight of 24 corners are like this. With one side free for 90 degrees all 400 plans by chance still work
+- **Not known:** how much pull apart plywood takes. This matters for both posts now
+- **Not tested:** whole buildings with the softer post. Joints 0.4 times as stiff stand, which should cover it
 
 ## F88 Every piece comes out after at most two others, and the building stands meanwhile
 status: holds
@@ -390,7 +413,8 @@ A program pushes every piece out in every way it could go and notes what is in i
 - **Joined with square rooms:** the same, but four plates at the strip between both parts need four lids off first
 - **The post is just strong enough.** With a key pulling with all it has, 7.2 kN, its layers slide on each other with 1.74 N/mm². Birch plywood holds [2.2 to 2.9](https://www.metsagroup.com/contentassets/139c3bf415c04a2e981d33add1e8dc36/metsa_wood_plywood_for_concrete_formwork_technical_data.pdf), with safety in wind 1.7 to 2.2. So it is used with 79 to 105%
 - **A post is softer than a plate:** by about half for each key. Buildings with joints 0.4 times as stiff stand, so that is covered
-- **Not known:** how much pull across its layers the plywood takes, 0.9 N/mm² here. How a hand reaches the keys
+- **Corrected by [[F89]]:** calculated in three dimensions, sliding is a little less, 1.4 to 1.5, but the pull across the layers is about 2 N/mm², not 0.9
+- **Not known:** how much of that pull plywood takes. How a hand reaches the keys
 
 ## F87 A lock in the face or a cell as the standard: both break a rule
 status: holds

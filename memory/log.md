@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2027-01-01
+- step: A post with twelve equal sides: 4 kinds for all corners, same plates and keys, a little weaker ([[F89]]).
+- mistake: At 8 of 24 corners a key could never come out. Our plans by chance had such corners, and we had not looked.
+- mistake: The flat calculation of the post missed half of the pull across its layers.
 - mistake: After an update some drawings stayed empty, where a browser had kept old files. Every file now has a mark that changes with it.
 - step: Basalt is the main set now.
 - step: Its page shows, step by step, how a key becomes a building.
