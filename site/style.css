@@ -178,3 +178,6 @@ body:has(.board-bar) #way { padding-right: 150px }
 .said { margin: 4px 0 20px } td .said { margin-bottom: 8px } .said.two td:first-child { width: 36% } td h3 { margin: 0 0 6px }
 @media (max-width: 640px) { .table.two tr, .table.two tr.head { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 0 12px; padding: 7px 0 } .table.two td { margin: 0 } .table.two tr.head th + th { display: block } }
 .gone td img { display: block; width: 100%; max-width: 340px; height: auto; margin-bottom: 8px } @media (min-width: 900px) { .gone table { table-layout: fixed } .gone th:first-child { width: 42% } }
+/* how a set goes together, step by step: words beside their drawing */
+.story { list-style: none; counter-reset: step; margin: 20px 0 0; padding: 0; display: grid; gap: 40px } .story li { counter-increment: step; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 560px); gap: 12px 40px; align-items: center; margin: 0 } .story li.bare { grid-template-columns: minmax(0, 620px) } .story h3 { margin-top: 0 } .story li:not(.bare) h3::before { content: counter(step) ". " } .story figure { margin: 0; width: 100%; max-width: none }
+@media (max-width: 1080px) { .story li { grid-template-columns: minmax(0, 560px) } }

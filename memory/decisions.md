@@ -205,7 +205,7 @@ day: 2026-12-27
 5. Drawings not shown above
 
 ## N34 Banyan is the main set
-status: holds
+status: replaced by N40
 day: 2026-12-28
 
 It looks best and carries the largest buildings. Cuttlebone rests and stays on the site. New ideas are tried on a banyan first.
@@ -239,3 +239,15 @@ status: holds
 day: 2026-12-31
 
 As with a 2 × 4 brick: first the family, then its size counted in steps. "Plate 14 × 7", not "lid" or "side". What a piece does in a building is not its name, because the same piece does many things. Two pieces with the same name can always take each other's place. A piece that has no whole numbers in its name does not fit the grid, so the name is also a test. New sets start with this, Banyan and Basalt follow when the grid is chosen ([[W32]]).
+
+## N40 Basalt is the main set
+status: holds
+day: 2027-01-01
+
+It keeps the plate and the key of Banyan, and makes square rooms, six-sided rooms and bends with them. The front page and its own page show it first. Banyan stays beside it: its whole house for eight is where floors, roof, skin and furniture come from, until Basalt has its own ([[W31]]).
+
+## N41 No clay in walls
+status: holds
+day: 2027-01-01
+
+Clay boards are a second layer hung on the wall, 28 of 65 tons of a house. Fire and summer heat need another answer ([[W34]]). Clay between the bricks of a stove may stay.

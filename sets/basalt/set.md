@@ -3,9 +3,43 @@ name: Basalt
 state: passes some tests
 shape: Plate
 holds by: key
-top: hill, joined, winding, court, room, wide
+top: hill, joined, court, winding, wide, room, band
 ---
-Banyan with trunks of three plates. Rooms get six sides, and buildings can bend.
+Light wooden plates, posts and one kind of key lock into honeycombs of rooms.
+
+## From key to building
+### One key
+Every joint is the same. The red key is narrow in the middle and wide at both ends, so the two edges cannot be pulled apart. Push it out sideways, and they are free. No glue, no screws.
+
+drawing: key
+
+### Four plates at a post
+Plates never touch each other at a corner. They end at a post, each with its own keys. Keys of neighbors sit at different heights, so they never meet inside.
+
+drawing: post
+
+### A trunk
+Three sides and a post at each corner make a hollow tower. It carries the building, and pipes can run inside. Here is a ring from its top, where the plates lie. Further down they stand upright, two beside each other.
+
+drawing: trunk
+
+### A band
+A hollow beam from trunk to trunk. Upright plates under both ends carry it. Between them you walk from one room into the next. Beside the way is space for a bed or a kitchen.
+
+drawing: band
+
+### A room
+Six trunks and six bands around a room, 4.2 m wide. Every side can lead to a neighbor, and every trunk is shared by three rooms.
+
+drawing: room
+
+### A building
+Put rooms side by side and on top of each other: a hill, a court, a line that winds. The same plates and the same key also make square rooms, and both kinds can stand in one building. Only the posts differ, because the corners do.
+
+drawing: winding
+
+### What is missing
+This is only the frame, and nothing has been built. Floors for six-sided rooms, a roof, an outer skin, doors and stairs come next. [Banyan](#set/banyan) has them already for square rooms.
 
 ## The idea
 | Basalt | a rock that splits into columns with six sides |
@@ -63,7 +97,7 @@ Stronger, but with more wood: a trunk for every 13 m² of ground, in Banyan 21.
 Plate, half plate and key come from Banyan. Lid and post are new.
 
 ## To lock
-1. Set three posts and three plates for the lowest ring of a trunk. Drive in the keys.
+1. Set the posts and upright plates of the lowest ring of a trunk. Drive in the keys from outside.
 2. Go up plate by plate, each on the one below.
 3. Set the jambs, lay the bottom lids, put up the sides, lay the lids.
 

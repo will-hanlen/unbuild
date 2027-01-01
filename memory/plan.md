@@ -47,6 +47,22 @@ The same questions for all three, set before the first design:
 
 Enough when: one of the three answers all six, or we know which rule breaks each of them.
 
+## W34 Walls without clay
+status: open
+day: 2027-01-01
+answers: Q06
+see: [[F68]], [[F73]], [[F80]], [[W28]]
+
+Clay on the walls holds back fire for half an hour and keeps the house cool in summer. We do not want it there any more. Banyan still has it in its drawings and sums.
+
+1. **Fire:** boards of solid wood that char slowly, like the ceilings
+2. **Summer:** more shade and air at night first, then weight that is not a wall: water, a stone floor
+3. **Storm:** the weight of the clay helped to hold the house down. All 19 kinds of weather again without it
+
+Limits: 30 minutes for a wall, and the same limits for heat and strength as before.
+
+Enough when: the house for eight passes all three without clay on a wall.
+
 ## W33 The edge as the standard for everything
 status: open
 day: 2026-12-31

@@ -39,13 +39,14 @@ export function plate(name, color, P, thick, { go, when = [0, 1], out } = {}) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
   const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.add(new T.LineSegments(edges(g, 20), line)); solid(name, m, mid, go, when);
 }
-// a piece cut from boxes and flat prisms, in millimeters: [x0, x1, y0, y1, z0, z1], or { p: outline, axis, from, to } (see locks.js). move(e): how far it has gone, { d, r, o }: along d, turned by r upright around o
+export const turned = ([x, y, z], t) => (t ? [t[1] + x * Math.cos(t[0]) - z * Math.sin(t[0]), y, t[2] + x * Math.sin(t[0]) + z * Math.cos(t[0])] : [x, y, z]);
+// a piece cut from boxes and flat prisms, in millimeters: [x0, x1, y0, y1, z0, z1], or { p: outline, axis, from, to } (see locks.js). The outline may have notches. turned: [angle, x, z], the prism is turned upright by it around 0 and then set to x, z. move(e): how far it has gone, { d, r, o }: along d, turned by r upright around o
 export function shaped(name, color, solids, move, whole) {
   color = tint(name, color); note(name, color);
   solids.forEach((q, i) => {
     if (Array.isArray(q)) { const at = [0, 2, 4].map(k => (q[k] + q[k + 1]) / 2000), size = [0, 2, 4].map(k => (q[k + 1] - q[k]) / 1000); return void list.push({ name: i ? null : name, piece: who, color, at: V(...at), size, turn: new T.Quaternion(), move, whole: i ? undefined : whole }); }
-    const put = ([a, b], t) => V(...(q.axis === 'z' ? [a, b, t] : q.axis === 'y' ? [a, t, b] : [t, b, a])).divideScalar(1000), lo = q.p.map(c => put(c, q.from)), up = q.p.map(c => put(c, q.to)), mid = [...lo, ...up].reduce((s, c) => s.add(c), V()).divideScalar(2 * lo.length), v = [], tri = (...t) => t.forEach(c => v.push(...c.clone().sub(mid).multiplyScalar(M).toArray()));
-    lo.forEach((_, k) => { const j = (k + 1) % lo.length; if (k && j) { tri(up[0], up[k], up[j]); tri(lo[0], lo[j], lo[k]); } tri(up[k], lo[k], lo[j]); tri(up[k], lo[j], up[j]); });
+    const put = ([a, b], t) => V(...turned(q.axis === 'z' ? [a, b, t] : q.axis === 'y' ? [a, t, b] : [t, b, a], q.turned)).divideScalar(1000), face = T.ShapeUtils.triangulateShape(q.p.map(c => new T.Vector2(...c)), []), lo = q.p.map(c => put(c, q.from)), up = q.p.map(c => put(c, q.to)), mid = [...lo, ...up].reduce((s, c) => s.add(c), V()).divideScalar(2 * lo.length), v = [], tri = (...t) => t.forEach(c => v.push(...c.clone().sub(mid).multiplyScalar(M).toArray()));
+    for (const [a, b, c] of face) { tri(up[a], up[b], up[c]); tri(lo[a], lo[c], lo[b]); } lo.forEach((_, k) => { const j = (k + 1) % lo.length; tri(up[k], lo[k], lo[j]); tri(up[k], lo[j], up[j]); });
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
     const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.add(new T.LineSegments(edges(g, 20), line)); solid(i ? null : name, m, mid); things.at(-1).move = move;
   });

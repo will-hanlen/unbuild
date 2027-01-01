@@ -1,5 +1,5 @@
 // Tools for drawing how two pieces lock, piece by piece. Millimeters, y up. Closed when the slider is at its start
-import { shaped, sketch, NAMES, LOCK, WOOD } from './sketch.js';
+import { shaped, sketch, turned, NAMES, LOCK, WOOD } from './sketch.js';
 export const box = (...v) => v, prism = (axis, from, to, ...p) => ({ axis, from, to, p }), many = (l, f) => l.flatMap(f);
 // steps: [from, to, [x, y, z], turn in degrees around [x, z]]. One after the other, or together
 const ease = (e, a, b) => { const x = Math.min(1, Math.max(0, (e - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -21,7 +21,7 @@ export const bandLock = name => {
 export const L = (id, name, of, text, parts, o = {}) => ({ id, name, of: [].concat(of), text, parts, times: 1, guess: [], look: [30, 22], ...o });
 const color = (pieces, name) => NAMES[name] ?? pieces.find(p => (p.as ?? p.name) === name || p.name === name)?.color ?? (/Wedge|Peg|Pin|Key|Band/.test(name) ? LOCK : WOOD);
 const size = p => { const l = []; for (const q of p.solids.slice(0, p.extra ? -p.extra : undefined)) l.push(...corners(q)); return [0, 1, 2].map(i => [Math.min(...l.map(c => c[i])), Math.max(...l.map(c => c[i]))]); };
-const corners = q => (Array.isArray(q) ? [0, 1].flatMap(a => [2, 3].flatMap(b => [4, 5].map(c => [q[a], q[b], q[c]]))) : [q.from, q.to].flatMap(t => q.p.map(([a, b]) => (q.axis === 'z' ? [a, b, t] : q.axis === 'y' ? [a, t, b] : [t, b, a]))));
+const corners = q => (Array.isArray(q) ? [0, 1].flatMap(a => [2, 3].flatMap(b => [4, 5].map(c => [q[a], q[b], q[c]]))) : [q.from, q.to].flatMap(t => q.p.map(([a, b]) => turned(q.axis === 'z' ? [a, b, t] : q.axis === 'y' ? [a, t, b] : [t, b, a], q.turned))));
 // the ground hides what lies below 0, so every drawing is lifted above it
 const lift = (q, y) => (Array.isArray(q) ? q.map((v, i) => (i === 2 || i === 3 ? v + y : v)) : q.axis === 'y' ? { ...q, from: q.from + y, to: q.to + y } : { ...q, p: q.p.map(([a, b]) => [a, b + y]) });
 const lowest = parts => Math.min(...parts.flatMap(p => { const y = Math.min(...p.solids.flatMap(corners).map(c => c[1])), f = way(p.steps); return Array.from({ length: 21 }, (_, i) => y + f(i / 20).d[1] * 1000); }));

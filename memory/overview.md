@@ -15,10 +15,10 @@ So far we have drawn {drawn} [sets](#sets) and [dropped](#research/dropped) {dro
 
 drawing: fungus/evening
 
-## Look at Banyan
+## Look at Basalt
 
-Banyan is our best set so far. One wooden plate and one key make the walls, the floors and the beams. This is a house for eight people, drawn piece by piece, from the screws in the ground to the shingles on the roof. It has kitchens, stoves, baths and beds. It holds in wind and snow in our calculations, but nobody could live in it yet. Its walls and ceilings are made to hold back a fire for half an hour.
+Basalt is our best system so far. Flat wooden plates meet at posts, and one kind of key holds every joint. Together they make hollow towers, and between the towers rooms with six sides, like a honeycomb. Square rooms fit into the same building. In our calculations its frames stand in storms and heavy snow, and nearly every piece can come out after at most two others. So far it is only a frame: floors, roof and walls against the weather come next. For square rooms we have drawn a whole house already, in [Banyan](#set/banyan).
 
-[See how Banyan works](#set/banyan)
+[See how Basalt works](#set/basalt)
 
-drawing: banyan/house
+drawing: basalt/hill

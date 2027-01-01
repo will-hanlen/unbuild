@@ -368,8 +368,8 @@ The standard is the edge of a plate, not the plate. Walls run in twelve directio
 
 - **Two rules make it work:** walls at a post stand at least 60 degrees apart, and two posts are never nearly in the same place. Without them four of five plans had walls that ran into each other
 - **A program can name every piece from its shape:** Plate 14 × 7, Post 120-90-60-90 × 7
-- **Not solved:** 324 of 540 posts, and plates behind a lid, do not come out alone
-- **Not calculated:** if a post holds its keys. The fit was tested in plan only
+- **Taking apart, and the strength of a post:** [[F88]]
+- The fit was tested in plan only
 
 ## F88 Every piece comes out after at most two others, and the building stands meanwhile
 status: holds

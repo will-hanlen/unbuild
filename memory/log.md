@@ -2,6 +2,12 @@
 
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
+## 2027-01-01
+- step: Basalt is the main set now.
+- step: Its page shows, step by step, how a key becomes a building.
+- step: No clay in walls ([[W34]]).
+- mistake: The drawing of Basalt's lock showed no key at all while it was closed. Three new ones.
+
 ## 2026-12-31
 - step: Every piece of Basalt comes out after at most two others, and the building stands meanwhile ([[F88]]).
 - mistake: We had called 324 posts stuck. We had only asked if they come out alone, not what has to go first.
