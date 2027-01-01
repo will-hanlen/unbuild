@@ -3,6 +3,7 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2027-01-01
+- mistake: After an update some drawings stayed empty, where a browser had kept old files. Every file now has a mark that changes with it.
 - step: Basalt is the main set now.
 - step: Its page shows, step by step, how a key becomes a building.
 - step: No clay in walls ([[W34]]).
