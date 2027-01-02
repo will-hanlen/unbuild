@@ -371,6 +371,30 @@ The standard is the edge of a plate, not the plate. Walls run in twelve directio
 - **Taking apart, and the strength of a post:** [[F88]]
 - The fit was tested in plan only
 
+## F90 With its layers standing, the post with twelve equal sides is the stronger one
+status: holds
+front: yes
+how: calculated
+day: 2027-01-01
+see: [[F89]], [[F88]], [[F86]], jumps/six
+
+Three changes, and the post with twelve equal sides beats the old one. Basalt has it now. Plates and keys stay as they are.
+
+1. **Layers stand.** They ran level, and keys pulled them apart like pages of a book. Now they run upright
+2. **Only slots that are needed.** Five kinds of post instead of four, each with three to five slots
+3. **Each kind has its own best direction** for its layers
+
+| Worst of all mixes, N/mm² | Limit | New, five kinds | Old, six-sided rooms | Old, square rooms |
+|---|---|---|---|---|
+| Layers slide on each other | 1.7 | **0.9 to 1.3** | 1.6 | 1.6 |
+| Layers pulled apart | 2.1 | **0.9 to 1.9** | **3.1 to 3.4** | **2.7** |
+
+- **All mixes:** any keys at a post pull, any plates press on it, each from nothing to 7.2 kN in 28 cm. The most that presses in our buildings is about two thirds of that
+- **Our earlier tests were too kind.** [[F88]] and [[F89]] looked at a few cases, and only at pulling. A plate that presses beside a key that pulls makes it much worse. So the old post was over the limit, and we had not seen it
+- **All 16 corners** where every key comes out have a post among the five
+- **Not known:** how much pull across its layers plywood really takes. We searched and found no number. The limit of 2.1 is only what we had thought the old post carries
+- **Not calculated:** one post on top of another, and the glue between the boards it is made of
+
 ## F89 A post with twelve equal sides takes every wall, but is a little weaker
 status: holds
 front: yes
@@ -393,6 +417,7 @@ The post of Basalt has an odd outline, because it only follows its four walls. W
 - **A rule was missing.** Where a wall has neighbors at 60 degrees on both sides, its key cannot come out, with any post. Eight of 24 corners are like this. With one side free for 90 degrees all 400 plans by chance still work
 - **Not known:** how much pull apart plywood takes. This matters for both posts now
 - **Not tested:** whole buildings with the softer post. Joints 0.4 times as stiff stand, which should cover it
+- **Corrected by [[F90]]:** these numbers are not the worst. With every mix of pulling and pressing both posts are weaker. With standing layers the new one is the stronger
 
 ## F88 Every piece comes out after at most two others, and the building stands meanwhile
 status: holds

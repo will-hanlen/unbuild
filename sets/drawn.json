@@ -4,7 +4,7 @@
   "Key": {"in":["key","post","trunk"],"sizes":[]},
   "Lid": {"in":["hill","joined","winding","court","room","band","wide"],"sizes":["120 × 56 × 8"]},
   "Plate": {"in":["hill","joined","winding","court","room","band","wide","key","post","trunk"],"sizes":["112 × 56 × 8"]},
-  "Post": {"in":["hill","joined","winding","court","room","band","wide","key","post","trunk"],"sizes":["56 × 18 × 17"]}
+  "Post": {"in":["hill","joined","winding","court","room","band","wide","key","post","trunk"],"sizes":["56 × 16 × 16"]}
  },
  "banyan": {
   "Barrel": {"in":["house","open","living","clay","common","water","store","commune","layers"],"sizes":["93 × 58 × 58"]},

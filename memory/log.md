@@ -3,6 +3,9 @@
 Steps forward, dead ends and mistakes, newest first. Lines are added at the top of a day, never changed.
 
 ## 2027-01-01
+- step: The layers of a post stand now. Basalt has the post with twelve equal sides, five kinds for all corners ([[F90]]).
+- dead end: Round corners in the slots. Layers slide less, but are pulled apart more.
+- mistake: We had tested posts only with keys that pull. With plates pressing beside them the old post was over its limit.
 - step: A post with twelve equal sides: 4 kinds for all corners, same plates and keys, a little weaker ([[F89]]).
 - mistake: At 8 of 24 corners a key could never come out. Our plans by chance had such corners, and we had not looked.
 - mistake: The flat calculation of the post missed half of the pull across its layers.

@@ -71,7 +71,7 @@ see: [[F86]], [[F87]], [[F40]]
 
 The edge won ([[F86]]). What it still owes, the hardest first:
 
-1. **The post.** Done: it comes out as it is, and it is just strong enough ([[F88]]). A post with twelve equal sides takes every wall, four kinds do for all corners ([[F89]]). Before Basalt gets it: round corners in its slots and more wood around them, until sliding stays under 1.7 and the pull across the layers is as small as possible
+1. **The post.** Done: twelve equal sides, standing layers, five kinds for all corners ([[F90]]). Open: how much pull across its layers plywood takes, and one post on top of another
 2. **One page for the rule**, so that anybody can draw a piece that fits, and a program that says if it does
 3. **Ten pieces that are not walls** by the same rule: window, door, stair, bookcase, bed, slope for a roof
 4. **New names** for all pieces of Banyan and Basalt, from their shape

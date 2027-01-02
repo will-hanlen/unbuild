@@ -14,7 +14,7 @@ Every joint is the same. The red key is narrow in the middle and wide at both en
 drawing: key
 
 ### Four plates at a post
-Plates never touch each other at a corner. They end at a post, each with its own keys. Keys of neighbors sit at different heights, so they never meet inside.
+Plates never touch each other at a corner. They end at a post, each with its own keys. The post has twelve equal sides, so a wall can leave it in any of twelve directions. Where two walls stand close together, their keys sit at different heights and never meet inside.
 
 drawing: post
 
@@ -34,7 +34,7 @@ Six trunks and six bands around a room, 4.2 m wide. Every side can lead to a nei
 drawing: room
 
 ### A building
-Put rooms side by side and on top of each other: a hill, a court, a line that winds. The same plates and the same key also make square rooms, and both kinds can stand in one building. Only the posts differ, because the corners do.
+Put rooms side by side and on top of each other: a hill, a court, a line that winds. The same plates and the same key also make square rooms, and both kinds can stand in one building. The post always has the same shape too. Five kinds do for every corner, and they differ only in where their slots are.
 
 drawing: winding
 
@@ -82,13 +82,12 @@ In the house that winds and around the court, walls of the same plates close two
 Stronger, but with more wood: a trunk for every 13 m² of ground, in Banyan 21.
 
 ### Not counted
-- how much pull across its layers the plywood of a post takes. All else in it is just strong enough ([[F88]])
+- how much pull across its layers the plywood of a post takes. We found no number for it. The new post asks for about half as much as the old one ([[F90]])
 - the hole in each room: floors are only weight here
 - how it stands while it is built
 
 ## Open questions
 - Floors for six-sided rooms
-- A post with twelve equal sides fits every corner ([[F89]]). Its slots need to be stronger first
 - Can a hand reach the keys inside a trunk of three plates?
 - A large hall
 - A roof and a skin for corners of 120 degrees
@@ -105,7 +104,7 @@ Plate, half plate and key come from Banyan. Lid and post are new.
 1. Drive the keys out from the other side, from the top down.
 
 ## Not decided yet
-- The post is drawn 56 cm high, so that it weighs 8.3 kg. Shorter posts would be easier to change, longer ones stiffer
+- The post is drawn 56 cm high, so that it weighs 7.8 kg. Shorter posts would be easier to change, longer ones stiffer
 - Rooms between trunks of three and of four plates. They never close with whole plates ([[F85]]). Two buildings side by side do join ([[F86]])
 
 ## Where it comes from

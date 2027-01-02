@@ -25,12 +25,24 @@ Any piece with such edges fits, whatever it is in the middle: a window, a door, 
 
 ## What does not work yet
 - **Taking out.** Of 1,992 pieces of eight rooms 588 need one or two others off first. In the joined building four plates need four lids off. It stands meanwhile (`change`, `stands`)
-- The post is just strong enough, 79 to 105% of its plywood when a key pulls with all it has (`post`)
 - Slopes, and anything that is not upright or level
 - The fit was tested in plan, not for storeys that differ
 
 ## Programs
 `fit` buildings by chance, `out` taking out, `pegs` the face, `both` storms on the joined building, `names` its real pieces and their names, `change` what must come off first, `stands` storms while pieces are out, `post` the post alone. The run with pegs 1 mm loose did not come to an end and was stopped.
 
-## The post with twelve sides
+## The post Basalt has now
+Twelve equal sides, layers standing. Five kinds do for all 16 corners. Angles in degrees, low and high slots in turn 14 cm apart:
+
+| Post | Low slots | High slots | Layers face |
+|---|---|---|---|
+| A | 0 120 270 | 60 210 | 120 |
+| B | 0 180 | 90 270 | 30 |
+| C | 0 240 | 60 180 | 150 |
+| D | 0 120 | 180 270 | 30 |
+| E | 0 240 | 120 | 0 |
+
+Six-sided rooms use A, square ones B. `mixed` calculates every mix of keys that pull and plates that press. Sliding at most 1.3, pulled apart at most 1.8 N/mm² in cubes of 5 mm, 1.9 in cubes of 3.3 mm.
+
+## Before: layers lying, four kinds
 Four kinds do for all corners. Slots at 0 60 120 210 270, at 0 90 180 270, at 0 60 120 180 240 and at 0 60 120 180 270 degrees. Neighbors at 60 degrees have them at different heights. `reach` finds them, and the corners where a key is shut in. `twelve` calculates both posts in three dimensions, in cubes of 5 mm. With cubes of 10 mm sliding comes out 4 to 17% higher, and the pull at the sharp corners of a slot up to a third: there the numbers depend on the cubes, so compare the two posts, do not trust one alone.
